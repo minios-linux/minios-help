@@ -6,19 +6,24 @@
       "title": "Mencadangkan MiniOS"
     },
     {
-      "anchor": "apa-yang-perlu-dicadangkan",
+      "anchor": "data-yang-perlu-dicadangkan",
       "level": 2,
-      "title": "Apa yang perlu dicadangkan"
+      "title": "Data yang perlu dicadangkan"
     },
     {
-      "anchor": "ekspor-sesi-persisten",
+      "anchor": "mengekspor-sesi-persisten",
       "level": 2,
-      "title": "Ekspor sesi persisten"
+      "title": "Mengekspor sesi persisten"
     },
     {
       "anchor": "sesi-squashfs",
       "level": 3,
       "title": "Sesi SquashFS"
+    },
+    {
+      "anchor": "sesi-ram-dan-image-persistensi-ventoy",
+      "level": 2,
+      "title": "sesi RAM dan image persistensi Ventoy"
     },
     {
       "anchor": "cadangkan-konfigurasi-dan-modul",
@@ -54,18 +59,18 @@
       [
         [
           "text",
-          "Cadangan adalah jalur pemulihan yang andal untuk MiniOS. Dokumentasi tidak menjamin adanya prosedur perbaikan umum untuk bootloader, filesystem, atau container persistensi yang rusak. Selalu simpan salinan yang dapat dipulihkan sebelum mengubah rilis, kernel, tata letak penyimpanan, atau sesi penting."
+          "Cadangan adalah cara pemulihan yang andal untuk MiniOS. Dokumentasi tidak menjanjikan prosedur perbaikan umum untuk bootloader, sistem file, atau kontainer persistensi yang rusak. Simpan salinan yang dapat dipulihkan sebelum mengubah rilis, kernel, tata letak penyimpanan, atau sesi penting."
         ]
       ]
     ],
     [
       "heading",
       2,
-      "apa-yang-perlu-dicadangkan",
+      "data-yang-perlu-dicadangkan",
       [
         [
           "text",
-          "Apa yang perlu dicadangkan"
+          "Data yang perlu dicadangkan"
         ]
       ]
     ],
@@ -75,7 +80,7 @@
       [
         [
           "text",
-          "Simpan bagian-bagian yang tidak dapat dengan mudah dibuat ulang dari image MiniOS:"
+          "Simpan bagian yang tidak bisa begitu saja dibuat ulang dari image MiniOS:"
         ]
       ]
     ],
@@ -122,7 +127,7 @@
                 ],
                 [
                   "text",
-                  ", telah ditinjau "
+                  ", file "
                 ],
                 [
                   "span",
@@ -136,7 +141,7 @@
                 ],
                 [
                   "text",
-                  "file, serta perubahan pada boot-menu atau parameter boot yang disengaja;"
+                  " yang telah ditinjau, serta perubahan menu boot atau parameter boot yang disengaja;"
                 ]
               ]
             ]
@@ -152,7 +157,7 @@
               [
                 [
                   "text",
-                  "modul buatan pengguna"
+                  "modul "
                 ],
                 [
                   "span",
@@ -166,7 +171,7 @@
                 ],
                 [
                   "text",
-                  "dan catatan rilis MiniOS tempat modul tersebut dibuat;"
+                  "buatan pengguna dan catatan rilis MiniOS yang menjadi sasaran pembuatannya;"
                 ]
               ]
             ]
@@ -198,7 +203,7 @@
               [
                 [
                   "text",
-                  "kunci enkripsi, kredensial pemulihan, dan rahasia lain yang disimpan terpisah dari cadangan yang mereka lindungi."
+                  "kunci enkripsi, kredensial pemulihan, dan rahasia lain yang disimpan terpisah dari cadangan yang dilindunginya."
                 ]
               ]
             ]
@@ -212,18 +217,18 @@
       [
         [
           "text",
-          "File yang disimpan di luar layer sesi, misalnya di lokasi data pengguna terpisah, harus dicadangkan secara terpisah. Jangan berasumsi bahwa arsip sesi berisi data yang di-mount dari filesystem lain."
+          "File yang disimpan di luar lapisan sesi, misalnya di lokasi data pengguna terpisah, harus dicadangkan secara terpisah. Jangan berasumsi bahwa arsip sesi mencakup data yang dipasang dari sistem file lain."
         ]
       ]
     ],
     [
       "heading",
       2,
-      "ekspor-sesi-persisten",
+      "mengekspor-sesi-persisten",
       [
         [
           "text",
-          "Ekspor sesi persisten"
+          "Mengekspor sesi persisten"
         ]
       ]
     ],
@@ -233,7 +238,7 @@
       [
         [
           "text",
-          "Manajer Sesi MiniOS dapat mengekspor sesi"
+          "Manajer Sesi MiniOS dapat mengekspor sesi "
         ],
         [
           "span",
@@ -317,7 +322,7 @@
         ],
         [
           "text",
-          "ke arsip sesi, termasuk bentuk terenkripsi LUKS2 yang didukung, ke dalam arsip yang telah diverifikasi"
+          " sesi, termasuk format terenkripsi LUKS2 yang didukung, ke arsip "
         ],
         [
           "span",
@@ -331,20 +336,32 @@
         ],
         [
           "text",
-          "arsip. Pertama, identifikasi sesi yang akan diekspor:"
+          "yang telah diverifikasi. Identifikasi sesi terlebih dahulu:"
         ]
       ]
     ],
     [
       "code_block",
-      "minios-session list\nminios-session running",
+      "sudo minios-session list\nsudo minios-session running",
       "bash",
       [
         [
           "syntax",
-          "minios-session",
+          "sudo",
           "#6F42C1",
           "#B392F0"
+        ],
+        [
+          "syntax",
+          " ",
+          "#24292E",
+          "#E1E4E8"
+        ],
+        [
+          "syntax",
+          "minios-session",
+          "#032F62",
+          "#9ECBFF"
         ],
         [
           "syntax",
@@ -366,9 +383,21 @@
         ],
         [
           "syntax",
-          "minios-session",
+          "sudo",
           "#6F42C1",
           "#B392F0"
+        ],
+        [
+          "syntax",
+          " ",
+          "#24292E",
+          "#E1E4E8"
+        ],
+        [
+          "syntax",
+          "minios-session",
+          "#032F62",
+          "#9ECBFF"
         ],
         [
           "syntax",
@@ -390,7 +419,7 @@
       [
         [
           "text",
-          "Kemudian boot ke sesi lain atau"
+          "Selanjutnya, boot sesi lain atau "
         ],
         [
           "span",
@@ -404,7 +433,7 @@
         ],
         [
           "text",
-          "dan ekspor sesi yang tidak aktif:"
+          " dan ekspor sesi yang tidak aktif:"
         ]
       ]
     ],
@@ -493,7 +522,7 @@
       [
         [
           "text",
-          "Ekspor ini adalah salinan logis dari isi sesi, bukan salinan byte-per-byte dari container penyimpanannya. Simpan arsip ini di perangkat lain."
+          "Ekspor ini merupakan salinan logis dari isi sesi, bukan salinan kontainer penyimpanannya yang identik byte demi byte. Simpan di perangkat lain."
         ]
       ]
     ],
@@ -503,7 +532,7 @@
       [
         [
           "text",
-          "Untuk sesi dengan backend Raw, DynFileFS, DynBlk, atau VMDK yang dibungkus LUKS2, arsip akan berisi file logis yang telah didekripsi. Lindungi arsip secara terpisah jika data harus tetap terenkripsi."
+          "Untuk sesi dengan backend Raw, DynFileFS, DynBlk, atau VMDK yang dilapisi LUKS2, arsip berisi file logis yang telah didekripsi. Lindungi arsip secara terpisah jika data harus tetap terenkripsi."
         ]
       ]
     ],
@@ -524,7 +553,7 @@
       [
         [
           "text",
-          "Manajer Sesi saat ini tidak mengekspor atau menyalin sesi SquashFS. Gunakan"
+          "Manajer Sesi saat ini tidak mengekspor atau menyalin sesi SquashFS. Gunakan "
         ],
         [
           "span",
@@ -538,7 +567,7 @@
         ],
         [
           "text",
-          "sebelum mematikan perangkat agar snapshot saat ini lengkap, lalu lindungi file penting secara terpisah. Jika Anda memerlukan salinan lengkap yang dapat dipulihkan dari seluruh perangkat MiniOS, buat image perangkat secara offline."
+          " sebelum mematikan perangkat agar snapshot saat ini lengkap, lalu lindungi file penting secara terpisah. Jika Anda memerlukan salinan lengkap seluruh perangkat MiniOS yang dapat dipulihkan, buat image perangkat saat offline."
         ]
       ]
     ],
@@ -548,7 +577,7 @@
       [
         [
           "text",
-          "Jangan mengandalkan penyalinan manual direktori sesi yang di-mount atau membangun ulang"
+          "Jangan mengandalkan penyalinan manual direktori sesi yang terpasang atau merekonstruksi "
         ],
         [
           "span",
@@ -562,7 +591,7 @@
         ],
         [
           "text",
-          ", segmen DynFileFS, file backing DynBlk, atau metadata container lain sebagai metode backup. Backup manual byte-per-byte DynBlk hanya aman jika volume dalam keadaan detached dan harus mempertahankan semua bagian yang ada"
+          ", segmen DynFileFS, file pendukung DynBlk, atau metadata kontainer lainnya sebagai metode pencadangan. Cadangan DynBlk manual byte demi byte hanya aman saat volume dilepas dan harus mempertahankan semua bagian "
         ],
         [
           "span",
@@ -576,7 +605,7 @@
         ],
         [
           "text",
-          "termasuk nomor dengan empat digit atau lebih, persis seperti aslinya; backup logis"
+          " yang ada, termasuk nomor dengan empat digit atau lebih, persis seperti aslinya; pencadangan logis "
         ],
         [
           "span",
@@ -590,7 +619,67 @@
         ],
         [
           "text",
-          "lebih direkomendasikan."
+          " lebih disarankan."
+        ]
+      ]
+    ],
+    [
+      "heading",
+      2,
+      "sesi-ram-dan-image-persistensi-ventoy",
+      [
+        [
+          "text",
+          "sesi RAM dan image persistensi Ventoy"
+        ]
+      ]
+    ],
+    [
+      "block",
+      "paragraph",
+      [
+        [
+          "text",
+          "Sebelum mencadangkan penyimpanan yang digunakan oleh sebuah "
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              "perchtoram"
+            ]
+          ]
+        ],
+        [
+          "text",
+          " sesi, simpan secara eksplisit status RAM kembali ke penyimpanan asal atau sebagai sesi baru. Jika tidak, salinan offline dari media asli hanya berisi status terakhir yang tersimpan. Penyimpanan memerlukan media asli yang dapat ditulis dan identitasnya yang tercatat; lihat "
+        ],
+        [
+          "link",
+          "/using-minios/Sessions-and-Persistence.md",
+          null,
+          [
+            [
+              "text",
+              "Sesi dan persistensi"
+            ]
+          ]
+        ],
+        [
+          "text",
+          "."
+        ]
+      ]
+    ],
+    [
+      "block",
+      "paragraph",
+      [
+        [
+          "text",
+          "Backend Persistence Plugin Ventoy yang dipilih adalah satu lingkungan ext4, bukan sesi MiniOS bernomor, dan tidak dapat diekspor melalui Session Manager. Matikan dengan benar sebelum menyalin seluruh image backend dari sistem lain; simpan juga konfigurasi Ventoy-nya. Simpan cadangan terpisah untuk file pribadi yang penting."
         ]
       ]
     ],
@@ -611,7 +700,7 @@
       [
         [
           "text",
-          "Pada media MiniOS yang dapat ditulis, simpan"
+          "Pada media MiniOS yang dapat ditulis, simpan "
         ],
         [
           "span",
@@ -639,7 +728,7 @@
         ],
         [
           "text",
-          ", serta modul buatan pengguna yang disimpan di bawah"
+          ", dan modul buatan pengguna yang disimpan di "
         ],
         [
           "span",
@@ -661,7 +750,7 @@
         ],
         [
           "text",
-          "Catat juga parameter boot kustom atau perubahan boot-menu yang tidak terlihat langsung dari file-file tersebut."
+          "Catat juga parameter boot kustom atau perubahan menu boot yang tidak terlihat jelas dari file-file tersebut."
         ]
       ]
     ],
@@ -679,7 +768,7 @@
         ],
         [
           "text",
-          "Simpan sumber atau resep yang dibutuhkan untuk membangun ulang modul kustom yang penting."
+          "Simpan kode sumber atau resep yang diperlukan untuk membangun ulang modul kustom yang penting."
         ]
       ]
     ],
@@ -700,7 +789,7 @@
       [
         [
           "text",
-          "Image seluruh perangkat berguna jika Anda ingin menyimpan tabel partisi, file boot, modul, konfigurasi, sesi, dan data lain secara bersamaan. Buat image secara offline: matikan MiniOS lalu buat image perangkat dari sistem lain yang sedang berjalan."
+          "Image seluruh perangkat berguna jika Anda ingin menyimpan tabel partisi, file boot, modul, konfigurasi, sesi, dan data lainnya sekaligus. Buat image saat perangkat offline: matikan MiniOS lalu buat image perangkat dari sistem lain yang sedang berjalan."
         ]
       ]
     ],
@@ -721,7 +810,7 @@
         ],
         [
           "text",
-          "menyediakan"
+          " menyediakan operasi "
         ],
         [
           "span",
@@ -735,7 +824,7 @@
         ],
         [
           "text",
-          "dan"
+          " dan "
         ],
         [
           "span",
@@ -749,7 +838,7 @@
         ],
         [
           "text",
-          "operasi. Simpan image ke perangkat fisik yang berbeda. Memulihkan image seluruh perangkat akan menimpa target yang dipilih, jadi pastikan model dan kapasitas target sudah benar sebelum menulis."
+          ". Simpan image di perangkat fisik lain. Memulihkan image seluruh perangkat akan menimpa target yang dipilih, jadi pastikan model dan kapasitas target sebelum menulis image."
         ]
       ]
     ],
@@ -759,7 +848,7 @@
       [
         [
           "text",
-          "Image perangkat adalah pelengkap, bukan pengganti, backup terpisah untuk file pribadi yang penting."
+          "Image perangkat merupakan pelengkap, bukan pengganti, cadangan terpisah untuk file pribadi yang penting."
         ]
       ]
     ],
@@ -780,7 +869,7 @@
       [
         [
           "text",
-          "Mengimpor arsip Manajer Sesi akan membuat sesi baru dengan nomor berbeda; sesi yang ada tidak akan ditimpa:"
+          "Mengimpor arsip Session Manager akan membuat sesi bernomor baru; sesi yang sudah ada tidak akan ditimpa:"
         ]
       ]
     ],
@@ -851,7 +940,7 @@
       [
         [
           "text",
-          "Pemeriksaan kompatibilitas dilakukan saat impor. Periksa sesi yang diimpor sebelum mengaktifkannya dan simpan sesi yang sudah terbukti berfungsi sampai salinan hasil pemulihan telah diuji."
+          "Pemeriksaan kompatibilitas dilakukan selama impor. Periksa sesi yang diimpor sebelum mengaktifkannya dan pertahankan sesi yang diketahui berfungsi sampai salinan yang dipulihkan selesai diuji."
         ]
       ]
     ],
@@ -861,7 +950,7 @@
       [
         [
           "text",
-          "Saat berpindah ke rilis MiniOS lain, sebaiknya migrasikan data pribadi dan konfigurasi yang dipilih saja. Jangan berasumsi sesi lengkap lama atau modul kustom akan kompatibel dengan rilis baru hanya karena dapat disalin ke sana."
+          "Saat beralih ke rilis MiniOS lain, sebaiknya migrasikan data pribadi dan konfigurasi yang dipilih. Jangan menganggap sesi lama secara keseluruhan atau modul kustom kompatibel dengan rilis baru hanya karena dapat disalin ke sana."
         ]
       ]
     ],
@@ -871,7 +960,7 @@
       [
         [
           "text",
-          "Lihat"
+          "Lihat "
         ],
         [
           "link",
@@ -886,7 +975,7 @@
         ],
         [
           "text",
-          "untuk manajemen sesi dan"
+          " untuk pengelolaan sesi dan "
         ],
         [
           "link",
@@ -901,12 +990,12 @@
         ],
         [
           "text",
-          "untuk berpindah antar rilis MiniOS."
+          " untuk beralih antar rilis MiniOS."
         ]
       ]
     ]
   ],
-  "plain_text": "Mencadangkan MiniOS\nCadangan adalah jalur pemulihan yang andal untuk MiniOS. Dokumentasi tidak menjamin adanya prosedur perbaikan umum untuk bootloader, filesystem, atau container persistensi yang rusak. Selalu simpan salinan yang dapat dipulihkan sebelum mengubah rilis, kernel, tata letak penyimpanan, atau sesi penting.\nApa yang perlu dicadangkan\nSimpan bagian-bagian yang tidak dapat dengan mudah dibuat ulang dari image MiniOS:\nfile pribadi, termasuk data aplikasi tersembunyi yang penting bagi Anda;\nconfig.conf, telah ditinjau config.conf.dfile, serta perubahan pada boot-menu atau parameter boot yang disengaja;\nmodul buatan pengguna.sbdan catatan rilis MiniOS tempat modul tersebut dibuat;\nsesi persisten yang berisi status sistem atau aplikasi yang Anda perlukan;\nkunci enkripsi, kredensial pemulihan, dan rahasia lain yang disimpan terpisah dari cadangan yang mereka lindungi.\nFile yang disimpan di luar layer sesi, misalnya di lokasi data pengguna terpisah, harus dicadangkan secara terpisah. Jangan berasumsi bahwa arsip sesi berisi data yang di-mount dari filesystem lain.\nEkspor sesi persisten\nManajer Sesi MiniOS dapat mengekspor sesiyang tidak sedang berjalan native, dynfilefs, dynblk, vmdk, atau rawke arsip sesi, termasuk bentuk terenkripsi LUKS2 yang didukung, ke dalam arsip yang telah diverifikasi.tar.zstarsip. Pertama, identifikasi sesi yang akan diekspor:\nminios-session list\nminios-session running\nKemudian boot ke sesi lain atauMulai tanpa menyimpandan ekspor sesi yang tidak aktif:\nsudo minios-session export <id> /path/to/session.tar.zst\nEkspor ini adalah salinan logis dari isi sesi, bukan salinan byte-per-byte dari container penyimpanannya. Simpan arsip ini di perangkat lain.\nUntuk sesi dengan backend Raw, DynFileFS, DynBlk, atau VMDK yang dibungkus LUKS2, arsip akan berisi file logis yang telah didekripsi. Lindungi arsip secara terpisah jika data harus tetap terenkripsi.\nSesi SquashFS\nManajer Sesi saat ini tidak mengekspor atau menyalin sesi SquashFS. GunakanSimpan Sekarangsebelum mematikan perangkat agar snapshot saat ini lengkap, lalu lindungi file penting secara terpisah. Jika Anda memerlukan salinan lengkap yang dapat dipulihkan dari seluruh perangkat MiniOS, buat image perangkat secara offline.\nJangan mengandalkan penyalinan manual direktori sesi yang di-mount atau membangun ulangsession.conf, segmen DynFileFS, file backing DynBlk, atau metadata container lain sebagai metode backup. Backup manual byte-per-byte DynBlk hanya aman jika volume dalam keadaan detached dan harus mempertahankan semua bagian yang adavolume*.dbtermasuk nomor dengan empat digit atau lebih, persis seperti aslinya; backup logisminios-session exportlebih direkomendasikan.\nCadangkan konfigurasi dan modul\nPada media MiniOS yang dapat ditulis, simpanminios/config.conf, minios/config.conf.d/, serta modul buatan pengguna yang disimpan di bawahminios/modules/.\nCatat juga parameter boot kustom atau perubahan boot-menu yang tidak terlihat langsung dari file-file tersebut.\nModul yang dibuat untuk satu rilis MiniOS belum tentu cocok untuk rilis lainnya.\nSimpan sumber atau resep yang dibutuhkan untuk membangun ulang modul kustom yang penting.\nBuat image seluruh perangkat\nImage seluruh perangkat berguna jika Anda ingin menyimpan tabel partisi, file boot, modul, konfigurasi, sesi, dan data lain secara bersamaan. Buat image secara offline: matikan MiniOS lalu buat image perangkat dari sistem lain yang sedang berjalan.\nUtilitas DiskmenyediakanBuat ImagedanTulis Imageoperasi. Simpan image ke perangkat fisik yang berbeda. Memulihkan image seluruh perangkat akan menimpa target yang dipilih, jadi pastikan model dan kapasitas target sudah benar sebelum menulis.\nImage perangkat adalah pelengkap, bukan pengganti, backup terpisah untuk file pribadi yang penting.\nPulihkan arsip sesi\nMengimpor arsip Manajer Sesi akan membuat sesi baru dengan nomor berbeda; sesi yang ada tidak akan ditimpa:\nsudo minios-session import /path/to/session.tar.zst --auto-convert\nPemeriksaan kompatibilitas dilakukan saat impor. Periksa sesi yang diimpor sebelum mengaktifkannya dan simpan sesi yang sudah terbukti berfungsi sampai salinan hasil pemulihan telah diuji.\nSaat berpindah ke rilis MiniOS lain, sebaiknya migrasikan data pribadi dan konfigurasi yang dipilih saja. Jangan berasumsi sesi lengkap lama atau modul kustom akan kompatibel dengan rilis baru hanya karena dapat disalin ke sana.\nLihatSesi dan persistensiuntuk manajemen sesi danMemperbarui MiniOSuntuk berpindah antar rilis MiniOS.",
+  "plain_text": "Mencadangkan MiniOS\nCadangan adalah cara pemulihan yang andal untuk MiniOS. Dokumentasi tidak menjanjikan prosedur perbaikan umum untuk bootloader, sistem file, atau kontainer persistensi yang rusak. Simpan salinan yang dapat dipulihkan sebelum mengubah rilis, kernel, tata letak penyimpanan, atau sesi penting.\nData yang perlu dicadangkan\nSimpan bagian yang tidak bisa begitu saja dibuat ulang dari image MiniOS:\nfile pribadi, termasuk data aplikasi tersembunyi yang penting bagi Anda;\nconfig.conf, file config.conf.d yang telah ditinjau, serta perubahan menu boot atau parameter boot yang disengaja;\nmodul .sbbuatan pengguna dan catatan rilis MiniOS yang menjadi sasaran pembuatannya;\nsesi persisten yang berisi status sistem atau aplikasi yang Anda perlukan;\nkunci enkripsi, kredensial pemulihan, dan rahasia lain yang disimpan terpisah dari cadangan yang dilindunginya.\nFile yang disimpan di luar lapisan sesi, misalnya di lokasi data pengguna terpisah, harus dicadangkan secara terpisah. Jangan berasumsi bahwa arsip sesi mencakup data yang dipasang dari sistem file lain.\nMengekspor sesi persisten\nManajer Sesi MiniOS dapat mengekspor sesi yang tidak sedang berjalan native, dynfilefs, dynblk, vmdk, atau raw sesi, termasuk format terenkripsi LUKS2 yang didukung, ke arsip .tar.zstyang telah diverifikasi. Identifikasi sesi terlebih dahulu:\nsudo minios-session list\nsudo minios-session running\nSelanjutnya, boot sesi lain atau Mulai tanpa menyimpan dan ekspor sesi yang tidak aktif:\nsudo minios-session export <id> /path/to/session.tar.zst\nEkspor ini merupakan salinan logis dari isi sesi, bukan salinan kontainer penyimpanannya yang identik byte demi byte. Simpan di perangkat lain.\nUntuk sesi dengan backend Raw, DynFileFS, DynBlk, atau VMDK yang dilapisi LUKS2, arsip berisi file logis yang telah didekripsi. Lindungi arsip secara terpisah jika data harus tetap terenkripsi.\nSesi SquashFS\nManajer Sesi saat ini tidak mengekspor atau menyalin sesi SquashFS. Gunakan Simpan Sekarang sebelum mematikan perangkat agar snapshot saat ini lengkap, lalu lindungi file penting secara terpisah. Jika Anda memerlukan salinan lengkap seluruh perangkat MiniOS yang dapat dipulihkan, buat image perangkat saat offline.\nJangan mengandalkan penyalinan manual direktori sesi yang terpasang atau merekonstruksi session.conf, segmen DynFileFS, file pendukung DynBlk, atau metadata kontainer lainnya sebagai metode pencadangan. Cadangan DynBlk manual byte demi byte hanya aman saat volume dilepas dan harus mempertahankan semua bagian volume*.db yang ada, termasuk nomor dengan empat digit atau lebih, persis seperti aslinya; pencadangan logis minios-session export lebih disarankan.\nsesi RAM dan image persistensi Ventoy\nSebelum mencadangkan penyimpanan yang digunakan oleh sebuah perchtoram sesi, simpan secara eksplisit status RAM kembali ke penyimpanan asal atau sebagai sesi baru. Jika tidak, salinan offline dari media asli hanya berisi status terakhir yang tersimpan. Penyimpanan memerlukan media asli yang dapat ditulis dan identitasnya yang tercatat; lihat Sesi dan persistensi.\nBackend Persistence Plugin Ventoy yang dipilih adalah satu lingkungan ext4, bukan sesi MiniOS bernomor, dan tidak dapat diekspor melalui Session Manager. Matikan dengan benar sebelum menyalin seluruh image backend dari sistem lain; simpan juga konfigurasi Ventoy-nya. Simpan cadangan terpisah untuk file pribadi yang penting.\nCadangkan konfigurasi dan modul\nPada media MiniOS yang dapat ditulis, simpan minios/config.conf, minios/config.conf.d/, dan modul buatan pengguna yang disimpan di minios/modules/.\nCatat juga parameter boot kustom atau perubahan menu boot yang tidak terlihat jelas dari file-file tersebut.\nModul yang dibuat untuk satu rilis MiniOS belum tentu cocok untuk rilis lainnya.\nSimpan kode sumber atau resep yang diperlukan untuk membangun ulang modul kustom yang penting.\nBuat image seluruh perangkat\nImage seluruh perangkat berguna jika Anda ingin menyimpan tabel partisi, file boot, modul, konfigurasi, sesi, dan data lainnya sekaligus. Buat image saat perangkat offline: matikan MiniOS lalu buat image perangkat dari sistem lain yang sedang berjalan.\nUtilitas Disk menyediakan operasi Buat Image dan Tulis Image. Simpan image di perangkat fisik lain. Memulihkan image seluruh perangkat akan menimpa target yang dipilih, jadi pastikan model dan kapasitas target sebelum menulis image.\nImage perangkat merupakan pelengkap, bukan pengganti, cadangan terpisah untuk file pribadi yang penting.\nPulihkan arsip sesi\nMengimpor arsip Session Manager akan membuat sesi bernomor baru; sesi yang sudah ada tidak akan ditimpa:\nsudo minios-session import /path/to/session.tar.zst --auto-convert\nPemeriksaan kompatibilitas dilakukan selama impor. Periksa sesi yang diimpor sebelum mengaktifkannya dan pertahankan sesi yang diketahui berfungsi sampai salinan yang dipulihkan selesai diuji.\nSaat beralih ke rilis MiniOS lain, sebaiknya migrasikan data pribadi dan konfigurasi yang dipilih. Jangan menganggap sesi lama secara keseluruhan atau modul kustom kompatibel dengan rilis baru hanya karena dapat disalin ke sana.\nLihat Sesi dan persistensi untuk pengelolaan sesi dan Memperbarui MiniOS untuk beralih antar rilis MiniOS.",
   "product_kind": "minios-markup-document",
   "schema_version": 1
 }

@@ -6,9 +6,9 @@
       "title": "Architettura del sistema"
     },
     {
-      "anchor": "rilevamento-del-boot",
+      "anchor": "rilevamento-allavvio",
       "level": 2,
-      "title": "Rilevamento del boot"
+      "title": "Rilevamento all’avvio"
     },
     {
       "anchor": "composizione-dei-moduli",
@@ -21,9 +21,9 @@
       "title": "AUFS e OverlayFS"
     },
     {
-      "anchor": "layer-scrivibile-e-sessioni",
+      "anchor": "livello-scrivibile-e-sessioni",
       "level": 2,
-      "title": "Layer scrivibile e sessioni"
+      "title": "Livello scrivibile e sessioni"
     },
     {
       "anchor": "precedenza-della-configurazione",
@@ -31,14 +31,14 @@
       "title": "Precedenza della configurazione"
     },
     {
-      "anchor": "ciclo-di-vita-di-spegnimento-e-salvataggio",
+      "anchor": "ciclo-di-spegnimento-e-salvataggio",
       "level": 2,
-      "title": "Ciclo di vita di spegnimento e salvataggio"
+      "title": "Ciclo di spegnimento e salvataggio"
     },
     {
-      "anchor": "albero-dei-supporti",
+      "anchor": "struttura-del-supporto",
       "level": 2,
-      "title": "Albero dei supporti"
+      "title": "Struttura del supporto"
     },
     {
       "anchor": "documentazione-correlata",
@@ -64,18 +64,18 @@
       [
         [
           "text",
-          "MiniOS avvia un sistema operativo in sola lettura assemblato da moduli SquashFS e aggiunge uno strato scrivibile per la sessione corrente. L'initramfs si occupa di individuare il supporto, selezionare moduli e persistenza, costruire il filesystem root, applicare la configurazione iniziale e passare il controllo al sistema init installato."
+          "MiniOS avvia un sistema operativo in sola lettura, assemblato a partire da moduli SquashFS, e aggiunge un livello scrivibile per la sessione corrente. L’initramfs si occupa di individuare il supporto, selezionare i moduli e la persistenza, creare il filesystem root, applicare la configurazione iniziale e passare il controllo al sistema init installato."
         ]
       ]
     ],
     [
       "heading",
       2,
-      "rilevamento-del-boot",
+      "rilevamento-allavvio",
       [
         [
           "text",
-          "Rilevamento del boot"
+          "Rilevamento all’avvio"
         ]
       ]
     ],
@@ -99,7 +99,7 @@
         ],
         [
           "text",
-          ". L'initramfs quindi rileva l'albero dati MiniOS che contiene i moduli live. Una sorgente può essere locale, selezionata interattivamente o fornita tramite un percorso di rete supportato; un ISO locale viene montato in loop prima che il suo albero dati venga utilizzato. La precedenza esatta e le forme accettate "
+          ". L’initramfs individua quindi l’albero dati MiniOS che contiene i moduli live. La sorgente può essere locale, selezionata in modo interattivo oppure fornita tramite un percorso di rete supportato; un ISO locale viene montato in loop prima di utilizzare il relativo albero dati. Le priorità esatte e i formati "
         ],
         [
           "span",
@@ -113,7 +113,7 @@
         ],
         [
           "text",
-          " sono documentate in "
+          " accettati sono descritti in "
         ],
         [
           "link",
@@ -122,7 +122,7 @@
           [
             [
               "text",
-              "Rilevamento sistema initrd"
+              "Rilevamento del sistema tramite initrd"
             ]
           ]
         ],
@@ -138,7 +138,7 @@
       [
         [
           "text",
-          "La stessa fase di rilevamento supporta sorgenti ISO HTTP e PXE. La rete opzionale in fase di early boot serve solo per "
+          "La stessa fase di rilevamento supporta sorgenti ISO HTTP e PXE. La rete opzionale nelle prime fasi di avvio serve solo per "
         ],
         [
           "span",
@@ -146,13 +146,13 @@
           [
             [
               "text",
-              "caricare MiniOS tramite rete"
+              "caricare MiniOS dalla rete"
             ]
           ]
         ],
         [
           "text",
-          " (PXE / HTTP ISO). Non è una configurazione di rete persistente per la sessione. Vedi "
+          " (PXE / ISO HTTP). Non configura una rete persistente per la sessione. Vedi "
         ],
         [
           "link",
@@ -161,7 +161,7 @@
           [
             [
               "text",
-              "Boot da rete"
+              "Avvio da rete"
             ]
           ]
         ],
@@ -177,7 +177,7 @@
       [
         [
           "text",
-          "Dopo il rilevamento, MiniOS può opzionalmente preparare una copia RAM. Se la sorgente originale rimane necessaria dipende dalla modalità di copia, dalla persistenza e dal corretto distacco. Consulta "
+          "Dopo il rilevamento, MiniOS può preparare facoltativamente una copia RAM. La necessità di mantenere la sorgente originale dipende dalla modalità di copia, dalla persistenza e dal completamento corretto della disconnessione. Vedi "
         ],
         [
           "link",
@@ -192,7 +192,7 @@
         ],
         [
           "text",
-          " per il modello operativo."
+          " per il funzionamento."
         ]
       ]
     ],
@@ -227,7 +227,7 @@
         ],
         [
           "text",
-          " file è un filesystem SquashFS in sola lettura. I moduli integrati sono memorizzati direttamente sotto "
+          " file è un filesystem SquashFS in sola lettura. I moduli integrati sono archiviati direttamente in "
         ],
         [
           "span",
@@ -241,7 +241,7 @@
         ],
         [
           "text",
-          "; posizioni aggiuntive dei moduli possono contribuire alla composizione ordinata. L'initramfs seleziona, ordina e monta i layer risultanti in sola lettura. I livelli candidati, la sostituzione del basename, i filtri, le estensioni personalizzate dei bundle e il coordinamento con il kernel in esecuzione sono specificati in "
+          "; altre posizioni dei moduli possono contribuire alla composizione ordinata. L’initramfs seleziona, ordina e monta i livelli risultanti in sola lettura. Le priorità dei candidati, la sostituzione in base al nome del file, i filtri, le estensioni dei bundle personalizzati e il coordinamento con il kernel in esecuzione sono descritti in "
         ],
         [
           "link",
@@ -250,7 +250,7 @@
           [
             [
               "text",
-              "Caricamento moduli initrd"
+              "Caricamento dei moduli nell’initrd"
             ]
           ]
         ],
@@ -266,13 +266,13 @@
       [
         [
           "text",
-          "Un'immagine Xfce tipica contiene i seguenti ruoli ordinati, anche se nomi e quantità esatti dipendono dalla build e dai moduli saltati per quel target:"
+          "Una tipica immagine Xfce contiene i seguenti ruoli in ordine, anche se nomi e numeri esatti dipendono dalla build e dai moduli esclusi per quella destinazione:"
         ]
       ]
     ],
     [
       "code_block",
-      "00-core-<arch>.sb\n01-kernel-<version>-<arch>.sb\n02-firmware-<arch>.sb\n03-gui-base-<arch>.sb\n04-xfce-desktop-<arch>.sb\n05-apps-<arch>.sb or the next applicable module",
+      "00-core-<arch>.sb\n01-kernel-<version>.sb\n02-firmware-<arch>.sb\n03-gui-base-<arch>.sb\n04-xfce-desktop-<arch>.sb\n05-apps-<arch>.sb or the next applicable module",
       "",
       []
     ],
@@ -282,7 +282,7 @@
       [
         [
           "text",
-          "I moduli successivi hanno precedenza maggiore e possono sostituire i percorsi forniti dai moduli precedenti. Un modulo può dipendere da file presenti in ogni modulo con numero inferiore, quindi un insieme di file modulo è una composizione ordinata e non una raccolta di pacchetti indipendenti."
+          "I moduli successivi hanno priorità maggiore e possono sostituire i percorsi forniti dai moduli precedenti. Un modulo può dipendere dai file presenti in tutti i moduli con numero inferiore: perciò, un insieme di file di moduli costituisce una composizione ordinata, non una raccolta di pacchetti indipendenti."
         ]
       ]
     ],
@@ -303,7 +303,7 @@
       [
         [
           "text",
-          "MiniOS utilizza un filesystem union per presentare i moduli e lo strato scrivibile come un unico filesystem root. Seleziona AUFS quando il kernel in esecuzione lo supporta e passa a OverlayFS in caso contrario. "
+          "MiniOS usa un filesystem union per presentare i moduli e il livello scrivibile come un unico filesystem root. Seleziona AUFS quando il kernel in esecuzione lo supporta e, in caso contrario, ripiega su OverlayFS. "
         ],
         [
           "span",
@@ -317,7 +317,7 @@
         ],
         [
           "text",
-          " richiede AUFS ma ricorre comunque a OverlayFS quando AUFS non è disponibile; "
+          " richiede AUFS, ma ripiega comunque su OverlayFS quando AUFS non è disponibile; "
         ],
         [
           "span",
@@ -331,7 +331,7 @@
         ],
         [
           "text",
-          " seleziona OverlayFS. Con UEFI Secure Boot, l'initrd non carica il modulo non firmato "
+          " seleziona OverlayFS. Con UEFI Secure Boot attivo, initrd non carica il modulo "
         ],
         [
           "span",
@@ -345,7 +345,7 @@
         ],
         [
           "text",
-          " e utilizza OverlayFS a meno che non sia già presente un'altra implementazione AUFS utilizzabile."
+          " non firmato e usa OverlayFS, a meno che non sia già presente un’altra implementazione AUFS utilizzabile."
         ]
       ]
     ],
@@ -355,7 +355,7 @@
       [
         [
           "text",
-          "Le due implementazioni presentano una differenza operativa importante:"
+          "Le due implementazioni presentano un’importante differenza operativa:"
         ]
       ]
     ],
@@ -376,7 +376,7 @@
               [
                 [
                   "text",
-                  "AUFS parte dal ramo scrivibile e aggiunge i moduli montati come rami in sola lettura. MiniOS può attivare o disattivare un modulo nel root in esecuzione quando il mount AUFS supporta questa operazione."
+                  "AUFS parte dal ramo scrivibile e aggiunge i moduli montati come rami in sola lettura. MiniOS può attivare o disattivare un modulo nel root in esecuzione, se il mount AUFS supporta questa operazione."
                 ]
               ]
             ]
@@ -392,7 +392,7 @@
               [
                 [
                   "text",
-                  "OverlayFS riceve l'elenco completo e ordinato dei "
+                  "OverlayFS riceve l’elenco completo e ordinato dei "
                 ],
                 [
                   "span",
@@ -406,7 +406,7 @@
                 ],
                 [
                   "text",
-                  " moduli al momento del mount del root, più un "
+                  " moduli quando viene montato il root, oltre a un "
                 ],
                 [
                   "span",
@@ -420,7 +420,7 @@
                 ],
                 [
                   "text",
-                  " e "
+                  " e a un "
                 ],
                 [
                   "span",
@@ -434,7 +434,7 @@
                 ],
                 [
                   "text",
-                  ". Il set di moduli inferiori non può essere modificato in loco da "
+                  ". L’insieme dei moduli inferiori non può essere modificato sul momento da "
                 ],
                 [
                   "span",
@@ -476,7 +476,7 @@
         ],
         [
           "text",
-          " quindi distingue tra "
+          " separa quindi "
         ],
         [
           "span",
@@ -484,13 +484,13 @@
           [
             [
               "text",
-              "In esecuzione ora"
+              "Sessione corrente"
             ]
           ]
         ],
         [
           "text",
-          ", cioè il set di moduli montati, e "
+          ", cioè l’insieme dei moduli montati, da "
         ],
         [
           "span",
@@ -504,7 +504,7 @@
         ],
         [
           "text",
-          ", cioè i moduli selezionati dai supporti e dalle regole di avvio correnti. L'aggiunta o la rimozione di un modulo permanente normalmente modifica solo il prossimo avvio. Creare o aprire un modulo non lo attiva. L'attivazione e la disattivazione a runtime sono disponibili solo con AUFS."
+          ", cioè i moduli selezionati in base al supporto corrente e alle regole di avvio. L’aggiunta o la rimozione di un modulo persistente modifica normalmente solo l’avvio successivo. Creare o aprire un modulo non lo attiva. L’attivazione e la disattivazione durante l’esecuzione sono disponibili solo con AUFS."
         ]
       ]
     ],
@@ -514,7 +514,7 @@
       [
         [
           "text",
-          "Dopo che il root è stato assemblato e la configurazione iniziale completata, l'initrd LiveKit utilizza "
+          "Una volta assemblato il root e completata la configurazione iniziale, l’initrd di LiveKit usa "
         ],
         [
           "span",
@@ -528,7 +528,7 @@
         ],
         [
           "text",
-          ", mantiene il vecchio initrd per le operazioni di spegnimento ed esegue l'init del nuovo root. Il percorso dracut prepara lo stesso root assemblato ma lascia la fase finale "
+          ", mantiene il vecchio initrd per le operazioni di arresto ed esegue init del nuovo root. Il percorso dracut prepara lo stesso root assemblato, ma lascia a dracut il passaggio finale del "
         ],
         [
           "span",
@@ -542,7 +542,7 @@
         ],
         [
           "text",
-          " a dracut. Consulta "
+          ". Vedi "
         ],
         [
           "link",
@@ -551,24 +551,24 @@
           [
             [
               "text",
-              "Caricamento moduli initrd"
+              "Caricamento dei moduli nell’initrd"
             ]
           ]
         ],
         [
           "text",
-          " per il dettaglio del passaggio di consegne."
+          " per i dettagli sul passaggio di controllo."
         ]
       ]
     ],
     [
       "heading",
       2,
-      "layer-scrivibile-e-sessioni",
+      "livello-scrivibile-e-sessioni",
       [
         [
           "text",
-          "Layer scrivibile e sessioni"
+          "Livello scrivibile e sessioni"
         ]
       ]
     ],
@@ -578,7 +578,7 @@
       [
         [
           "text",
-          "Senza persistenza, il layer scrivibile è supportato in memoria e viene eliminato allo spegnimento. Attivando la persistenza, invece, è possibile avviare una sessione numerata con un backend di storage supportato. La selezione, la compatibilità, i fallimenti di attivazione, l'autorità del boot corrente e la durabilità sono definiti in "
+          "Senza persistenza, il livello scrivibile è supportato dalla memoria e scompare allo spegnimento. La persistenza può invece attivare una sessione numerata con un backend di archiviazione supportato. Selezionando un backend Persistence Plugin Ventoy, MiniOS usa un unico ambiente persistente ext4 diretto anziché sessioni numerate. La selezione, la compatibilità, gli errori di attivazione, l’autorità per l’avvio corrente e la durabilità sono descritti in "
         ],
         [
           "link",
@@ -618,7 +618,7 @@
               [
                 [
                   "text",
-                  "Storage scrivibile"
+                  "Archiviazione scrivibile"
                 ]
               ]
             ],
@@ -666,7 +666,7 @@
               [
                 [
                   "text",
-                  "Richiede un filesystem POSIX scrivibile che preservi i metadati Linux."
+                  "Richiede un filesystem POSIX scrivibile che mantenga i metadati Linux."
                 ]
               ]
             ]
@@ -696,7 +696,7 @@
               [
                 [
                   "text",
-                  "Filesystem ext4 espandibile suddiviso tra file di supporto"
+                  "Filesystem ext4 espandibile suddiviso in file di supporto"
                 ]
               ]
             ],
@@ -735,7 +735,7 @@
               [
                 [
                   "text",
-                  "Filesystem ext4 leggero su un dispositivo a blocchi del kernel supportato da "
+                  "Filesystem ext4 thin su un dispositivo a blocchi del kernel basato su "
                 ],
                 [
                   "span",
@@ -758,7 +758,7 @@
               [
                 [
                   "text",
-                  "Richiede la capacità userspace, kernel e initrd di DynBlk."
+                  "Richiede lo userspace DynBlk, il kernel e il supporto initrd."
                 ]
               ]
             ]
@@ -788,7 +788,7 @@
               [
                 [
                   "text",
-                  "Sparse suddiviso "
+                  "File sparsi suddivisi "
                 ],
                 [
                   "span",
@@ -816,7 +816,7 @@
                 ],
                 [
                   "text",
-                  " storage esposto come dispositivo a blocchi dal driver DynBlk"
+                  " esposti come dispositivo a blocchi dal driver DynBlk"
                 ]
               ]
             ],
@@ -825,7 +825,7 @@
               [
                 [
                   "text",
-                  "Richiede la "
+                  "Richiede il supporto "
                 ],
                 [
                   "span",
@@ -839,7 +839,7 @@
                 ],
                 [
                   "text",
-                  " capacità DynBlk/initrd; nessuna compressione backend."
+                  " DynBlk/initrd; nessuna compressione del backend."
                 ]
               ]
             ]
@@ -867,10 +867,6 @@
             [
               "table_cell",
               [
-                [
-                  "text",
-                  "Dimensione fissa "
-                ],
                 [
                   "span",
                   "code",
@@ -945,7 +941,7 @@
               [
                 [
                   "text",
-                  "Viene estratto in RAM per l'uso; il salvataggio ricostruisce e sostituisce atomicamente lo snapshot. Il filesystem di persistenza deve preservare i metadati Linux durante il salvataggio."
+                  "Decompresso in RAM per l’uso; il salvataggio ricrea e sostituisce atomicamente lo snapshot. Durante il salvataggio, il filesystem di persistenza deve mantenere i metadati Linux."
                 ]
               ]
             ]
@@ -959,7 +955,7 @@
       [
         [
           "text",
-          "I formati raw, DynFileFS, DynBlk e VMDK possono opzionalmente includere un layer LUKS2. I metadati registrano separatamente backend di storage e cifratura. Allo spegnimento vengono rilasciati ext4, il mapper, eventuali loop posseduti e il backend in ordine di dipendenza."
+          "Raw, DynFileFS, DynBlk e VMDK possono includere facoltativamente un livello LUKS2. I metadati registrano separatamente il backend di archiviazione e la crittografia. Allo spegnimento, ext4, il mapper, l’eventuale loop di proprietà e il backend vengono rilasciati nell’ordine delle dipendenze."
         ]
       ]
     ],
@@ -969,7 +965,7 @@
       [
         [
           "text",
-          "La sessione attiva selezionata per un futuro ripristino e il layer scrivibile effettivamente autorizzato per l'avvio corrente sono stati correlati ma distinti. Modificare una selezione futura non sostituisce il layer scrivibile in esecuzione."
+          "La sessione attiva selezionata per un ripristino futuro e il livello scrivibile effettivamente autorizzato per l’avvio corrente sono stati correlati ma distinti. Modificare una selezione futura non sostituisce il livello scrivibile in uso."
         ]
       ]
     ],
@@ -979,7 +975,7 @@
       [
         [
           "text",
-          "Vedi "
+          "Per i comandi di creazione, selezione, dimensionamento, crittografia, conversione, esportazione e ripristino, consulta "
         ],
         [
           "link",
@@ -988,13 +984,13 @@
           [
             [
               "text",
-              "Gestione sessioni"
+              "Gestione delle sessioni"
             ]
           ]
         ],
         [
           "text",
-          " per comandi di creazione, selezione, dimensionamento, cifratura, conversione, esportazione e ripristino."
+          "."
         ]
       ]
     ],
@@ -1015,7 +1011,7 @@
       [
         [
           "text",
-          "La configurazione del supporto è "
+          "La configurazione del supporto si trova in "
         ],
         [
           "span",
@@ -1029,7 +1025,7 @@
         ],
         [
           "text",
-          ", con frammenti opzionali in "
+          ", con frammenti facoltativi in "
         ],
         [
           "span",
@@ -1043,7 +1039,7 @@
         ],
         [
           "text",
-          ". Le copie runtime sono "
+          ". Le copie usate in fase di esecuzione si trovano in "
         ],
         [
           "span",
@@ -1071,7 +1067,7 @@
         ],
         [
           "text",
-          " nel root composto."
+          " nella root composta."
         ]
       ]
     ],
@@ -1081,7 +1077,7 @@
       [
         [
           "text",
-          "All'avvio, MiniOS confronta le date di modifica e copia un file più recente dal supporto nel root runtime. Se il supporto è scrivibile e la copia runtime è più recente, viene copiata sul supporto. I file frammento vengono sincronizzati per nome in entrambe le direzioni. Se l'orologio è stato riportato indietro dall'ultima sincronizzazione, MiniOS evita di sovrascrivere i timestamp e si limita a riempire le destinazioni mancanti."
+          "All’avvio, MiniOS confronta gli orari di modifica e copia nel filesystem root di runtime il file del supporto più recente. Se il supporto è scrivibile e la copia di runtime è più recente, questa viene copiata nuovamente sul supporto. I file dei frammenti vengono sincronizzati in entrambe le direzioni in base al nome. Se l’orologio è stato spostato indietro dall’ultima sincronizzazione, MiniOS evita di sostituire i timestamp e si limita a creare le destinazioni mancanti."
         ]
       ]
     ],
@@ -1091,7 +1087,7 @@
       [
         [
           "text",
-          "Le opzioni della riga di comando del kernel sovrascrivono i valori corrispondenti letti dalla configurazione runtime per quell'avvio. L'ordine effettivo per un'impostazione esplicitamente supportata è quindi: parametro di avvio, poi configurazione runtime/supporto sincronizzata, infine il valore predefinito integrato. Le modifiche persistenti alla configurazione runtime possono diventare la configurazione del supporto se la sorgente è scrivibile; i supporti ISO in sola lettura non possono ricevere quell'aggiornamento."
+          "Le opzioni della riga di comando del kernel prevalgono sui valori corrispondenti letti dalla configurazione di runtime per quell’avvio. Di conseguenza, l’ordine effettivo per un’impostazione esplicitamente supportata è: parametro di avvio, configurazione sincronizzata di runtime/supporto, valore predefinito integrato. Le modifiche persistenti al runtime possono diventare la configurazione del supporto se la sorgente è scrivibile; i supporti ISO di sola lettura non possono ricevere questo aggiornamento."
         ]
       ]
     ],
@@ -1101,7 +1097,7 @@
       [
         [
           "text",
-          "Consulta "
+          "Per le impostazioni supportate, consulta "
         ],
         [
           "link",
@@ -1131,18 +1127,18 @@
         ],
         [
           "text",
-          " per le impostazioni supportate."
+          "."
         ]
       ]
     ],
     [
       "heading",
       2,
-      "ciclo-di-vita-di-spegnimento-e-salvataggio",
+      "ciclo-di-spegnimento-e-salvataggio",
       [
         [
           "text",
-          "Ciclo di vita di spegnimento e salvataggio"
+          "Ciclo di spegnimento e salvataggio"
         ]
       ]
     ],
@@ -1152,7 +1148,7 @@
       [
         [
           "text",
-          "Lo spegnimento normale offre prima al sistema in esecuzione la possibilità di salvare servizi e dati di sessione. Una sessione SquashFS con salvataggio allo spegnimento abilitato viene ricostruita e validata prima dello smontaggio del filesystem. Il backend di salvataggio scrive un marcatore di completamento per la sessione esatta in esecuzione; l'initramfs di spegnimento controlla quel marcatore e lascia la sessione sporca se il salvataggio richiesto non è riuscito."
+          "Durante uno spegnimento normale, il sistema in esecuzione ha innanzitutto la possibilità di svuotare i buffer dei servizi e salvare i dati della sessione. Una sessione SquashFS con il salvataggio allo spegnimento attivato viene ricreata e convalidata prima dello smontaggio dei filesystem. Il backend di salvataggio scrive un marcatore di completamento per la sessione esatta in esecuzione; l’initramfs di spegnimento controlla il marcatore e lascia la sessione nello stato dirty se il salvataggio richiesto non è riuscito."
         ]
       ]
     ],
@@ -1162,18 +1158,18 @@
       [
         [
           "text",
-          "L'initramfs di spegnimento quindi rimuove i loop device inutilizzati, smonta il vecchio root e lo strato scrivibile, registra una sessione riuscita come pulita, smonta il supporto e chiude una mappatura LUKS di proprietà MiniOS. I supporti ottici possono quindi essere espulsi prima dello spegnimento o del riavvio. I salvataggi manuali e periodici SquashFS utilizzano lo stesso backend snapshot, ma solo la policy di salvataggio configurata per lo spegnimento blocca la finalizzazione pulita in caso di salvataggio mancante."
+          "L’initramfs di spegnimento scollega quindi i dispositivi loop inutilizzati, smonta la vecchia root e il livello scrivibile, contrassegna come clean una sessione salvata correttamente, smonta il supporto e chiude una mappatura LUKS gestita da MiniOS. È quindi possibile espellere i supporti ottici prima dello spegnimento o del riavvio. I salvataggi manuali e periodici SquashFS usano lo stesso backend di snapshot, ma solo la policy di spegnimento configurata impedisce la finalizzazione come clean se manca il salvataggio allo spegnimento."
         ]
       ]
     ],
     [
       "heading",
       2,
-      "albero-dei-supporti",
+      "struttura-del-supporto",
       [
         [
           "text",
-          "Albero dei supporti"
+          "Struttura del supporto"
         ]
       ]
     ],
@@ -1183,13 +1179,13 @@
       [
         [
           "text",
-          "Un'immagine attuale è organizzata come segue. Le directory opzionali compaiono solo quando la funzionalità correlata ha creato contenuti."
+          "Un’immagine aggiornata è organizzata come segue. Le directory facoltative sono presenti solo se la funzionalità correlata ha creato dei contenuti."
         ]
       ]
     ],
     [
       "code_block",
-      "/\n|-- .disk/                         ISO metadata\n|-- EFI/                           UEFI boot files\n`-- minios/\n    |-- 00-core-<arch>.sb          base userspace\n    |-- 01-kernel-<version>-<arch>.sb\n    |-- 02-firmware-<arch>.sb\n    |-- NN-<name>-<arch>.sb        ordered system modules\n    |-- boot/                      kernels, initramfs, GRUB, and Syslinux data\n    |-- changes/                   session metadata and numbered sessions\n    |-- modules/                   additional next-boot modules\n    |-- config.conf                main media configuration\n    |-- config.conf.d/             optional configuration fragments\n    |-- kernels/                   optional inactive kernel repository\n    |-- userdata/                  optional linked or bound user directories\n    `-- log/                       optional exported boot logs",
+      "/\n|-- .disk/                         ISO metadata\n|-- EFI/                           UEFI boot files\n`-- minios/\n    |-- 00-core-<arch>.sb          base userspace\n    |-- 01-kernel-<version>.sb\n    |-- 02-firmware-<arch>.sb\n    |-- NN-<name>-<arch>.sb        ordered system modules\n    |-- boot/                      kernels, initramfs, GRUB, and Syslinux data\n    |-- changes/                   session metadata and numbered sessions\n    |-- modules/                   additional next-boot modules\n    |-- config.conf                main media configuration\n    |-- config.conf.d/             optional configuration fragments\n    |-- kernels/                   optional inactive kernel repository\n    |-- userdata/                  optional linked or bound user directories\n    `-- log/                       optional exported boot logs",
       "",
       []
     ],
@@ -1199,7 +1195,7 @@
       [
         [
           "text",
-          "I percorsi avviati sotto "
+          "I percorsi di avvio in "
         ],
         [
           "span",
@@ -1213,7 +1209,7 @@
         ],
         [
           "text",
-          " sono mount di implementazione, non una seconda copia persistente di questo albero."
+          " sono mount usati dall’implementazione, non una seconda copia persistente di questa struttura."
         ]
       ]
     ],
@@ -1273,7 +1269,7 @@
                   [
                     [
                       "text",
-                      "Rilevamento sistema initrd"
+                      "Rilevamento del sistema initrd"
                     ]
                   ]
                 ]
@@ -1296,7 +1292,7 @@
                   [
                     [
                       "text",
-                      "Caricamento moduli initrd"
+                      "Caricamento dei moduli initrd"
                     ]
                   ]
                 ]
@@ -1411,7 +1407,7 @@
                   [
                     [
                       "text",
-                      "Gestione sessioni"
+                      "Gestione delle sessioni"
                     ]
                   ]
                 ]
@@ -1434,7 +1430,7 @@
                   [
                     [
                       "text",
-                      "Boot da rete"
+                      "Avvio dalla rete"
                     ]
                   ]
                 ]
@@ -1457,7 +1453,7 @@
                   [
                     [
                       "text",
-                      "Creazione dei moduli"
+                      "Creazione di moduli"
                     ]
                   ]
                 ]
@@ -1468,7 +1464,7 @@
       ]
     ]
   ],
-  "plain_text": "Architettura del sistema\nMiniOS avvia un sistema operativo in sola lettura assemblato da moduli SquashFS e aggiunge uno strato scrivibile per la sessione corrente. L'initramfs si occupa di individuare il supporto, selezionare moduli e persistenza, costruire il filesystem root, applicare la configurazione iniziale e passare il controllo al sistema init installato.\nRilevamento del boot\nIl bootloader BIOS o UEFI carica un kernel Linux e un initramfs MiniOS da minios/boot/. L'initramfs quindi rileva l'albero dati MiniOS che contiene i moduli live. Una sorgente può essere locale, selezionata interattivamente o fornita tramite un percorso di rete supportato; un ISO locale viene montato in loop prima che il suo albero dati venga utilizzato. La precedenza esatta e le forme accettate from= sono documentate in Rilevamento sistema initrd.\nLa stessa fase di rilevamento supporta sorgenti ISO HTTP e PXE. La rete opzionale in fase di early boot serve solo per caricare MiniOS tramite rete (PXE / HTTP ISO). Non è una configurazione di rete persistente per la sessione. Vedi Boot da rete.\nDopo il rilevamento, MiniOS può opzionalmente preparare una copia RAM. Se la sorgente originale rimane necessaria dipende dalla modalità di copia, dalla persistenza e dal corretto distacco. Consulta Modalità di avvio per il modello operativo.\nComposizione dei moduli\nOgni .sb file è un filesystem SquashFS in sola lettura. I moduli integrati sono memorizzati direttamente sotto minios/; posizioni aggiuntive dei moduli possono contribuire alla composizione ordinata. L'initramfs seleziona, ordina e monta i layer risultanti in sola lettura. I livelli candidati, la sostituzione del basename, i filtri, le estensioni personalizzate dei bundle e il coordinamento con il kernel in esecuzione sono specificati in Caricamento moduli initrd.\nUn'immagine Xfce tipica contiene i seguenti ruoli ordinati, anche se nomi e quantità esatti dipendono dalla build e dai moduli saltati per quel target:\n00-core-<arch>.sb\n01-kernel-<version>-<arch>.sb\n02-firmware-<arch>.sb\n03-gui-base-<arch>.sb\n04-xfce-desktop-<arch>.sb\n05-apps-<arch>.sb or the next applicable module\nI moduli successivi hanno precedenza maggiore e possono sostituire i percorsi forniti dai moduli precedenti. Un modulo può dipendere da file presenti in ogni modulo con numero inferiore, quindi un insieme di file modulo è una composizione ordinata e non una raccolta di pacchetti indipendenti.\nAUFS e OverlayFS\nMiniOS utilizza un filesystem union per presentare i moduli e lo strato scrivibile come un unico filesystem root. Seleziona AUFS quando il kernel in esecuzione lo supporta e passa a OverlayFS in caso contrario. union=aufs richiede AUFS ma ricorre comunque a OverlayFS quando AUFS non è disponibile; union=overlayfs seleziona OverlayFS. Con UEFI Secure Boot, l'initrd non carica il modulo non firmato aufs-ng e utilizza OverlayFS a meno che non sia già presente un'altra implementazione AUFS utilizzabile.\nLe due implementazioni presentano una differenza operativa importante:\nAUFS parte dal ramo scrivibile e aggiunge i moduli montati come rami in sola lettura. MiniOS può attivare o disattivare un modulo nel root in esecuzione quando il mount AUFS supporta questa operazione.\nOverlayFS riceve l'elenco completo e ordinato dei lowerdir moduli al momento del mount del root, più un upperdir e workdir. Il set di moduli inferiori non può essere modificato in loco da Gestore moduli MiniOS.\nGestore moduli MiniOS quindi distingue tra In esecuzione ora, cioè il set di moduli montati, e Prossimo avvio, cioè i moduli selezionati dai supporti e dalle regole di avvio correnti. L'aggiunta o la rimozione di un modulo permanente normalmente modifica solo il prossimo avvio. Creare o aprire un modulo non lo attiva. L'attivazione e la disattivazione a runtime sono disponibili solo con AUFS.\nDopo che il root è stato assemblato e la configurazione iniziale completata, l'initrd LiveKit utilizza pivot_root, mantiene il vecchio initrd per le operazioni di spegnimento ed esegue l'init del nuovo root. Il percorso dracut prepara lo stesso root assemblato ma lascia la fase finale switch_root a dracut. Consulta Caricamento moduli initrd per il dettaglio del passaggio di consegne.\nLayer scrivibile e sessioni\nSenza persistenza, il layer scrivibile è supportato in memoria e viene eliminato allo spegnimento. Attivando la persistenza, invece, è possibile avviare una sessione numerata con un backend di storage supportato. La selezione, la compatibilità, i fallimenti di attivazione, l'autorità del boot corrente e la durabilità sono definiti in Persistenza initrd.\nModalità | Storage scrivibile | Note\nnative | File archiviati direttamente nella directory della sessione | Richiede un filesystem POSIX scrivibile che preservi i metadati Linux.\ndynfilefs | Filesystem ext4 espandibile suddiviso tra file di supporto | Supporta filesystem POSIX e supporti FAT32, NTFS o exFAT.\ndynblk | Filesystem ext4 leggero su un dispositivo a blocchi del kernel supportato da volumeNNN.db file | Richiede la capacità userspace, kernel e initrd di DynBlk.\nvmdk | Sparse suddiviso volume.vmdk / volume-sNNN.vmdk storage esposto come dispositivo a blocchi dal driver DynBlk | Richiede la vmdk-session-v1 capacità DynBlk/initrd; nessuna compressione backend.\nraw | Dimensione fissa changes.img contenente ext4 | Supporta filesystem POSIX e supporti FAT32, NTFS o exFAT.\nsquashfs | Snapshot changes.sb compresso | Viene estratto in RAM per l'uso; il salvataggio ricostruisce e sostituisce atomicamente lo snapshot. Il filesystem di persistenza deve preservare i metadati Linux durante il salvataggio.\nI formati raw, DynFileFS, DynBlk e VMDK possono opzionalmente includere un layer LUKS2. I metadati registrano separatamente backend di storage e cifratura. Allo spegnimento vengono rilasciati ext4, il mapper, eventuali loop posseduti e il backend in ordine di dipendenza.\nLa sessione attiva selezionata per un futuro ripristino e il layer scrivibile effettivamente autorizzato per l'avvio corrente sono stati correlati ma distinti. Modificare una selezione futura non sostituisce il layer scrivibile in esecuzione.\nVedi Gestione sessioni per comandi di creazione, selezione, dimensionamento, cifratura, conversione, esportazione e ripristino.\nPrecedenza della configurazione\nLa configurazione del supporto è minios/config.conf, con frammenti opzionali in minios/config.conf.d/. Le copie runtime sono /etc/live/config.conf e /etc/live/config.conf.d/ nel root composto.\nAll'avvio, MiniOS confronta le date di modifica e copia un file più recente dal supporto nel root runtime. Se il supporto è scrivibile e la copia runtime è più recente, viene copiata sul supporto. I file frammento vengono sincronizzati per nome in entrambe le direzioni. Se l'orologio è stato riportato indietro dall'ultima sincronizzazione, MiniOS evita di sovrascrivere i timestamp e si limita a riempire le destinazioni mancanti.\nLe opzioni della riga di comando del kernel sovrascrivono i valori corrispondenti letti dalla configurazione runtime per quell'avvio. L'ordine effettivo per un'impostazione esplicitamente supportata è quindi: parametro di avvio, poi configurazione runtime/supporto sincronizzata, infine il valore predefinito integrato. Le modifiche persistenti alla configurazione runtime possono diventare la configurazione del supporto se la sorgente è scrivibile; i supporti ISO in sola lettura non possono ricevere quell'aggiornamento.\nConsulta File di configurazione e live-config per le impostazioni supportate.\nCiclo di vita di spegnimento e salvataggio\nLo spegnimento normale offre prima al sistema in esecuzione la possibilità di salvare servizi e dati di sessione. Una sessione SquashFS con salvataggio allo spegnimento abilitato viene ricostruita e validata prima dello smontaggio del filesystem. Il backend di salvataggio scrive un marcatore di completamento per la sessione esatta in esecuzione; l'initramfs di spegnimento controlla quel marcatore e lascia la sessione sporca se il salvataggio richiesto non è riuscito.\nL'initramfs di spegnimento quindi rimuove i loop device inutilizzati, smonta il vecchio root e lo strato scrivibile, registra una sessione riuscita come pulita, smonta il supporto e chiude una mappatura LUKS di proprietà MiniOS. I supporti ottici possono quindi essere espulsi prima dello spegnimento o del riavvio. I salvataggi manuali e periodici SquashFS utilizzano lo stesso backend snapshot, ma solo la policy di salvataggio configurata per lo spegnimento blocca la finalizzazione pulita in caso di salvataggio mancante.\nAlbero dei supporti\nUn'immagine attuale è organizzata come segue. Le directory opzionali compaiono solo quando la funzionalità correlata ha creato contenuti.\n/\n|-- .disk/                         ISO metadata\n|-- EFI/                           UEFI boot files\n`-- minios/\n    |-- 00-core-<arch>.sb          base userspace\n    |-- 01-kernel-<version>-<arch>.sb\n    |-- 02-firmware-<arch>.sb\n    |-- NN-<name>-<arch>.sb        ordered system modules\n    |-- boot/                      kernels, initramfs, GRUB, and Syslinux data\n    |-- changes/                   session metadata and numbered sessions\n    |-- modules/                   additional next-boot modules\n    |-- config.conf                main media configuration\n    |-- config.conf.d/             optional configuration fragments\n    |-- kernels/                   optional inactive kernel repository\n    |-- userdata/                  optional linked or bound user directories\n    `-- log/                       optional exported boot logs\nI percorsi avviati sotto /run/initramfs/memory/ sono mount di implementazione, non una seconda copia persistente di questo albero.\nDocumentazione correlata\nModalità di avvio\nRilevamento sistema initrd\nCaricamento moduli initrd\nPersistenza initrd\nParametri di avvio\nMenu di avvio\nFile di configurazione\nGestione sessioni\nBoot da rete\nCreazione dei moduli",
+  "plain_text": "Architettura del sistema\nMiniOS avvia un sistema operativo in sola lettura, assemblato a partire da moduli SquashFS, e aggiunge un livello scrivibile per la sessione corrente. L’initramfs si occupa di individuare il supporto, selezionare i moduli e la persistenza, creare il filesystem root, applicare la configurazione iniziale e passare il controllo al sistema init installato.\nRilevamento all’avvio\nIl bootloader BIOS o UEFI carica un kernel Linux e un initramfs MiniOS da minios/boot/. L’initramfs individua quindi l’albero dati MiniOS che contiene i moduli live. La sorgente può essere locale, selezionata in modo interattivo oppure fornita tramite un percorso di rete supportato; un ISO locale viene montato in loop prima di utilizzare il relativo albero dati. Le priorità esatte e i formati from= accettati sono descritti in Rilevamento del sistema tramite initrd.\nLa stessa fase di rilevamento supporta sorgenti ISO HTTP e PXE. La rete opzionale nelle prime fasi di avvio serve solo per caricare MiniOS dalla rete (PXE / ISO HTTP). Non configura una rete persistente per la sessione. Vedi Avvio da rete.\nDopo il rilevamento, MiniOS può preparare facoltativamente una copia RAM. La necessità di mantenere la sorgente originale dipende dalla modalità di copia, dalla persistenza e dal completamento corretto della disconnessione. Vedi Modalità di avvio per il funzionamento.\nComposizione dei moduli\nOgni .sb file è un filesystem SquashFS in sola lettura. I moduli integrati sono archiviati direttamente in minios/; altre posizioni dei moduli possono contribuire alla composizione ordinata. L’initramfs seleziona, ordina e monta i livelli risultanti in sola lettura. Le priorità dei candidati, la sostituzione in base al nome del file, i filtri, le estensioni dei bundle personalizzati e il coordinamento con il kernel in esecuzione sono descritti in Caricamento dei moduli nell’initrd.\nUna tipica immagine Xfce contiene i seguenti ruoli in ordine, anche se nomi e numeri esatti dipendono dalla build e dai moduli esclusi per quella destinazione:\n00-core-<arch>.sb\n01-kernel-<version>.sb\n02-firmware-<arch>.sb\n03-gui-base-<arch>.sb\n04-xfce-desktop-<arch>.sb\n05-apps-<arch>.sb or the next applicable module\nI moduli successivi hanno priorità maggiore e possono sostituire i percorsi forniti dai moduli precedenti. Un modulo può dipendere dai file presenti in tutti i moduli con numero inferiore: perciò, un insieme di file di moduli costituisce una composizione ordinata, non una raccolta di pacchetti indipendenti.\nAUFS e OverlayFS\nMiniOS usa un filesystem union per presentare i moduli e il livello scrivibile come un unico filesystem root. Seleziona AUFS quando il kernel in esecuzione lo supporta e, in caso contrario, ripiega su OverlayFS. union=aufs richiede AUFS, ma ripiega comunque su OverlayFS quando AUFS non è disponibile; union=overlayfs seleziona OverlayFS. Con UEFI Secure Boot attivo, initrd non carica il modulo aufs-ng non firmato e usa OverlayFS, a meno che non sia già presente un’altra implementazione AUFS utilizzabile.\nLe due implementazioni presentano un’importante differenza operativa:\nAUFS parte dal ramo scrivibile e aggiunge i moduli montati come rami in sola lettura. MiniOS può attivare o disattivare un modulo nel root in esecuzione, se il mount AUFS supporta questa operazione.\nOverlayFS riceve l’elenco completo e ordinato dei lowerdir moduli quando viene montato il root, oltre a un upperdir e a un workdir. L’insieme dei moduli inferiori non può essere modificato sul momento da Gestore moduli MiniOS.\nGestore moduli MiniOS separa quindi Sessione corrente, cioè l’insieme dei moduli montati, da Prossimo avvio, cioè i moduli selezionati in base al supporto corrente e alle regole di avvio. L’aggiunta o la rimozione di un modulo persistente modifica normalmente solo l’avvio successivo. Creare o aprire un modulo non lo attiva. L’attivazione e la disattivazione durante l’esecuzione sono disponibili solo con AUFS.\nUna volta assemblato il root e completata la configurazione iniziale, l’initrd di LiveKit usa pivot_root, mantiene il vecchio initrd per le operazioni di arresto ed esegue init del nuovo root. Il percorso dracut prepara lo stesso root assemblato, ma lascia a dracut il passaggio finale del switch_root. Vedi Caricamento dei moduli nell’initrd per i dettagli sul passaggio di controllo.\nLivello scrivibile e sessioni\nSenza persistenza, il livello scrivibile è supportato dalla memoria e scompare allo spegnimento. La persistenza può invece attivare una sessione numerata con un backend di archiviazione supportato. Selezionando un backend Persistence Plugin Ventoy, MiniOS usa un unico ambiente persistente ext4 diretto anziché sessioni numerate. La selezione, la compatibilità, gli errori di attivazione, l’autorità per l’avvio corrente e la durabilità sono descritti in Persistenza initrd.\nModalità | Archiviazione scrivibile | Note\nnative | File archiviati direttamente nella directory della sessione | Richiede un filesystem POSIX scrivibile che mantenga i metadati Linux.\ndynfilefs | Filesystem ext4 espandibile suddiviso in file di supporto | Supporta filesystem POSIX e supporti FAT32, NTFS o exFAT.\ndynblk | Filesystem ext4 thin su un dispositivo a blocchi del kernel basato su volumeNNN.db file | Richiede lo userspace DynBlk, il kernel e il supporto initrd.\nvmdk | File sparsi suddivisi volume.vmdk / volume-sNNN.vmdk esposti come dispositivo a blocchi dal driver DynBlk | Richiede il supporto vmdk-session-v1 DynBlk/initrd; nessuna compressione del backend.\nraw | changes.img contenente ext4 | Supporta filesystem POSIX e supporti FAT32, NTFS o exFAT.\nsquashfs | Snapshot changes.sb compresso | Decompresso in RAM per l’uso; il salvataggio ricrea e sostituisce atomicamente lo snapshot. Durante il salvataggio, il filesystem di persistenza deve mantenere i metadati Linux.\nRaw, DynFileFS, DynBlk e VMDK possono includere facoltativamente un livello LUKS2. I metadati registrano separatamente il backend di archiviazione e la crittografia. Allo spegnimento, ext4, il mapper, l’eventuale loop di proprietà e il backend vengono rilasciati nell’ordine delle dipendenze.\nLa sessione attiva selezionata per un ripristino futuro e il livello scrivibile effettivamente autorizzato per l’avvio corrente sono stati correlati ma distinti. Modificare una selezione futura non sostituisce il livello scrivibile in uso.\nPer i comandi di creazione, selezione, dimensionamento, crittografia, conversione, esportazione e ripristino, consulta Gestione delle sessioni.\nPrecedenza della configurazione\nLa configurazione del supporto si trova in minios/config.conf, con frammenti facoltativi in minios/config.conf.d/. Le copie usate in fase di esecuzione si trovano in /etc/live/config.conf e /etc/live/config.conf.d/ nella root composta.\nAll’avvio, MiniOS confronta gli orari di modifica e copia nel filesystem root di runtime il file del supporto più recente. Se il supporto è scrivibile e la copia di runtime è più recente, questa viene copiata nuovamente sul supporto. I file dei frammenti vengono sincronizzati in entrambe le direzioni in base al nome. Se l’orologio è stato spostato indietro dall’ultima sincronizzazione, MiniOS evita di sostituire i timestamp e si limita a creare le destinazioni mancanti.\nLe opzioni della riga di comando del kernel prevalgono sui valori corrispondenti letti dalla configurazione di runtime per quell’avvio. Di conseguenza, l’ordine effettivo per un’impostazione esplicitamente supportata è: parametro di avvio, configurazione sincronizzata di runtime/supporto, valore predefinito integrato. Le modifiche persistenti al runtime possono diventare la configurazione del supporto se la sorgente è scrivibile; i supporti ISO di sola lettura non possono ricevere questo aggiornamento.\nPer le impostazioni supportate, consulta File di configurazione e live-config.\nCiclo di spegnimento e salvataggio\nDurante uno spegnimento normale, il sistema in esecuzione ha innanzitutto la possibilità di svuotare i buffer dei servizi e salvare i dati della sessione. Una sessione SquashFS con il salvataggio allo spegnimento attivato viene ricreata e convalidata prima dello smontaggio dei filesystem. Il backend di salvataggio scrive un marcatore di completamento per la sessione esatta in esecuzione; l’initramfs di spegnimento controlla il marcatore e lascia la sessione nello stato dirty se il salvataggio richiesto non è riuscito.\nL’initramfs di spegnimento scollega quindi i dispositivi loop inutilizzati, smonta la vecchia root e il livello scrivibile, contrassegna come clean una sessione salvata correttamente, smonta il supporto e chiude una mappatura LUKS gestita da MiniOS. È quindi possibile espellere i supporti ottici prima dello spegnimento o del riavvio. I salvataggi manuali e periodici SquashFS usano lo stesso backend di snapshot, ma solo la policy di spegnimento configurata impedisce la finalizzazione come clean se manca il salvataggio allo spegnimento.\nStruttura del supporto\nUn’immagine aggiornata è organizzata come segue. Le directory facoltative sono presenti solo se la funzionalità correlata ha creato dei contenuti.\n/\n|-- .disk/                         ISO metadata\n|-- EFI/                           UEFI boot files\n`-- minios/\n    |-- 00-core-<arch>.sb          base userspace\n    |-- 01-kernel-<version>.sb\n    |-- 02-firmware-<arch>.sb\n    |-- NN-<name>-<arch>.sb        ordered system modules\n    |-- boot/                      kernels, initramfs, GRUB, and Syslinux data\n    |-- changes/                   session metadata and numbered sessions\n    |-- modules/                   additional next-boot modules\n    |-- config.conf                main media configuration\n    |-- config.conf.d/             optional configuration fragments\n    |-- kernels/                   optional inactive kernel repository\n    |-- userdata/                  optional linked or bound user directories\n    `-- log/                       optional exported boot logs\nI percorsi di avvio in /run/initramfs/memory/ sono mount usati dall’implementazione, non una seconda copia persistente di questa struttura.\nDocumentazione correlata\nModalità di avvio\nRilevamento del sistema initrd\nCaricamento dei moduli initrd\nPersistenza initrd\nParametri di avvio\nMenu di avvio\nFile di configurazione\nGestione delle sessioni\nAvvio dalla rete\nCreazione di moduli",
   "product_kind": "minios-markup-document",
   "schema_version": 1
 }

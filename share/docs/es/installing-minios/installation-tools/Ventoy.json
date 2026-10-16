@@ -41,24 +41,24 @@
       "title": "Integración con MiniOS"
     },
     {
-      "anchor": "persistencia",
+      "anchor": "sesiones-normales-de-minios",
       "level": 3,
-      "title": "Persistencia"
+      "title": "Sesiones normales de MiniOS"
     },
     {
-      "anchor": "uso-de-minios-con-ventoy",
+      "anchor": "ventoy-plugin-de-persistencia",
+      "level": 3,
+      "title": "Ventoy Plugin de persistencia"
+    },
+    {
+      "anchor": "usando-minios-con-ventoy",
       "level": 2,
-      "title": "Uso de MiniOS con Ventoy"
+      "title": "Usando MiniOS con Ventoy"
     },
     {
       "anchor": "arranque",
       "level": 3,
       "title": "Arranque"
-    },
-    {
-      "anchor": "requisitos-del-modo-de-arranque-de-ventoy",
-      "level": 3,
-      "title": "Requisitos del modo de arranque de Ventoy"
     }
   ],
   "nodes": [
@@ -114,7 +114,7 @@
         ],
         [
           "text",
-          " ¡Seleccionar el dispositivo incorrecto resultará en la pérdida de datos! Verifica siempre dos veces la unidad seleccionada y haz una copia de seguridad de la información importante."
+          " ¡La selección incorrecta del dispositivo provocará la pérdida de datos! Verifica siempre la unidad seleccionada y haz una copia de seguridad de los datos importantes."
         ]
       ]
     ],
@@ -124,7 +124,7 @@
       [
         [
           "text",
-          ""
+          "La integración actual de MiniOS es compatible con Ventoy."
         ],
         [
           "span",
@@ -132,13 +132,13 @@
           [
             [
               "text",
-              "Requisito de modo de arranque:"
+              "modo normal"
             ]
           ]
         ],
         [
           "text",
-          " Para que MiniOS funcione correctamente con Ventoy, DEBES seleccionar el "
+          ", incluyendo imágenes de persistencia directa en BIOS y UEFI. Las imágenes antiguas de MiniOS pueden requerir el "
         ],
         [
           "span",
@@ -152,7 +152,7 @@
         ],
         [
           "text",
-          " al arrancar, o renombrar tu archivo ISO con el sufijo "
+          "; utiliza ese modo si la imagen antigua no puede detectar su origen en modo normal. El sufijo de nombre de archivo "
         ],
         [
           "span",
@@ -166,21 +166,7 @@
         ],
         [
           "text",
-          " (por ejemplo, "
-        ],
-        [
-          "span",
-          "code",
-          [
-            [
-              "text",
-              "minios-standard-amd64_VTGRUB2.iso"
-            ]
-          ]
-        ],
-        [
-          "text",
-          ") para forzar automáticamente el modo GRUB2."
+          " puede forzar el modo GRUB2 para esa imagen. No es un requisito universal para las imágenes actuales."
         ]
       ]
     ],
@@ -212,7 +198,7 @@
       [
         [
           "text",
-          "Consulta la "
+          "Deja espacio suficiente para los archivos ISO, otros datos y el almacenamiento persistente que desees. El espacio reservado de Ventoy y la capacidad de la imagen de persistencia son opciones independientes. Consulta "
         ],
         [
           "link",
@@ -221,13 +207,13 @@
           [
             [
               "text",
-              "Guía de compatibilidad de hardware"
+              "Compatibilidad de hardware"
             ]
           ]
         ],
         [
           "text",
-          " para ver los requisitos de sistema y tamaños de unidad detallados."
+          " para los requisitos del sistema."
         ]
       ]
     ],
@@ -516,7 +502,7 @@
                 ],
                 [
                   "text",
-                  " durante la instalación para crear una partición adicional"
+                  " durante la instalación para dejar espacio sin asignar al final de la unidad"
                 ]
               ]
             ]
@@ -617,6 +603,10 @@
                       "persistence"
                     ]
                   ]
+                ],
+                [
+                  "text",
+                  " usando un editor de particiones"
                 ]
               ]
             ]
@@ -630,7 +620,7 @@
       [
         [
           "text",
-          "Esto proporciona una posible ubicación para persistencia, pero crear la partición no habilita la persistencia ni crea una sesión automáticamente."
+          "Esto proporciona una posible ubicación para la persistencia, pero solo crear la partición no habilita la persistencia ni crea una sesión."
         ]
       ]
     ],
@@ -651,18 +641,18 @@
       [
         [
           "text",
-          "MiniOS incluye soporte para detectar un archivo ISO presentado por Ventoy. El descubrimiento de la fuente y la selección de persistencia son procesos separados; Ventoy por sí solo no habilita la persistencia de MiniOS."
+          "MiniOS detecta la ISO presentada por Ventoy de forma independiente al almacenamiento con permisos de escritura. Existen dos modelos de persistencia; selecciona uno de forma intencionada."
         ]
       ]
     ],
     [
       "heading",
       3,
-      "persistencia",
+      "sesiones-normales-de-minios",
       [
         [
           "text",
-          "Persistencia"
+          "Sesiones normales de MiniOS"
         ]
       ]
     ],
@@ -672,7 +662,516 @@
       [
         [
           "text",
-          "La persistencia solo se habilita cuando una entrada de arranque o una línea de comandos del kernel la solicita. Su activación depende de que exista una ubicación compatible y escribible, así como una sesión utilizable; una instalación estándar de Ventoy no garantiza que se creen automáticamente. Consulta "
+          "Sin un backend de complemento de persistencia Ventoy seleccionado, las solicitudes habituales de "
+        ],
+        [
+          "span",
+          "strong",
+          [
+            [
+              "text",
+              "Iniciar MiniOS"
+            ]
+          ]
+        ],
+        [
+          "text",
+          " entrada "
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              "perchdir=resume"
+            ]
+          ]
+        ],
+        [
+          "text",
+          ". MiniOS puede utilizar una partición en el mismo disco "
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              "persistence"
+            ]
+          ]
+        ],
+        [
+          "text",
+          " o su "
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              "minios/changes/"
+            ]
+          ]
+        ],
+        [
+          "text",
+          " almacenamiento en la partición de datos Ventoy. Para la estructura de partición de datos, habilita el soporte de remontaje de Linux de Ventoy en "
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              "/ventoy/ventoy.json"
+            ]
+          ]
+        ],
+        [
+          "text",
+          ":"
+        ]
+      ]
+    ],
+    [
+      "code_block",
+      "{\n  \"control\": [{ \"VTOY_LINUX_REMOUNT\": \"1\" }]\n}",
+      "json",
+      [
+        [
+          "syntax",
+          "{",
+          "#24292E",
+          "#E1E4E8"
+        ],
+        [
+          "syntax",
+          "\n",
+          "#24292e",
+          "#e1e4e8"
+        ],
+        [
+          "syntax",
+          "  ",
+          "#24292E",
+          "#E1E4E8"
+        ],
+        [
+          "syntax",
+          "\"control\"",
+          "#005CC5",
+          "#79B8FF"
+        ],
+        [
+          "syntax",
+          ": [{ ",
+          "#24292E",
+          "#E1E4E8"
+        ],
+        [
+          "syntax",
+          "\"VTOY_LINUX_REMOUNT\"",
+          "#005CC5",
+          "#79B8FF"
+        ],
+        [
+          "syntax",
+          ": ",
+          "#24292E",
+          "#E1E4E8"
+        ],
+        [
+          "syntax",
+          "\"1\"",
+          "#032F62",
+          "#9ECBFF"
+        ],
+        [
+          "syntax",
+          " }]",
+          "#24292E",
+          "#E1E4E8"
+        ],
+        [
+          "syntax",
+          "\n",
+          "#24292e",
+          "#e1e4e8"
+        ],
+        [
+          "syntax",
+          "}",
+          "#24292E",
+          "#E1E4E8"
+        ]
+      ]
+    ],
+    [
+      "block",
+      "paragraph",
+      [
+        [
+          "text",
+          "Integra esto en una configuración existente en lugar de descartar otros complementos. Aún se requiere un almacenamiento escribible adecuado. En FAT32/NTFS/exFAT, el inicio prefiere DynBlk cuando está disponible y, de lo contrario, utiliza DynFileFS. El Session Manager, las sesiones numeradas, el cifrado y el guardado de sesiones RAM compatibles siguen las reglas normales de MiniOS. Un arranque sin solicitud de persistencia permanece temporal."
+        ]
+      ]
+    ],
+    [
+      "heading",
+      3,
+      "ventoy-plugin-de-persistencia",
+      [
+        [
+          "text",
+          "Ventoy Plugin de persistencia"
+        ]
+      ]
+    ],
+    [
+      "block",
+      "paragraph",
+      [
+        [
+          "text",
+          "Como alternativa, asocia el ISO con una "
+        ],
+        [
+          "span",
+          "strong",
+          [
+            [
+              "text",
+              "imagen de persistencia ext4"
+            ]
+          ]
+        ],
+        [
+          "text",
+          " usando el Plugin de persistencia de Ventoy. Por ejemplo, una imagen ya creada en "
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              "/ventoy/minios.dat"
+            ]
+          ]
+        ],
+        [
+          "text",
+          " se puede seleccionar para "
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              "/ISO/MiniOS.iso"
+            ]
+          ]
+        ],
+        [
+          "text",
+          ":"
+        ]
+      ]
+    ],
+    [
+      "code_block",
+      "{\n  \"persistence\": [\n    {\n      \"image\": \"/ISO/MiniOS.iso\",\n      \"backend\": \"/ventoy/minios.dat\"\n    }\n  ]\n}",
+      "json",
+      [
+        [
+          "syntax",
+          "{",
+          "#24292E",
+          "#E1E4E8"
+        ],
+        [
+          "syntax",
+          "\n",
+          "#24292e",
+          "#e1e4e8"
+        ],
+        [
+          "syntax",
+          "  ",
+          "#24292E",
+          "#E1E4E8"
+        ],
+        [
+          "syntax",
+          "\"persistence\"",
+          "#005CC5",
+          "#79B8FF"
+        ],
+        [
+          "syntax",
+          ": [",
+          "#24292E",
+          "#E1E4E8"
+        ],
+        [
+          "syntax",
+          "\n",
+          "#24292e",
+          "#e1e4e8"
+        ],
+        [
+          "syntax",
+          "    {",
+          "#24292E",
+          "#E1E4E8"
+        ],
+        [
+          "syntax",
+          "\n",
+          "#24292e",
+          "#e1e4e8"
+        ],
+        [
+          "syntax",
+          "      ",
+          "#24292E",
+          "#E1E4E8"
+        ],
+        [
+          "syntax",
+          "\"image\"",
+          "#005CC5",
+          "#79B8FF"
+        ],
+        [
+          "syntax",
+          ": ",
+          "#24292E",
+          "#E1E4E8"
+        ],
+        [
+          "syntax",
+          "\"/ISO/MiniOS.iso\"",
+          "#032F62",
+          "#9ECBFF"
+        ],
+        [
+          "syntax",
+          ",",
+          "#24292E",
+          "#E1E4E8"
+        ],
+        [
+          "syntax",
+          "\n",
+          "#24292e",
+          "#e1e4e8"
+        ],
+        [
+          "syntax",
+          "      ",
+          "#24292E",
+          "#E1E4E8"
+        ],
+        [
+          "syntax",
+          "\"backend\"",
+          "#005CC5",
+          "#79B8FF"
+        ],
+        [
+          "syntax",
+          ": ",
+          "#24292E",
+          "#E1E4E8"
+        ],
+        [
+          "syntax",
+          "\"/ventoy/minios.dat\"",
+          "#032F62",
+          "#9ECBFF"
+        ],
+        [
+          "syntax",
+          "\n",
+          "#24292e",
+          "#e1e4e8"
+        ],
+        [
+          "syntax",
+          "    }",
+          "#24292E",
+          "#E1E4E8"
+        ],
+        [
+          "syntax",
+          "\n",
+          "#24292e",
+          "#e1e4e8"
+        ],
+        [
+          "syntax",
+          "  ]",
+          "#24292E",
+          "#E1E4E8"
+        ],
+        [
+          "syntax",
+          "\n",
+          "#24292e",
+          "#e1e4e8"
+        ],
+        [
+          "syntax",
+          "}",
+          "#24292E",
+          "#E1E4E8"
+        ]
+      ]
+    ],
+    [
+      "block",
+      "paragraph",
+      [
+        [
+          "text",
+          "Las rutas son relativas a la raíz de la partición de datos de Ventoy. Crea la imagen ext4 con las herramientas de imagen de persistencia de Ventoy y selecciónala al arrancar; simplemente colocar un archivo "
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              ".dat"
+            ]
+          ]
+        ],
+        [
+          "text",
+          " en la unidad no la activa. MiniOS utiliza el backend seleccionado por Ventoy, no cualquier dispositivo con una etiqueta coincidente."
+        ]
+      ]
+    ],
+    [
+      "block",
+      "paragraph",
+      [
+        [
+          "text",
+          "Esta imagen contiene un único entorno persistente, con "
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              "changes/"
+            ]
+          ]
+        ],
+        [
+          "text",
+          " y, para OverlayFS, "
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              "workdir/"
+            ]
+          ]
+        ],
+        [
+          "text",
+          ". No contiene sesiones numeradas de MiniOS. Para utilizar otro entorno, elige otro backend en Ventoy. Session Manager y "
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              "minios-session"
+            ]
+          ]
+        ],
+        [
+          "text",
+          " no están disponibles, "
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              "perchdir"
+            ]
+          ]
+        ],
+        [
+          "text",
+          " se ignora la selección de sesión, y "
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              "perchtoram"
+            ]
+          ]
+        ],
+        [
+          "text",
+          " no puede copiar este upper en RAM. El sistema "
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              "toram"
+            ]
+          ]
+        ],
+        [
+          "text",
+          " sigue siendo posible, pero no elimina la dependencia de la imagen de persistencia."
+        ]
+      ]
+    ],
+    [
+      "block",
+      "paragraph",
+      [
+        [
+          "text",
+          "El primer uso registra el formato de unión. Si reutilizas la imagen con otro backend de unión, una imagen no disponible, una imagen que no sea ext4 o si falla la activación en modo escritura, se mostrará una advertencia y se creará un upper RAM nuevo. "
+        ],
+        [
+          "span",
+          "strong",
+          [
+            [
+              "text",
+              "Iniciar sin guardar"
+            ]
+          ]
+        ],
+        [
+          "text",
+          " no abre la imagen. Consulta "
         ],
         [
           "link",
@@ -696,24 +1195,24 @@
           [
             [
               "text",
-              "Persistencia en initrd"
+              "Internals de persistencia"
             ]
           ]
         ],
         [
           "text",
-          " antes de confiar en los cambios guardados."
+          "."
         ]
       ]
     ],
     [
       "heading",
       2,
-      "uso-de-minios-con-ventoy",
+      "usando-minios-con-ventoy",
       [
         [
           "text",
-          "Uso de MiniOS con Ventoy"
+          "Usando MiniOS con Ventoy"
         ]
       ]
     ],
@@ -734,7 +1233,7 @@
       [
         [
           "text",
-          "Después de instalar Ventoy y copiar el archivo ISO de MiniOS en la unidad:"
+          "Después de instalar Ventoy y copiar el archivo ISO MiniOS en la unidad:"
         ]
       ]
     ],
@@ -763,7 +1262,7 @@
                   [
                     [
                       "text",
-                      "Arranca desde la unidad USB"
+                      "Inicia desde la unidad USB"
                     ]
                   ]
                 ],
@@ -799,7 +1298,23 @@
                 ],
                 [
                   "text",
-                  " de la lista de archivos ISO disponibles en el menú de Ventoy"
+                  " de la lista de archivos ISO disponibles en el menú Ventoy"
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          "item",
+          null,
+          [
+            [
+              "block",
+              "paragraph",
+              [
+                [
+                  "text",
+                  "Selecciona el modo normal para una imagen MiniOS actual; para una imagen anterior, utiliza el modo documentado para esa versión"
                 ]
               ]
             ]
@@ -823,131 +1338,13 @@
                   [
                     [
                       "text",
-                      "IMPORTANTE: Selecciona el modo GRUB2"
-                    ]
-                  ]
-                ],
-                [
-                  "text",
-                  " cuando Ventoy lo solicite"
-                ]
-              ]
-            ]
-          ]
-        ],
-        [
-          "item",
-          null,
-          [
-            [
-              "block",
-              "paragraph",
-              [
-                [
-                  "text",
-                  ""
-                ],
-                [
-                  "span",
-                  "strong",
-                  [
-                    [
-                      "text",
-                      "Espera a que MiniOS cargue"
+                      "Espera a que se cargue MiniOS"
                     ]
                   ]
                 ],
                 [
                   "text",
                   ""
-                ]
-              ]
-            ]
-          ]
-        ]
-      ]
-    ],
-    [
-      "heading",
-      3,
-      "requisitos-del-modo-de-arranque-de-ventoy",
-      [
-        [
-          "text",
-          ""
-        ],
-        [
-          "span",
-          "strong",
-          [
-            [
-              "text",
-              "Requisitos del modo de arranque de Ventoy"
-            ]
-          ]
-        ],
-        [
-          "text",
-          ""
-        ]
-      ]
-    ],
-    [
-      "block",
-      "paragraph",
-      [
-        [
-          "text",
-          ""
-        ],
-        [
-          "span",
-          "strong",
-          [
-            [
-              "text",
-              "Para que MiniOS funcione correctamente:"
-            ]
-          ]
-        ],
-        [
-          "text",
-          ""
-        ]
-      ]
-    ],
-    [
-      "list",
-      {
-        "ordered": false,
-        "start": 1
-      },
-      [
-        [
-          "item",
-          null,
-          [
-            [
-              "block",
-              "paragraph",
-              [
-                [
-                  "text",
-                  ""
-                ],
-                [
-                  "span",
-                  "strong",
-                  [
-                    [
-                      "text",
-                      "Modo GRUB2"
-                    ]
-                  ]
-                ],
-                [
-                  "text",
-                  " - Requerido para el funcionamiento correcto de MiniOS"
                 ]
               ]
             ]
@@ -961,95 +1358,68 @@
       [
         [
           "text",
-          ""
+          "Después de iniciar, verifica el estado de persistencia antes de confiar en los cambios guardados. En sesiones normales, utiliza "
         ],
         [
           "span",
-          "strong",
+          "code",
           [
             [
               "text",
-              "Solución alternativa:"
+              "sudo minios-session status"
             ]
           ]
         ],
         [
           "text",
-          ""
-        ]
-      ]
-    ],
-    [
-      "list",
-      {
-        "ordered": false,
-        "start": 1
-      },
-      [
+          ". Con el complemento de persistencia, revisa "
+        ],
         [
-          "item",
-          null,
+          "span",
+          "code",
           [
             [
-              "block",
-              "paragraph",
-              [
-                [
-                  "text",
-                  "Agrega el sufijo "
-                ],
-                [
-                  "span",
-                  "code",
-                  [
-                    [
-                      "text",
-                      "VTGRUB2"
-                    ]
-                  ]
-                ],
-                [
-                  "text",
-                  " al nombre del archivo ISO (por ejemplo, "
-                ],
-                [
-                  "span",
-                  "code",
-                  [
-                    [
-                      "text",
-                      "minios-5.0.0-standard-amd64_VTGRUB2.iso"
-                    ]
-                  ]
-                ],
-                [
-                  "text",
-                  ")"
-                ]
-              ]
+              "text",
+              "/run/initramfs/minios-persistence/boot-state"
             ]
           ]
         ],
         [
-          "item",
-          null,
+          "text",
+          " como root: si el backend se activa correctamente, se registran "
+        ],
+        [
+          "span",
+          "code",
           [
             [
-              "block",
-              "paragraph",
-              [
-                [
-                  "text",
-                  "Esto hace que Ventoy utilice automáticamente el modo GRUB2 sin preguntar"
-                ]
-              ]
+              "text",
+              "mode=ventoy"
             ]
           ]
+        ],
+        [
+          "text",
+          " y "
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              "boot_level=ok"
+            ]
+          ]
+        ],
+        [
+          "text",
+          ". Mantén la unidad conectada mientras se esté utilizando su ISO o imagen de persistencia."
         ]
       ]
     ]
   ],
-  "plain_text": "Ventoy\nVentoy es una herramienta popular para crear unidades USB de arranque que te permite almacenar varios archivos ISO en un solo dispositivo y arrancar desde cualquiera de ellos.\nImportante\nAdvertencia: ¡Seleccionar el dispositivo incorrecto resultará en la pérdida de datos! Verifica siempre dos veces la unidad seleccionada y haz una copia de seguridad de la información importante.\nRequisito de modo de arranque: Para que MiniOS funcione correctamente con Ventoy, DEBES seleccionar el modo GRUB2 al arrancar, o renombrar tu archivo ISO con el sufijo VTGRUB2 (por ejemplo, minios-standard-amd64_VTGRUB2.iso) para forzar automáticamente el modo GRUB2.\nRequisitos de la unidad\nTamaño de la unidad\nConsulta la Guía de compatibilidad de hardware para ver los requisitos de sistema y tamaños de unidad detallados.\nInstalación de Ventoy\nMétodo 1: Instalación estándar\nDescarga Ventoy desde el sitio web oficial\nEjecuta el instalador de Ventoy y selecciona tu unidad USB\nInstala Ventoy en la unidad (todos los datos serán eliminados)\nCopia el archivo ISO de MiniOS en la carpeta raíz de la unidad USB\nEsto crea un medio multiboot con archivos ISO: Ventoy mantiene el ISO como un archivo en su partición de datos y lo presenta al arrancar. No es una escritura de imagen cruda de MiniOS ni un despliegue del instalador de MiniOS.\nMétodo 2: Instalación con partición de datos separada (Recomendado)\nDescarga Ventoy desde el sitio web oficial\nEjecuta el instalador de Ventoy y selecciona tu unidad USB\nActiva la opción \"Reservar espacio\" durante la instalación para crear una partición adicional\nInstala Ventoy en la unidad\nCopia el archivo ISO de MiniOS en la carpeta raíz de la unidad USB\nCrea una partición ext4 en el espacio reservado con la etiqueta persistence\nEsto proporciona una posible ubicación para persistencia, pero crear la partición no habilita la persistencia ni crea una sesión automáticamente.\nIntegración con MiniOS\nMiniOS incluye soporte para detectar un archivo ISO presentado por Ventoy. El descubrimiento de la fuente y la selección de persistencia son procesos separados; Ventoy por sí solo no habilita la persistencia de MiniOS.\nPersistencia\nLa persistencia solo se habilita cuando una entrada de arranque o una línea de comandos del kernel la solicita. Su activación depende de que exista una ubicación compatible y escribible, así como una sesión utilizable; una instalación estándar de Ventoy no garantiza que se creen automáticamente. Consulta Modos de arranque y Persistencia en initrd antes de confiar en los cambios guardados.\nUso de MiniOS con Ventoy\nArranque\nDespués de instalar Ventoy y copiar el archivo ISO de MiniOS en la unidad:\nArranca desde la unidad USB - selecciónala en la BIOS/UEFI\nSelecciona MiniOS de la lista de archivos ISO disponibles en el menú de Ventoy\nIMPORTANTE: Selecciona el modo GRUB2 cuando Ventoy lo solicite\nEspera a que MiniOS cargue\nRequisitos del modo de arranque de Ventoy\nPara que MiniOS funcione correctamente:\nModo GRUB2 - Requerido para el funcionamiento correcto de MiniOS\nSolución alternativa:\nAgrega el sufijo VTGRUB2 al nombre del archivo ISO (por ejemplo, minios-5.0.0-standard-amd64_VTGRUB2.iso)\nEsto hace que Ventoy utilice automáticamente el modo GRUB2 sin preguntar",
+  "plain_text": "Ventoy\nVentoy es una herramienta popular para crear unidades USB de arranque que te permite almacenar varios archivos ISO en un solo dispositivo y arrancar desde cualquiera de ellos.\nImportante\nAdvertencia: ¡La selección incorrecta del dispositivo provocará la pérdida de datos! Verifica siempre la unidad seleccionada y haz una copia de seguridad de los datos importantes.\nLa integración actual de MiniOS es compatible con Ventoy.modo normal, incluyendo imágenes de persistencia directa en BIOS y UEFI. Las imágenes antiguas de MiniOS pueden requerir el modo GRUB2; utiliza ese modo si la imagen antigua no puede detectar su origen en modo normal. El sufijo de nombre de archivo VTGRUB2 puede forzar el modo GRUB2 para esa imagen. No es un requisito universal para las imágenes actuales.\nRequisitos de la unidad\nTamaño de la unidad\nDeja espacio suficiente para los archivos ISO, otros datos y el almacenamiento persistente que desees. El espacio reservado de Ventoy y la capacidad de la imagen de persistencia son opciones independientes. Consulta Compatibilidad de hardware para los requisitos del sistema.\nInstalación de Ventoy\nMétodo 1: Instalación estándar\nDescarga Ventoy desde el sitio web oficial\nEjecuta el instalador de Ventoy y selecciona tu unidad USB\nInstala Ventoy en la unidad (todos los datos serán eliminados)\nCopia el archivo ISO de MiniOS en la carpeta raíz de la unidad USB\nEsto crea un medio multiboot con archivos ISO: Ventoy mantiene el ISO como un archivo en su partición de datos y lo presenta al arrancar. No es una escritura de imagen cruda de MiniOS ni un despliegue del instalador de MiniOS.\nMétodo 2: Instalación con partición de datos separada (Recomendado)\nDescarga Ventoy desde el sitio web oficial\nEjecuta el instalador de Ventoy y selecciona tu unidad USB\nActiva la opción \"Reservar espacio\" durante la instalación para dejar espacio sin asignar al final de la unidad\nInstala Ventoy en la unidad\nCopia el archivo ISO de MiniOS en la carpeta raíz de la unidad USB\nCrea una partición ext4 en el espacio reservado con la etiqueta persistence usando un editor de particiones\nEsto proporciona una posible ubicación para la persistencia, pero solo crear la partición no habilita la persistencia ni crea una sesión.\nIntegración con MiniOS\nMiniOS detecta la ISO presentada por Ventoy de forma independiente al almacenamiento con permisos de escritura. Existen dos modelos de persistencia; selecciona uno de forma intencionada.\nSesiones normales de MiniOS\nSin un backend de complemento de persistencia Ventoy seleccionado, las solicitudes habituales de Iniciar MiniOS entrada perchdir=resume. MiniOS puede utilizar una partición en el mismo disco persistence o su minios/changes/ almacenamiento en la partición de datos Ventoy. Para la estructura de partición de datos, habilita el soporte de remontaje de Linux de Ventoy en /ventoy/ventoy.json:\n{\n  \"control\": [{ \"VTOY_LINUX_REMOUNT\": \"1\" }]\n}\nIntegra esto en una configuración existente en lugar de descartar otros complementos. Aún se requiere un almacenamiento escribible adecuado. En FAT32/NTFS/exFAT, el inicio prefiere DynBlk cuando está disponible y, de lo contrario, utiliza DynFileFS. El Session Manager, las sesiones numeradas, el cifrado y el guardado de sesiones RAM compatibles siguen las reglas normales de MiniOS. Un arranque sin solicitud de persistencia permanece temporal.\nVentoy Plugin de persistencia\nComo alternativa, asocia el ISO con una imagen de persistencia ext4 usando el Plugin de persistencia de Ventoy. Por ejemplo, una imagen ya creada en /ventoy/minios.dat se puede seleccionar para /ISO/MiniOS.iso:\n{\n  \"persistence\": [\n    {\n      \"image\": \"/ISO/MiniOS.iso\",\n      \"backend\": \"/ventoy/minios.dat\"\n    }\n  ]\n}\nLas rutas son relativas a la raíz de la partición de datos de Ventoy. Crea la imagen ext4 con las herramientas de imagen de persistencia de Ventoy y selecciónala al arrancar; simplemente colocar un archivo .dat en la unidad no la activa. MiniOS utiliza el backend seleccionado por Ventoy, no cualquier dispositivo con una etiqueta coincidente.\nEsta imagen contiene un único entorno persistente, con changes/ y, para OverlayFS, workdir/. No contiene sesiones numeradas de MiniOS. Para utilizar otro entorno, elige otro backend en Ventoy. Session Manager y minios-session no están disponibles, perchdir se ignora la selección de sesión, y perchtoram no puede copiar este upper en RAM. El sistema toram sigue siendo posible, pero no elimina la dependencia de la imagen de persistencia.\nEl primer uso registra el formato de unión. Si reutilizas la imagen con otro backend de unión, una imagen no disponible, una imagen que no sea ext4 o si falla la activación en modo escritura, se mostrará una advertencia y se creará un upper RAM nuevo. Iniciar sin guardar no abre la imagen. Consulta Modos de arranque y Internals de persistencia.\nUsando MiniOS con Ventoy\nArranque\nDespués de instalar Ventoy y copiar el archivo ISO MiniOS en la unidad:\nInicia desde la unidad USB - selecciónala en la BIOS/UEFI\nSelecciona MiniOS de la lista de archivos ISO disponibles en el menú Ventoy\nSelecciona el modo normal para una imagen MiniOS actual; para una imagen anterior, utiliza el modo documentado para esa versión\nEspera a que se cargue MiniOS\nDespués de iniciar, verifica el estado de persistencia antes de confiar en los cambios guardados. En sesiones normales, utiliza sudo minios-session status. Con el complemento de persistencia, revisa /run/initramfs/minios-persistence/boot-state como root: si el backend se activa correctamente, se registran mode=ventoy y boot_level=ok. Mantén la unidad conectada mientras se esté utilizando su ISO o imagen de persistencia.",
   "product_kind": "minios-markup-document",
   "schema_version": 1
 }

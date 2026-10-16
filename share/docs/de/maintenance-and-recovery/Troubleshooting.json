@@ -41,6 +41,11 @@
       "title": "Persistenzprobleme"
     },
     {
+      "anchor": "ventoy-persistence-plugin",
+      "level": 3,
+      "title": "Ventoy Persistence-Plugin"
+    },
+    {
       "anchor": "speicher-und-platzprobleme",
       "level": 2,
       "title": "Speicher- und Platzprobleme"
@@ -61,9 +66,9 @@
       "title": "VMDK-Sitzungen werden nicht angeboten"
     },
     {
-      "anchor": "speicherplatz-freigeben-in-dynfilefs-dynblk-oder-vmdk-sitzungen",
+      "anchor": "freigeben-von-speicherplatz-in-dynfilefs-dynblk-oder-vmdk-sitzungen",
       "level": 3,
-      "title": "Speicherplatz freigeben in DynFileFS, DynBlk oder VMDK-Sitzungen"
+      "title": "Freigeben von Speicherplatz in DynFileFS, DynBlk oder VMDK-Sitzungen"
     }
   ],
   "nodes": [
@@ -1003,7 +1008,7 @@
       [
         [
           "text",
-          "Bei schwarzem Bildschirm, unbrauchbarer Auflösung oder einer Display-Manager-Schleife:"
+          "Bei schwarzem Bildschirm, unbrauchbarer Auflösung oder einer Endlosschleife des Display-Managers:"
         ]
       ]
     ],
@@ -1038,7 +1043,7 @@
                 ],
                 [
                   "text",
-                  " Boot-Parameter. Eine funktionierende Konsole grenzt Grafik-/Desktop-Probleme von früheren Boot-Fehlern ab."
+                  " Boot-Parameter. Eine funktionierende Konsole grenzt Grafik- oder Desktop-Probleme von einem früheren Boot-Fehler ab."
                 ]
               ]
             ]
@@ -1054,7 +1059,7 @@
               [
                 [
                   "text",
-                  "Entfernen Sie manuell gesetzte "
+                  "Entfernen Sie manuell angegebene "
                 ],
                 [
                   "span",
@@ -1082,7 +1087,7 @@
                 ],
                 [
                   "text",
-                  "-Parameter."
+                  " Parameter."
                 ]
               ]
             ]
@@ -1112,7 +1117,7 @@
                 ],
                 [
                   "text",
-                  ", um eine persistente Anzeige-Konfiguration auszuschließen."
+                  " um eine persistente Anzeige-Konfiguration auszuschließen."
                 ]
               ]
             ]
@@ -1158,7 +1163,7 @@
               [
                 [
                   "text",
-                  "Untersuchen Sie "
+                  "Überprüfen Sie "
                 ],
                 [
                   "span",
@@ -1216,6 +1221,72 @@
         [
           "text",
           "."
+        ]
+      ]
+    ],
+    [
+      "block",
+      "paragraph",
+      [
+        [
+          "text",
+          "In Debian 13 / Devuan Excalibur XFCE-Images bietet "
+        ],
+        [
+          "span",
+          "strong",
+          [
+            [
+              "text",
+              "Anzeigeeinstellungen"
+            ]
+          ]
+        ],
+        [
+          "text",
+          " eine "
+        ],
+        [
+          "span",
+          "strong",
+          [
+            [
+              "text",
+              "Skalierung der Benutzeroberfläche"
+            ]
+          ]
+        ],
+        [
+          "text",
+          "-Steuerung mit automatischen und manuellen Prozentwerten. Automatisch folgt dem primären Display; ein gespeicherter expliziter Wert überschreibt dies. Nutzen Sie die zeitgesteuerte Vorschau und Bestätigung, anstatt Ausgaberesolution und Skalierung der Oberfläche als identische Einstellung zu behandeln. Fenstereffekte und der Renderer werden separat unter "
+        ],
+        [
+          "span",
+          "strong",
+          [
+            [
+              "text",
+              "Fensterverwaltung → Kompositor"
+            ]
+          ]
+        ],
+        [
+          "text",
+          " konfiguriert."
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              "xfwm4-gl"
+            ]
+          ]
+        ],
+        [
+          "text",
+          " Bei Ausfall von OpenGL wird auf XRender zurückgegriffen; Unschärfe und Magic Lamp benötigen OpenGL, während Überblendungen/Skalierungsanimationen und Peek auch mit XRender funktionieren."
         ]
       ]
     ],
@@ -2058,6 +2129,70 @@
     ],
     [
       "heading",
+      3,
+      "ventoy-persistence-plugin",
+      [
+        [
+          "text",
+          "Ventoy Persistence-Plugin"
+        ]
+      ]
+    ],
+    [
+      "block",
+      "paragraph",
+      [
+        [
+          "text",
+          "Wenn der Session Manager meldet, dass er mit dem Ventoy Persistence-Plugin nicht verfügbar ist, handelt es sich um das erwartete Einzel-Image-Modell und nicht um fehlende Sitzungsmetadaten. Wählen Sie einen anderen Backend-Typ in Ventoy aus oder starten Sie ohne ausgewähltes Plugin-Image, um nummerierte MiniOS Sitzungen zu verwenden. Ein nicht verfügbarer oder nicht ext4-kompatibler Backend, ein anderes aufgezeichnetes Union-Format oder eine fehlgeschlagene Aktivierung des beschreibbaren Modus führt dazu, dass MiniOS eine Warnung ausgibt und in RAM fortfährt. Prüfen Sie"
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              "/run/initramfs/minios-persistence/boot-state"
+            ]
+          ]
+        ],
+        [
+          "text",
+          " die Startmeldungen und Warnungen; erstellen Sie "
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              "session.conf"
+            ]
+          ]
+        ],
+        [
+          "text",
+          " nicht manuell im Plugin-Image. Siehe "
+        ],
+        [
+          "link",
+          "/installing-minios/installation-tools/Ventoy.md",
+          null,
+          [
+            [
+              "text",
+              "Ventoy"
+            ]
+          ]
+        ],
+        [
+          "text",
+          "."
+        ]
+      ]
+    ],
+    [
+      "heading",
       2,
       "speicher-und-platzprobleme",
       [
@@ -2073,7 +2208,7 @@
       [
         [
           "text",
-          "Untersuchen Sie Geräte und Einbindungen, ohne Änderungen vorzunehmen:"
+          "Geräte und Mounts überprüfen, ohne Änderungen vorzunehmen:"
         ]
       ]
     ],
@@ -2180,7 +2315,7 @@
       [
         [
           "text",
-          "Ein volles Dateisystem kann fehlerhafte Paketoperationen, unvollständige Sitzungs-Sicherungen und andere Folgefehler verursachen. Geben Sie Speicherplatz frei, indem Sie bekannte Daten erst nach Bestätigung des richtigen Dateisystems verschieben oder löschen. Verwenden Sie den MiniOS-Sitzungsmanager für Sitzungs-Löschungen, statt nummerierte Sitzungsverzeichnisse manuell zu entfernen."
+          "Ein volles Dateisystem kann zu fehlgeschlagenen Paketoperationen, unvollständigen Sitzungs-Speicherungen und weiteren Folgefehlern führen. Schaffen Sie Speicherplatz, indem Sie bekannte Daten verschieben oder löschen – aber nur, nachdem Sie das richtige Dateisystem bestätigt haben. Verwenden Sie für das Löschen von Sitzungen den MiniOS-Sitzungsmanager, anstatt nummerierte Sitzungsverzeichnisse manuell zu entfernen."
         ]
       ]
     ],
@@ -2190,7 +2325,7 @@
       [
         [
           "text",
-          "Wenn "
+          "Falls "
         ],
         [
           "span",
@@ -2232,7 +2367,7 @@
         ],
         [
           "text",
-          ": Der Archivbereich ist ein begrenztes RAM-Dateisystem und ein großer Download kann ihn füllen, auch wenn auf dem USB-Gerät noch Platz ist. Mit "
+          ": Der Archivbereich ist ein begrenztes RAM-Dateisystem, und ein großer Download kann diesen Bereich füllen, auch wenn auf dem USB-Gerät noch freier Speicherplatz vorhanden ist. Mit "
         ],
         [
           "span",
@@ -2246,7 +2381,7 @@
         ],
         [
           "text",
-          ", besitzt die normale "
+          ", hat das normale "
         ],
         [
           "span",
@@ -2260,11 +2395,11 @@
         ],
         [
           "text",
-          " einen separaten 32 MiB RAM-Grenzwert. Wird einer der Bereiche voll, schreibt MiniOS diese Dateien nicht automatisch auf das USB-Gerät. Siehe "
+          " ein separates Limit von 32 MiB für RAM. Wenn einer der Bereiche voll ist, führt das nicht dazu, dass MiniOS diese Dateien automatisch auf das USB-Gerät schreibt. Siehe "
         ],
         [
           "link",
-          "/maintenance-and-recovery/Performance.md#reduzieren-sie-cache-und-protokollschreibvorg%C3%A4nge-mit-perch",
+          "/maintenance-and-recovery/Performance.md#reduzieren-sie-cache-und-log-schreibvorg%C3%A4nge-mit-perch",
           null,
           [
             [
@@ -2285,7 +2420,7 @@
       [
         [
           "text",
-          "Dateisystemreparatur ist keine generische MiniOS-Operation. Ist das Dateisystem selbst beschädigt, binden Sie es aus, sichern Sie wichtige Daten oder ein Abbild und verwenden Sie ein für dieses Dateisystem und Speichermedium geeignetes Reparaturverfahren."
+          "Die Reparatur eines Dateisystems ist keine allgemeine MiniOS-Operation. Ist das Dateisystem selbst beschädigt, sollten Sie es aushängen, wichtige Daten oder ein Abbild sichern und anschließend ein passendes Reparaturverfahren für dieses Dateisystem und das Speichermedium anwenden."
         ]
       ]
     ],
@@ -2306,7 +2441,7 @@
       [
         [
           "text",
-          "Wenn Probleme nach APT-Paketänderungen auftraten, beachten Sie, dass eine Live-Persistenzsitzung Dateien aus den schreibgeschützten MiniOS-Modulen überschreiben kann. Testen Sie "
+          "Falls nach Änderungen an APT-Paketen Probleme aufgetreten sind, beachten Sie, dass eine Live-Persistenz-Sitzung Dateien aus den schreibgeschützten MiniOS-Modulen überschreiben kann. Testen Sie "
         ],
         [
           "span",
@@ -2320,7 +2455,7 @@
         ],
         [
           "text",
-          ", um mit dem ursprünglichen Modulsatz zu vergleichen. Siehe "
+          " um mit dem ursprünglichen Modulsatz zu vergleichen. Weitere Informationen finden Sie unter "
         ],
         [
           "link",
@@ -2335,7 +2470,21 @@
         ],
         [
           "text",
-          " für den Unterschied zwischen APT-Wartung und dem Wechsel von MiniOS-Releases."
+          " für den Unterschied zwischen APT-Wartung und Änderungen an MiniOS-Releases."
+        ]
+      ]
+    ],
+    [
+      "block",
+      "paragraph",
+      [
+        [
+          "text",
+          "<a id=\"collecting-logs\">"
+        ],
+        [
+          "text",
+          "</a>"
         ]
       ]
     ],
@@ -2559,7 +2708,7 @@
       [
         [
           "text",
-          "Bei wiederholten Boot-Fehlern auf beschreibbaren MiniOS-Medien "
+          "Bei wiederholten Startfehlern auf beschreibbaren MiniOS-Medien, "
         ],
         [
           "span",
@@ -2587,7 +2736,7 @@
         ],
         [
           "text",
-          " exportiert Boot-Protokolle unter "
+          " exportiert Startprotokolle unter "
         ],
         [
           "span",
@@ -2626,7 +2775,7 @@
       [
         [
           "text",
-          "In einer intakten dauerhaften "
+          "In einer intakten, dauerhaften "
         ],
         [
           "span",
@@ -2909,7 +3058,7 @@
         ],
         [
           "text",
-          " und "
+          ", und "
         ],
         [
           "span",
@@ -2923,7 +3072,7 @@
         ],
         [
           "text",
-          "-Versionen sind frühere Starts. Die normale "
+          "-Versionen stammen von früheren Starts. Das normale "
         ],
         [
           "span",
@@ -2937,7 +3086,7 @@
         ],
         [
           "text",
-          "-Einbindung kann "
+          "-Mount kann "
         ],
         [
           "span",
@@ -2951,7 +3100,7 @@
         ],
         [
           "text",
-          " sein, während "
+          " werden, während "
         ],
         [
           "span",
@@ -2979,7 +3128,7 @@
         ],
         [
           "text",
-          " auf dem Persistenzspeicher verbleiben. Bei SquashFS liegen diese Protokolle ebenfalls unter "
+          " auf dem Persistenzspeicher verbleiben. Für SquashFS befinden sich diese Protokolle ebenfalls unter "
         ],
         [
           "span",
@@ -3007,7 +3156,7 @@
         ],
         [
           "text",
-          " ; sie bleiben erhalten, selbst wenn der Shutdown-Snapshot fehlschlägt. Eine fehlgeschlagene oder nicht-dauerhafte "
+          "; sie bleiben erhalten, selbst wenn der Shutdown-Snapshot fehlschlägt. Eine fehlgeschlagene oder nicht dauerhafte "
         ],
         [
           "span",
@@ -3021,7 +3170,7 @@
         ],
         [
           "text",
-          "-Aktivierung hat kein garantiertes persistentes Protokollziel. Mit "
+          "-Aktivierung hat kein garantiertes dauerhaftes Protokollziel. Mit "
         ],
         [
           "span",
@@ -3063,7 +3212,7 @@
         ],
         [
           "text",
-          " Boot-Vorgang verfügbar. Aktivieren Sie detaillierte "
+          " Start verfügbar. Aktivieren Sie detaillierte "
         ],
         [
           "span",
@@ -3091,7 +3240,7 @@
         ],
         [
           "text",
-          " nur bei Bedarf; normale Fehler werden trotzdem gemeldet."
+          " nur bei Bedarf; normale Fehler werden auch ohne gemeldet."
         ]
       ]
     ],
@@ -3101,7 +3250,7 @@
       [
         [
           "text",
-          "Entfernen Sie Zugangsdaten, private Schlüssel, WLAN-Passwörter und andere vertrauliche Informationen, bevor Sie Protokolle weitergeben. Bei einem reproduzierbaren Fehler fügen Sie relevante Ausschnitte bei und eröffnen ein Ticket im "
+          "Entfernen Sie Anmeldedaten, private Schlüssel, WLAN-Zugangsdaten und andere vertrauliche Informationen, bevor Sie Protokolle weitergeben. Bei einem reproduzierbaren Fehler fügen Sie die relevanten Auszüge bei und eröffnen ein Ticket im "
         ],
         [
           "link",
@@ -3110,7 +3259,7 @@
           [
             [
               "text",
-              "MiniOS-Issue-Tracker"
+              "MiniOS Issue Tracker"
             ]
           ]
         ],
@@ -3137,7 +3286,7 @@
       [
         [
           "text",
-          "Aktualisieren Sie den DynBlk-Treiber/CLI und die Sitzungstools gemeinsam und bauen Sie dann die"
+          "Aktualisieren Sie den DynBlk-Treiber/CLI sowie die Session-Tools gemeinsam und erstellen Sie anschließend das"
         ],
         [
           "text",
@@ -3145,7 +3294,7 @@
         ],
         [
           "text",
-          "Boot-initrd neu. Die laufende initrd muss "
+          "Boot-initrd neu. Das laufende initrd muss "
         ],
         [
           "span",
@@ -3159,7 +3308,7 @@
         ],
         [
           "text",
-          "anzeigen; das Installationsprogramm"
+          "anzeigen; der Installer prüft außerdem"
         ],
         [
           "text",
@@ -3167,7 +3316,7 @@
         ],
         [
           "text",
-          "prüft jedes Quell-initrd, das es kopieren wird. Die alte leere DynBlk-Markierung"
+          "jedes Quell-initrd, das kopiert werden soll. Der alte leere DynBlk-Marker"
         ],
         [
           "text",
@@ -3175,7 +3324,7 @@
         ],
         [
           "text",
-          "zeigt nur native Block-Unterstützung an und garantiert keine VMDK-Sitzungs-Boot-Unterstützung."
+          "zeigt nur native Blockunterstützung an und garantiert keine VMDK-Session-Boot-Unterstützung."
         ],
         [
           "text",
@@ -3183,7 +3332,7 @@
         ],
         [
           "text",
-          "Ändern Sie den Modus einer bestehenden Sitzung nicht von Hand: Verwenden Sie eine explizite Kopie oder"
+          "Ändern Sie den Modus einer bestehenden Sitzung nicht manuell: Verwenden Sie stattdessen eine explizite Kopie oder"
         ],
         [
           "text",
@@ -3198,11 +3347,11 @@
     [
       "heading",
       3,
-      "speicherplatz-freigeben-in-dynfilefs-dynblk-oder-vmdk-sitzungen",
+      "freigeben-von-speicherplatz-in-dynfilefs-dynblk-oder-vmdk-sitzungen",
       [
         [
           "text",
-          "Speicherplatz freigeben in DynFileFS, DynBlk oder VMDK-Sitzungen"
+          "Freigeben von Speicherplatz in DynFileFS, DynBlk oder VMDK-Sitzungen"
         ]
       ]
     ],
@@ -3226,7 +3375,7 @@
         ],
         [
           "text",
-          " oder"
+          ", oder"
         ],
         [
           "text",
@@ -3244,7 +3393,7 @@
         ],
         [
           "text",
-          ". Bei Klartext-Sitzungen wird dabei das"
+          ". Bei Klartext-Sitzungen wird das"
         ],
         [
           "text",
@@ -3252,7 +3401,7 @@
         ],
         [
           "text",
-          "eigentliche innere ext4 getrimmt und anschließend der zuständige Backend gebeten, Speicherplatz zurückzugewinnen, ohne"
+          "eigentliche innere ext4-Dateisystem getrimmt und anschließend das zugehörige Backend aufgefordert, den Speicherplatz freizugeben, ohne"
         ],
         [
           "text",
@@ -3260,7 +3409,7 @@
         ],
         [
           "text",
-          "aktive Daten zu verschieben. DynFileFS benötigt für diesen Vorgang mindestens Version 4.6.0."
+          "aktive Daten zu verschieben. DynFileFS benötigt für diesen Vorgang Version 4.6.0 oder neuer."
         ],
         [
           "text",
@@ -3268,7 +3417,7 @@
         ],
         [
           "text",
-          "Auf Dateisystemen wie exFAT können innere Lücken der Host-Datei zugeordnet bleiben,"
+          "Bei Dateisystemen wie exFAT können innere Lücken weiterhin der Host-Datei zugeordnet bleiben,"
         ],
         [
           "text",
@@ -3276,7 +3425,7 @@
         ],
         [
           "text",
-          "sind aber für den Container wiederverwendbar; "
+          "aber vom Container wiederverwendet werden; "
         ],
         [
           "span",
@@ -3290,7 +3439,7 @@
         ],
         [
           "text",
-          "ist eine separate manuelle Option, die"
+          " ist eine separate manuelle Option, die"
         ],
         [
           "text",
@@ -3298,7 +3447,7 @@
         ],
         [
           "text",
-          "aktive Daten verlagern und mehr auf das Flash-Gerät schreiben kann. Nichts aktiviert"
+          "aktive Daten verschieben und zusätzliche Schreibvorgänge auf das Flash-Laufwerk auslösen kann. Keine Option aktiviert"
         ],
         [
           "text",
@@ -3306,7 +3455,7 @@
         ],
         [
           "text",
-          "automatisch Kompaktierung oder LUKS-Discard. Eine verschlüsselte Sitzung kann nur"
+          "automatisch Komprimierung oder LUKS-Discard. Eine verschlüsselte Sitzung kann nur"
         ],
         [
           "text",
@@ -3314,12 +3463,12 @@
         ],
         [
           "text",
-          "Speicherplatz zurückgewinnen, der dem zugrunde liegenden Backend durch diesen Befehl bereits bekannt ist."
+          "Speicherplatz zurückgewinnen, der dem zugrunde liegenden Backend bereits durch diesen Befehl bekannt ist."
         ]
       ]
     ]
   ],
-  "plain_text": "Fehlerbehebung\nBeginnen Sie mit Beobachtung und reversiblen Tests. Partitionieren, formatieren, reparieren Sie kein Dateisystem, löschen Sie keine Sitzung und ersetzen Sie keine Boot-Dateien nur, um zu prüfen, ob es hilft. Sichern Sie zuerst wichtige Daten.\nErste Überprüfungen\nHeruntergeladene Abbilddatei verifizieren.\nStarten Sie Ohne Speichern starten. Wenn das Problem verschwindet, untersuchen Sie die persistente Sitzung oder deren Konfiguration statt des Basis-Abbilds.\nEntfernen Sie benutzerdefinierte Boot-Parameter und Modulfiter, sofern sie nicht zur Reproduktion des Problems erforderlich sind.\nProbieren Sie einen anderen USB-Anschluss und, wenn möglich, ein anderes bekannt funktionierendes Gerät oder einen anderen Computer.\nNotieren Sie den ersten Fehler und den exakten Eintrag im Boot-Menü, nicht nur die zuletzt angezeigte Meldung.\nPrüfen Sie Hardware-Kompatibilität , wenn dasselbe verifizierte Abbild auf einem Rechner fehlschlägt, aber auf einem anderen funktioniert.\nDas Gerät erreicht das MiniOS Boot-Menü nicht\nErmitteln Sie zuerst, wie das MiniOS-Gerät erstellt wurde.\nBei einem roh geschriebenen Abbild (dd, Etcher, Rufus DD-Modus oder Laufwerksprogramm-Abbildschreiben) reparieren Sie keine einzelnen Boot-Dateien. Ist die Kopie beschädigt, schreiben Sie das gesamte Gerät aus einem verifizierten Abbild neu.\nBei einer dateibasierten MiniOS-Installation erstellen Sie das bootfähige Layout mit derselben dokumentierten Installationsmethode neu, anstatt GRUB-, Syslinux- oder EFI-Dateien aus einer anderen Version zu kopieren.\nVentoy besitzt eigenen Bootloader und eigenes Layout. Installieren Sie keinen MiniOS-Bootloader über ein Ventoy-Gerät; verwenden Sie stattdessen das Ventoy-Verfahren.\nNach einer nativen Konvertierung verwendet das Ziel einen konventionellen Debian-Bootloader und ein Standard-Dateisystemlayout. Die MiniOS-Desktop-Oberfläche kann erhalten bleiben, aber die MiniOS-Live-Infrastruktur und live-spezifische Werkzeuge sind nicht mehr vorhanden. Sichern Sie wiederherstellbare Daten, bevor Sie die Debian-Bootloader-Reparatur oder Neuinstallation entsprechend BIOS/UEFI und Partitionierung durchführen.\nWenn ein neu erstelltes Gerät weiterhin nicht im Firmware-Boot-Menü erscheint, prüfen Sie den Firmware-Modus, Secure-Boot-Unterstützung der gewählten Architektur, USB-Anschluss/-Gerät und Hardware-Kompatibilität.\nDas MiniOS Boot-Menü erscheint, aber der Start schlägt fehl\nEntfernen Sie zuerst optionale Parameter. Verwenden Sie debug und timing , wenn mehr Ausgaben während des frühen Bootvorgangs benötigt werden. rd.break dient zur erweiterten initramfs-Analyse, nicht zur Reparatur.\nWenn MiniOS seine Quelle nicht findet, siehe Systemerkennung. In einer initramfs-Shell sind folgende schreibgeschützte Informationen hilfreich:\ncat /proc/cmdline\nblkid\ncat /proc/net/dev\nfindmnt\ncat /var/log/livedbg\nEin temporäres from=askdisk kann helfen, das Gerät zu identifizieren, das tatsächlich MiniOS-Daten enthält. Danach verwenden Sie die dokumentierte from=-Syntax, anstatt Gerätenamen zu raten.\nFür PXE- oder HTTP-ISO-Start siehe Netzwerk-Boot. Netzwerk im frühen Boot ist unabhängig vom NetworkManager der laufenden Sitzung.\nModul- oder Root-Union-Fehler\nSiehe Modul-Ladevorgang für die tatsächlichen Regeln zur Modulauswahl und -reihenfolge. Insbesondere gilt:\nload= und noload= können essentielle Basis- oder Kernelmodule ausschließen; noload= gewinnt, wenn beide zutreffen;\nKandidaten mit demselben Basisnamen belegen denselben Ersetzungsplatz;\neine .sb-Dateiendung beweist nicht, dass die Datei ein gültiges SquashFS-Abbild ist;\nder laufende Kernel muss zum abgestimmten MiniOS-Kernelmodul und den Boot-Dateien passen.\nNach erfolgreichem Booten inspizieren Sie den aktuellen Zustand, ohne ihn zu verändern:\ncat /proc/cmdline\nsb list\nsb next-boot\nfindmnt -no FSTYPE,OPTIONS /\nfindmnt -R /run/initramfs 2>/dev/null\nAnzeigeprobleme\nBei schwarzem Bildschirm, unbrauchbarer Auflösung oder einer Display-Manager-Schleife:\nProbieren Sie den text Boot-Parameter. Eine funktionierende Konsole grenzt Grafik-/Desktop-Probleme von früheren Boot-Fehlern ab.\nEntfernen Sie manuell gesetzte xorg-driver oder xorg-resolution-Parameter.\nTesten Sie Ohne Speichern starten, um eine persistente Anzeige-Konfiguration auszuschließen.\nNotieren Sie GPU und Treiber mit lspci -nnk.\nUntersuchen Sie journalctl -b -p warning und dmesg --level=err,warn.\nFür virtuelle Maschinen siehe Virtualisierung.\nNetzwerkprobleme\nNormale kabelgebundene und WLAN-Verbindungen werden über NetworkManager verwaltet; siehe Netzwerk.\nErmitteln Sie zuerst, ob das Interface existiert:\nip link\nip address\nip route\nnmcli device status\nnmcli connection show\nWenn kein Interface vorhanden ist, notieren Sie lspci -nnk oder lsusb und suchen Sie nach Firmware- oder Treiberfehlern in dmesg.\nExistiert das Interface, aber es gibt keine Adresse, unterscheiden Sie Verbindungs-/DHCP-Probleme von fehlender Hardware-Unterstützung.\nExistiert eine Adresse, testen Sie das Gateway, dann eine IP-Adresse und anschließend einen DNS-Namen, um Link-, Routing- und DNS-Fehler zu unterscheiden.\nDer Boot-Parameter ip= gehört zum frühen Netzwerk-Boot und konfiguriert keine persistente NetworkManager-Verbindung. Siehe Netzwerk-Boot.\nPersistenzprobleme\nStarten Sie Ohne Speichern starten , bevor Sie einen verdächtigen Persistenzspeicher verändern. Reparieren oder löschen Sie keine einzige Sitzungskopie, solange sie aktiv ist.\nPrüfen Sie, was MiniOS aktuell erkennt:\nsudo minios-session list\nsudo minios-session running\nsudo minios-session active\nsudo minios-session status\nsudo minios-session info\nÜberprüfen Sie den gewählten Boot-Modus, verfügbaren Schreibplatz, Dateisystem- und Sitzungs-Kompatibilität. Die detaillierten Auswahlregeln finden Sie unter Sitzungen und Persistenz und Persistenz-Interna.\nIst eine wichtige, nicht laufende native, dynfilefs, dynblk, vmdk- oder raw-Sitzung noch lesbar, auch in verschlüsselter Form, die entsperrt werden kann, exportieren Sie sie bevor Sie mit dem Speicher experimentieren:\nsudo minios-session export <id> /path/to/session.tar.zst\nKann der Sitzungsmanager die Sitzung weder lesen noch exportieren, beenden Sie alle Schreibvorgänge auf die Quelle und sichern Sie eine Offline-Kopie des betroffenen Speichers, bevor Sie fortfahren. Bei einer getrennten DynBlk-Sitzung bieten dynblk inspect /path/to/volume000.db --metadata-only und dynblk check /path/to/volume000.db schreibgeschützte Formatdiagnosen; führen Sie diese nicht auf einem noch eingebundenen Volume aus. MiniOS definiert kein universelles manuelles Verfahren zum Wiederaufbau von DynFileFS-Segmenten, zur Rekonstruktion von DynBlk-Backings, zur Reparatur eines inneren Dateisystems oder zur Wiederherstellung von Sitzungsmetadaten. Eine solche Wiederherstellung ist dateisystem-/container-spezifisch und sollte nur an einer Kopie erfolgen, wenn der Wert der Daten dies rechtfertigt.\nSiehe Backup von MiniOS für unterstützte Backup- und Sitzungsimport-Workflows.\nSpeicher- und Platzprobleme\nUntersuchen Sie Geräte und Einbindungen, ohne Änderungen vorzunehmen:\nlsblk -o NAME,SIZE,TYPE,FSTYPE,LABEL,UUID,MOUNTPOINTS,MODEL\nfindmnt\ndf -hT\ndf -ih\nEin volles Dateisystem kann fehlerhafte Paketoperationen, unvollständige Sitzungs-Sicherungen und andere Folgefehler verursachen. Geben Sie Speicherplatz frei, indem Sie bekannte Daten erst nach Bestätigung des richtigen Dateisystems verschieben oder löschen. Verwenden Sie den MiniOS-Sitzungsmanager für Sitzungs-Löschungen, statt nummerierte Sitzungsverzeichnisse manuell zu entfernen.\nWenn LIVE_APT_CACHE=volatile, prüfen Sie auch findmnt -T /var/cache/apt/archives und df -h /var/cache/apt/archives: Der Archivbereich ist ein begrenztes RAM-Dateisystem und ein großer Download kann ihn füllen, auch wenn auf dem USB-Gerät noch Platz ist. Mit LIVE_LOG_STORAGE=volatile, besitzt die normale /var/log einen separaten 32 MiB RAM-Grenzwert. Wird einer der Bereiche voll, schreibt MiniOS diese Dateien nicht automatisch auf das USB-Gerät. Siehe Leistung.\nDateisystemreparatur ist keine generische MiniOS-Operation. Ist das Dateisystem selbst beschädigt, binden Sie es aus, sichern Sie wichtige Daten oder ein Abbild und verwenden Sie ein für dieses Dateisystem und Speichermedium geeignetes Reparaturverfahren.\nPaketänderungen und Systemaktualisierungen\nWenn Probleme nach APT-Paketänderungen auftraten, beachten Sie, dass eine Live-Persistenzsitzung Dateien aus den schreibgeschützten MiniOS-Modulen überschreiben kann. Testen Sie Ohne Speichern starten, um mit dem ursprünglichen Modulsatz zu vergleichen. Siehe Aktualisierung von MiniOS für den Unterschied zwischen APT-Wartung und dem Wechsel von MiniOS-Releases.\nProtokolle sammeln\nNützliche Informationen umfassen:\nuname -a\ncat /etc/os-release\njournalctl -b\njournalctl -b -p warning\ndmesg\nlsblk -f\nlspci -nnk\nlsusb\nBei wiederholten Boot-Fehlern auf beschreibbaren MiniOS-Medien EXPORT_LOGS=true in config.conf exportiert Boot-Protokolle unter minios/log/. Siehe config.conf.\nIn einer intakten dauerhaften perch-Sitzung werden die beiden obligatorischen Startprotokolle unabhängig von LIVE_LOG_STORAGE bereits gespeichert:\nsudo ls -l /var/log/minios/minios-boot.log*\nsudo ls -l /var/log/live/config.log*\nsudo cat /run/initramfs/minios-persistence/boot-state\nfindmnt -T /var/log\nfindmnt -T /var/log/minios\nDie .1, .2 und .3-Versionen sind frühere Starts. Die normale /var/log-Einbindung kann tmpfs sein, während /var/log/minios und /var/log/live auf dem Persistenzspeicher verbleiben. Bei SquashFS liegen diese Protokolle ebenfalls unter minios/changes/<session-id>/boot-logs/, außerhalb von changes.sb ; sie bleiben erhalten, selbst wenn der Shutdown-Snapshot fehlschlägt. Eine fehlgeschlagene oder nicht-dauerhafte perch-Aktivierung hat kein garantiertes persistentes Protokollziel. Mit LIVE_LOG_STORAGE=volatile, journalctl -b und andere normale Protokolle sind nur für den aktuellen Boot-Vorgang verfügbar. Aktivieren Sie detaillierte minios-update-*-Traces mit LIVE_CONFIG_DEBUG=true nur bei Bedarf; normale Fehler werden trotzdem gemeldet.\nEntfernen Sie Zugangsdaten, private Schlüssel, WLAN-Passwörter und andere vertrauliche Informationen, bevor Sie Protokolle weitergeben. Bei einem reproduzierbaren Fehler fügen Sie relevante Ausschnitte bei und eröffnen ein Ticket im MiniOS-Issue-Tracker.\nVMDK-Sitzungen werden nicht angeboten\nAktualisieren Sie den DynBlk-Treiber/CLI und die Sitzungstools gemeinsam und bauen Sie dann die\nBoot-initrd neu. Die laufende initrd muss vmdk-session-v1anzeigen; das Installationsprogramm\nprüft jedes Quell-initrd, das es kopieren wird. Die alte leere DynBlk-Markierung\nzeigt nur native Block-Unterstützung an und garantiert keine VMDK-Sitzungs-Boot-Unterstützung.\nÄndern Sie den Modus einer bestehenden Sitzung nicht von Hand: Verwenden Sie eine explizite Kopie oder\nKonvertierung in das andere Format.\nSpeicherplatz freigeben in DynFileFS, DynBlk oder VMDK-Sitzungen\nVerwenden Sie das Kontextmenü des Sitzungsmanagers Speicherplatz freigeben... oder\nminios-session reclaim ID --json. Bei Klartext-Sitzungen wird dabei das\neigentliche innere ext4 getrimmt und anschließend der zuständige Backend gebeten, Speicherplatz zurückzugewinnen, ohne\naktive Daten zu verschieben. DynFileFS benötigt für diesen Vorgang mindestens Version 4.6.0.\nAuf Dateisystemen wie exFAT können innere Lücken der Host-Datei zugeordnet bleiben,\nsind aber für den Container wiederverwendbar; --compactist eine separate manuelle Option, die\naktive Daten verlagern und mehr auf das Flash-Gerät schreiben kann. Nichts aktiviert\nautomatisch Kompaktierung oder LUKS-Discard. Eine verschlüsselte Sitzung kann nur\nSpeicherplatz zurückgewinnen, der dem zugrunde liegenden Backend durch diesen Befehl bereits bekannt ist.",
+  "plain_text": "Fehlerbehebung\nBeginnen Sie mit Beobachtung und reversiblen Tests. Partitionieren, formatieren, reparieren Sie kein Dateisystem, löschen Sie keine Sitzung und ersetzen Sie keine Boot-Dateien nur, um zu prüfen, ob es hilft. Sichern Sie zuerst wichtige Daten.\nErste Überprüfungen\nHeruntergeladene Abbilddatei verifizieren.\nStarten Sie Ohne Speichern starten. Wenn das Problem verschwindet, untersuchen Sie die persistente Sitzung oder deren Konfiguration statt des Basis-Abbilds.\nEntfernen Sie benutzerdefinierte Boot-Parameter und Modulfiter, sofern sie nicht zur Reproduktion des Problems erforderlich sind.\nProbieren Sie einen anderen USB-Anschluss und, wenn möglich, ein anderes bekannt funktionierendes Gerät oder einen anderen Computer.\nNotieren Sie den ersten Fehler und den exakten Eintrag im Boot-Menü, nicht nur die zuletzt angezeigte Meldung.\nPrüfen Sie Hardware-Kompatibilität , wenn dasselbe verifizierte Abbild auf einem Rechner fehlschlägt, aber auf einem anderen funktioniert.\nDas Gerät erreicht das MiniOS Boot-Menü nicht\nErmitteln Sie zuerst, wie das MiniOS-Gerät erstellt wurde.\nBei einem roh geschriebenen Abbild (dd, Etcher, Rufus DD-Modus oder Laufwerksprogramm-Abbildschreiben) reparieren Sie keine einzelnen Boot-Dateien. Ist die Kopie beschädigt, schreiben Sie das gesamte Gerät aus einem verifizierten Abbild neu.\nBei einer dateibasierten MiniOS-Installation erstellen Sie das bootfähige Layout mit derselben dokumentierten Installationsmethode neu, anstatt GRUB-, Syslinux- oder EFI-Dateien aus einer anderen Version zu kopieren.\nVentoy besitzt eigenen Bootloader und eigenes Layout. Installieren Sie keinen MiniOS-Bootloader über ein Ventoy-Gerät; verwenden Sie stattdessen das Ventoy-Verfahren.\nNach einer nativen Konvertierung verwendet das Ziel einen konventionellen Debian-Bootloader und ein Standard-Dateisystemlayout. Die MiniOS-Desktop-Oberfläche kann erhalten bleiben, aber die MiniOS-Live-Infrastruktur und live-spezifische Werkzeuge sind nicht mehr vorhanden. Sichern Sie wiederherstellbare Daten, bevor Sie die Debian-Bootloader-Reparatur oder Neuinstallation entsprechend BIOS/UEFI und Partitionierung durchführen.\nWenn ein neu erstelltes Gerät weiterhin nicht im Firmware-Boot-Menü erscheint, prüfen Sie den Firmware-Modus, Secure-Boot-Unterstützung der gewählten Architektur, USB-Anschluss/-Gerät und Hardware-Kompatibilität.\nDas MiniOS Boot-Menü erscheint, aber der Start schlägt fehl\nEntfernen Sie zuerst optionale Parameter. Verwenden Sie debug und timing , wenn mehr Ausgaben während des frühen Bootvorgangs benötigt werden. rd.break dient zur erweiterten initramfs-Analyse, nicht zur Reparatur.\nWenn MiniOS seine Quelle nicht findet, siehe Systemerkennung. In einer initramfs-Shell sind folgende schreibgeschützte Informationen hilfreich:\ncat /proc/cmdline\nblkid\ncat /proc/net/dev\nfindmnt\ncat /var/log/livedbg\nEin temporäres from=askdisk kann helfen, das Gerät zu identifizieren, das tatsächlich MiniOS-Daten enthält. Danach verwenden Sie die dokumentierte from=-Syntax, anstatt Gerätenamen zu raten.\nFür PXE- oder HTTP-ISO-Start siehe Netzwerk-Boot. Netzwerk im frühen Boot ist unabhängig vom NetworkManager der laufenden Sitzung.\nModul- oder Root-Union-Fehler\nSiehe Modul-Ladevorgang für die tatsächlichen Regeln zur Modulauswahl und -reihenfolge. Insbesondere gilt:\nload= und noload= können essentielle Basis- oder Kernelmodule ausschließen; noload= gewinnt, wenn beide zutreffen;\nKandidaten mit demselben Basisnamen belegen denselben Ersetzungsplatz;\neine .sb-Dateiendung beweist nicht, dass die Datei ein gültiges SquashFS-Abbild ist;\nder laufende Kernel muss zum abgestimmten MiniOS-Kernelmodul und den Boot-Dateien passen.\nNach erfolgreichem Booten inspizieren Sie den aktuellen Zustand, ohne ihn zu verändern:\ncat /proc/cmdline\nsb list\nsb next-boot\nfindmnt -no FSTYPE,OPTIONS /\nfindmnt -R /run/initramfs 2>/dev/null\nAnzeigeprobleme\nBei schwarzem Bildschirm, unbrauchbarer Auflösung oder einer Endlosschleife des Display-Managers:\nProbieren Sie den text Boot-Parameter. Eine funktionierende Konsole grenzt Grafik- oder Desktop-Probleme von einem früheren Boot-Fehler ab.\nEntfernen Sie manuell angegebene xorg-driver oder xorg-resolution Parameter.\nTesten Sie Ohne Speichern starten um eine persistente Anzeige-Konfiguration auszuschließen.\nNotieren Sie GPU und Treiber mit lspci -nnk.\nÜberprüfen Sie journalctl -b -p warning und dmesg --level=err,warn.\nFür virtuelle Maschinen siehe Virtualisierung.\nIn Debian 13 / Devuan Excalibur XFCE-Images bietet Anzeigeeinstellungen eine Skalierung der Benutzeroberfläche-Steuerung mit automatischen und manuellen Prozentwerten. Automatisch folgt dem primären Display; ein gespeicherter expliziter Wert überschreibt dies. Nutzen Sie die zeitgesteuerte Vorschau und Bestätigung, anstatt Ausgaberesolution und Skalierung der Oberfläche als identische Einstellung zu behandeln. Fenstereffekte und der Renderer werden separat unter Fensterverwaltung → Kompositor konfiguriert.xfwm4-gl Bei Ausfall von OpenGL wird auf XRender zurückgegriffen; Unschärfe und Magic Lamp benötigen OpenGL, während Überblendungen/Skalierungsanimationen und Peek auch mit XRender funktionieren.\nNetzwerkprobleme\nNormale kabelgebundene und WLAN-Verbindungen werden über NetworkManager verwaltet; siehe Netzwerk.\nErmitteln Sie zuerst, ob das Interface existiert:\nip link\nip address\nip route\nnmcli device status\nnmcli connection show\nWenn kein Interface vorhanden ist, notieren Sie lspci -nnk oder lsusb und suchen Sie nach Firmware- oder Treiberfehlern in dmesg.\nExistiert das Interface, aber es gibt keine Adresse, unterscheiden Sie Verbindungs-/DHCP-Probleme von fehlender Hardware-Unterstützung.\nExistiert eine Adresse, testen Sie das Gateway, dann eine IP-Adresse und anschließend einen DNS-Namen, um Link-, Routing- und DNS-Fehler zu unterscheiden.\nDer Boot-Parameter ip= gehört zum frühen Netzwerk-Boot und konfiguriert keine persistente NetworkManager-Verbindung. Siehe Netzwerk-Boot.\nPersistenzprobleme\nStarten Sie Ohne Speichern starten , bevor Sie einen verdächtigen Persistenzspeicher verändern. Reparieren oder löschen Sie keine einzige Sitzungskopie, solange sie aktiv ist.\nPrüfen Sie, was MiniOS aktuell erkennt:\nsudo minios-session list\nsudo minios-session running\nsudo minios-session active\nsudo minios-session status\nsudo minios-session info\nÜberprüfen Sie den gewählten Boot-Modus, verfügbaren Schreibplatz, Dateisystem- und Sitzungs-Kompatibilität. Die detaillierten Auswahlregeln finden Sie unter Sitzungen und Persistenz und Persistenz-Interna.\nIst eine wichtige, nicht laufende native, dynfilefs, dynblk, vmdk- oder raw-Sitzung noch lesbar, auch in verschlüsselter Form, die entsperrt werden kann, exportieren Sie sie bevor Sie mit dem Speicher experimentieren:\nsudo minios-session export <id> /path/to/session.tar.zst\nKann der Sitzungsmanager die Sitzung weder lesen noch exportieren, beenden Sie alle Schreibvorgänge auf die Quelle und sichern Sie eine Offline-Kopie des betroffenen Speichers, bevor Sie fortfahren. Bei einer getrennten DynBlk-Sitzung bieten dynblk inspect /path/to/volume000.db --metadata-only und dynblk check /path/to/volume000.db schreibgeschützte Formatdiagnosen; führen Sie diese nicht auf einem noch eingebundenen Volume aus. MiniOS definiert kein universelles manuelles Verfahren zum Wiederaufbau von DynFileFS-Segmenten, zur Rekonstruktion von DynBlk-Backings, zur Reparatur eines inneren Dateisystems oder zur Wiederherstellung von Sitzungsmetadaten. Eine solche Wiederherstellung ist dateisystem-/container-spezifisch und sollte nur an einer Kopie erfolgen, wenn der Wert der Daten dies rechtfertigt.\nSiehe Backup von MiniOS für unterstützte Backup- und Sitzungsimport-Workflows.\nVentoy Persistence-Plugin\nWenn der Session Manager meldet, dass er mit dem Ventoy Persistence-Plugin nicht verfügbar ist, handelt es sich um das erwartete Einzel-Image-Modell und nicht um fehlende Sitzungsmetadaten. Wählen Sie einen anderen Backend-Typ in Ventoy aus oder starten Sie ohne ausgewähltes Plugin-Image, um nummerierte MiniOS Sitzungen zu verwenden. Ein nicht verfügbarer oder nicht ext4-kompatibler Backend, ein anderes aufgezeichnetes Union-Format oder eine fehlgeschlagene Aktivierung des beschreibbaren Modus führt dazu, dass MiniOS eine Warnung ausgibt und in RAM fortfährt. Prüfen Sie/run/initramfs/minios-persistence/boot-state die Startmeldungen und Warnungen; erstellen Sie session.conf nicht manuell im Plugin-Image. Siehe Ventoy.\nSpeicher- und Platzprobleme\nGeräte und Mounts überprüfen, ohne Änderungen vorzunehmen:\nlsblk -o NAME,SIZE,TYPE,FSTYPE,LABEL,UUID,MOUNTPOINTS,MODEL\nfindmnt\ndf -hT\ndf -ih\nEin volles Dateisystem kann zu fehlgeschlagenen Paketoperationen, unvollständigen Sitzungs-Speicherungen und weiteren Folgefehlern führen. Schaffen Sie Speicherplatz, indem Sie bekannte Daten verschieben oder löschen – aber nur, nachdem Sie das richtige Dateisystem bestätigt haben. Verwenden Sie für das Löschen von Sitzungen den MiniOS-Sitzungsmanager, anstatt nummerierte Sitzungsverzeichnisse manuell zu entfernen.\nFalls LIVE_APT_CACHE=volatile, prüfen Sie auch findmnt -T /var/cache/apt/archives und df -h /var/cache/apt/archives: Der Archivbereich ist ein begrenztes RAM-Dateisystem, und ein großer Download kann diesen Bereich füllen, auch wenn auf dem USB-Gerät noch freier Speicherplatz vorhanden ist. Mit LIVE_LOG_STORAGE=volatile, hat das normale /var/log ein separates Limit von 32 MiB für RAM. Wenn einer der Bereiche voll ist, führt das nicht dazu, dass MiniOS diese Dateien automatisch auf das USB-Gerät schreibt. Siehe Leistung.\nDie Reparatur eines Dateisystems ist keine allgemeine MiniOS-Operation. Ist das Dateisystem selbst beschädigt, sollten Sie es aushängen, wichtige Daten oder ein Abbild sichern und anschließend ein passendes Reparaturverfahren für dieses Dateisystem und das Speichermedium anwenden.\nPaketänderungen und Systemaktualisierungen\nFalls nach Änderungen an APT-Paketen Probleme aufgetreten sind, beachten Sie, dass eine Live-Persistenz-Sitzung Dateien aus den schreibgeschützten MiniOS-Modulen überschreiben kann. Testen Sie Ohne Speichern starten um mit dem ursprünglichen Modulsatz zu vergleichen. Weitere Informationen finden Sie unter Aktualisierung von MiniOS für den Unterschied zwischen APT-Wartung und Änderungen an MiniOS-Releases.\n<a id=\"collecting-logs\"></a>\nProtokolle sammeln\nNützliche Informationen umfassen:\nuname -a\ncat /etc/os-release\njournalctl -b\njournalctl -b -p warning\ndmesg\nlsblk -f\nlspci -nnk\nlsusb\nBei wiederholten Startfehlern auf beschreibbaren MiniOS-Medien, EXPORT_LOGS=true in config.conf exportiert Startprotokolle unter minios/log/. Siehe config.conf.\nIn einer intakten, dauerhaften perch-Sitzung werden die beiden obligatorischen Startprotokolle unabhängig von LIVE_LOG_STORAGE bereits gespeichert:\nsudo ls -l /var/log/minios/minios-boot.log*\nsudo ls -l /var/log/live/config.log*\nsudo cat /run/initramfs/minios-persistence/boot-state\nfindmnt -T /var/log\nfindmnt -T /var/log/minios\nDie .1, .2, und .3-Versionen stammen von früheren Starts. Das normale /var/log-Mount kann tmpfs werden, während /var/log/minios und /var/log/live auf dem Persistenzspeicher verbleiben. Für SquashFS befinden sich diese Protokolle ebenfalls unter minios/changes/<session-id>/boot-logs/, außerhalb von changes.sb; sie bleiben erhalten, selbst wenn der Shutdown-Snapshot fehlschlägt. Eine fehlgeschlagene oder nicht dauerhafte perch-Aktivierung hat kein garantiertes dauerhaftes Protokollziel. Mit LIVE_LOG_STORAGE=volatile, journalctl -b und andere normale Protokolle sind nur für den aktuellen Start verfügbar. Aktivieren Sie detaillierte minios-update-*-Traces mit LIVE_CONFIG_DEBUG=true nur bei Bedarf; normale Fehler werden auch ohne gemeldet.\nEntfernen Sie Anmeldedaten, private Schlüssel, WLAN-Zugangsdaten und andere vertrauliche Informationen, bevor Sie Protokolle weitergeben. Bei einem reproduzierbaren Fehler fügen Sie die relevanten Auszüge bei und eröffnen ein Ticket im MiniOS Issue Tracker.\nVMDK-Sitzungen werden nicht angeboten\nAktualisieren Sie den DynBlk-Treiber/CLI sowie die Session-Tools gemeinsam und erstellen Sie anschließend das\nBoot-initrd neu. Das laufende initrd muss vmdk-session-v1anzeigen; der Installer prüft außerdem\njedes Quell-initrd, das kopiert werden soll. Der alte leere DynBlk-Marker\nzeigt nur native Blockunterstützung an und garantiert keine VMDK-Session-Boot-Unterstützung.\nÄndern Sie den Modus einer bestehenden Sitzung nicht manuell: Verwenden Sie stattdessen eine explizite Kopie oder\nKonvertierung in das andere Format.\nFreigeben von Speicherplatz in DynFileFS, DynBlk oder VMDK-Sitzungen\nVerwenden Sie das Kontextmenü des Sitzungsmanagers Speicherplatz freigeben..., oder\nminios-session reclaim ID --json. Bei Klartext-Sitzungen wird das\neigentliche innere ext4-Dateisystem getrimmt und anschließend das zugehörige Backend aufgefordert, den Speicherplatz freizugeben, ohne\naktive Daten zu verschieben. DynFileFS benötigt für diesen Vorgang Version 4.6.0 oder neuer.\nBei Dateisystemen wie exFAT können innere Lücken weiterhin der Host-Datei zugeordnet bleiben,\naber vom Container wiederverwendet werden; --compact ist eine separate manuelle Option, die\naktive Daten verschieben und zusätzliche Schreibvorgänge auf das Flash-Laufwerk auslösen kann. Keine Option aktiviert\nautomatisch Komprimierung oder LUKS-Discard. Eine verschlüsselte Sitzung kann nur\nSpeicherplatz zurückgewinnen, der dem zugrunde liegenden Backend bereits durch diesen Befehl bekannt ist.",
   "product_kind": "minios-markup-document",
   "schema_version": 1
 }

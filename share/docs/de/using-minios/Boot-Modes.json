@@ -36,9 +36,14 @@
       "title": "Aus dem RAM ausführen"
     },
     {
+      "anchor": "ventoy-persistenz-images",
+      "level": 2,
+      "title": "Ventoy Persistenz-Images"
+    },
+    {
       "anchor": "native-installation",
       "level": 2,
-      "title": "Native Installation"
+      "title": "Native-Installation"
     },
     {
       "anchor": "wenn-sie-mehr-details-benötigen",
@@ -560,7 +565,7 @@
         ],
         [
           "link",
-          "/maintenance-and-recovery/Performance.md#reduzieren-sie-cache-und-protokollschreibvorg%C3%A4nge-mit-perch",
+          "/maintenance-and-recovery/Performance.md#reduzieren-sie-cache-und-log-schreibvorg%C3%A4nge-mit-perch",
           null,
           [
             [
@@ -651,7 +656,7 @@
       [
         [
           "text",
-          "MiniOS zeigt verfügbare gespeicherte Sitzungen an und lässt Sie eine auswählen. Verwenden Sie dies, wenn ein Gerät mehrere Arbeitsbereiche enthält. Ist der gewählte Persistenzspeicher leer, wird der "
+          "MiniOS zeigt verfügbare gespeicherte Sitzungen an und ermöglicht die Auswahl einer Sitzung. Dies ist hilfreich, wenn ein Gerät mehrere Arbeitsbereiche enthält. Ist der ausgewählte Persistenzspeicher leer, wird der "
         ],
         [
           "span",
@@ -665,7 +670,7 @@
         ],
         [
           "text",
-          "Pfad automatisch in die Persistenz-Einrichtung geführt, sodass Sie die erste Sitzung anlegen können."
+          " Pfad automatisch in die Persistenz-Einrichtung geleitet, damit Sie die erste Sitzung erstellen können."
         ]
       ]
     ],
@@ -675,7 +680,7 @@
       [
         [
           "text",
-          "Eine Sitzung kann inkompatibel sein, wenn sie aus einer anderen MiniOS-Version oder Edition stammt. Eine andere "
+          "Eine Sitzung kann inkompatibel sein, wenn sie aus einer anderen MiniOS-Version oder Edition stammt. Auch eine andere "
         ],
         [
           "span",
@@ -689,7 +694,7 @@
         ],
         [
           "text",
-          "Einstellung kann eine Sitzung ebenfalls inkompatibel machen."
+          " Einstellung kann eine Sitzung inkompatibel machen."
         ],
         [
           "text",
@@ -698,6 +703,31 @@
         [
           "text",
           "Die interaktive Auswahl macht eine inkompatible Sitzung nicht sicher."
+        ]
+      ]
+    ],
+    [
+      "block",
+      "paragraph",
+      [
+        [
+          "text",
+          "Der Inkompatibilitätsdialog kann vorinstallierte Software zurücksetzen und dabei Daten sowie optional Systemeinstellungen beibehalten. Beide Rücksetzmodi erhalten Home-Verzeichnisse, persönliche Einstellungen, Konten und Passwörter. Für das Zwischenspeichern der beibehaltenen Daten wird freier Speicherplatz benötigt; ein SquashFS-Reset wird erst nach dem Speichern dauerhaft. Siehe "
+        ],
+        [
+          "link",
+          "/using-minios/Sessions-and-Persistence.md",
+          null,
+          [
+            [
+              "text",
+              "Sitzungsverwaltung"
+            ]
+          ]
+        ],
+        [
+          "text",
+          " bevor Sie den Reset verwenden."
         ]
       ]
     ],
@@ -816,7 +846,7 @@
       [
         [
           "text",
-          "In diesem Modus werden Systemdaten von MiniOS nach RAM kopiert, um Lesezugriffe auf die Quelle zu reduzieren. Es wird ausreichend Arbeitsspeicher für das kopierte System und die laufende Arbeitslast benötigt."
+          "In diesem Modus werden MiniOS-Systemdaten in RAM kopiert, um Lesezugriffe auf die Quelle zu reduzieren. Dafür wird ausreichend Arbeitsspeicher für das kopierte System und die laufende Arbeitslast benötigt."
         ]
       ]
     ],
@@ -826,7 +856,7 @@
       [
         [
           "text",
-          "Systemkopie und Persistenzkopie sind jetzt getrennt. Bei einer Persistenz-Anforderung "
+          "Systemkopie und Persistenzkopie sind voneinander unabhängig. Bei einer Persistenzanfrage "
         ],
         [
           "span",
@@ -840,7 +870,7 @@
         ],
         [
           "text",
-          "ist die Voreinstellung "
+          " ist standardmäßig "
         ],
         [
           "span",
@@ -854,7 +884,7 @@
         ],
         [
           "text",
-          "auf "
+          " aktiviert "
         ],
         [
           "span",
@@ -868,7 +898,7 @@
         ],
         [
           "text",
-          "gesetzt, sodass die gewählte unterstützte Raw-, DynFileFS-, DynBlk-, VMDK- oder SquashFS-Sitzung nach RAM kopiert wird, während nicht verwandte gespeicherte Sitzungen auf dem ursprünglichen Speicher verbleiben. Verwenden Sie "
+          ", sodass die ausgewählte unterstützte Raw-, DynFileFS-, DynBlk-, VMDK- oder SquashFS-Sitzung nach RAM kopiert wird, während nicht zusammenhängende gespeicherte Sitzungen auf dem ursprünglichen Speicher verbleiben. Verwenden Sie "
         ],
         [
           "span",
@@ -882,7 +912,7 @@
         ],
         [
           "text",
-          "wenn Sie das System in RAM haben möchten, die aktive Persistenzsitzung aber weiterhin direkt auf den Speicher schreiben soll, oder "
+          " , wenn Sie das System in RAM benötigen, aber die aktive Persistenzsitzung weiterhin direkt auf den Speicher schreiben soll, oder "
         ],
         [
           "span",
@@ -896,21 +926,7 @@
         ],
         [
           "text",
-          "wenn alle unterstützten gespeicherten Sitzungen kopiert werden sollen. Native Verzeichnis-Sitzungen werden von "
-        ],
-        [
-          "span",
-          "code",
-          [
-            [
-              "text",
-              "perchtoram"
-            ]
-          ]
-        ],
-        [
-          "text",
-          "nicht kopiert."
+          " , wenn alle unterstützten gespeicherten Sitzungen kopiert werden sollen. Native Verzeichnisdaten werden nicht kopiert: Eine erfolgreiche native RAM-Anfrage startet stattdessen einen neuen, leeren Container. Während eines Native-Session-Resets ist das Kopieren deaktiviert, um erhaltene Daten zu schützen. Wenn beim Kopieren einer Sitzung nicht genügend Speicher vorhanden ist oder ein Fehler auftritt, meldet MiniOS den Fallback und belässt die Sitzung auf dem Speicher."
         ]
       ]
     ],
@@ -920,7 +936,7 @@
       [
         [
           "text",
-          "Eine RAM-gestützte Persistenzsitzung ist während des Betriebs nicht dauerhaft. Der aktuelle MiniOS-Sitzungsmanager kann unterstützte RAM-gestützte Änderungen explizit mit "
+          "Eine RAM-gestützte Persistenzsitzung ist während der Laufzeit nicht dauerhaft. Der aktuelle MiniOS-Sitzungsmanager kann unterstützte Änderungen, die auf RAM basieren, explizit mit "
         ],
         [
           "span",
@@ -934,7 +950,7 @@
         ],
         [
           "text",
-          "zurück auf den ursprünglichen Speicher schreiben oder als neue nummerierte Sitzung speichern, sofern das Original vorhanden, beschreibbar und noch mit der beim Start aufgezeichneten Identität übereinstimmt. Bis ein solches Speichern erfolgreich ist, gehen ungespeicherte RAM-Änderungen beim Herunterfahren verloren. SquashFS-Automatikspeicherregeln verwenden dasselbe Sitzungs-Backend, wenn das Original verfügbar ist."
+          " zurück auf den ursprünglichen Speicher schreiben oder sie als neue, nummerierte Sitzung speichern, sofern der ursprüngliche Speicher vorhanden, beschreibbar und noch mit der beim Start aufgezeichneten Identität übereinstimmt. Bis ein solches Speichern erfolgreich ist, gehen nicht gespeicherte RAM-Änderungen beim Herunterfahren verloren. Die automatischen Speicherregeln von SquashFS verwenden dasselbe Sitzungs-Backend, wenn der ursprüngliche Speicher verfügbar ist."
         ]
       ]
     ],
@@ -944,7 +960,7 @@
       [
         [
           "text",
-          "Entfernen Sie das Boot-Gerät nicht nur, weil "
+          "Entfernen Sie das Boot-Gerät nicht nur deshalb, weil "
         ],
         [
           "span",
@@ -958,7 +974,99 @@
         ],
         [
           "text",
-          "ausgewählt wurde. Sicher ist dies erst, nachdem MiniOS das Quell-Dateisystem, ISO-Loop, Ventoy-Zuordnungen und alle noch benötigten Persistenzabhängigkeiten erfolgreich getrennt hat. Schlägt das Trennen fehl, bleibt die Quelle in Benutzung."
+          " ausgewählt wurde. Es ist erst dann sicher, wenn MiniOS das Quell-Dateisystem, den ISO-Loop, Ventoy-Zuordnungen und alle noch benötigten Persistenzabhängigkeiten erfolgreich getrennt hat. Falls das Trennen fehlschlägt, bleibt die Quelle weiterhin in Benutzung."
+        ]
+      ]
+    ],
+    [
+      "heading",
+      2,
+      "ventoy-persistenz-images",
+      [
+        [
+          "text",
+          "Ventoy Persistenz-Images"
+        ]
+      ]
+    ],
+    [
+      "block",
+      "paragraph",
+      [
+        [
+          "text",
+          "Mit einem ausgewählten Ventoy Persistence Plugin-Backend verwendet ein persistenter Bootvorgang eine beschreibbare ext4-Umgebung aus diesem Image anstelle von nummerierten MiniOS Sitzungen."
+        ],
+        [
+          "span",
+          "strong",
+          [
+            [
+              "text",
+              "Neue Sitzung beginnen"
+            ]
+          ]
+        ],
+        [
+          "text",
+          " und "
+        ],
+        [
+          "span",
+          "strong",
+          [
+            [
+              "text",
+              "Gespeicherte Sitzung auswählen"
+            ]
+          ]
+        ],
+        [
+          "text",
+          " können in diesem Modus keine nummerierten Sitzungen erstellen oder auswählen; wählen Sie stattdessen ein anderes Backend in Ventoy. Sitzungsverwaltung und "
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              "perchtoram"
+            ]
+          ]
+        ],
+        [
+          "text",
+          " sind nicht verfügbar, daher bleibt das Image auch bei einem System-RAM-Boot weiterhin in Benutzung."
+        ],
+        [
+          "span",
+          "strong",
+          [
+            [
+              "text",
+              "Ohne Speichern starten"
+            ]
+          ]
+        ],
+        [
+          "text",
+          " verwendet weiterhin ein temporäres RAM Upper-Layer. Gewöhnliche Ventoy Boots ohne ausgewähltes Plugin-Image behalten das normale MiniOS Sitzungsverhalten bei. Siehe "
+        ],
+        [
+          "link",
+          "/installing-minios/installation-tools/Ventoy.md",
+          null,
+          [
+            [
+              "text",
+              "Ventoy"
+            ]
+          ]
+        ],
+        [
+          "text",
+          "."
         ]
       ]
     ],
@@ -969,14 +1077,14 @@
       [
         [
           "text",
-          "Native Installation"
+          "Native-Installation"
         ]
       ]
     ],
     [
       "admonition",
       "warning",
-      "Die native Installation ändert das Systemmodell",
+      "Die Native-Installation ändert das Systemmodell",
       [
         [
           "block",
@@ -984,7 +1092,7 @@
           [
             [
               "text",
-              "Eine native Installation bewahrt das gewohnte MiniOS-Desktop-Erlebnis – mit visueller Identität, gewählter Desktop-Umgebung und Standardanwendungen – wandelt das Live-Image jedoch in einen klassischen Debian-Desktop um. MiniOS-spezifische Werkzeuge für Sitzungen, Module, modulare Kernel und andere Live-Workflows werden entfernt, da diese Funktionen nicht mehr benötigt werden."
+              "Eine Native-Installation behält die gewohnte MiniOS Desktop-Umgebung bei – mit ihrem Erscheinungsbild, der gewählten Desktop-Umgebung und den üblichen Anwendungen – wandelt das Live-Image jedoch in ein konventionelles Debian-Desktop-System um. MiniOS-spezifische Werkzeuge für Sitzungen, Module, modulare Kernel und andere Live-Workflows werden entfernt, da diese Funktionen nicht mehr benötigt werden."
             ]
           ]
         ]
@@ -996,7 +1104,7 @@
       [
         [
           "text",
-          "Nach der nativen Umwandlung verwenden Sie die normalen Debian-Werkzeuge für Pakete, Kernel, Konfiguration und Bootloader. Das Ergebnis bleibt optisch vertraut und enthält die Standard-Desktop-Anwendungen der gewählten Edition, aber die MiniOS-spezifischen Live-Funktionen sind nicht mehr vorhanden. Die MiniOS-Live-Architektur ist beschrieben unter "
+          "Nach der nativen Umstellung nutzen Sie die gewohnten Debian-Werkzeuge für Pakete, Kernel, Konfiguration und Bootloader. Das System bleibt optisch vertraut und enthält weiterhin die Standardanwendungen der gewählten Edition, aber die MiniOS-spezifischen Live-Funktionen stehen nicht mehr zur Verfügung. Die MiniOS Live-Architektur wird erläutert unter "
         ],
         [
           "link",
@@ -1036,7 +1144,7 @@
         ],
         [
           "text",
-          "nur, wenn Sie diese Umwandlung gezielt wünschen und das gewählte Image native Bereitstellung unterstützt."
+          " nur, wenn Sie diese Umwandlung ausdrücklich wünschen und das gewählte Image die native Bereitstellung unterstützt."
         ]
       ]
     ],
@@ -1079,7 +1187,7 @@
                 ],
                 [
                   "text",
-                  "erklärt die Navigation und das temporäre Bearbeiten eines Menüeintrags."
+                  "erläutert die Navigation und das temporäre Bearbeiten eines Menüeintrags."
                 ]
               ]
             ]
@@ -1106,7 +1214,7 @@
                 ],
                 [
                   "text",
-                  "erläutert Speichermodi, Sitzungsanlage, Größenänderung und Entfernung."
+                  "beschreibt Speicherarten, das Erstellen, Vergrößern und Entfernen von Sitzungen."
                 ]
               ]
             ]
@@ -1199,7 +1307,7 @@
       ]
     ]
   ],
-  "plain_text": "Boot-Modi\nDer Boot-Modus legt fest, ob MiniOS sauber startet, eine gespeicherte Sitzung öffnet oder als herkömmlich installiertes System läuft. Sie müssen den internen Boot-Prozess nicht verstehen, um diese Auswahl zu treffen.\nMenübezeichnungen können je nach Version, Firmware-Modus und Boot-Tool leicht variieren. Wählen Sie anhand des gewünschten Ergebnisses und nicht nach dem genauen Wortlaut.\nSchnellauswahl\nDer normale Standard-Eintrag ist MiniOS starten. Dabei wird die automatische Persistenz-Auswahl verwendet: MiniOS versucht, eine kompatible Standardsitzung fortzusetzen und kann bei Bedarf eine passende neue Sitzung anlegen, wenn keine nutzbare Sitzung vorhanden ist und geeigneter beschreibbarer Speicher verfügbar ist.\nMenüeintrag | Verwenden Sie diesen, wenn | Werden Änderungen gespeichert? | USB verbunden lassen?\nMiniOS starten (Standard) | Normale portable Nutzung | Ja, wenn die automatische Aktivierung der Persistenz erfolgreich ist | Ja\nNeue Sitzung beginnen | Sie einen eigenen neuen Arbeitsbereich wünschen | Nur wenn die neue Sitzung erfolgreich erstellt und aktiviert wird | Ja\nGespeicherte Sitzung auswählen | Sie einen von mehreren vorhandenen Arbeitsbereichen auswählen möchten | Nur wenn die gewählte Sitzung erfolgreich aktiviert wird | Ja\nOhne Speichern starten | Sie einen sauberen temporären Start ohne Persistenz wünschen | Nein | Ja\nAus dem RAM ausführen | Sie Systemdaten von MiniOS in RAM für diesen Start kopieren möchten | RAM-gestützte Änderungen sind temporär, sofern eine unterstützte Persistenzsitzung nicht explizit zurückgespeichert oder als neue Sitzung gespeichert wird | Bis MiniOS das Quellmedium und alle noch benötigten Speicher erfolgreich getrennt hat\nFür einen normalen ersten Start lassen Sie MiniOS starten ausgewählt. Verwenden Sie Ohne Speichern starten nur, wenn Sie gezielt einen sauberen temporären Hardware-Test oder eine Wiederherstellungssitzung benötigen, bei der keine Persistenz geöffnet oder angelegt werden darf.\nBestätigen Sie, dass die Persistenz aktiv ist\nDie Auswahl eines persistenten Menüeintrags fordert eine Sitzung an; sie garantiert jedoch nicht, dass die Sitzung geöffnet werden kann. Ist der Speicher schreibgeschützt, voll, beschädigt oder inkompatibel, kann MiniOS ohne Speichern der Änderungen fortfahren. Prüfen Sie die Startwarnung, bevor Sie mit Arbeiten beginnen, die erhalten bleiben müssen.\nMiniOS starten\nMiniOS starten ist der erste und Standard-Menüeintrag. Er ist für die normale Nutzung vorgesehen, auch für den ersten Start eines neu vorbereiteten MiniOS-Geräts.\nMiniOS sucht automatisch nach einer kompatiblen persistenten Sitzung. Ist eine nutzbare Standardsitzung vorhanden, wird diese fortgesetzt. Falls nicht, kann MiniOS bei vorhandenem geeignetem beschreibbarem Speicher automatisch eine kompatible Sitzung anlegen.\nKann keine Persistenz erstellt oder aktiviert werden, weil der Speicher schreibgeschützt, voll, beschädigt oder ungeeignet ist, arbeitet MiniOS mit einer temporären beschreibbaren Ebene weiter und meldet, dass die Sitzung nicht persistent ist. Prüfen Sie diese Warnung, bevor Sie Arbeiten beginnen, die einen Neustart überstehen müssen.\nFür eine funktionierende persistente Sitzung kann der MiniOS-Konfigurator ausgewählte Standardprotokolle und Caches in RAM halten, während Boot-Diagnosen und Benutzerdaten auf dem Speicher verbleiben. Die drei Einstellungen und ihre RAM-Grenzen werden unter Leistung. beschrieben. Sie wirken sich nicht auf einen Ohne Speichern starten-Start aus.\nNeue Sitzung beginnen\nMiniOS öffnet das Persistenz-Einrichtungsmenü, lässt Sie ein unterstütztes Speicher-Backend sowie passende Verschlüsselungs- oder DynBlk-Komprimierungsoptionen auswählen und erstellt dann eine zusätzliche nummerierte persistente Sitzung, wobei bestehende Sitzungen unverändert bleiben. Dies ist das aktuelle perchdir=setupVerhalten. Nutzen Sie diese Option, um getrennte Arbeitsbereiche zu behalten oder eine neue Konfiguration zu testen, ohne Ihre laufende Sitzung zu ersetzen.\nFür die Erstellung ist kompatibler beschreibbarer Speicher und ausreichend freier Platz erforderlich. Die verfügbaren Backend-Optionen hängen vom Dateisystem, Secure-Boot-Status, installierten Treibern/Tools und den initrd-Fähigkeiten ab. Eine neue Sitzung ist kein Backup einer bestehenden.\nGespeicherte Sitzung auswählen\nMiniOS zeigt verfügbare gespeicherte Sitzungen an und lässt Sie eine auswählen. Verwenden Sie dies, wenn ein Gerät mehrere Arbeitsbereiche enthält. Ist der gewählte Persistenzspeicher leer, wird der askPfad automatisch in die Persistenz-Einrichtung geführt, sodass Sie die erste Sitzung anlegen können.\nEine Sitzung kann inkompatibel sein, wenn sie aus einer anderen MiniOS-Version oder Edition stammt. Eine andere union=Einstellung kann eine Sitzung ebenfalls inkompatibel machen.\nDie interaktive Auswahl macht eine inkompatible Sitzung nicht sicher.\nOhne Speichern starten\nDieser Modus deaktiviert die Persistenz für den aktuellen Start gezielt. MiniOS verwendet einen temporären beschreibbaren Bereich in RAM, sodass im Live-System erstellte Dateien, installierte Pakete und geänderte Einstellungen beim Herunterfahren verloren gehen.\nVerwenden Sie diesen Modus, wenn Sie gezielt:\nHardware testen möchten, ohne eine persistente Sitzung zu öffnen oder zu erstellen;\nein Problem diagnostizieren möchten, ohne den gespeicherten Zustand zu verändern;\nvorübergehend arbeiten, ohne dass etwas erhalten bleiben muss.\nEin Start ohne Speichern bedeutet nicht, dass das Boot-Medium entfernt werden kann. Das laufende System liest in der Regel weiterhin Systemmodule von diesem Medium.\nAus dem RAM ausführen\nIn diesem Modus werden Systemdaten von MiniOS nach RAM kopiert, um Lesezugriffe auf die Quelle zu reduzieren. Es wird ausreichend Arbeitsspeicher für das kopierte System und die laufende Arbeitslast benötigt.\nSystemkopie und Persistenzkopie sind jetzt getrennt. Bei einer Persistenz-Anforderung toramist die Voreinstellung perchtoramauf trimgesetzt, sodass die gewählte unterstützte Raw-, DynFileFS-, DynBlk-, VMDK- oder SquashFS-Sitzung nach RAM kopiert wird, während nicht verwandte gespeicherte Sitzungen auf dem ursprünglichen Speicher verbleiben. Verwenden Sie perchtoram=offwenn Sie das System in RAM haben möchten, die aktive Persistenzsitzung aber weiterhin direkt auf den Speicher schreiben soll, oder perchtoram=fullwenn alle unterstützten gespeicherten Sitzungen kopiert werden sollen. Native Verzeichnis-Sitzungen werden von perchtoramnicht kopiert.\nEine RAM-gestützte Persistenzsitzung ist während des Betriebs nicht dauerhaft. Der aktuelle MiniOS-Sitzungsmanager kann unterstützte RAM-gestützte Änderungen explizit mit Jetzt speichernzurück auf den ursprünglichen Speicher schreiben oder als neue nummerierte Sitzung speichern, sofern das Original vorhanden, beschreibbar und noch mit der beim Start aufgezeichneten Identität übereinstimmt. Bis ein solches Speichern erfolgreich ist, gehen ungespeicherte RAM-Änderungen beim Herunterfahren verloren. SquashFS-Automatikspeicherregeln verwenden dasselbe Sitzungs-Backend, wenn das Original verfügbar ist.\nEntfernen Sie das Boot-Gerät nicht nur, weil Aus dem RAM ausführenausgewählt wurde. Sicher ist dies erst, nachdem MiniOS das Quell-Dateisystem, ISO-Loop, Ventoy-Zuordnungen und alle noch benötigten Persistenzabhängigkeiten erfolgreich getrennt hat. Schlägt das Trennen fehl, bleibt die Quelle in Benutzung.\nNative Installation\nDie native Installation ändert das Systemmodell\nEine native Installation bewahrt das gewohnte MiniOS-Desktop-Erlebnis – mit visueller Identität, gewählter Desktop-Umgebung und Standardanwendungen – wandelt das Live-Image jedoch in einen klassischen Debian-Desktop um. MiniOS-spezifische Werkzeuge für Sitzungen, Module, modulare Kernel und andere Live-Workflows werden entfernt, da diese Funktionen nicht mehr benötigt werden.\nNach der nativen Umwandlung verwenden Sie die normalen Debian-Werkzeuge für Pakete, Kernel, Konfiguration und Bootloader. Das Ergebnis bleibt optisch vertraut und enthält die Standard-Desktop-Anwendungen der gewählten Edition, aber die MiniOS-spezifischen Live-Funktionen sind nicht mehr vorhanden. Die MiniOS-Live-Architektur ist beschrieben unter Über MiniOS.\nVerwenden Sie MiniOS-Installationsprogrammnur, wenn Sie diese Umwandlung gezielt wünschen und das gewählte Image native Bereitstellung unterstützt.\nWenn Sie mehr Details benötigen\nBoot-Menüserklärt die Navigation und das temporäre Bearbeiten eines Menüeintrags.\nSitzungsverwaltungerläutert Speichermodi, Sitzungsanlage, Größenänderung und Entfernung.\nBoot-Parameterist die vollständige Referenz für die Befehlszeile.\nInitrd-Systemerkennung, Modulladen, und Persistenzerklären, wie die zugehörigen Parametergruppen beim Start verarbeitet werden.",
+  "plain_text": "Boot-Modi\nDer Boot-Modus legt fest, ob MiniOS sauber startet, eine gespeicherte Sitzung öffnet oder als herkömmlich installiertes System läuft. Sie müssen den internen Boot-Prozess nicht verstehen, um diese Auswahl zu treffen.\nMenübezeichnungen können je nach Version, Firmware-Modus und Boot-Tool leicht variieren. Wählen Sie anhand des gewünschten Ergebnisses und nicht nach dem genauen Wortlaut.\nSchnellauswahl\nDer normale Standard-Eintrag ist MiniOS starten. Dabei wird die automatische Persistenz-Auswahl verwendet: MiniOS versucht, eine kompatible Standardsitzung fortzusetzen und kann bei Bedarf eine passende neue Sitzung anlegen, wenn keine nutzbare Sitzung vorhanden ist und geeigneter beschreibbarer Speicher verfügbar ist.\nMenüeintrag | Verwenden Sie diesen, wenn | Werden Änderungen gespeichert? | USB verbunden lassen?\nMiniOS starten (Standard) | Normale portable Nutzung | Ja, wenn die automatische Aktivierung der Persistenz erfolgreich ist | Ja\nNeue Sitzung beginnen | Sie einen eigenen neuen Arbeitsbereich wünschen | Nur wenn die neue Sitzung erfolgreich erstellt und aktiviert wird | Ja\nGespeicherte Sitzung auswählen | Sie einen von mehreren vorhandenen Arbeitsbereichen auswählen möchten | Nur wenn die gewählte Sitzung erfolgreich aktiviert wird | Ja\nOhne Speichern starten | Sie einen sauberen temporären Start ohne Persistenz wünschen | Nein | Ja\nAus dem RAM ausführen | Sie Systemdaten von MiniOS in RAM für diesen Start kopieren möchten | RAM-gestützte Änderungen sind temporär, sofern eine unterstützte Persistenzsitzung nicht explizit zurückgespeichert oder als neue Sitzung gespeichert wird | Bis MiniOS das Quellmedium und alle noch benötigten Speicher erfolgreich getrennt hat\nFür einen normalen ersten Start lassen Sie MiniOS starten ausgewählt. Verwenden Sie Ohne Speichern starten nur, wenn Sie gezielt einen sauberen temporären Hardware-Test oder eine Wiederherstellungssitzung benötigen, bei der keine Persistenz geöffnet oder angelegt werden darf.\nBestätigen Sie, dass die Persistenz aktiv ist\nDie Auswahl eines persistenten Menüeintrags fordert eine Sitzung an; sie garantiert jedoch nicht, dass die Sitzung geöffnet werden kann. Ist der Speicher schreibgeschützt, voll, beschädigt oder inkompatibel, kann MiniOS ohne Speichern der Änderungen fortfahren. Prüfen Sie die Startwarnung, bevor Sie mit Arbeiten beginnen, die erhalten bleiben müssen.\nMiniOS starten\nMiniOS starten ist der erste und Standard-Menüeintrag. Er ist für die normale Nutzung vorgesehen, auch für den ersten Start eines neu vorbereiteten MiniOS-Geräts.\nMiniOS sucht automatisch nach einer kompatiblen persistenten Sitzung. Ist eine nutzbare Standardsitzung vorhanden, wird diese fortgesetzt. Falls nicht, kann MiniOS bei vorhandenem geeignetem beschreibbarem Speicher automatisch eine kompatible Sitzung anlegen.\nKann keine Persistenz erstellt oder aktiviert werden, weil der Speicher schreibgeschützt, voll, beschädigt oder ungeeignet ist, arbeitet MiniOS mit einer temporären beschreibbaren Ebene weiter und meldet, dass die Sitzung nicht persistent ist. Prüfen Sie diese Warnung, bevor Sie Arbeiten beginnen, die einen Neustart überstehen müssen.\nFür eine funktionierende persistente Sitzung kann der MiniOS-Konfigurator ausgewählte Standardprotokolle und Caches in RAM halten, während Boot-Diagnosen und Benutzerdaten auf dem Speicher verbleiben. Die drei Einstellungen und ihre RAM-Grenzen werden unter Leistung. beschrieben. Sie wirken sich nicht auf einen Ohne Speichern starten-Start aus.\nNeue Sitzung beginnen\nMiniOS öffnet das Persistenz-Einrichtungsmenü, lässt Sie ein unterstütztes Speicher-Backend sowie passende Verschlüsselungs- oder DynBlk-Komprimierungsoptionen auswählen und erstellt dann eine zusätzliche nummerierte persistente Sitzung, wobei bestehende Sitzungen unverändert bleiben. Dies ist das aktuelle perchdir=setupVerhalten. Nutzen Sie diese Option, um getrennte Arbeitsbereiche zu behalten oder eine neue Konfiguration zu testen, ohne Ihre laufende Sitzung zu ersetzen.\nFür die Erstellung ist kompatibler beschreibbarer Speicher und ausreichend freier Platz erforderlich. Die verfügbaren Backend-Optionen hängen vom Dateisystem, Secure-Boot-Status, installierten Treibern/Tools und den initrd-Fähigkeiten ab. Eine neue Sitzung ist kein Backup einer bestehenden.\nGespeicherte Sitzung auswählen\nMiniOS zeigt verfügbare gespeicherte Sitzungen an und ermöglicht die Auswahl einer Sitzung. Dies ist hilfreich, wenn ein Gerät mehrere Arbeitsbereiche enthält. Ist der ausgewählte Persistenzspeicher leer, wird der ask Pfad automatisch in die Persistenz-Einrichtung geleitet, damit Sie die erste Sitzung erstellen können.\nEine Sitzung kann inkompatibel sein, wenn sie aus einer anderen MiniOS-Version oder Edition stammt. Auch eine andere union= Einstellung kann eine Sitzung inkompatibel machen.\nDie interaktive Auswahl macht eine inkompatible Sitzung nicht sicher.\nDer Inkompatibilitätsdialog kann vorinstallierte Software zurücksetzen und dabei Daten sowie optional Systemeinstellungen beibehalten. Beide Rücksetzmodi erhalten Home-Verzeichnisse, persönliche Einstellungen, Konten und Passwörter. Für das Zwischenspeichern der beibehaltenen Daten wird freier Speicherplatz benötigt; ein SquashFS-Reset wird erst nach dem Speichern dauerhaft. Siehe Sitzungsverwaltung bevor Sie den Reset verwenden.\nOhne Speichern starten\nDieser Modus deaktiviert die Persistenz für den aktuellen Start gezielt. MiniOS verwendet einen temporären beschreibbaren Bereich in RAM, sodass im Live-System erstellte Dateien, installierte Pakete und geänderte Einstellungen beim Herunterfahren verloren gehen.\nVerwenden Sie diesen Modus, wenn Sie gezielt:\nHardware testen möchten, ohne eine persistente Sitzung zu öffnen oder zu erstellen;\nein Problem diagnostizieren möchten, ohne den gespeicherten Zustand zu verändern;\nvorübergehend arbeiten, ohne dass etwas erhalten bleiben muss.\nEin Start ohne Speichern bedeutet nicht, dass das Boot-Medium entfernt werden kann. Das laufende System liest in der Regel weiterhin Systemmodule von diesem Medium.\nAus dem RAM ausführen\nIn diesem Modus werden MiniOS-Systemdaten in RAM kopiert, um Lesezugriffe auf die Quelle zu reduzieren. Dafür wird ausreichend Arbeitsspeicher für das kopierte System und die laufende Arbeitslast benötigt.\nSystemkopie und Persistenzkopie sind voneinander unabhängig. Bei einer Persistenzanfrage toram ist standardmäßig perchtoram aktiviert trim, sodass die ausgewählte unterstützte Raw-, DynFileFS-, DynBlk-, VMDK- oder SquashFS-Sitzung nach RAM kopiert wird, während nicht zusammenhängende gespeicherte Sitzungen auf dem ursprünglichen Speicher verbleiben. Verwenden Sie perchtoram=off , wenn Sie das System in RAM benötigen, aber die aktive Persistenzsitzung weiterhin direkt auf den Speicher schreiben soll, oder perchtoram=full , wenn alle unterstützten gespeicherten Sitzungen kopiert werden sollen. Native Verzeichnisdaten werden nicht kopiert: Eine erfolgreiche native RAM-Anfrage startet stattdessen einen neuen, leeren Container. Während eines Native-Session-Resets ist das Kopieren deaktiviert, um erhaltene Daten zu schützen. Wenn beim Kopieren einer Sitzung nicht genügend Speicher vorhanden ist oder ein Fehler auftritt, meldet MiniOS den Fallback und belässt die Sitzung auf dem Speicher.\nEine RAM-gestützte Persistenzsitzung ist während der Laufzeit nicht dauerhaft. Der aktuelle MiniOS-Sitzungsmanager kann unterstützte Änderungen, die auf RAM basieren, explizit mit Jetzt speichern zurück auf den ursprünglichen Speicher schreiben oder sie als neue, nummerierte Sitzung speichern, sofern der ursprüngliche Speicher vorhanden, beschreibbar und noch mit der beim Start aufgezeichneten Identität übereinstimmt. Bis ein solches Speichern erfolgreich ist, gehen nicht gespeicherte RAM-Änderungen beim Herunterfahren verloren. Die automatischen Speicherregeln von SquashFS verwenden dasselbe Sitzungs-Backend, wenn der ursprüngliche Speicher verfügbar ist.\nEntfernen Sie das Boot-Gerät nicht nur deshalb, weil Aus dem RAM ausführen ausgewählt wurde. Es ist erst dann sicher, wenn MiniOS das Quell-Dateisystem, den ISO-Loop, Ventoy-Zuordnungen und alle noch benötigten Persistenzabhängigkeiten erfolgreich getrennt hat. Falls das Trennen fehlschlägt, bleibt die Quelle weiterhin in Benutzung.\nVentoy Persistenz-Images\nMit einem ausgewählten Ventoy Persistence Plugin-Backend verwendet ein persistenter Bootvorgang eine beschreibbare ext4-Umgebung aus diesem Image anstelle von nummerierten MiniOS Sitzungen.Neue Sitzung beginnen und Gespeicherte Sitzung auswählen können in diesem Modus keine nummerierten Sitzungen erstellen oder auswählen; wählen Sie stattdessen ein anderes Backend in Ventoy. Sitzungsverwaltung und perchtoram sind nicht verfügbar, daher bleibt das Image auch bei einem System-RAM-Boot weiterhin in Benutzung.Ohne Speichern starten verwendet weiterhin ein temporäres RAM Upper-Layer. Gewöhnliche Ventoy Boots ohne ausgewähltes Plugin-Image behalten das normale MiniOS Sitzungsverhalten bei. Siehe Ventoy.\nNative-Installation\nDie Native-Installation ändert das Systemmodell\nEine Native-Installation behält die gewohnte MiniOS Desktop-Umgebung bei – mit ihrem Erscheinungsbild, der gewählten Desktop-Umgebung und den üblichen Anwendungen – wandelt das Live-Image jedoch in ein konventionelles Debian-Desktop-System um. MiniOS-spezifische Werkzeuge für Sitzungen, Module, modulare Kernel und andere Live-Workflows werden entfernt, da diese Funktionen nicht mehr benötigt werden.\nNach der nativen Umstellung nutzen Sie die gewohnten Debian-Werkzeuge für Pakete, Kernel, Konfiguration und Bootloader. Das System bleibt optisch vertraut und enthält weiterhin die Standardanwendungen der gewählten Edition, aber die MiniOS-spezifischen Live-Funktionen stehen nicht mehr zur Verfügung. Die MiniOS Live-Architektur wird erläutert unter Über MiniOS.\nVerwenden Sie MiniOS-Installationsprogramm nur, wenn Sie diese Umwandlung ausdrücklich wünschen und das gewählte Image die native Bereitstellung unterstützt.\nWenn Sie mehr Details benötigen\nBoot-Menüserläutert die Navigation und das temporäre Bearbeiten eines Menüeintrags.\nSitzungsverwaltungbeschreibt Speicherarten, das Erstellen, Vergrößern und Entfernen von Sitzungen.\nBoot-Parameterist die vollständige Referenz für die Befehlszeile.\nInitrd-Systemerkennung, Modulladen, und Persistenzerklären, wie die zugehörigen Parametergruppen beim Start verarbeitet werden.",
   "product_kind": "minios-markup-document",
   "schema_version": 1
 }

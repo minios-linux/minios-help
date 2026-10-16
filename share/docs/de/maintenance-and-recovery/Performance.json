@@ -31,9 +31,9 @@
       "title": "Persistenzmodi (perchmode)"
     },
     {
-      "anchor": "reduzieren-sie-cache-und-protokollschreibvorgänge-mit-perch",
+      "anchor": "reduzieren-sie-cache-und-log-schreibvorgänge-mit-perch",
       "level": 3,
-      "title": "Reduzieren Sie Cache- und Protokollschreibvorgänge mit perch"
+      "title": "Reduzieren Sie Cache- und Log-Schreibvorgänge mit perch"
     },
     {
       "anchor": "zram-konfiguration",
@@ -452,7 +452,7 @@
                 ],
                 [
                   "text",
-                  " Nutzt ein ext4-Image mit fester Kapazität. Die Dateigröße wird auf die gewünschte Kapazität gesetzt und wächst nur explizit, wodurch das Verhalten einfach und vorhersehbar ist, aber die dynamische Kapazitätsanpassung der Thin-Backends fehlt. FAT32 begrenzt ein einzelnes Image auf 4000 MiB."
+                  " Verwendet ein ext4-Image mit fester Kapazität. Die Dateigröße entspricht der gewünschten Kapazität und eine Vergrößerung erfolgt explizit. Dadurch ist das Verhalten einfach und vorhersehbar, aber es fehlt die dynamische Kapazitätsanpassung der anderen Backends. FAT32 begrenzt ein einzelnes Image auf 4000 MiB."
                 ]
               ]
             ]
@@ -492,7 +492,7 @@
                 ],
                 [
                   "text",
-                  " Das FUSE/format-400-Backend erweitert den Speicherplatz bei Bedarf und unterstützt auch sonst ungeeignete Medien. Der Index ist nicht dünn: Jeder deklarierte 4-KiB-Block benötigt einen 8-Byte-Offset, sodass pro GiB logischer Kapazität etwa 2 MiB RAM und 2 MiB Indexspeicher benötigt werden, selbst wenn die Nutzdaten leer sind. Das macht mittlere Kapazitäten effizient, große Thin-Kapazitäten jedoch von Anfang an teuer."
+                  " Das FUSE/format-400-Backend erweitert den Speicherplatz für Nutzdaten bei Bedarf und unterstützt auch ansonsten ungeeignete Medien. Sein Index ist nicht spärlich: Jeder deklarierte 4-KiB-Block benötigt einen 8-Byte-Offset, sodass die logische Kapazität etwa 2 MiB RAM und etwa 2 MiB Indexspeicher pro GiB kostet, selbst wenn die Nutzdaten leer sind. Das macht mittlere Kapazitäten effizient, aber große, dünn bereitgestellte Kapazitäten anfangs teuer."
                 ]
               ]
             ]
@@ -546,7 +546,7 @@
                 ],
                 [
                   "text",
-                  " Kernel-Backend speichert die Zuordnungstabellen auf dem Datenträger und hält einen begrenzten Metadaten-Cache im RAM (Standard: 1 MiB). Das Füllen eines bestehenden Geräts allokiert keine vollständige residente Map. Bereichsbeschreibungen und Verzeichnisse skalieren mit den deklarierten Teilen; Dateicache und Codec-Speicher kommen hinzu. "
+                  " Kernel-Backend speichert die Zuordnungstabellen auf der Festplatte und hält einen begrenzten Metadaten-Cache im RAM (Standard: 1 MiB). Beim Befüllen eines bestehenden Geräts wird keine vollständige Zuordnung im Speicher angelegt. Bereichsbeschreibungen und Verzeichnisse skalieren mit den deklarierten Teilen; Dateicache und Codec-Speicher kommen hinzu. "
                 ],
                 [
                   "span",
@@ -574,7 +574,7 @@
                 ],
                 [
                   "text",
-                  " meldet belegte Puffer und Caching-Statistiken. Normale Rohüberschreibungen bleiben erhalten; teilweise komprimierte Updates werden derzeit als 64-KiB-Grain neu komprimiert. Wählen Sie die Attachment-Cache-Policy bewusst: "
+                  " meldet belegte Pufferspeicher und Cache-Statistiken. Normale Rohdaten-Überschreibungen bleiben erhalten; teilweise komprimierte Aktualisierungen werden derzeit in 64-KiB-Blöcken neu komprimiert. Wählen Sie die Attachment-Cache-Strategie bewusst: "
                 ],
                 [
                   "span",
@@ -616,6 +616,46 @@
                       [
                         [
                           "text",
+                          "vmdk"
+                        ]
+                      ]
+                    ],
+                    [
+                      "text",
+                      ":"
+                    ]
+                  ]
+                ],
+                [
+                  "text",
+                  " Nutzt den DynBlk-Kernel-Treiber mit standardmäßigem, geteiltem, dünn provisioniertem VMDK-Speicher. Der Speicher wächst bei Bedarf, bietet aber keine Backend-Komprimierung. Wie native DynBlk-Container kann er unabhängig von den Systemmodulen in RAM kopiert und explizit zurückgespeichert werden."
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          "item",
+          null,
+          [
+            [
+              "block",
+              "paragraph",
+              [
+                [
+                  "text",
+                  ""
+                ],
+                [
+                  "span",
+                  "strong",
+                  [
+                    [
+                      "span",
+                      "code",
+                      [
+                        [
+                          "text",
                           "squashfs"
                         ]
                       ]
@@ -628,7 +668,7 @@
                 ],
                 [
                   "text",
-                  " Speichert einen komprimierten Snapshot und stellt die beschreibbare obere Ebene bei jedem Start in RAM wieder her. Dies minimiert den permanenten Speicherbedarf für überwiegend stabile Sitzungen, verursacht aber CPU- und RAM-Last beim Wiederherstellen und überschreibt den Snapshot beim Speichern. Wenn ausreichend Arbeitsspeicher vorhanden ist, wird beim Speichern eine stabile Kopie der Änderungen in RAM zwischengespeichert und direkt in einen privaten Kandidaten im Sitzungsverzeichnis komprimiert. Nach Überprüfung und Synchronisierung ersetzt MiniOS atomar "
+                  " Speichert einen komprimierten Snapshot und stellt die beschreibbare obere Ebene bei jedem Start in RAM wieder her. Dies minimiert den dauerhaften Speicherbedarf für weitgehend stabile Sitzungen, verursacht aber CPU- und RAM-Aufwand beim Wiederherstellen und überschreibt den Snapshot beim Speichern. Wenn genügend Arbeitsspeicher verfügbar ist, wird beim Speichern eine stabile Kopie der Änderungen in RAM zwischengespeichert und direkt in einen privaten Kandidaten im Sitzungsverzeichnis komprimiert. Nach Überprüfung und Synchronisierung ersetzt MiniOS atomar "
                 ],
                 [
                   "span",
@@ -642,7 +682,7 @@
                 ],
                 [
                   "text",
-                  "; es wird keine zweite komprimierte Kopie geschrieben. Falls RAM den Zwischenspeicherbaum nicht aufnehmen kann, wird der vorhandene Festplattenarbeitsbereich dafür genutzt."
+                  "; es wird keine zweite komprimierte Kopie geschrieben. Wenn RAM den Zwischenspeicher-Baum nicht aufnehmen kann, wird das vorhandene Festplattenarbeitsverzeichnis dafür genutzt."
                 ]
               ]
             ]
@@ -656,7 +696,7 @@
       [
         [
           "text",
-          "LUKS2 kann Raw, DynFileFS oder DynBlk kapseln. Die Verschlüsselung bringt zusätzlichen Aufwand beim Entsperren und bei der Kryptografie, behält aber die Kapazität und das Speicherverhalten des zugrundeliegenden Backends bei."
+          "LUKS2 kann Raw, DynFileFS, DynBlk oder VMDK umschließen. Die Verschlüsselung fügt einen Entsperr- und Krypto-Overhead hinzu, während die Kapazität und das Speicherverhalten des jeweiligen Backends erhalten bleiben. DynBlk-Komprimierung ist bei Verwendung von LUKS2 deaktiviert; VMDK bietet grundsätzlich keine Backend-Komprimierung."
         ]
       ]
     ],
@@ -666,18 +706,32 @@
       [
         [
           "text",
-          "Testen Sie repräsentative Workloads auf dem tatsächlichen Gerät. Unterschiede bei Flash-Controller, Dateisystem, USB-Bridge, Verschlüsselung, Kompression und Arbeitslast sind aussagekräftiger als ein allgemeines Ranking der Persistenzmodi."
+          "Testen Sie typische Arbeitslasten direkt auf dem jeweiligen Gerät. Unterschiede bei Flash-Controllern, Dateisystemen, USB-Bridges, Verschlüsselung, Komprimierung und Arbeitslast sind aussagekräftiger als eine allgemeine Rangfolge der Persistenzmodi."
+        ]
+      ]
+    ],
+    [
+      "block",
+      "paragraph",
+      [
+        [
+          "text",
+          "<a id=\"reduce-cache-and-log-writes-with-perch\">"
+        ],
+        [
+          "text",
+          "</a>"
         ]
       ]
     ],
     [
       "heading",
       3,
-      "reduzieren-sie-cache-und-protokollschreibvorgänge-mit-perch",
+      "reduzieren-sie-cache-und-log-schreibvorgänge-mit-perch",
       [
         [
           "text",
-          "Reduzieren Sie Cache- und Protokollschreibvorgänge mit "
+          "Reduzieren Sie Cache- und Log-Schreibvorgänge mit "
         ],
         [
           "span",
@@ -697,7 +751,7 @@
       [
         [
           "text",
-          "MiniOS-Konfigurators "
+          "dem MiniOS-Konfigurator "
         ],
         [
           "span",
@@ -711,7 +765,7 @@
         ],
         [
           "text",
-          "-Tab, der unabhängige Speichereinstellungen für normale Systemprotokolle, APT-Downloads und Standard-Caches nativer Browser bietet. Diese funktionieren auch im "
+          "-Tab, der unabhängige Speicheroptionen für normale Systemprotokolle, APT-Downloads und Standard-Caches nativer Browser bietet. Diese Einstellungen funktionieren auch in "
         ],
         [
           "span",
@@ -864,7 +918,7 @@
         ],
         [
           "text",
-          " wendet die Richtlinie nur an, wenn die laufende "
+          "wird nach erfolgreicher Aktivierung der Persistenz auf einem dauerhaften Speicher oder in einer beschreibbaren RAM-Sitzung mit einem geschützten "
         ],
         [
           "span",
@@ -872,13 +926,13 @@
           [
             [
               "text",
-              "perch"
+              "ram-origin"
             ]
           ]
         ],
         [
           "text",
-          "-Sitzung als beschreibbar und dauerhaft bestätigt ist; das Anfordern von Persistenz allein reicht nicht aus. Für einen einmaligen Start verwenden Sie "
+          "Datensatz angewendet; das Anfordern von Persistenz allein reicht nicht aus. Für einen einmaligen Start verwenden Sie "
         ],
         [
           "span",
@@ -942,13 +996,13 @@
           [
             [
               "text",
-              "nicht"
+              "aktivieren nicht"
             ]
           ]
         ],
         [
           "text",
-          " eigenständig "
+          " von selbst "
         ],
         [
           "span",
@@ -962,7 +1016,7 @@
         ],
         [
           "text",
-          " aktiviert. Siehe "
+          ". Siehe "
         ],
         [
           "link",
@@ -986,7 +1040,7 @@
           [
             [
               "text",
-              "Startparameter"
+              "Boot-Parameter"
             ]
           ]
         ],
@@ -1017,7 +1071,7 @@
               [
                 [
                   "text",
-                  "Was in RAM mit "
+                  "Was mit RAM verbleibt bei "
                 ],
                 [
                   "span",
@@ -1036,7 +1090,7 @@
               [
                 [
                   "text",
-                  "Was auf persistentem Speicher verbleibt"
+                  "Was auf persistentem Speicher bleibt"
                 ]
               ]
             ]
@@ -1080,7 +1134,7 @@
                 ],
                 [
                   "text",
-                  " Dateien (32 MiB tmpfs)."
+                  "-Dateien (32 MiB tmpfs)."
                 ]
               ]
             ],
@@ -1089,7 +1143,7 @@
               [
                 [
                   "text",
-                  "Startdiagnosen in "
+                  "Boot-Diagnose in "
                 ],
                 [
                   "span",
@@ -1117,7 +1171,7 @@
                 ],
                 [
                   "text",
-                  ", einschließlich drei vorheriger Protokollversionen."
+                  ", einschließlich drei vorheriger Log-Versionen."
                 ]
               ]
             ]
@@ -1161,7 +1215,7 @@
                 ],
                 [
                   "text",
-                  " (256 oder 512 MiB tmpfs, abhängig vom verfügbaren Speicher)."
+                  " (256 oder 512 MiB tmpfs, abhängig vom verfügbaren Arbeitsspeicher)."
                 ]
               ]
             ],
@@ -1251,7 +1305,7 @@
               [
                 [
                   "text",
-                  "Profile, Cookies, Passwörter, Webseitendaten und Caches nicht verwandter Anwendungen."
+                  "Profile, Cookies, Passwörter, Website-Daten und Caches anderer Anwendungen."
                 ]
               ]
             ]
@@ -1265,7 +1319,7 @@
       [
         [
           "text",
-          "APT- und Browser-RAM-Caches werden übersprungen, wenn weniger als 1 GiB verfügbar ist oder ein nicht-zRAM-Swap aktiv ist. Das APT-Archiv-tmpfs läuft nicht auf das Gerät über: Ein Download, der größer als die verbleibende Kapazität ist, kann fehlschlagen. Ein vorhandener Firefox-"
+          "APT- und Browser-RAM-Caches werden übersprungen, wenn weniger als 1 GiB verfügbar ist oder ein nicht-zRAM-Swap aktiv ist. Das APT-Archiv-tmpfs wird nicht auf das Gerät ausgelagert: Ein Download, der größer als die verbleibende Kapazität ist, kann fehlschlagen. Ein vorhandener Firefox-"
         ],
         [
           "span",
@@ -1279,7 +1333,7 @@
         ],
         [
           "text",
-          " wird nicht ersetzt; überprüfen Sie dessen Festplatten-Cache-Einstellung separat. Standardmäßige native Browserpfade werden nach dem Anlegen des Live-Nutzers vorbereitet, auch wenn ein Browser später installiert wird. Benutzerdefinierte Pfade, Flatpak/Snap-Installationen und Nutzer, die nach dieser Einrichtung erstellt werden, werden nicht automatisch umgeleitet. Bereits gespeicherte Browser-Caches werden durch die RAM-Mounts für diesen Start ausgeblendet und erscheinen wieder, wenn Sie zurückwechseln zu "
+          " wird nicht ersetzt; überprüfen Sie dessen Festplatten-Cache-Einstellung separat. Standardpfade nativer Browser werden nach der Erstellung des Live-Nutzers vorbereitet, auch wenn ein Browser später installiert wird. Benutzerdefinierte Pfade, Flatpak/Snap-Installationen und Nutzer, die danach angelegt werden, werden nicht automatisch umgeleitet. Bereits gespeicherte Browser-Caches werden durch die RAM-Mounts für diesen Start ausgeblendet und erscheinen wieder, wenn Sie zu "
         ],
         [
           "span",
@@ -1293,7 +1347,7 @@
         ],
         [
           "text",
-          "."
+          " zurückwechseln."
         ]
       ]
     ],
@@ -1303,7 +1357,7 @@
       [
         [
           "text",
-          "Boot-Protokolle verbleiben unabhängig von der normalen Protokolleinstellung auf dem beschreibbaren Persistenzspeicher; eine SquashFS-Sitzung hält sie außerhalb "
+          "Mit dauerhafter Persistenz bleiben Boot-Logs im beschreibbaren Sitzungs-Store erhalten, unabhängig von der normalen Log-Einstellung; eine dauerhafte SquashFS-Sitzung bewahrt sie außerhalb "
         ],
         [
           "span",
@@ -1317,7 +1371,21 @@
         ],
         [
           "text",
-          ", sodass sie nicht vom Speichern eines Snapshots beim Herunterfahren abhängen. Mit "
+          ", sodass sie nicht vom Speichern eines Snapshots beim Herunterfahren abhängen. Eine kopierte Sitzung mit "
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              "perchtoram"
+            ]
+          ]
+        ],
+        [
+          "text",
+          " unterscheidet sich: Ihre Logs bleiben speicherbasiert, bis sie auf einen Speicher geschrieben werden. Mit "
         ],
         [
           "span",
@@ -1331,7 +1399,7 @@
         ],
         [
           "text",
-          ", werden andere Dateien unter "
+          ", verschwinden andere Dateien unter "
         ],
         [
           "span",
@@ -1345,7 +1413,7 @@
         ],
         [
           "text",
-          " (einschließlich APT/dpkg-Protokollhistorie) beim Neustart gelöscht. "
+          " (einschließlich APT/dpkg-Textverlauf) beim Neustart."
         ],
         [
           "span",
@@ -1359,7 +1427,7 @@
         ],
         [
           "text",
-          " ist ein separater, expliziter Export auf das MiniOS-Medium. Ein volles 32 MiB Log-tmpfs nimmt keine neuen Protokolle mehr auf, anstatt sie auf den Flash-Speicher zu schreiben. Wenn später ein weiteres swap-basiertes Laufwerk aktiviert wird, können speicherbasierte Dateien dennoch in diesen Swap ausgelagert werden. Siehe "
+          " ist ein separater, expliziter Export auf das MiniOS-Medium. Ein volles 32 MiB Log-tmpfs nimmt keine neuen Log-Schreibvorgänge mehr an, anstatt auf Flash auszulagern. Wenn später ein weiterer swap-basierter Datenträger aktiviert wird, können speicherbasierte Dateien dennoch auf diesen Swap ausgelagert werden. Siehe "
         ],
         [
           "link",
@@ -1374,7 +1442,7 @@
         ],
         [
           "text",
-          " zum Auffinden der Boot-Diagnose."
+          " für Hinweise zum Auffinden der Boot-Diagnose."
         ]
       ]
     ],
@@ -1384,7 +1452,7 @@
       [
         [
           "text",
-          "MiniOS verwendet ebenfalls "
+          "MiniOS verwendet außerdem "
         ],
         [
           "span",
@@ -1398,7 +1466,7 @@
         ],
         [
           "text",
-          " beim Einhängen seiner eigenen Daten- und Container-Dateisysteme, um Metadaten-Updates der Zugriffszeiten zu vermeiden; dies betrifft keine anderen Benutzerlaufwerke. Standardmäßig begrenzt "
+          " beim Einbinden eigener Daten- und Container-Dateisysteme, um Metadaten-Updates für Zugriffszeiten zu vermeiden; dies betrifft keine anderen Benutzerlaufwerke. Standardmäßig begrenzt "
         ],
         [
           "span",
@@ -1412,7 +1480,7 @@
         ],
         [
           "text",
-          " solche Updates bereits, daher sollte der Unterschied gemessen werden, bevor dies als große Einsparung betrachtet wird. Das Dateisystem-Journal, Barrieren und "
+          " solche Updates bereits, daher sollte der Unterschied gemessen werden, bevor dies als wesentliche Einsparung betrachtet wird. Halten Sie das Dateisystem-Journal, Barrieren und "
         ],
         [
           "span",
@@ -1426,7 +1494,7 @@
         ],
         [
           "text",
-          " sollten für einen entfernbaren Persistenzspeicher aktiviert bleiben."
+          " für einen entfernbaren persistenten Speicher aktiviert."
         ]
       ]
     ],
@@ -1436,7 +1504,7 @@
       [
         [
           "text",
-          "Für einen kontrollierten 16 MiB Logdatei-Schreibvorgang gefolgt von "
+          "Für einen kontrollierten 16 MiB Logfile-Schreibvorgang, gefolgt von "
         ],
         [
           "span",
@@ -1450,7 +1518,7 @@
         ],
         [
           "text",
-          ", hat eine Testo-VM 33.304 geschriebene Sektoren auf ihrer unteren virtuellen Festplatte im Persistenzmodus und 8 im Volatilmodus aufgezeichnet. Dies zeigt die Änderung des Schreibpfads für diese Arbeitslast. Es misst keine Schreibvorgänge innerhalb eines USB-Flash-Controllers und sagt auch nichts über die NAND-Lebensdauer aus. Vergleichen Sie identische Anwendungs-Workloads auf dem tatsächlichen Gerät, bevor Sie eine Aussage zur Lebensdauer treffen."
+          ", wurden bei einer Testo-VM im persistenten Modus 33.304 geschriebene Sektoren auf der unteren virtuellen Festplatte und 8 im volatilen Modus aufgezeichnet. Dies zeigt die Änderung des Schreibpfads für diese Arbeitslast. Es misst keine Schreibvorgänge innerhalb eines USB-Flash-Controllers und prognostiziert nicht die Lebensdauer von NAND. Vergleichen Sie identische Anwendungs-Workloads auf dem tatsächlichen Gerät, bevor Sie Rückschlüsse auf die Lebensdauer ziehen."
         ]
       ]
     ],
@@ -1629,7 +1697,7 @@
       ]
     ]
   ],
-  "plain_text": "Leistung\nDas Tuning der Leistung in MiniOS ist im Wesentlichen ein Kompromiss zwischen Startzeit, RAM-Verbrauch, Lesezugriffen zur Laufzeit, Persistenz-Overhead und Datenträgerhaltbarkeit. Für genaue Bedeutungen der Optionen und Sicherheitsgrenzen siehe Startmodi, Initrd-Modulladen, und Initrd-Persistenz.\nStartparameter für die Leistung\nStartparameter können die Arbeit beim Systemstart und Lesezugriffe im Live-Betrieb zwischen RAM und dem Quellgerät verschieben. Siehe Startparameter für die vollständige Referenz.\nSystem in RAM laden (toram)\ntoram kann die Laufzeitlatenz von einem langsamen USB-Gerät oder ISO über Netzwerk reduzieren, führt jedoch zu einer längeren Startzeit und belegt deutlich mehr RAM. Bare toram verwendet den vollständigen Kopierpfad. toram=trim benötigt in der Regel weniger RAM, aber die eingeschränkte Kopie kann später benötigte Daten oder Module auslassen.\nLassen Sie ausreichend Platz für die beschreibbare Ebene, Anwendungen, Caches und zram, anstatt nur für Moduldaten zu planen. Mehr RAM für die Live-Kopie bedeutet weniger für die eigentliche Arbeitslast. Hinweise zu Kopierhaltbarkeit und Einschränkungen beim Entfernen von Medien finden Sie unter Startmodi.\nModule filtern (load und noload)\nDurch Filtern können kopierte Daten und eingehängte Ebenen reduziert werden, insbesondere mit toram=trim. Der Nachteil ist ein weniger funktionsfähiges System und ein erhöhtes Risiko für Start- oder Laufzeitfehler, falls eine Abhängigkeit fehlt. Überprüfen Sie die resultierende Modulliste; Syntax und Einschränkungen für geschützte Module sind definiert unter Initrd-Modulladen.\nOptimierung der Persistenz\nPersistenz verschiebt Schreibzugriffe der beschreibbaren Ebene von temporärem RAM auf einen Speicher oder in einen Container. Die Wahl des Backends beeinflusst Latenz, Kompatibilität, Kapazitätsmanagement und Wiederherstellungskomplexität.\nPersistenzmodi (perchmode)\nnative: Speichert die beschreibbare Ebene direkt als normale Dateien. Dies verursacht den geringsten Overhead und hat keine feste Containergröße, erfordert jedoch ein unterstützendes Dateisystem, das die Linux-Metadaten und Operationen, die MiniOS benötigt, erhält.\nraw: Nutzt ein ext4-Image mit fester Kapazität. Die Dateigröße wird auf die gewünschte Kapazität gesetzt und wächst nur explizit, wodurch das Verhalten einfach und vorhersehbar ist, aber die dynamische Kapazitätsanpassung der Thin-Backends fehlt. FAT32 begrenzt ein einzelnes Image auf 4000 MiB.\ndynfilefs: Das FUSE/format-400-Backend erweitert den Speicherplatz bei Bedarf und unterstützt auch sonst ungeeignete Medien. Der Index ist nicht dünn: Jeder deklarierte 4-KiB-Block benötigt einen 8-Byte-Offset, sodass pro GiB logischer Kapazität etwa 2 MiB RAM und 2 MiB Indexspeicher benötigt werden, selbst wenn die Nutzdaten leer sind. Das macht mittlere Kapazitäten effizient, große Thin-Kapazitäten jedoch von Anfang an teuer.\ndynblk: Das format-1 DBSPRS01 Kernel-Backend speichert die Zuordnungstabellen auf dem Datenträger und hält einen begrenzten Metadaten-Cache im RAM (Standard: 1 MiB). Das Füllen eines bestehenden Geräts allokiert keine vollständige residente Map. Bereichsbeschreibungen und Verzeichnisse skalieren mit den deklarierten Teilen; Dateicache und Codec-Speicher kommen hinzu. dynblk limits --format dynblk meldet die Geometrie-Obergrenze; dynblk status /dev/dynblkN --json meldet belegte Puffer und Caching-Statistiken. Normale Rohüberschreibungen bleiben erhalten; teilweise komprimierte Updates werden derzeit als 64-KiB-Grain neu komprimiert. Wählen Sie die Attachment-Cache-Policy bewusst: unsafe verzichtet auf Haltbarkeitsgarantien.\nsquashfs: Speichert einen komprimierten Snapshot und stellt die beschreibbare obere Ebene bei jedem Start in RAM wieder her. Dies minimiert den permanenten Speicherbedarf für überwiegend stabile Sitzungen, verursacht aber CPU- und RAM-Last beim Wiederherstellen und überschreibt den Snapshot beim Speichern. Wenn ausreichend Arbeitsspeicher vorhanden ist, wird beim Speichern eine stabile Kopie der Änderungen in RAM zwischengespeichert und direkt in einen privaten Kandidaten im Sitzungsverzeichnis komprimiert. Nach Überprüfung und Synchronisierung ersetzt MiniOS atomar changes.sb; es wird keine zweite komprimierte Kopie geschrieben. Falls RAM den Zwischenspeicherbaum nicht aufnehmen kann, wird der vorhandene Festplattenarbeitsbereich dafür genutzt.\nLUKS2 kann Raw, DynFileFS oder DynBlk kapseln. Die Verschlüsselung bringt zusätzlichen Aufwand beim Entsperren und bei der Kryptografie, behält aber die Kapazität und das Speicherverhalten des zugrundeliegenden Backends bei.\nTesten Sie repräsentative Workloads auf dem tatsächlichen Gerät. Unterschiede bei Flash-Controller, Dateisystem, USB-Bridge, Verschlüsselung, Kompression und Arbeitslast sind aussagekräftiger als ein allgemeines Ranking der Persistenzmodi.\nReduzieren Sie Cache- und Protokollschreibvorgänge mit perch\nMiniOS-Konfigurators Erweitert-Tab, der unabhängige Speichereinstellungen für normale Systemprotokolle, APT-Downloads und Standard-Caches nativer Browser bietet. Diese funktionieren auch im minios/config.conf oder dessen config.conf.d/*.conf Fragmenten:\nLIVE_LOG_STORAGE=\"volatile\"\nLIVE_APT_CACHE=\"volatile\"\nLIVE_BROWSER_CACHE=\"volatile\"\nJede Einstellung akzeptiert persistent (Standard) oder volatile. Starten Sie nach einer Änderung neu. minios-boot wendet die Richtlinie nur an, wenn die laufende perch-Sitzung als beschreibbar und dauerhaft bestätigt ist; das Anfordern von Persistenz allein reicht nicht aus. Für einen einmaligen Start verwenden Sie log-storage=volatile, apt-cache=volatile oder browser-cache=volatile auf der Kernel-Befehlszeile. Die live-config.mit -Präfix versehenen Varianten funktionieren ebenfalls und haben Vorrang vor Konfigurationsdateien. Diese Einstellungen nicht eigenständig perch aktiviert. Siehe Konfigurationsdatei für die Reihenfolge der Quelldateien und Startparameter für die vollständige Syntax.\nEinstellung | Was in RAM mit volatile | Was auf persistentem Speicher verbleibt\nLIVE_LOG_STORAGE | Das systemd-Journal (maximal 32 MiB) und normale /var/log Dateien (32 MiB tmpfs). | Startdiagnosen in /var/log/minios/ und /var/log/live/, einschließlich drei vorheriger Protokollversionen.\nLIVE_APT_CACHE | Heruntergeladene Pakete in /var/cache/apt/archives (256 oder 512 MiB tmpfs, abhängig vom verfügbaren Speicher). | Paketstatus in /var/lib/dpkg, Repository-Listen in /var/lib/apt/lists und installierte Dateien.\nLIVE_BROWSER_CACHE | Ein gemeinsames 512 MiB tmpfs für Standard-Cache-Verzeichnisse von Firefox/ESR, Chromium, Chrome, Edge, Brave, Vivaldi, Opera und Yandex Browser im Home-Verzeichnis des Live-Nutzers ~/.cache. Eine Systemrichtlinie deaktiviert den Festplatten-Cache von Firefox. | Profile, Cookies, Passwörter, Webseitendaten und Caches nicht verwandter Anwendungen.\nAPT- und Browser-RAM-Caches werden übersprungen, wenn weniger als 1 GiB verfügbar ist oder ein nicht-zRAM-Swap aktiv ist. Das APT-Archiv-tmpfs läuft nicht auf das Gerät über: Ein Download, der größer als die verbleibende Kapazität ist, kann fehlschlagen. Ein vorhandener Firefox-policies.json wird nicht ersetzt; überprüfen Sie dessen Festplatten-Cache-Einstellung separat. Standardmäßige native Browserpfade werden nach dem Anlegen des Live-Nutzers vorbereitet, auch wenn ein Browser später installiert wird. Benutzerdefinierte Pfade, Flatpak/Snap-Installationen und Nutzer, die nach dieser Einrichtung erstellt werden, werden nicht automatisch umgeleitet. Bereits gespeicherte Browser-Caches werden durch die RAM-Mounts für diesen Start ausgeblendet und erscheinen wieder, wenn Sie zurückwechseln zu persistent.\nBoot-Protokolle verbleiben unabhängig von der normalen Protokolleinstellung auf dem beschreibbaren Persistenzspeicher; eine SquashFS-Sitzung hält sie außerhalb changes.sb, sodass sie nicht vom Speichern eines Snapshots beim Herunterfahren abhängen. Mit volatile, werden andere Dateien unter /var/log (einschließlich APT/dpkg-Protokollhistorie) beim Neustart gelöscht. EXPORT_LOGS=true ist ein separater, expliziter Export auf das MiniOS-Medium. Ein volles 32 MiB Log-tmpfs nimmt keine neuen Protokolle mehr auf, anstatt sie auf den Flash-Speicher zu schreiben. Wenn später ein weiteres swap-basiertes Laufwerk aktiviert wird, können speicherbasierte Dateien dennoch in diesen Swap ausgelagert werden. Siehe Fehlerbehebung zum Auffinden der Boot-Diagnose.\nMiniOS verwendet ebenfalls noatime beim Einhängen seiner eigenen Daten- und Container-Dateisysteme, um Metadaten-Updates der Zugriffszeiten zu vermeiden; dies betrifft keine anderen Benutzerlaufwerke. Standardmäßig begrenzt relatime solche Updates bereits, daher sollte der Unterschied gemessen werden, bevor dies als große Einsparung betrachtet wird. Das Dateisystem-Journal, Barrieren und fsync sollten für einen entfernbaren Persistenzspeicher aktiviert bleiben.\nFür einen kontrollierten 16 MiB Logdatei-Schreibvorgang gefolgt von sync, hat eine Testo-VM 33.304 geschriebene Sektoren auf ihrer unteren virtuellen Festplatte im Persistenzmodus und 8 im Volatilmodus aufgezeichnet. Dies zeigt die Änderung des Schreibpfads für diese Arbeitslast. Es misst keine Schreibvorgänge innerhalb eines USB-Flash-Controllers und sagt auch nichts über die NAND-Lebensdauer aus. Vergleichen Sie identische Anwendungs-Workloads auf dem tatsächlichen Gerät, bevor Sie eine Aussage zur Lebensdauer treffen.\nZRAM-Konfiguration\nZram tauscht CPU-Zeit gegen komprimierten Arbeitsspeicher und kann deutlich langsameren, speicherbasierten Swap vermeiden. Ein größeres Zram-Gerät kann mehr inaktive Seiten aufnehmen, erzeugt aber keinen physischen RAM; nicht komprimierbare Workloads verbrauchen dennoch Speicher.\nKomprimierungsalgorithmen bieten unterschiedliche Durchsatzraten und CPU-Belastung im Verhältnis zur Kompressionsrate; ihre Verfügbarkeit hängt vom Kernel ab. Beginnen Sie mit dem Standard und ändern Sie zramsize, zramcomp oder nozram nur für eine gemessene Arbeitslast; siehe Boot-Parameter für akzeptierte Werte.\nDateisystem und Speicherhardware\nGerätewahl: Höhere sequentielle Transferraten verkürzen große Modul-Kopien, während niedrige Random-I/O-Latenzen für persistente Desktop-Arbeitslasten wichtiger sind.\nMessen Sie Gerät und Gehäuse gemeinsam; die USB-Generation allein sagt nichts über Flash- oder SSD-Leistung aus.\nDateisystemwahl: Ein natives Linux-Dateisystem kann native Persistenz ohne Container-Overhead nutzen. Plattformübergreifende Dateisysteme erhöhen die Portabilität, benötigen aber ein kompatibles Container-Backend für Linux-Metadaten, was zusätzliche Mapping- und Dateisystemebenen bedeutet. Wählen Sie nach Portabilitäts- und Wiederherstellungsbedarf sowie nach Benchmark-Ergebnissen.",
+  "plain_text": "Leistung\nDas Tuning der Leistung in MiniOS ist im Wesentlichen ein Kompromiss zwischen Startzeit, RAM-Verbrauch, Lesezugriffen zur Laufzeit, Persistenz-Overhead und Datenträgerhaltbarkeit. Für genaue Bedeutungen der Optionen und Sicherheitsgrenzen siehe Startmodi, Initrd-Modulladen, und Initrd-Persistenz.\nStartparameter für die Leistung\nStartparameter können die Arbeit beim Systemstart und Lesezugriffe im Live-Betrieb zwischen RAM und dem Quellgerät verschieben. Siehe Startparameter für die vollständige Referenz.\nSystem in RAM laden (toram)\ntoram kann die Laufzeitlatenz von einem langsamen USB-Gerät oder ISO über Netzwerk reduzieren, führt jedoch zu einer längeren Startzeit und belegt deutlich mehr RAM. Bare toram verwendet den vollständigen Kopierpfad. toram=trim benötigt in der Regel weniger RAM, aber die eingeschränkte Kopie kann später benötigte Daten oder Module auslassen.\nLassen Sie ausreichend Platz für die beschreibbare Ebene, Anwendungen, Caches und zram, anstatt nur für Moduldaten zu planen. Mehr RAM für die Live-Kopie bedeutet weniger für die eigentliche Arbeitslast. Hinweise zu Kopierhaltbarkeit und Einschränkungen beim Entfernen von Medien finden Sie unter Startmodi.\nModule filtern (load und noload)\nDurch Filtern können kopierte Daten und eingehängte Ebenen reduziert werden, insbesondere mit toram=trim. Der Nachteil ist ein weniger funktionsfähiges System und ein erhöhtes Risiko für Start- oder Laufzeitfehler, falls eine Abhängigkeit fehlt. Überprüfen Sie die resultierende Modulliste; Syntax und Einschränkungen für geschützte Module sind definiert unter Initrd-Modulladen.\nOptimierung der Persistenz\nPersistenz verschiebt Schreibzugriffe der beschreibbaren Ebene von temporärem RAM auf einen Speicher oder in einen Container. Die Wahl des Backends beeinflusst Latenz, Kompatibilität, Kapazitätsmanagement und Wiederherstellungskomplexität.\nPersistenzmodi (perchmode)\nnative: Speichert die beschreibbare Ebene direkt als normale Dateien. Dies verursacht den geringsten Overhead und hat keine feste Containergröße, erfordert jedoch ein unterstützendes Dateisystem, das die Linux-Metadaten und Operationen, die MiniOS benötigt, erhält.\nraw: Verwendet ein ext4-Image mit fester Kapazität. Die Dateigröße entspricht der gewünschten Kapazität und eine Vergrößerung erfolgt explizit. Dadurch ist das Verhalten einfach und vorhersehbar, aber es fehlt die dynamische Kapazitätsanpassung der anderen Backends. FAT32 begrenzt ein einzelnes Image auf 4000 MiB.\ndynfilefs: Das FUSE/format-400-Backend erweitert den Speicherplatz für Nutzdaten bei Bedarf und unterstützt auch ansonsten ungeeignete Medien. Sein Index ist nicht spärlich: Jeder deklarierte 4-KiB-Block benötigt einen 8-Byte-Offset, sodass die logische Kapazität etwa 2 MiB RAM und etwa 2 MiB Indexspeicher pro GiB kostet, selbst wenn die Nutzdaten leer sind. Das macht mittlere Kapazitäten effizient, aber große, dünn bereitgestellte Kapazitäten anfangs teuer.\ndynblk: Das format-1 DBSPRS01 Kernel-Backend speichert die Zuordnungstabellen auf der Festplatte und hält einen begrenzten Metadaten-Cache im RAM (Standard: 1 MiB). Beim Befüllen eines bestehenden Geräts wird keine vollständige Zuordnung im Speicher angelegt. Bereichsbeschreibungen und Verzeichnisse skalieren mit den deklarierten Teilen; Dateicache und Codec-Speicher kommen hinzu. dynblk limits --format dynblk meldet die Geometrie-Obergrenze; dynblk status /dev/dynblkN --json meldet belegte Pufferspeicher und Cache-Statistiken. Normale Rohdaten-Überschreibungen bleiben erhalten; teilweise komprimierte Aktualisierungen werden derzeit in 64-KiB-Blöcken neu komprimiert. Wählen Sie die Attachment-Cache-Strategie bewusst: unsafe verzichtet auf Haltbarkeitsgarantien.\nvmdk: Nutzt den DynBlk-Kernel-Treiber mit standardmäßigem, geteiltem, dünn provisioniertem VMDK-Speicher. Der Speicher wächst bei Bedarf, bietet aber keine Backend-Komprimierung. Wie native DynBlk-Container kann er unabhängig von den Systemmodulen in RAM kopiert und explizit zurückgespeichert werden.\nsquashfs: Speichert einen komprimierten Snapshot und stellt die beschreibbare obere Ebene bei jedem Start in RAM wieder her. Dies minimiert den dauerhaften Speicherbedarf für weitgehend stabile Sitzungen, verursacht aber CPU- und RAM-Aufwand beim Wiederherstellen und überschreibt den Snapshot beim Speichern. Wenn genügend Arbeitsspeicher verfügbar ist, wird beim Speichern eine stabile Kopie der Änderungen in RAM zwischengespeichert und direkt in einen privaten Kandidaten im Sitzungsverzeichnis komprimiert. Nach Überprüfung und Synchronisierung ersetzt MiniOS atomar changes.sb; es wird keine zweite komprimierte Kopie geschrieben. Wenn RAM den Zwischenspeicher-Baum nicht aufnehmen kann, wird das vorhandene Festplattenarbeitsverzeichnis dafür genutzt.\nLUKS2 kann Raw, DynFileFS, DynBlk oder VMDK umschließen. Die Verschlüsselung fügt einen Entsperr- und Krypto-Overhead hinzu, während die Kapazität und das Speicherverhalten des jeweiligen Backends erhalten bleiben. DynBlk-Komprimierung ist bei Verwendung von LUKS2 deaktiviert; VMDK bietet grundsätzlich keine Backend-Komprimierung.\nTesten Sie typische Arbeitslasten direkt auf dem jeweiligen Gerät. Unterschiede bei Flash-Controllern, Dateisystemen, USB-Bridges, Verschlüsselung, Komprimierung und Arbeitslast sind aussagekräftiger als eine allgemeine Rangfolge der Persistenzmodi.\n<a id=\"reduce-cache-and-log-writes-with-perch\"></a>\nReduzieren Sie Cache- und Log-Schreibvorgänge mit perch\ndem MiniOS-Konfigurator Erweitert-Tab, der unabhängige Speicheroptionen für normale Systemprotokolle, APT-Downloads und Standard-Caches nativer Browser bietet. Diese Einstellungen funktionieren auch in minios/config.conf oder dessen config.conf.d/*.conf Fragmenten:\nLIVE_LOG_STORAGE=\"volatile\"\nLIVE_APT_CACHE=\"volatile\"\nLIVE_BROWSER_CACHE=\"volatile\"\nJede Einstellung akzeptiert persistent (Standard) oder volatile. Starten Sie nach einer Änderung neu. minios-bootwird nach erfolgreicher Aktivierung der Persistenz auf einem dauerhaften Speicher oder in einer beschreibbaren RAM-Sitzung mit einem geschützten ram-originDatensatz angewendet; das Anfordern von Persistenz allein reicht nicht aus. Für einen einmaligen Start verwenden Sie log-storage=volatile, apt-cache=volatile oder browser-cache=volatile auf der Kernel-Befehlszeile. Die live-config.mit -Präfix versehenen Varianten funktionieren ebenfalls und haben Vorrang vor Konfigurationsdateien. Diese Einstellungen aktivieren nicht von selbst perch. Siehe Konfigurationsdatei für die Reihenfolge der Quelldateien und Boot-Parameter für die vollständige Syntax.\nEinstellung | Was mit RAM verbleibt bei volatile | Was auf persistentem Speicher bleibt\nLIVE_LOG_STORAGE | Das systemd-Journal (maximal 32 MiB) und normale /var/log-Dateien (32 MiB tmpfs). | Boot-Diagnose in /var/log/minios/ und /var/log/live/, einschließlich drei vorheriger Log-Versionen.\nLIVE_APT_CACHE | Heruntergeladene Pakete in /var/cache/apt/archives (256 oder 512 MiB tmpfs, abhängig vom verfügbaren Arbeitsspeicher). | Paketstatus in /var/lib/dpkg, Repository-Listen in /var/lib/apt/lists und installierte Dateien.\nLIVE_BROWSER_CACHE | Ein gemeinsames 512 MiB tmpfs für Standard-Cache-Verzeichnisse von Firefox/ESR, Chromium, Chrome, Edge, Brave, Vivaldi, Opera und Yandex Browser im Home-Verzeichnis des Live-Nutzers ~/.cache. Eine Systemrichtlinie deaktiviert den Festplatten-Cache von Firefox. | Profile, Cookies, Passwörter, Website-Daten und Caches anderer Anwendungen.\nAPT- und Browser-RAM-Caches werden übersprungen, wenn weniger als 1 GiB verfügbar ist oder ein nicht-zRAM-Swap aktiv ist. Das APT-Archiv-tmpfs wird nicht auf das Gerät ausgelagert: Ein Download, der größer als die verbleibende Kapazität ist, kann fehlschlagen. Ein vorhandener Firefox-policies.json wird nicht ersetzt; überprüfen Sie dessen Festplatten-Cache-Einstellung separat. Standardpfade nativer Browser werden nach der Erstellung des Live-Nutzers vorbereitet, auch wenn ein Browser später installiert wird. Benutzerdefinierte Pfade, Flatpak/Snap-Installationen und Nutzer, die danach angelegt werden, werden nicht automatisch umgeleitet. Bereits gespeicherte Browser-Caches werden durch die RAM-Mounts für diesen Start ausgeblendet und erscheinen wieder, wenn Sie zu persistent zurückwechseln.\nMit dauerhafter Persistenz bleiben Boot-Logs im beschreibbaren Sitzungs-Store erhalten, unabhängig von der normalen Log-Einstellung; eine dauerhafte SquashFS-Sitzung bewahrt sie außerhalb changes.sb, sodass sie nicht vom Speichern eines Snapshots beim Herunterfahren abhängen. Eine kopierte Sitzung mit perchtoram unterscheidet sich: Ihre Logs bleiben speicherbasiert, bis sie auf einen Speicher geschrieben werden. Mit volatile, verschwinden andere Dateien unter /var/log (einschließlich APT/dpkg-Textverlauf) beim Neustart.EXPORT_LOGS=true ist ein separater, expliziter Export auf das MiniOS-Medium. Ein volles 32 MiB Log-tmpfs nimmt keine neuen Log-Schreibvorgänge mehr an, anstatt auf Flash auszulagern. Wenn später ein weiterer swap-basierter Datenträger aktiviert wird, können speicherbasierte Dateien dennoch auf diesen Swap ausgelagert werden. Siehe Fehlerbehebung für Hinweise zum Auffinden der Boot-Diagnose.\nMiniOS verwendet außerdem noatime beim Einbinden eigener Daten- und Container-Dateisysteme, um Metadaten-Updates für Zugriffszeiten zu vermeiden; dies betrifft keine anderen Benutzerlaufwerke. Standardmäßig begrenzt relatime solche Updates bereits, daher sollte der Unterschied gemessen werden, bevor dies als wesentliche Einsparung betrachtet wird. Halten Sie das Dateisystem-Journal, Barrieren und fsync für einen entfernbaren persistenten Speicher aktiviert.\nFür einen kontrollierten 16 MiB Logfile-Schreibvorgang, gefolgt von sync, wurden bei einer Testo-VM im persistenten Modus 33.304 geschriebene Sektoren auf der unteren virtuellen Festplatte und 8 im volatilen Modus aufgezeichnet. Dies zeigt die Änderung des Schreibpfads für diese Arbeitslast. Es misst keine Schreibvorgänge innerhalb eines USB-Flash-Controllers und prognostiziert nicht die Lebensdauer von NAND. Vergleichen Sie identische Anwendungs-Workloads auf dem tatsächlichen Gerät, bevor Sie Rückschlüsse auf die Lebensdauer ziehen.\nZRAM-Konfiguration\nZram tauscht CPU-Zeit gegen komprimierten Arbeitsspeicher und kann deutlich langsameren, speicherbasierten Swap vermeiden. Ein größeres Zram-Gerät kann mehr inaktive Seiten aufnehmen, erzeugt aber keinen physischen RAM; nicht komprimierbare Workloads verbrauchen dennoch Speicher.\nKomprimierungsalgorithmen bieten unterschiedliche Durchsatzraten und CPU-Belastung im Verhältnis zur Kompressionsrate; ihre Verfügbarkeit hängt vom Kernel ab. Beginnen Sie mit dem Standard und ändern Sie zramsize, zramcomp oder nozram nur für eine gemessene Arbeitslast; siehe Boot-Parameter für akzeptierte Werte.\nDateisystem und Speicherhardware\nGerätewahl: Höhere sequentielle Transferraten verkürzen große Modul-Kopien, während niedrige Random-I/O-Latenzen für persistente Desktop-Arbeitslasten wichtiger sind.\nMessen Sie Gerät und Gehäuse gemeinsam; die USB-Generation allein sagt nichts über Flash- oder SSD-Leistung aus.\nDateisystemwahl: Ein natives Linux-Dateisystem kann native Persistenz ohne Container-Overhead nutzen. Plattformübergreifende Dateisysteme erhöhen die Portabilität, benötigen aber ein kompatibles Container-Backend für Linux-Metadaten, was zusätzliche Mapping- und Dateisystemebenen bedeutet. Wählen Sie nach Portabilitäts- und Wiederherstellungsbedarf sowie nach Benchmark-Ergebnissen.",
   "product_kind": "minios-markup-document",
   "schema_version": 1
 }

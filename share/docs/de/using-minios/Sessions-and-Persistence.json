@@ -31,6 +31,11 @@
       "title": "RAM-gestütztes Sitzungs-Write-Back"
     },
     {
+      "anchor": "eine-inkompatible-sitzung-zurücksetzen",
+      "level": 2,
+      "title": "Eine inkompatible Sitzung zurücksetzen"
+    },
+    {
       "anchor": "squashfs-speicherverhalten",
       "level": 2,
       "title": "SquashFS-Speicherverhalten"
@@ -51,9 +56,9 @@
       "title": "Backups und fehlgeschlagene Sitzungen"
     },
     {
-      "anchor": "nicht-genutzten-dynfilefs-dynblk-und-vmdk-speicher-freigeben",
+      "anchor": "nicht-verwendete-dynfilefs-dynblk-und-vmdk-speicher-zurückgeben",
       "level": 2,
-      "title": "Nicht genutzten DynFileFS-, DynBlk- und VMDK-Speicher freigeben"
+      "title": "Nicht verwendete DynFileFS, DynBlk und VMDK-Speicher zurückgeben"
     },
     {
       "anchor": "low-level-treiberbefehle",
@@ -61,9 +66,9 @@
       "title": "Low-Level-Treiberbefehle"
     },
     {
-      "anchor": "vmdk-sitzungs-workflows",
+      "anchor": "vmdk-session-workflows",
       "level": 2,
-      "title": "VMDK-Sitzungs-Workflows"
+      "title": "VMDK-Session-Workflows"
     }
   ],
   "nodes": [
@@ -98,7 +103,7 @@
         ],
         [
           "text",
-          "; die schreibgeschützten MiniOS-Module bleiben unverändert und die ausgewählte Sitzung stellt die beschreibbare Union-Filesystem-Schicht bereit."
+          "; die schreibgeschützten MiniOS-Module bleiben unverändert und die gewählte Sitzung stellt die beschreibbare Union-Dateisystemschicht bereit."
         ]
       ]
     ],
@@ -145,7 +150,7 @@
         ],
         [
           "text",
-          ". Für ändernde Befehle sind Administratorrechte erforderlich, daher wird in den folgenden Beispielen "
+          ". Alle Befehle außer Hilfe erfordern Administratorrechte; führen Sie die Beispiele mit "
         ],
         [
           "span",
@@ -159,7 +164,46 @@
         ],
         [
           "text",
-          ". verwendet."
+          ". aus."
+        ]
+      ]
+    ],
+    [
+      "block",
+      "paragraph",
+      [
+        [
+          "text",
+          "Diese Workflows mit nummerierten Sitzungen stehen bei ausgewähltem "
+        ],
+        [
+          "span",
+          "strong",
+          [
+            [
+              "text",
+              "Ventoy Persistence Plugin"
+            ]
+          ]
+        ],
+        [
+          "text",
+          "-Abbild nicht zur Verfügung. Dieses Abbild bietet eine persistente Umgebung, die in Ventoy ausgewählt wird, ohne MiniOS-Sitzungsmetadaten. Normale Ventoy-Starts ohne ausgewähltes Plugin-Backend behalten MiniOS-Sitzungen bei; siehe "
+        ],
+        [
+          "link",
+          "/installing-minios/installation-tools/Ventoy.md",
+          null,
+          [
+            [
+              "text",
+              "Ventoy"
+            ]
+          ]
+        ],
+        [
+          "text",
+          "."
         ]
       ]
     ],
@@ -883,7 +927,7 @@
       [
         [
           "text",
-          "Jeder erkannte Persistenz-Parameter aktiviert die Persistenzverwaltung. MiniOS-Bootmenüs bieten normalerweise Fortsetzen-, Neu-, Auswahl- und nicht-persistente Einträge. Die maßgebliche Beschreibung der Selektor-, Kompatibilitäts-, Fallback- und Aktivierungslogik finden Sie unter "
+          "Jeder erkannte Persistenz-Parameter aktiviert die Persistenzverwaltung. MiniOS-Bootmenüs bieten in der Regel Einträge für Fortsetzen, Neu, Auswahl und Nicht-persistent. Die maßgebliche Beschreibung von Selektor-, Kompatibilitäts-, Fallback- und Aktivierungslogik findet sich unter "
         ],
         [
           "link",
@@ -953,7 +997,7 @@
               [
                 [
                   "text",
-                  "Verwendet den alten Best-Effort-Fortsetzungsweg. Er versucht den Metadaten-Standard, erstellt aber keinen Ersatz, wenn keiner verfügbar ist."
+                  "Verwendet den Legacy-Best-Effort-Fortsetzungsmodus. Es wird versucht, den Metadaten-Standard zu nutzen, aber es wird kein Ersatz erstellt, wenn keiner verfügbar ist."
                 ]
               ]
             ]
@@ -983,7 +1027,7 @@
               [
                 [
                   "text",
-                  "Setzt den Metadaten-Standard fort und erlaubt dem initrd, einen neuen kompatiblen Ersatz zu erstellen, wenn dieser fehlt oder inkompatibel ist. Dies ist das aktuelle Verhalten im Bootmenü beim Fortsetzen."
+                  "Setzt den Metadaten-Standard fort und erlaubt, falls dieser fehlt oder inkompatibel ist, dem Initrd, einen neuen kompatiblen Ersatz zu erstellen. Dies entspricht dem aktuellen Fortsetzungsverhalten im Boot-Menü."
                 ]
               ]
             ]
@@ -1013,7 +1057,7 @@
               [
                 [
                   "text",
-                  "Öffnet den interaktiven Persistenz-Backend-Auswahldialog und legt dann eine neue nummerierte Sitzung an. Dies ist das aktuelle "
+                  "Öffnet den interaktiven Persistenz-Backend-Auswahldialog und legt anschließend eine neue nummerierte Sitzung an. Dies ist das aktuelle "
                 ],
                 [
                   "span",
@@ -1057,7 +1101,7 @@
               [
                 [
                   "text",
-                  "Legt direkt eine neue nummerierte Sitzung mit den gewünschten/Standard-Backend-, Verschlüsselungs-, Komprimierungs- und Größeneinstellungen an, ohne den Backend-Auswahldialog zu öffnen."
+                  "Legt eine neue nummerierte Sitzung direkt anhand der gewünschten oder voreingestellten Backend-, Verschlüsselungs-, Komprimierungs- und Größeneinstellungen an, ohne den Backend-Auswahldialog zu öffnen."
                 ]
               ]
             ]
@@ -1087,7 +1131,7 @@
               [
                 [
                   "text",
-                  "Wählt eine bestehende Sitzung aus; falls der Speicher leer ist, wird automatisch derselbe Einrichtungsablauf wie bei "
+                  "Wählt eine bestehende Sitzung aus; ist der Speicher leer, wird automatisch derselbe Einrichtungsablauf wie bei "
                 ],
                 [
                   "span",
@@ -1189,7 +1233,7 @@
                 ],
                 [
                   "text",
-                  "-Formen, die vom initrd verarbeitet werden."
+                  "-Formaten, die vom Initrd verarbeitet werden."
                 ]
               ]
             ]
@@ -1219,7 +1263,7 @@
               [
                 [
                   "text",
-                  "Setzen Sie "
+                  "Setzt "
                 ],
                 [
                   "span",
@@ -1363,7 +1407,7 @@
               [
                 [
                   "text",
-                  "Wählt die DynBlk-Backend-Komprimierung für eine neue DynBlk-Sitzung. Die Komprimierung wird auf "
+                  "Wählt DynBlk-Backend-Komprimierung für eine neue DynBlk-Sitzung. Die Komprimierung wird auf "
                 ],
                 [
                   "span",
@@ -1407,7 +1451,7 @@
               [
                 [
                   "text",
-                  "Legt eine neue oder größere Containergröße fest; reine Werte werden in MiB zugewiesen und "
+                  "Legt eine neue oder größere Containergröße fest; reine Zahlenwerte werden in MiB zugewiesen und "
                 ],
                 [
                   "span",
@@ -1435,7 +1479,7 @@
                 ],
                 [
                   "text",
-                  ", und "
+                  " sowie "
                 ],
                 [
                   "span",
@@ -1463,7 +1507,7 @@
       [
         [
           "text",
-          "Wird für eine neue Sitzung kein Modus angegeben, wird beim Booten der Native-Modus verwendet. Auf FAT32/NTFS/exFAT fällt die native Boot-Erstellung auf DynFileFS zurück. Ein neuer Raw-Container hat standardmäßig 4000 MiB. Neue DynFileFS-, DynBlk- und VMDK-Bootsitzungen ohne "
+          "Wenn für eine neue Sitzung kein Modus angegeben ist, verwendet der Bootvorgang den nativen Modus. Auf FAT32/NTFS/exFAT oder wenn die nativen Dateisystemprüfungen fehlschlagen, bevorzugt der Start DynBlk, sofern dessen Helfer verfügbar ist und Secure Boot dies zulässt; andernfalls wird auf DynFileFS zurückgegriffen. Ein Aktivierungsfehler wandelt eine bestehende Sitzung nicht stillschweigend um. Ein neuer Raw-Container ist standardmäßig 4000 MiB groß. Neue DynFileFS-, DynBlk- und VMDK-Boot-Sitzungen ohne "
         ],
         [
           "span",
@@ -1477,7 +1521,7 @@
         ],
         [
           "text",
-          " nutzen bis zu 16 GiB; wenn nach der Sicherheitsreserve weniger Speicherplatz verbleibt, wird die automatische Größe reduziert. DynFileFS berücksichtigt auch seinen Index-Overhead und das RAM-Limit. Explizites DynBlk-Wachstum folgt dem installierten Backend-Limit, das mit "
+          " nutzen bis zu 16 GiB; wenn nach der Sicherheitsreserve weniger Speicherplatz verbleibt, wird die automatische Größe reduziert. DynFileFS berücksichtigt auch den Index-Overhead und das RAM-Limit. Explizites DynBlk-Wachstum folgt dem installierten Backend-Limit, das mit "
         ],
         [
           "span",
@@ -1491,7 +1535,7 @@
         ],
         [
           "text",
-          " abgefragt werden kann. Unter Secure Boot bietet initrd DynBlk/VMDK nicht an und behandelt eine explizite oder fortgesetzte DynBlk/VMDK-Sitzung als nicht verfügbar, anstatt zu versuchen, das unsignierte Modul zu laden."
+          " abgefragt werden kann. Unter Secure Boot bietet das Initrd keine DynBlk/VMDK-Option an und behandelt eine explizite oder fortgesetzte DynBlk/VMDK-Sitzung als nicht verfügbar, anstatt das unsignierte Modul zu laden."
         ],
         [
           "text",
@@ -1513,7 +1557,7 @@
         ],
         [
           "text",
-          ". Die Initrd-Einrichtung erstellt nur Sitzungsmetadaten der Generation Null und hält die beschreibbare obere Schicht in RAM. Das laufende System erstellt den ersten "
+          ". Die Initrd-Einrichtung erzeugt nur Generation-Null-Sitzungsmetadaten und hält die beschreibbare obere Ebene in RAM. Das laufende System erstellt das erste "
         ],
         [
           "span",
@@ -1527,7 +1571,7 @@
         ],
         [
           "text",
-          "-Snapshot bei Bedarf oder beim Herunterfahren."
+          "-Schnappschuss bei Bedarf oder beim Herunterfahren."
         ]
       ]
     ],
@@ -1537,7 +1581,7 @@
       [
         [
           "text",
-          "Beim Fortsetzen prüft MiniOS die aufgezeichnete Version, Edition, das Union-Filesystem und den Modus. Ein "
+          "Beim Fortsetzen prüft MiniOS die gespeicherte Version, Edition, das Union-Dateisystem und den Modus. Durch die Angabe von "
         ],
         [
           "span",
@@ -1551,7 +1595,7 @@
         ],
         [
           "text",
-          " kann eine neue Sitzung erstellen, anstatt einen fehlenden oder inkompatiblen Standard zu verwenden. Nur "
+          " kann eine neue Sitzung erstellt werden, anstatt einen fehlenden oder inkompatiblen Standard zu verwenden. Reine "
         ],
         [
           "span",
@@ -1565,7 +1609,7 @@
         ],
         [
           "text",
-          "-, direkte numerische Auswahl und andere alte Fortsetzungsanfragen erstellen diesen Ersatz nicht automatisch."
+          "-, direkte numerische Auswahl und andere Legacy-Fortsetzungsanfragen erstellen diesen Ersatz nicht automatisch."
         ],
         [
           "text",
@@ -1573,7 +1617,7 @@
         ],
         [
           "text",
-          "Die interaktive Auswahl zeigt eine Warnung an, bevor eine inkompatible Sitzung zugelassen wird. Wenn Auswahl oder Aktivierung dennoch fehlschlagen, startet das System normalerweise mit einer RAM-Upper und einer Persistenzwarnung."
+          "Bei der interaktiven Auswahl wird vor dem Zulassen einer inkompatiblen Sitzung eine Warnung angezeigt. Falls Auswahl oder Aktivierung dennoch fehlschlagen, startet das System in der Regel mit einem RAM-Upper und einer Persistenzwarnung."
         ]
       ]
     ],
@@ -1609,7 +1653,7 @@
         ],
         [
           "text",
-          " protokolliert die Standard- und laufenden IDs sowie Modus, Version, Edition, Union-Filesystem, Größe, Status und modusspezifische Einstellungen pro Sitzung."
+          " speichert die Standard- und laufenden IDs sowie den Modus, die Version, Edition, das Union-Dateisystem, die Größe, den Status und die modusspezifischen Einstellungen pro Sitzung."
         ],
         [
           "text",
@@ -1617,7 +1661,7 @@
         ],
         [
           "text",
-          "Es handelt sich um persistente Metadaten, die von der Boot-Implementierung geschrieben werden, aber nicht selbst den aktuellen Laufzeitstatus beweisen. Bearbeiten oder verschieben Sie keine nummerierten Sitzungsdaten, während eine Sitzung eingehängt ist; verwenden Sie den MiniOS-Sitzungsmanager oder "
+          "Es handelt sich um persistente Metadaten, die von der Boot-Implementierung geschrieben werden, aber nicht für den aktuellen Laufzeitstatus bürgen. Bearbeiten Sie diese Daten nicht und verschieben Sie keine nummerierten Sitzungsdaten, während eine Sitzung eingehängt ist; verwenden Sie stattdessen den MiniOS-Sitzungsmanager oder "
         ],
         [
           "span",
@@ -1687,7 +1731,7 @@
                 ],
                 [
                   "text",
-                  " Sitzung ist die standardmäßig für den nächsten Boot ausgewählte."
+                  " Sitzung ist standardmäßig für den nächsten Start ausgewählt."
                 ]
               ]
             ]
@@ -1703,7 +1747,7 @@
               [
                 [
                   "text",
-                  "Konzeptionell ist die "
+                  "Begrifflich ist die "
                 ],
                 [
                   "span",
@@ -1717,7 +1761,7 @@
                 ],
                 [
                   "text",
-                  " Sitzung diejenige, deren beschreibbare Schicht tatsächlich die Persistenz für den aktuellen Boot bereitstellt."
+                  " Sitzung diejenige, deren beschreibbare Ebene tatsächlich die Persistenz für den aktuellen Start bereitstellt."
                 ]
               ]
             ]
@@ -1745,7 +1789,7 @@
         ],
         [
           "text",
-          "-Feld protokolliert diese beabsichtigte Beziehung. Ein Absturz, ein fehlgeschlagener Union-Aufbau, ein kopierter Speicher oder ein unterbrochener Shutdown können es veraltet lassen, selbst wenn der aktuelle Boot RAM oder eine andere Sitzung verwendet. Vorgänge wie das Speichern von SquashFS erfordern daher den geschützten, boot-ID-gebundenen aktuellen Boot-Status des initrd und das verifizierte eingehängte Upper; sie vertrauen nicht nur auf "
+          " Feld dokumentiert diese beabsichtigte Beziehung. Ein Absturz, ein fehlgeschlagener Union-Aufbau, ein kopierter Speicher oder ein unterbrochener Shutdown können dazu führen, dass es veraltet ist, selbst wenn der aktuelle Start RAM oder eine andere Sitzung verwendet. Vorgänge wie das Speichern von SquashFS erfordern daher den geschützten, boot-ID-gebundenen Current-Boot-Status des initrd und das verifizierte eingehängte obere Verzeichnis; sie vertrauen nicht nur auf "
         ],
         [
           "span",
@@ -1768,7 +1812,7 @@
           [
             [
               "text",
-              "Aktiv, laufend und aktueller Boot-Status"
+              "Aktiver, laufender und Current-Boot-Status"
             ]
           ]
         ],
@@ -1784,7 +1828,7 @@
       [
         [
           "text",
-          "Das Aktivieren einer Sitzung ändert den nächsten Boot, wechselt aber nicht das aktuelle Union-Filesystem:"
+          "Das Aktivieren einer Sitzung ändert den nächsten Start, wechselt aber nicht das aktuelle Union-Dateisystem:"
         ]
       ]
     ],
@@ -1933,7 +1977,21 @@
       [
         [
           "text",
-          "Die aktive Sitzung kann nicht gelöscht oder vor Ort konvertiert werden. Eine laufende Sitzung kann normalerweise nicht gelöscht, exportiert, kopiert, vergrößert oder konvertiert werden. Die Bereinigung schützt auch beide IDs."
+          "Die aktive Sitzung kann weder gelöscht noch direkt umgewandelt werden. Eine laufende Sitzung kann in der Regel nicht gelöscht, exportiert, kopiert, vergrößert oder konvertiert werden. Die Bereinigung schützt außerdem beide IDs."
+        ]
+      ]
+    ],
+    [
+      "block",
+      "paragraph",
+      [
+        [
+          "text",
+          "<a id=\"command-reference\">"
+        ],
+        [
+          "text",
+          "</a>"
         ]
       ]
     ],
@@ -5108,7 +5166,7 @@
         ],
         [
           "text",
-          ", schreibt die laufende Sitzung nicht mehr direkt auf ihr ursprüngliches Backend. MiniOS speichert das ursprüngliche Speicherziel anhand der Dateisystem-UUID und der Sitzungsnummer, anstatt sich auf einen "
+          "schreibt die laufende Sitzung nicht mehr direkt auf das ursprüngliche Backend. MiniOS speichert das ursprüngliche Medium anhand der Dateisystem-UUID und der Sitzungsnummer, anstatt sich auf einen "
         ],
         [
           "span",
@@ -5122,7 +5180,7 @@
         ],
         [
           "text",
-          " Namen zu verlassen. Der Sitzungsmanager hält diese RAM-Sitzung sichtbar, auch wenn das ursprüngliche Gerät vorübergehend entfernt ist."
+          "Namen zu verlassen. Der Session Manager zeigt diese RAM-Sitzung weiterhin an, selbst wenn das ursprüngliche Gerät vorübergehend entfernt wurde."
         ]
       ]
     ],
@@ -5132,7 +5190,7 @@
       [
         [
           "text",
-          "Wenn das ursprüngliche Speicherziel vorhanden, beschreibbar und unverändert ist, "
+          "Ist das ursprüngliche Medium vorhanden, beschreibbar und unverändert, "
         ],
         [
           "span",
@@ -5146,7 +5204,7 @@
         ],
         [
           "text",
-          " schreibt den RAM-Status zurück in die ursprüngliche Sitzung. "
+          "schreibt den RAM-Status zurück in die ursprüngliche Sitzung. "
         ],
         [
           "span",
@@ -5160,7 +5218,7 @@
         ],
         [
           "text",
-          " belässt die gespeicherte Quelle unverändert und veröffentlicht den RAM-Status als neue, nummerierte Sitzung. Die entsprechenden CLI-Befehle sind "
+          "belässt die gespeicherte Quelle unverändert und veröffentlicht den RAM-Status als neue, nummerierte Sitzung. Die entsprechenden CLI-Befehle sind "
         ],
         [
           "span",
@@ -5174,7 +5232,7 @@
         ],
         [
           "text",
-          " und "
+          "und "
         ],
         [
           "span",
@@ -5188,7 +5246,7 @@
         ],
         [
           "text",
-          ". Beim Speichern wird der Kopierfortschritt angezeigt und der Vorgang kann vor der Veröffentlichungsphase abgebrochen werden; die Veröffentlichung selbst wird nach dem Start atomar abgeschlossen."
+          ". Während des Speicherns wird der Kopiervorgang angezeigt und kann vor der Veröffentlichungsphase abgebrochen werden; die Veröffentlichung selbst erfolgt nach dem Start atomar."
         ]
       ]
     ],
@@ -5198,7 +5256,7 @@
       [
         [
           "text",
-          "Wenn das ursprüngliche Medium fehlt, schreibgeschützt ist, nicht mehr mit der Boot-Identität übereinstimmt oder die ursprüngliche Sitzung unabhängig verändert wurde, wird das Write-Back verweigert, anstatt ein anderes Gerät anhand des Namens zu verwenden. Schließen Sie das ursprüngliche Medium wieder an und versuchen Sie es erneut, oder nutzen Sie die Option \"Als neue Sitzung speichern\", wenn die ursprüngliche Sitzung abgewichen ist. Native Verzeichnissitzungen werden von der aktuellen "
+          "Fehlt das ursprüngliche Medium, ist es schreibgeschützt, stimmt die Identität beim Booten nicht mehr überein oder wurde die ursprüngliche Sitzung unabhängig verändert, wird das Write-Back abgelehnt, anstatt auf ein anderes Gerät mit demselben Namen zuzugreifen. Schließen Sie das ursprüngliche Medium wieder an und versuchen Sie es erneut, oder verwenden Sie \"Als neue Sitzung speichern\", wenn die ursprüngliche Sitzung abweicht. Native Verzeichnis-Sitzungen werden von "
         ],
         [
           "span",
@@ -5212,7 +5270,137 @@
         ],
         [
           "text",
-          " Implementierung nicht kopiert, daher gilt dieser Write-Back-Weg für Raw-, DynFileFS-, DynBlk-, VMDK- und SquashFS-Sitzungen."
+          ": eine erfolgreiche RAM-Anfrage startet stattdessen einen neuen, leeren Container, ohne native Daten zu importieren. Verwenden Sie "
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              "perchtoram=off"
+            ]
+          ]
+        ],
+        [
+          "text",
+          "um diese native Sitzung zu behalten. Während eines Native-Session-Resets ist das Kopieren für diesen Bootvorgang deaktiviert, um die erhaltenen Daten zu schützen."
+        ]
+      ]
+    ],
+    [
+      "heading",
+      2,
+      "eine-inkompatible-sitzung-zurücksetzen",
+      [
+        [
+          "text",
+          "Eine inkompatible Sitzung zurücksetzen"
+        ]
+      ]
+    ],
+    [
+      "block",
+      "paragraph",
+      [
+        [
+          "text",
+          "Das Boot-Menü "
+        ],
+        [
+          "span",
+          "strong",
+          [
+            [
+              "text",
+              "Gespeicherte Sitzung auswählen"
+            ]
+          ]
+        ],
+        [
+          "text",
+          " kann eine inkompatible Sitzung vor der Aktivierung zurücksetzen. "
+        ],
+        [
+          "span",
+          "strong",
+          [
+            [
+              "text",
+              "Zurücksetzen, Einstellungen behalten"
+            ]
+          ]
+        ],
+        [
+          "text",
+          " entfernt systemweit installierte Software, behält jedoch System­einstellungen und Daten bei. "
+        ],
+        [
+          "span",
+          "strong",
+          [
+            [
+              "text",
+              "Zurücksetzen, Daten behalten"
+            ]
+          ]
+        ],
+        [
+          "text",
+          " setzt auch die Standard-Systemkonfiguration zurück. Beide Optionen bewahren "
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              "/home"
+            ]
+          ]
+        ],
+        [
+          "text",
+          " und "
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              "/root"
+            ]
+          ]
+        ],
+        [
+          "text",
+          " – darunter persönliche Einstellungen sowie im Home-Verzeichnis installierte Anwendungen, Konten, Passwörter und Schlüssel. Nicht aufgeführte, manuell an anderen Orten installierte Dateien können ebenfalls erhalten bleiben; dies ist keine vollständige Softwarebereinigung."
+        ]
+      ]
+    ],
+    [
+      "block",
+      "paragraph",
+      [
+        [
+          "text",
+          "Für das Zurücksetzen wird ausreichend freier Speicherplatz für eine zweite Kopie der zu behaltenden Daten benötigt. Ein fehlgeschlagener oder unterbrochener Austausch von Verzeichnissen wird beim nächsten Einhängen zurückgesetzt oder wiederhergestellt. Ein automatischer Neustart setzt eine Sitzung niemals stillschweigend zurück. Bei SquashFS wirkt sich das Zurücksetzen nur auf die wiederhergestellte RAM-Schicht aus, bis ein erfolgreiches Speichern den neuen Snapshot und dessen Kompatibilitätsinformationen veröffentlicht. Sichern Sie wichtige Daten vor dem Zurücksetzen; siehe "
+        ],
+        [
+          "link",
+          "/reference/boot-process/Persistence-Internals.md",
+          null,
+          [
+            [
+              "text",
+              "Details zur Persistenz"
+            ]
+          ]
+        ],
+        [
+          "text",
+          "."
         ]
       ]
     ],
@@ -5233,7 +5421,7 @@
       [
         [
           "text",
-          "Eine SquashFS-Sitzung wird in RAM für die laufende beschreibbare Schicht entpackt. Das Speichern erstellt und validiert einen exakten Snapshot neu und ersetzt dann "
+          "Eine SquashFS-Sitzung wird für die laufende beschreibbare Ebene in RAM entpackt. Beim Speichern wird ein exakter Schnappschuss erstellt und validiert und anschließend atomar ersetzt."
         ],
         [
           "span",
@@ -5247,7 +5435,7 @@
         ],
         [
           "text",
-          " atomar."
+          "."
         ],
         [
           "text",
@@ -5255,7 +5443,7 @@
         ],
         [
           "text",
-          "Es wird keine Rollback-Generation aufbewahrt. „Jetzt speichern“ ist über das Tray-Icon, den MiniOS-Sitzungsmanager oder "
+          "Es wird keine Rollback-Generation aufbewahrt. \"Jetzt speichern\" ist über das Tray-Symbol, den MiniOS-Sitzungsmanager oder "
         ],
         [
           "span",
@@ -5279,7 +5467,7 @@
       [
         [
           "text",
-          "Bei jedem Speichern kopiert MiniOS eine stabile Ansicht des geänderten Baums in privaten RAM-Speicher, sofern genügend Speicher vorhanden ist. Die Komprimierung schreibt "
+          "Bei jedem Speichervorgang kopiert MiniOS eine stabile Ansicht des geänderten Baums in den privaten RAM-Speicher, sofern genügend Arbeitsspeicher vorhanden ist. Die Komprimierung schreibt "
         ],
         [
           "span",
@@ -5293,7 +5481,7 @@
         ],
         [
           "text",
-          " Abbild in ein privates Verzeichnis innerhalb der nummerierten Sitzung. Erst nach Überprüfung des Dateisysteminhalts, des Digests, der Identität und des dauerhaften Syncs ersetzt das Speichertool "
+          " Abbild in ein privates Verzeichnis innerhalb der nummerierten Sitzung. Erst nachdem die Dateisysteminhalte, der Hashwert, die Identität und das dauerhafte Sync überprüft wurden, ersetzt der Speicherprozess "
         ],
         [
           "span",
@@ -5307,11 +5495,11 @@
         ],
         [
           "text",
-          ". Es gibt kein vollständiges zweites komprimiertes Abbild in RAM oder einen zweiten Schreibvorgang dieses Abbilds auf das Persistenzgerät. Ist zu wenig RAM für den Baum vorhanden, fällt nur dieser Arbeitsbaum auf die Festplatte zurück; der komprimierte Kandidat benötigt dennoch einen Schreibvorgang. Siehe "
+          ". Es gibt kein vollständiges zweites komprimiertes Abbild in RAM und auch keinen zweiten Schreibvorgang dieses Abbilds auf das Persistenzgerät. Ist zu wenig RAM für den Baum vorhanden, wird nur dieser Arbeitsbaum auf die Festplatte ausgelagert; das komprimierte Kandidatenabbild benötigt dennoch einen Schreibvorgang. Siehe "
         ],
         [
           "link",
-          "/maintenance-and-recovery/Performance.md#reduzieren-sie-cache-und-protokollschreibvorg%C3%A4nge-mit-perch",
+          "/maintenance-and-recovery/Performance.md#reduzieren-sie-cache-und-log-schreibvorg%C3%A4nge-mit-perch",
           null,
           [
             [
@@ -5322,7 +5510,7 @@
         ],
         [
           "text",
-          " für Cache- und Protokollschreibregeln."
+          " für Cache- und Protokoll-Schreibrichtlinien."
         ]
       ]
     ],
@@ -5332,7 +5520,7 @@
       [
         [
           "text",
-          "Boot-Diagnosen für eine dauerhafte SquashFS-Sitzung werden unter "
+          "Boot-Diagnosen für eine dauerhafte SquashFS-Sitzung werden unter deren "
         ],
         [
           "span",
@@ -5360,7 +5548,7 @@
         ],
         [
           "text",
-          "-Verzeichnissen gespeichert. Sie sind nicht von einem erfolgreichen Shutdown-Snapshot abhängig und bleiben auch dann verfügbar, wenn die letzten Änderungen an der RAM-Upper nicht gespeichert werden konnten. Der Speicher muss weiterhin beschreibbar sein; gewöhnliche Journaldateien können temporär sein, wenn "
+          " Verzeichnissen gespeichert. Sie sind nicht von einem erfolgreichen Shutdown-Schnappschuss abhängig und bleiben auch dann verfügbar, wenn die letzten Änderungen am RAM-Upper nicht gespeichert werden konnten. Das zugrundeliegende Speichermedium muss weiterhin beschreibbar sein; normale Journaldateien können stattdessen temporär sein, falls "
         ],
         [
           "span",
@@ -5398,7 +5586,7 @@
         ],
         [
           "text",
-          "-Backend umgesetzt, sodass es nicht davon abhängt, dass der MiniOS-Sitzungsmanager geöffnet oder installiert ist. Das periodische Speichern wird alle 30 Minuten von einem systemd-Timer oder einem SysV-Worker geprüft, die beide dasselbe Autosave-Backend aufrufen. Das Neuerstellen des Snapshots beansprucht CPU und schreibt den kompletten Snapshot; Intervalle von einer Stunde oder mehr werden empfohlen."
+          " Backend umgesetzt, sodass es nicht davon abhängt, dass der MiniOS-Sitzungsmanager geöffnet oder installiert ist. Das periodische Speichern wird alle 30 Minuten durch einen systemd-Timer oder einen SysV-Worker überprüft; beide rufen dasselbe Autosave-Backend auf. Das Erstellen des Schnappschusses beansprucht CPU und schreibt den vollständigen Schnappschuss; Intervalle von einer Stunde oder länger werden empfohlen."
         ]
       ]
     ],
@@ -5408,7 +5596,7 @@
       [
         [
           "text",
-          "Während des RAM-gestützten SquashFS-Betriebs kann ein neu erfasster und aktivierter SquashFS-Snapshot das Ziel für das laufende Speichern übernehmen. Nach dieser Übergabe kann der alte laufende Snapshot ohne Neustart entfernt werden:"
+          "Während des RAM-gestützten SquashFS-Betriebs kann ein neu erstellter und aktivierter SquashFS-Schnappschuss das Ziel des laufenden Speicherns übernehmen. Nach dieser Übergabe kann der alte laufende Schnappschuss ohne Neustart entfernt werden:"
         ]
       ]
     ],
@@ -5563,7 +5751,7 @@
       [
         [
           "text",
-          "Diese Ausnahme gilt nur für eine gültige aktuelle SquashFS-Übergabe. Andere laufende Persistenzmodi bleiben vor Löschung geschützt."
+          "Diese Ausnahme gilt nur für eine gültige Übergabe des aktuellen Boot-SquashFS. Andere laufende Persistenzmodi bleiben vor dem Löschen geschützt."
         ]
       ]
     ],
@@ -5584,7 +5772,7 @@
       [
         [
           "text",
-          "LUKS2 ist eine optionale Verschlüsselungsschicht über Raw-, DynFileFS-, DynBlk- oder VMDK-Sitzungsspeicher; es ist kein separater Sitzungsmodus. Sie ist nur verfügbar, wenn "
+          "LUKS2 ist eine optionale Verschlüsselungsschicht über Raw, DynFileFS, DynBlk oder VMDK-Sitzungsspeicher; es handelt sich nicht um einen eigenen Sitzungsmodus. Diese Option steht nur zur Verfügung, wenn "
         ],
         [
           "span",
@@ -5598,7 +5786,7 @@
         ],
         [
           "text",
-          " enthält "
+          " enthalten ist "
         ],
         [
           "span",
@@ -5612,7 +5800,7 @@
         ],
         [
           "text",
-          " und die Tools und Fähigkeiten des gewählten Backends verfügbar sind. DynBlk-Backend-Komprimierung ist deaktiviert, wenn LUKS2 ausgewählt ist."
+          " und die Tools sowie Funktionen des gewählten Backends verfügbar sind. Die DynBlk Backend-Komprimierung ist deaktiviert, wenn LUKS2 ausgewählt ist."
         ]
       ]
     ],
@@ -5622,7 +5810,7 @@
       [
         [
           "text",
-          "Die interaktive LUKS-Erstellung fragt das Passwort zweimal ab. Vorgänge, die LUKS-Daten lesen oder erstellen, können das Passwort per Standard-Eingabe mit "
+          "Die interaktive LUKS-Erstellung fordert die Passphrase zweimal ab. Vorgänge, die LUKS-Daten lesen oder erstellen, können diese über die Standard-Eingabe mit "
         ],
         [
           "span",
@@ -5636,7 +5824,7 @@
         ],
         [
           "text",
-          " einlesen. Passwörter werden nicht in Befehlsargumenten oder Sitzungsmetadaten gespeichert. Beim Boot fragt das initrd das Passwort auf der Konsole ab. Drei abgelehnte Versuche führen zu einem fatalen Boot-Abbruch; MiniOS fährt nicht im Klartext, mit RAM, einem anderen Backend oder einer Ersatzsitzung unter derselben Anfrage fort."
+          ". Passphrasen werden nicht in Befehlsargumenten oder Sitzungsmetadaten gespeichert. Beim Systemstart fordert das initrd die Passphrase auf der Konsole an. Drei abgelehnte Versuche führen zu einem fatalen Abbruch des Bootvorgangs; MiniOS fährt nicht im Klartext fort, RAM, mit einem anderen Backend oder einer Ersatzsitzung unter derselben Anforderung."
         ]
       ]
     ],
@@ -5646,7 +5834,7 @@
       [
         [
           "text",
-          "Für eine inaktive, getrennte verschlüsselte Raw-, DynFileFS-, DynBlk- oder VMDK-Sitzung bietet der Sitzungsmanager "
+          "Für eine inaktive, getrennte verschlüsselte Raw-, DynFileFS-, DynBlk- oder VMDK-Sitzung bietet der Sitzungsmanager die Option "
         ],
         [
           "span",
@@ -5654,13 +5842,13 @@
           [
             [
               "text",
-              "Passwort ändern..."
+              "Passphrase ändern..."
             ]
           ]
         ],
         [
           "text",
-          " an. Das CLI-Äquivalent ist:"
+          ". Das entsprechende CLI-Kommando lautet:"
         ]
       ]
     ],
@@ -5737,7 +5925,7 @@
       [
         [
           "text",
-          "Es fragt nach dem aktuellen Passwort, dem neuen Passwort und der Bestätigung. Mit "
+          "Es werden die aktuelle Passphrase, die neue Passphrase und eine Bestätigung abgefragt. Mit "
         ],
         [
           "span",
@@ -5751,7 +5939,7 @@
         ],
         [
           "text",
-          " geben Sie diese drei Zeilen in dieser Reihenfolge ein. Der gewählte Keyslot wird ersetzt, ohne alle Dateien neu zu formatieren oder zu verschlüsseln. Aktive, laufende oder eingehängte Sitzungen müssen zuerst getrennt werden; zusätzliche LUKS-Keyslots, die außerhalb des Sitzungsmanagers verwaltet werden, werden nicht geändert."
+          ", geben Sie diese drei Zeilen in dieser Reihenfolge ein. Der ausgewählte Keyslot wird ersetzt, ohne alle Dateien neu zu formatieren oder zu verschlüsseln. Aktive, laufende oder eingehängte Sitzungen müssen vorher getrennt werden; zusätzliche LUKS-Keyslots, die außerhalb des Sitzungsmanagers verwaltet werden, bleiben unverändert."
         ]
       ]
     ],
@@ -5761,7 +5949,7 @@
       [
         [
           "text",
-          "Verschlüsselte Exporte enthalten entschlüsselte logische Sitzungsdateien, nicht das verschlüsselte Backend. Importieren, Kopieren oder Konvertieren in LUKS erstellt ein neues verschlüsseltes Backend mit neuen Identitäten."
+          "Verschlüsselte Exporte enthalten entschlüsselte logische Sitzungsdateien, nicht das verschlüsselte Backend. Beim Importieren, Kopieren oder Konvertieren nach LUKS wird ein neues verschlüsseltes Backend mit neuen Identitäten erstellt."
         ]
       ]
     ],
@@ -5782,7 +5970,7 @@
       [
         [
           "text",
-          "Der Sitzungsmanager kann eine inaktive, nicht laufende Raw-, DynFileFS-, DynBlk- oder VMDK-Sitzung mit Schreibzugriff einbinden, ohne sie als Boot-Standard zu setzen. Klicken Sie mit der rechten Maustaste auf die Sitzung und wählen Sie "
+          "Mit dem Session Manager können Sie eine inaktive, nicht laufende Raw-, DynFileFS-, DynBlk- oder VMDK-Sitzung im Lese-/Schreibmodus einbinden, ohne sie als Boot-Standard festzulegen. Klicken Sie mit der rechten Maustaste auf die Sitzung und wählen Sie "
         ],
         [
           "span",
@@ -5796,7 +5984,7 @@
         ],
         [
           "text",
-          "; verschlüsselte Sitzungen fragen nach ihrem LUKS-Passwort. Mehrere verschiedene Sitzungs-IDs können gleichzeitig eingebunden werden. "
+          "; bei verschlüsselten Sitzungen wird nach der LUKS-Passphrase gefragt. Mehrere verschiedene Sitzungs-IDs können gleichzeitig eingebunden werden. "
         ],
         [
           "span",
@@ -5810,7 +5998,7 @@
         ],
         [
           "text",
-          " öffnet das angehängte Dateisystem, während "
+          " öffnet das zugehörige Dateisystem, während "
         ],
         [
           "span",
@@ -5834,7 +6022,7 @@
       [
         [
           "text",
-          "Das Schließen des Sitzungsmanagers beendet eine GUI-verwaltete Einbindung nicht. Öffnen Sie die Anwendung erneut, um sie anzuzeigen und wählen Sie "
+          "Das Schließen des Session Managers hebt eine von der GUI verwaltete Einbindung nicht auf. Öffnen Sie die Anwendung erneut, um sie anzuzeigen, und wählen Sie "
         ],
         [
           "span",
@@ -5848,7 +6036,7 @@
         ],
         [
           "text",
-          ". Ist das Aushängen beschäftigt, lässt MiniOS den Backing-Daemon, das Loop-Device oder das DynBlk-Gerät verbunden, anstatt den Speicher unter einem laufenden Dateisystem zu trennen."
+          ". Ist das Aushängen ausgelastet, lässt MiniOS den Backing-Daemon, das Loop-Gerät oder das DynBlk-Gerät verbunden, anstatt den Speicher unterhalb eines laufenden Dateisystems zu trennen."
         ]
       ]
     ],
@@ -5858,7 +6046,7 @@
       [
         [
           "text",
-          "Das eigenständige CLI hält die Einbindung aufrecht, bis die Standardeingabe geschlossen wird oder es ein Ctrl+C erhält:"
+          "Das eigenständige CLI hält die Einbindung aufrecht, bis die Standardeingabe geschlossen wird oder ein Ctrl+C empfangen wird:"
         ]
       ]
     ],
@@ -5956,7 +6144,7 @@
       [
         [
           "text",
-          "Für Native-, DynFileFS-, DynBlk-, VMDK- und Raw-Sitzungen, einschließlich verschlüsselter Varianten, verwenden Sie "
+          "Für native, DynFileFS, DynBlk, VMDK und Raw-Sitzungen, einschließlich verschlüsselter Varianten, verwenden Sie "
         ],
         [
           "span",
@@ -5970,7 +6158,7 @@
         ],
         [
           "text",
-          " für logische Backups, anstatt ein eingebundenes Sitzungsverzeichnis zu kopieren. Bewahren Sie das resultierende Archiv auf einem anderen Gerät auf und prüfen Sie, ob es importiert werden kann, bevor Sie sich darauf verlassen. Der Import erstellt immer eine neue nummerierte Sitzung; aktivieren Sie sie explizit, wenn sie einsatzbereit ist."
+          " für logische Backups anstelle des Kopierens eines gemounteten Sitzungsverzeichnisses. Bewahren Sie das resultierende Archiv auf einem anderen Gerät auf und überprüfen Sie vor der Nutzung, ob es importiert werden kann. Beim Import wird immer eine neue, nummerierte Sitzung erstellt; aktivieren Sie diese explizit, sobald sie einsatzbereit ist."
         ],
         [
           "text",
@@ -5978,7 +6166,7 @@
         ],
         [
           "text",
-          "Für SquashFS- und Komplettgeräte-Backups siehe "
+          "Für SquashFS und vollständige Geräte-Backup-Verfahren siehe "
         ],
         [
           "link",
@@ -5987,7 +6175,7 @@
           [
             [
               "text",
-              "Backups von MiniOS"
+              "Backup von MiniOS"
             ]
           ]
         ],
@@ -6003,7 +6191,7 @@
       [
         [
           "text",
-          "Wenn eine Sitzung nach Speicherüberlauf, unterbrochenem Schreibvorgang oder wiederholtem Erstellen leerer Sitzungen fehlschlägt, stoppen Sie Änderungen am betroffenen Speicher. Exportieren Sie zuerst eine lesbare, nicht laufende Sitzung, wenn möglich, und folgen Sie dann "
+          "Wenn eine Sitzung nach vollem Speicher, unterbrochenem Schreibvorgang oder wiederholt leeren Sitzungen fehlschlägt, nehmen Sie keine weiteren Änderungen am betroffenen Speicher vor. Exportieren Sie nach Möglichkeit zuerst eine lesbare, nicht laufende Sitzung und folgen Sie dann "
         ],
         [
           "link",
@@ -6219,7 +6407,7 @@
       [
         [
           "text",
-          "Beim Booten werden Container-Dateisysteme vor der beschreibbaren Aktivierung geprüft. Schwere Dateisystemprüfungsfehler bewahren den Container zur Wiederherstellung, anstatt ihn beschreibbar einzubinden. SquashFS erkennt einen unsauberen vorherigen Zustand und stellt den zuletzt erfolgreich gespeicherten Snapshot wieder her. Löschen Sie Sitzungen nur über den MiniOS-Sitzungsmanager oder "
+          "Beim Start werden Container-Dateisysteme vor der schreibbaren Aktivierung überprüft. Bei schwerwiegenden Fehlern bei der Dateisystemprüfung bleibt der Container zum Zweck der Wiederherstellung erhalten und wird nicht schreibbar eingehängt. SquashFS erkennt einen nicht ordnungsgemäß beendeten vorherigen Zustand und stellt den zuletzt erfolgreich gespeicherten Snapshot wieder her. Löschen Sie Sitzungen ausschließlich über den MiniOS-Sitzungsmanager oder "
         ],
         [
           "span",
@@ -6240,11 +6428,11 @@
     [
       "heading",
       2,
-      "nicht-genutzten-dynfilefs-dynblk-und-vmdk-speicher-freigeben",
+      "nicht-verwendete-dynfilefs-dynblk-und-vmdk-speicher-zurückgeben",
       [
         [
           "text",
-          "Nicht genutzten DynFileFS-, DynBlk- und VMDK-Speicher freigeben"
+          "Nicht verwendete DynFileFS, DynBlk und VMDK-Speicher zurückgeben"
         ]
       ]
     ],
@@ -6254,7 +6442,7 @@
       [
         [
           "text",
-          "Im Sitzungsmanager klicken Sie mit der rechten Maustaste auf eine DynFileFS-, DynBlk- oder VMDK-Sitzung und wählen Sie "
+          "Klicken Sie im Session Manager mit der rechten Maustaste auf eine DynFileFS, DynBlk oder eine VMDK-Sitzung und wählen Sie "
         ],
         [
           "span",
@@ -6262,13 +6450,13 @@
           [
             [
               "text",
-              "Freier Speicher..."
+              "Speicher freigeben..."
             ]
           ]
         ],
         [
           "text",
-          ". Der Dialog funktioniert für eine laufende oder inaktive unterstützte Sitzung und kann auch eine Sitzung wiederverwenden, die bereits über den Sitzungsmanager eingebunden ist. Bei einer Klartext-Sitzung führt MiniOS FITRIM auf dem tatsächlichen inneren ext4-Dateisystem aus und bittet anschließend das Backend, den als frei bekannten Speicherplatz freizugeben. Getrennte Sitzungen werden temporär eingebunden und erst nach sauberem Aushängen wieder freigegeben."
+          ". Der Dialog funktioniert sowohl für laufende als auch für inaktive unterstützte Sitzungen und verwendet auch eine bereits über den Session Manager eingebundene Sitzung erneut. Bei einer Klartext-Sitzung führt MiniOS FITRIM auf dem tatsächlichen inneren ext4-Dateisystem aus und fordert anschließend das zugehörige Backend auf, als frei bekannten Speicherplatz zurückzugeben. Getrennte Sitzungen werden vorübergehend eingebunden und erst nach sauberem Aushängen ihres Dateisystems wieder freigegeben."
         ]
       ]
     ],
@@ -6278,7 +6466,7 @@
       [
         [
           "text",
-          "DynFileFS-Freigabe erfordert DynFileFS 4.6.0 oder neuer. Wurde das Paket aktualisiert, während ein älterer DynFileFS-Daemon noch aktiv ist, starten Sie in das aktualisierte Backend neu, bevor Sie die Freigabe für diese laufende Sitzung durchführen."
+          "Für die Rückgewinnung von DynFileFS ist DynFileFS 4.6.0 oder neuer erforderlich. Wurde das Paket aktualisiert, während noch ein älterer DynFileFS-Daemon aktiv ist, starten Sie das aktualisierte Backend neu, bevor Sie die laufende Sitzung zurückgewinnen."
         ]
       ]
     ],
@@ -6433,7 +6621,7 @@
       [
         [
           "text",
-          "Die Kompaktierungs-Checkbox ist "
+          "Das Komprimierungs-Kontrollkästchen ist "
         ],
         [
           "span",
@@ -6447,7 +6635,7 @@
         ],
         [
           "text",
-          ", auch auf exFAT. Es gibt keine"
+          ", auch bei exFAT. Es gibt keine"
         ],
         [
           "text",
@@ -6455,7 +6643,7 @@
         ],
         [
           "text",
-          "automatische Kompaktierungs-Alternative. Verschlüsselte Sitzungen geben nur Speicher frei, der dem Backend bereits bekannt ist; dieser Vorgang aktiviert kein Discard über LUKS oder"
+          "automatische Komprimierungs-Alternative. Verschlüsselte Sitzungen geben nur Speicherplatz frei, der bereits"
         ],
         [
           "text",
@@ -6463,7 +6651,7 @@
         ],
         [
           "text",
-          "zeigt dessen Belegungsmuster. Gerätefehler und fehlgeschlagene Trims beenden den Vorgang."
+          "dem Backend bekannt ist; dieser Vorgang aktiviert kein Discard über LUKS und"
         ],
         [
           "text",
@@ -6471,7 +6659,7 @@
         ],
         [
           "text",
-          "."
+          "gibt das Belegungsmuster nicht preis. Gerätefehler und fehlgeschlagene Trim-Vorgänge beenden den Vorgang."
         ]
       ]
     ],
@@ -6492,7 +6680,7 @@
       [
         [
           "text",
-          "Mit dem aktuellen DynBlk nativen oder geteilten VMDK-Backend wird beim Verwerfen kompletter Grains"
+          "Mit dem aktuellen DynBlk-Backend (nativ oder gesplittetes VMDK) wird das Verwerfen kompletter Grains"
         ],
         [
           "text",
@@ -6500,7 +6688,7 @@
         ],
         [
           "text",
-          "deren Platz wiederverwendbar. Auf einem ext4-Backing-Dateisystem können ausgemusterte Bereiche"
+          "deren Speicherplatz wiederverwendbar gemacht. Auf einem ext4-Backingsystem können ausgemusterte Bereiche"
         ],
         [
           "text",
@@ -6508,7 +6696,7 @@
         ],
         [
           "text",
-          "auch automatisch gelocht werden. Unter exFAT entfernt die automatische Bereinigung nur"
+          "auch automatisch gelocht werden. Bei exFAT werden beim automatischen Bereinigen nur"
         ],
         [
           "text",
@@ -6516,7 +6704,7 @@
         ],
         [
           "text",
-          "vollständig freie Dateiende."
+          "vollständig freie Dateiende gekürzt."
         ],
         [
           "span",
@@ -6584,7 +6772,7 @@
         ],
         [
           "text",
-          "eine bereinigende, nicht verschiebende Aktion. Wählen Sie das tatsächliche Sitzungsgerät aus, nicht einen angenommenen Index."
+          "eine Bereinigung ohne Datenverschiebung. Wählen Sie das tatsächliche Sitzungsgerät aus, nicht einen angenommenen Index."
         ],
         [
           "text",
@@ -6592,7 +6780,7 @@
         ],
         [
           "text",
-          "Um eine schreibintensive In-Place-Kompaktierung manuell anzufordern, fügen Sie "
+          "Um eine schreibintensive In-Place-Komprimierung manuell anzufordern, fügen Sie "
         ],
         [
           "span",
@@ -6622,7 +6810,7 @@
         ],
         [
           "text",
-          "andere Lese-/Schreibvorgänge können zwischen den Bereinigungsschritten stattfinden. Es ist kein automatisches Fallback."
+          "andere Lese-/Schreibvorgänge können zwischen den Rückgewinnungsschritten stattfinden. Es ist kein automatischer Fallback."
         ],
         [
           "text",
@@ -6644,7 +6832,7 @@
         ],
         [
           "text",
-          "liest zugeordnete Grains und ist standardmäßig nicht aktiviert."
+          "liest zugeordnete Grains aus und ist standardmäßig deaktiviert."
         ]
       ]
     ],
@@ -6654,7 +6842,7 @@
       [
         [
           "text",
-          "Diese Befehle sind auch im neu aufgebauten initrd DynBlk CLI verfügbar. Keine automatische"
+          "Diese Befehle stehen auch in der neu aufgebauten initrd-DynBlk-CLI zur Verfügung. Es ist keine automatische"
         ],
         [
           "text",
@@ -6662,7 +6850,7 @@
         ],
         [
           "text",
-          "Kompaktierung beim Start ist aktiviert. Verschlüsselte Sitzungen behalten ihre bestehende Discard-"
+          "Kompaktierung beim Start aktiviert. Verschlüsselte Sitzungen behalten ihre bestehende Discard-"
         ],
         [
           "text",
@@ -6670,7 +6858,7 @@
         ],
         [
           "text",
-          "Richtlinie bei; die Tools aktivieren dm-crypt Discard-Passthrough nicht stillschweigend."
+          "Richtlinie bei; die Tools aktivieren dm-crypt-Discard-Passthrough nicht stillschweigend."
         ],
         [
           "text",
@@ -6692,7 +6880,7 @@
         ],
         [
           "text",
-          "Anhänge können nicht bereinigt werden. Gemeldete gelochte"
+          "Anhänge können nicht zurückgewonnen werden. Gemeldete gelochte"
         ],
         [
           "text",
@@ -6700,18 +6888,18 @@
         ],
         [
           "text",
-          "Bereiche und gekürzte Längen entsprechen nicht dem gemessenen freien Speicherplatz des Dateisystems."
+          "Bereiche und gekürzte Längen entsprechen nicht dem tatsächlich gemessenen freien Speicherplatz des Dateisystems."
         ]
       ]
     ],
     [
       "heading",
       2,
-      "vmdk-sitzungs-workflows",
+      "vmdk-session-workflows",
       [
         [
           "text",
-          "VMDK-Sitzungs-Workflows"
+          "VMDK-Session-Workflows"
         ]
       ]
     ],
@@ -6721,7 +6909,7 @@
       [
         [
           "text",
-          "VMDK ist ein separater Sitzungsmodus, kein neues Komprimierungsverfahren. Erstellen, aktivieren,"
+          "VMDK ist ein separater Sitzungsmodus und kein neuer Komprimierungscodec. Sie können Sitzungen erstellen, aktivieren,"
         ],
         [
           "text",
@@ -6729,7 +6917,7 @@
         ],
         [
           "text",
-          "vergrößern, exportieren/importieren, kopieren, klonen und konvertieren nutzen die gleichen Sitzungsmanager-"
+          "vergrößern/verkleinern, exportieren/importieren, kopieren, klonen und konvertieren – alles mit demselben Session Manager"
         ],
         [
           "text",
@@ -6737,7 +6925,7 @@
         ],
         [
           "text",
-          "Befehle wie andere Containermodi:"
+          "wie bei anderen Containermodi:"
         ]
       ]
     ],
@@ -6952,7 +7140,7 @@
       [
         [
           "text",
-          "Sitzungsarchive enthalten logische Dateien und Metadaten, aber keine beliebigen externen"
+          "Sitzungsarchive enthalten logische Dateien und Metadaten, nicht jedoch eine beliebige externe"
         ],
         [
           "text",
@@ -6960,7 +7148,7 @@
         ],
         [
           "text",
-          "VMDK-Einbindungen. Verwaltete VMDK-Sitzungen verwenden den kanonischen "
+          "VMDK-Anbindung. Verwaltete VMDK-Sitzungen nutzen den kanonischen"
         ],
         [
           "span",
@@ -6974,7 +7162,7 @@
         ],
         [
           "text",
-          "Deskriptor"
+          " Deskriptor"
         ],
         [
           "text",
@@ -6982,7 +7170,7 @@
         ],
         [
           "text",
-          "und alle seine "
+          "und alle dazugehörigen"
         ],
         [
           "span",
@@ -6996,7 +7184,7 @@
         ],
         [
           "text",
-          "Teile. Benennen Sie keine Teile um und kopieren Sie kein laufendes Image"
+          " Teile. Benennen Sie keine Komponenten um und kopieren Sie kein laufendes Abbild"
         ],
         [
           "text",
@@ -7012,7 +7200,7 @@
         ],
         [
           "text",
-          "Kopie/Konvertierung; das manuelle Ändern von "
+          "Kopie/Konvertierung; das manuelle Ändern von"
         ],
         [
           "span",
@@ -7036,7 +7224,7 @@
       [
         [
           "text",
-          "Der Installer bietet VMDK nur an, wenn dies zur Laufzeit unterstützt wird, und lehnt Quell-"
+          "Der Installer bietet VMDK nur an, wenn es von der Laufzeitumgebung unterstützt wird, und lehnt Quellabbilder ab,"
         ],
         [
           "text",
@@ -7044,7 +7232,7 @@
         ],
         [
           "text",
-          "Images ab, deren kopierte initrds die "
+          "deren kopierte initrds nicht über die"
         ],
         [
           "span",
@@ -7058,7 +7246,7 @@
         ],
         [
           "text",
-          "-Fähigkeit nicht besitzen. Aktualisieren Sie CLI,"
+          "-Funktion verfügen. Aktualisieren Sie CLI,"
         ],
         [
           "text",
@@ -7066,12 +7254,12 @@
         ],
         [
           "text",
-          "Treiber, Sitzungstools und Bootskripte gemeinsam, bevor Sie VMDK-Sitzungen erstellen."
+          "Treiber, Session-Tools und Boot-Skripte gemeinsam, bevor Sie VMDK-Sitzungen erstellen."
         ]
       ]
     ]
   ],
-  "plain_text": "Sitzungen und Persistenz\nMiniOS-Sitzungen bewahren Änderungen am laufenden System auch nach einem Neustart. Jede Sitzung ist ein nummeriertes Verzeichnis unter minios/changes/; die schreibgeschützten MiniOS-Module bleiben unverändert und die ausgewählte Sitzung stellt die beschreibbare Union-Filesystem-Schicht bereit.\nNutzen Sie den MiniOS-Sitzungsmanager aus einem laufenden MiniOS-System:\nminios-session-manager\nDas entsprechende Kommandozeilen-Tool ist minios-session. Für ändernde Befehle sind Administratorrechte erforderlich, daher wird in den folgenden Beispielen sudo. verwendet.\nSitzungsmodi\nModus | Speicher | Hauptbeschränkungen | MiniOS LUKS2-Schicht\nnative | Änderungen werden direkt im Sitzungsverzeichnis gespeichert | Erfordert ein beschreibbares Dateisystem, das die Linux-Metadaten und Operationen erhält, die MiniOS prüft. Die Kapazität entspricht dem verfügbaren Speicherplatz im Hintergrund; perchsize ist nicht anwendbar. | Nein\ndynfilefs | Erweiterbares ext4-virtual.dat-Dateisystem, unterstützt durch format-400 Segmentdateien | Funktioniert auf beschreibbaren POSIX-, FAT32-, NTFS- und exFAT-Dateisystemen. Die Nutzlast ist schlank, aber der Mapping-Index skaliert mit der deklarierten logischen Kapazität. | Ja\ndynblk | Schlankes ext4-Dateisystem auf einem Kernel-Blockgerät, das von volumeNNN.db-Dateien unterstützt wird | Erfordert das DynBlk CLI, Kernelmodul und initrd-Fähigkeit. Die beim Booten erstellte Größe beträgt standardmäßig bis zu 16 GiB; das Maximum wird von dynblk limits gemeldet. Festplattenbasierte Zuordnungen verwenden einen begrenzten Metadatencache. | Ja\nvmdk | Schlankes ext4-Dateisystem auf einer standardmäßig geteilten Sparse-VMDK, bereitgestellt durch den DynBlk-Treiber | Verwendet volume.vmdk und volume-sNNN.vmdk. Keine Komprimierung. Erfordert vmdk-session-v1 im laufenden initrd-Fähigkeitsmarker. Derselbe manuelle Standardwert von 16 GiB wie DynBlk; prüfen Sie dynblk limits --format vmdk für Grenzwerte. | Ja\nraw | Einzelne changes.img-Datei mit ext4 | Feste logische Kapazität mit explizitem Wachstum. Funktioniert auf beschreibbaren POSIX-, FAT32-, NTFS- und exFAT-Dateisystemen; FAT32 ist auf 4000 MiB begrenzt. | Ja\nsquashfs | Komprimierter Snapshot in changes.sb; die zur Laufzeit beschreibbare obere Schicht wird in RAM rekonstruiert | perchsize ist nicht anwendbar. Vorhandene Snapshots können von unterstützten beschreibbaren Medien wiederhergestellt werden; exaktes Speichern erfordert einen geeigneten POSIX-fähigen Persistenzspeicher. | Nein\nRaw-, DynFileFS-, DynBlk- und VMDK-Sitzungen können optional eine LUKS2-Verschlüsselungsschicht enthalten. Das Speicher-Backend bleibt der Sitzungsmodus, und Sitzungsmetadaten erfassen die Verschlüsselung separat. DynFileFS und Raw, die mit minios-session erstellt wurden, haben standardmäßig 4000 MiB; DynBlk und VMDK standardmäßig 16 GiB. Größenwerte werden in MiB zugewiesen; GB und TB-Suffixe entsprechen 1000 bzw. 1.000.000 MiB. Raw ist auf FAT32 unabhängig von der Verschlüsselung auf 4000 MiB begrenzt. DynFileFS-Nutzdaten wachsen bei Bedarf, aber sein format-400-Index ist für die gesamte logische Kapazität dimensioniert und benötigt etwa 2 MiB RAM plus etwa 2 MiB Speicherplatz pro GiB. DynBlk speichert Mapping-Tabellen auf der Festplatte und einen begrenzten Metadatencache in RAM, standardmäßig 1 MiB statt eines Prozentsatzes von RAM. Seine Extent-/Dateivektoren und Verzeichnisse wachsen mit deklarierten Teilen, während die Nutzlastfüllung keine vollständige Residenzkarte benötigt. Die installierte Kapazitätsgrenze kann mit dynblk limits --format dynblk abgefragt werden. Tatsächliche Schreibvorgänge sind weiterhin durch den freien Speicherplatz des unteren Dateisystems und die Ressourcenaufnahme des Backends begrenzt. Container-Resize-Operationen können eine Sitzung nur vergrößern; eine Verkleinerung wird nicht unterstützt.\nDer Native-Modus ist die einfachste und schnellste Wahl auf einem kompatiblen Dateisystem.\nVerwenden Sie DynFileFS, wenn das Persistenz-Dateisystem keine Linux-Metadaten speichern kann.\nVerwenden Sie DynBlk, wenn Sie ein echtes Kernel-Blockgerät mit Thin-Backed-Dateien wünschen; der Treiber kann mehrere unabhängige DynBlk-Volumes gleichzeitig einbinden, und der Sitzungsmanager verwendet den vom Treiber zurückgegebenen Gerätepfad, anstatt anzunehmen, dass /dev/dynblk0 frei ist. DynBlk und VMDK sind nicht verfügbar, solange UEFI Secure Boot aktiviert ist, da MiniOS das externe DynBlk-Kernelmodul nicht signiert. Der Installer und der Sitzungsmanager blenden diese Modi daher aus und lehnen explizite Erstellung ab, bevor versucht wird, das Modul zu laden.\nVerwenden Sie Raw, wenn eine feste Zuweisung erforderlich ist, fügen Sie LUKS2 hinzu, wenn die Sitzung verschlüsselt werden muss, und verwenden Sie SquashFS für einen exakten komprimierten Snapshot.\nFühren Sie die folgenden Befehle aus, um das tatsächliche Persistenz-Dateisystem und die darauf verfügbaren Modi zu prüfen:\nsudo minios-session info\nsudo minios-session status\nEs kann keine Sitzung auf schreibgeschützten Medien erstellt werden. Das initrd kann einen vorhandenen SquashFS-Snapshot, der auf FAT, exFAT oder NTFS gespeichert ist, lesen und aktivieren, da es den Snapshot in ein temporäres ext4-Upper extrahiert. Das Erstellen oder exakte Speichern eines Snapshots ist anders: Der Persistenzspeicher muss die erforderlichen POSIX-Metadaten sowie private, dauerhafte Veröffentlichung unterstützen. Der exakte Arbeitsbaum nutzt vertrauenswürdige RAM, wenn verfügbar, mit einer Festplatten-Workspace-Alternative, falls RAM nicht ausreicht.\nBoot-Auswahl\nJeder erkannte Persistenz-Parameter aktiviert die Persistenzverwaltung. MiniOS-Bootmenüs bieten normalerweise Fortsetzen-, Neu-, Auswahl- und nicht-persistente Einträge. Die maßgebliche Beschreibung der Selektor-, Kompatibilitäts-, Fallback- und Aktivierungslogik finden Sie unter Initrd-Persistenz.\nParameter | Bedeutung\nperch | Verwendet den alten Best-Effort-Fortsetzungsweg. Er versucht den Metadaten-Standard, erstellt aber keinen Ersatz, wenn keiner verfügbar ist.\nperchdir=resume | Setzt den Metadaten-Standard fort und erlaubt dem initrd, einen neuen kompatiblen Ersatz zu erstellen, wenn dieser fehlt oder inkompatibel ist. Dies ist das aktuelle Verhalten im Bootmenü beim Fortsetzen.\nperchdir=setup | Öffnet den interaktiven Persistenz-Backend-Auswahldialog und legt dann eine neue nummerierte Sitzung an. Dies ist das aktuelle Neue Sitzung beginnen-Verhalten.\nperchdir=new | Legt direkt eine neue nummerierte Sitzung mit den gewünschten/Standard-Backend-, Verschlüsselungs-, Komprimierungs- und Größeneinstellungen an, ohne den Backend-Auswahldialog zu öffnen.\nperchdir=ask | Wählt eine bestehende Sitzung aus; falls der Speicher leer ist, wird automatisch derselbe Einrichtungsablauf wie bei perchdir=setup gestartet.\nperchdir=<id> | Wählt diese nummerierte Sitzung direkt aus.\nperchdir=<device/path> | Verwendet einen Persistenzspeicherort auf einem Gerät, einschließlich /dev/... und label:...-Formen, die vom initrd verarbeitet werden.\nperchmode=<mode> | Setzen Sie native, dynfilefs, dynblk, vmdk, raw oder squashfs.\nperchencrypt=luks | Verschlüsselt eine neu erstellte Raw-, DynFileFS-, DynBlk- oder VMDK-Sitzung mit LUKS2. Bestehende Sitzungen übernehmen die Verschlüsselung nur aus den Metadaten.\nperchcomp=<codec> | Wählt die DynBlk-Backend-Komprimierung für eine neue DynBlk-Sitzung. Die Komprimierung wird auf none erzwungen, wenn DynBlk in LUKS2 eingebettet ist.\nperchsize=<size> | Legt eine neue oder größere Containergröße fest; reine Werte werden in MiB zugewiesen und MB, GB, und TB-Suffixe werden akzeptiert.\nWird für eine neue Sitzung kein Modus angegeben, wird beim Booten der Native-Modus verwendet. Auf FAT32/NTFS/exFAT fällt die native Boot-Erstellung auf DynFileFS zurück. Ein neuer Raw-Container hat standardmäßig 4000 MiB. Neue DynFileFS-, DynBlk- und VMDK-Bootsitzungen ohne perchsize nutzen bis zu 16 GiB; wenn nach der Sicherheitsreserve weniger Speicherplatz verbleibt, wird die automatische Größe reduziert. DynFileFS berücksichtigt auch seinen Index-Overhead und das RAM-Limit. Explizites DynBlk-Wachstum folgt dem installierten Backend-Limit, das mit dynblk limits --format dynblk abgefragt werden kann. Unter Secure Boot bietet initrd DynBlk/VMDK nicht an und behandelt eine explizite oder fortgesetzte DynBlk/VMDK-Sitzung als nicht verfügbar, anstatt zu versuchen, das unsignierte Modul zu laden.\nSquashFS-Sitzungen können aus dem laufenden System mit dem MiniOS-Sitzungsmanager oder minios-session create squashfs. Die Initrd-Einrichtung erstellt nur Sitzungsmetadaten der Generation Null und hält die beschreibbare obere Schicht in RAM. Das laufende System erstellt den ersten changes.sb-Snapshot bei Bedarf oder beim Herunterfahren.\nBeim Fortsetzen prüft MiniOS die aufgezeichnete Version, Edition, das Union-Filesystem und den Modus. Ein perchdir=resume kann eine neue Sitzung erstellen, anstatt einen fehlenden oder inkompatiblen Standard zu verwenden. Nur perch-, direkte numerische Auswahl und andere alte Fortsetzungsanfragen erstellen diesen Ersatz nicht automatisch.\nDie interaktive Auswahl zeigt eine Warnung an, bevor eine inkompatible Sitzung zugelassen wird. Wenn Auswahl oder Aktivierung dennoch fehlschlagen, startet das System normalerweise mit einer RAM-Upper und einer Persistenzwarnung.\nDer Sitzungspeicher hat folgendes Format:\nminios/changes/\n|-- session.conf\n|-- 1/\n|-- 2/\n`-- N/\nsession.conf protokolliert die Standard- und laufenden IDs sowie Modus, Version, Edition, Union-Filesystem, Größe, Status und modusspezifische Einstellungen pro Sitzung.\nEs handelt sich um persistente Metadaten, die von der Boot-Implementierung geschrieben werden, aber nicht selbst den aktuellen Laufzeitstatus beweisen. Bearbeiten oder verschieben Sie keine nummerierten Sitzungsdaten, während eine Sitzung eingehängt ist; verwenden Sie den MiniOS-Sitzungsmanager oder minios-session.\nAktive und laufende Sitzungen\nDiese Begriffe beschreiben unterschiedliche Zustände:\nDie aktive Sitzung ist die standardmäßig für den nächsten Boot ausgewählte.\nKonzeptionell ist die laufende Sitzung diejenige, deren beschreibbare Schicht tatsächlich die Persistenz für den aktuellen Boot bereitstellt.\nDas persistente running=-Feld protokolliert diese beabsichtigte Beziehung. Ein Absturz, ein fehlgeschlagener Union-Aufbau, ein kopierter Speicher oder ein unterbrochener Shutdown können es veraltet lassen, selbst wenn der aktuelle Boot RAM oder eine andere Sitzung verwendet. Vorgänge wie das Speichern von SquashFS erfordern daher den geschützten, boot-ID-gebundenen aktuellen Boot-Status des initrd und das verifizierte eingehängte Upper; sie vertrauen nicht nur auf running= allein. Siehe Aktiv, laufend und aktueller Boot-Status.\nDas Aktivieren einer Sitzung ändert den nächsten Boot, wechselt aber nicht das aktuelle Union-Filesystem:\nsudo minios-session active\nsudo minios-session running\nsudo minios-session activate <id>\nDie aktive Sitzung kann nicht gelöscht oder vor Ort konvertiert werden. Eine laufende Sitzung kann normalerweise nicht gelöscht, exportiert, kopiert, vergrößert oder konvertiert werden. Die Bereinigung schützt auch beide IDs.\nBefehlsreferenz\nSitzungen auflisten und Speicher prüfen:\nsudo minios-session list\nsudo minios-session active\nsudo minios-session running\nsudo minios-session info\nsudo minios-session status\nSitzungen erstellen:\nsudo minios-session create\nsudo minios-session create native\nsudo minios-session create dynfilefs\nsudo minios-session create dynblk 16GB\nsudo minios-session create vmdk 16GB\nsudo minios-session create raw 4GB\nsudo minios-session create raw 4GB --encryption luks\nsudo minios-session create squashfs --policy shutdown\nsudo minios-session create squashfs --policy manual --autosave 60\ncreate ohne Modus wählt Native. Die Erstellung von SquashFS erfasst die aktuellen Live-Änderungen und hat keine feste Größe. Die Abschalt-Strategie ist standardmäßig auf shutdown gesetzt; periodisches Speichern ist standardmäßig deaktiviert.\nEine laufende SquashFS-Sitzung oder eine unterstützte Persistenzsitzung, die der aktuelle Boot nach RAM kopiert hat, speichern:\nsudo minios-session save <running-session-id>\nsudo minios-session save <running-ram-session-id> --as-new\nFür SquashFS save wird der aktuelle Snapshot neu erstellt. Bei einer von RAM unterstützten Raw-, DynFileFS-, DynBlk-, VMDK- oder SquashFS-Sitzung wird die RAM-Kopie zurück in den ursprünglichen Persistenzspeicher geschrieben. --as-new bewahrt die ursprünglich gespeicherte Sitzung und veröffentlicht den RAM-Status stattdessen unter einer neuen Sitzungsnummer. Das ursprüngliche Medium muss weiterhin vorhanden, beschreibbar und mit der beim Boot aufgezeichneten Dateisystem-Identität übereinstimmen.\nAutomatisches SquashFS-Speichern separat konfigurieren:\nsudo minios-session settings <squashfs-id> --shutdown on\nsudo minios-session settings <squashfs-id> --shutdown off --autosave 0\nsudo minios-session settings <squashfs-id> --shutdown on --autosave 60\nGültige periodische Intervalle sind 30, 60, 120, 240, und 480 Minuten; 0 deaktiviert das periodische Speichern. Die Einstellungen für Abschalten und periodisches Speichern sind unabhängig.\nExportieren und Importieren von .tar.zst-Archiven:\nsudo minios-session export <id> /path/to/session.tar.zst\nsudo minios-session import /path/to/session.tar.zst\nsudo minios-session import /path/to/session.tar.zst --auto-convert\nsudo minios-session import /path/to/session.tar.zst --force-mode dynfilefs\nsudo minios-session import /path/to/session.tar.zst --force-mode dynblk\nsudo minios-session import /path/to/session.tar.zst --force-mode raw --force-encryption luks\nEs werden nur .tar.zst-Importe akzeptiert. Pfade und Archivmitglieder werden validiert und die Extraktion ist begrenzt. --auto-convert wählt einen kompatiblen Modus für das aktuelle Dateisystem. --force-mode <mode> wählt explizit einen verfügbaren Modus aus. Export, generisches Kopieren/Klonen und Konvertieren werden für SquashFS-Sitzungen nicht unterstützt; verwenden Sie dessen Speicher-Workflow und beachten Sie Backups von MiniOS anstatt Sitzungsinhalte manuell zu rekonstruieren oder zu kopieren.\nSitzung kopieren oder konvertieren:\nsudo minios-session copy <id>\nsudo minios-session copy <id> --to-mode raw --size 4GB\nsudo minios-session copy <id> --to-mode dynblk --size 16GB\nsudo minios-session clone <id>\nsudo minios-session convert <id> dynfilefs --size 4GB\nsudo minios-session convert <id> dynblk --size 16GB --new-session\nsudo minios-session convert <id> raw --to-encryption luks --size 4GB --new-session\ncopy ist eine logische Dateisystemkopie und weist immer eine neue Sitzungs-ID zu. Sie kann Backend, Kapazität oder Verschlüsselung ändern und erstellt neue ext4- und LUKS-Identitäten. clone kopiert ein getrenntes Backend physisch und bewahrt dessen LUKS-Header, Keyslots, LUKS-UUID und ext4-UUID. convert ersetzt standardmäßig die Quelle; verwenden Sie --new-session um die Quelle zu bewahren. Eine Größe ist nur für ein Container-Ziel relevant.\nSitzungen vergrößern, löschen oder bereinigen:\nsudo minios-session resize <id> 8GB\nsudo minios-session delete <id>\nsudo minios-session cleanup\nsudo minios-session cleanup --days 30\nResize unterstützt DynFileFS-, DynBlk-, VMDK- und Raw-Sitzungen, einschließlich verschlüsselter Formen, und erfordert eine größere Zielgröße als die aktuelle. DynBlk-Resize vergrößert zuerst das virtuelle Blockgerät und erweitert dann das ext4-Dateisystem; die neue virtuelle Kapazität wird nicht vorab zugewiesen. Die Bereinigung betrifft standardmäßig Sitzungen, die älter als 30 Tage sind.\nAlle Befehle akzeptieren --json, und ein anderer Sitzungspeicher kann mit --sessions-dir PATH ausgewählt werden:\nsudo minios-session --json list\nsudo minios-session --sessions-dir /mnt/store/minios/changes list\nRAM-gestütztes Sitzungs-Write-Back\nWenn initrd eine unterstützte Persistenzsitzung in RAM kopiert, perchtoram, schreibt die laufende Sitzung nicht mehr direkt auf ihr ursprüngliches Backend. MiniOS speichert das ursprüngliche Speicherziel anhand der Dateisystem-UUID und der Sitzungsnummer, anstatt sich auf einen /dev/sdX Namen zu verlassen. Der Sitzungsmanager hält diese RAM-Sitzung sichtbar, auch wenn das ursprüngliche Gerät vorübergehend entfernt ist.\nWenn das ursprüngliche Speicherziel vorhanden, beschreibbar und unverändert ist, Jetzt speichern schreibt den RAM-Status zurück in die ursprüngliche Sitzung. Als neue Sitzung auf Speicher sichern belässt die gespeicherte Quelle unverändert und veröffentlicht den RAM-Status als neue, nummerierte Sitzung. Die entsprechenden CLI-Befehle sind minios-session save <id> und minios-session save <id> --as-new. Beim Speichern wird der Kopierfortschritt angezeigt und der Vorgang kann vor der Veröffentlichungsphase abgebrochen werden; die Veröffentlichung selbst wird nach dem Start atomar abgeschlossen.\nWenn das ursprüngliche Medium fehlt, schreibgeschützt ist, nicht mehr mit der Boot-Identität übereinstimmt oder die ursprüngliche Sitzung unabhängig verändert wurde, wird das Write-Back verweigert, anstatt ein anderes Gerät anhand des Namens zu verwenden. Schließen Sie das ursprüngliche Medium wieder an und versuchen Sie es erneut, oder nutzen Sie die Option \"Als neue Sitzung speichern\", wenn die ursprüngliche Sitzung abgewichen ist. Native Verzeichnissitzungen werden von der aktuellen perchtoram Implementierung nicht kopiert, daher gilt dieser Write-Back-Weg für Raw-, DynFileFS-, DynBlk-, VMDK- und SquashFS-Sitzungen.\nSquashFS-Speicherverhalten\nEine SquashFS-Sitzung wird in RAM für die laufende beschreibbare Schicht entpackt. Das Speichern erstellt und validiert einen exakten Snapshot neu und ersetzt dann changes.sb atomar.\nEs wird keine Rollback-Generation aufbewahrt. „Jetzt speichern“ ist über das Tray-Icon, den MiniOS-Sitzungsmanager oder minios-session save unabhängig von der automatischen Richtlinie verfügbar.\nBei jedem Speichern kopiert MiniOS eine stabile Ansicht des geänderten Baums in privaten RAM-Speicher, sofern genügend Speicher vorhanden ist. Die Komprimierung schreibt ein Abbild in ein privates Verzeichnis innerhalb der nummerierten Sitzung. Erst nach Überprüfung des Dateisysteminhalts, des Digests, der Identität und des dauerhaften Syncs ersetzt das Speichertool changes.sb. Es gibt kein vollständiges zweites komprimiertes Abbild in RAM oder einen zweiten Schreibvorgang dieses Abbilds auf das Persistenzgerät. Ist zu wenig RAM für den Baum vorhanden, fällt nur dieser Arbeitsbaum auf die Festplatte zurück; der komprimierte Kandidat benötigt dennoch einen Schreibvorgang. Siehe Leistung für Cache- und Protokollschreibregeln.\nBoot-Diagnosen für eine dauerhafte SquashFS-Sitzung werden unter boot-logs/minios/ und boot-logs/live/-Verzeichnissen gespeichert. Sie sind nicht von einem erfolgreichen Shutdown-Snapshot abhängig und bleiben auch dann verfügbar, wenn die letzten Änderungen an der RAM-Upper nicht gespeichert werden konnten. Der Speicher muss weiterhin beschreibbar sein; gewöhnliche Journaldateien können temporär sein, wenn LIVE_LOG_STORAGE=volatile ausgewählt ist.\nDas Speichern beim Herunterfahren wird durch den Kern-MiniOS-Shutdown-Trigger und das minios-squashfs-save-Backend umgesetzt, sodass es nicht davon abhängt, dass der MiniOS-Sitzungsmanager geöffnet oder installiert ist. Das periodische Speichern wird alle 30 Minuten von einem systemd-Timer oder einem SysV-Worker geprüft, die beide dasselbe Autosave-Backend aufrufen. Das Neuerstellen des Snapshots beansprucht CPU und schreibt den kompletten Snapshot; Intervalle von einer Stunde oder mehr werden empfohlen.\nWährend des RAM-gestützten SquashFS-Betriebs kann ein neu erfasster und aktivierter SquashFS-Snapshot das Ziel für das laufende Speichern übernehmen. Nach dieser Übergabe kann der alte laufende Snapshot ohne Neustart entfernt werden:\nsudo minios-session activate <new-squashfs-id>\nsudo minios-session delete <old-running-squashfs-id> --handoff\nDiese Ausnahme gilt nur für eine gültige aktuelle SquashFS-Übergabe. Andere laufende Persistenzmodi bleiben vor Löschung geschützt.\nVerschlüsselung\nLUKS2 ist eine optionale Verschlüsselungsschicht über Raw-, DynFileFS-, DynBlk- oder VMDK-Sitzungsspeicher; es ist kein separater Sitzungsmodus. Sie ist nur verfügbar, wenn /run/initramfs/etc/minios-initramfs-crypt enthält luks-layer-v1 und die Tools und Fähigkeiten des gewählten Backends verfügbar sind. DynBlk-Backend-Komprimierung ist deaktiviert, wenn LUKS2 ausgewählt ist.\nDie interaktive LUKS-Erstellung fragt das Passwort zweimal ab. Vorgänge, die LUKS-Daten lesen oder erstellen, können das Passwort per Standard-Eingabe mit --password-stdin einlesen. Passwörter werden nicht in Befehlsargumenten oder Sitzungsmetadaten gespeichert. Beim Boot fragt das initrd das Passwort auf der Konsole ab. Drei abgelehnte Versuche führen zu einem fatalen Boot-Abbruch; MiniOS fährt nicht im Klartext, mit RAM, einem anderen Backend oder einer Ersatzsitzung unter derselben Anfrage fort.\nFür eine inaktive, getrennte verschlüsselte Raw-, DynFileFS-, DynBlk- oder VMDK-Sitzung bietet der Sitzungsmanager Passwort ändern... an. Das CLI-Äquivalent ist:\nsudo minios-session change-passphrase <id>\nEs fragt nach dem aktuellen Passwort, dem neuen Passwort und der Bestätigung. Mit --password-stdin geben Sie diese drei Zeilen in dieser Reihenfolge ein. Der gewählte Keyslot wird ersetzt, ohne alle Dateien neu zu formatieren oder zu verschlüsseln. Aktive, laufende oder eingehängte Sitzungen müssen zuerst getrennt werden; zusätzliche LUKS-Keyslots, die außerhalb des Sitzungsmanagers verwaltet werden, werden nicht geändert.\nVerschlüsselte Exporte enthalten entschlüsselte logische Sitzungsdateien, nicht das verschlüsselte Backend. Importieren, Kopieren oder Konvertieren in LUKS erstellt ein neues verschlüsseltes Backend mit neuen Identitäten.\nEinbinden einer inaktiven Sitzung\nDer Sitzungsmanager kann eine inaktive, nicht laufende Raw-, DynFileFS-, DynBlk- oder VMDK-Sitzung mit Schreibzugriff einbinden, ohne sie als Boot-Standard zu setzen. Klicken Sie mit der rechten Maustaste auf die Sitzung und wählen Sie Sitzung einbinden; verschlüsselte Sitzungen fragen nach ihrem LUKS-Passwort. Mehrere verschiedene Sitzungs-IDs können gleichzeitig eingebunden werden. Eingebundenen Ordner öffnen öffnet das angehängte Dateisystem, während Sitzungsordner öffnen das nummerierte Verzeichnis mit den zugehörigen Backing-Dateien öffnet.\nDas Schließen des Sitzungsmanagers beendet eine GUI-verwaltete Einbindung nicht. Öffnen Sie die Anwendung erneut, um sie anzuzeigen und wählen Sie Sitzung aushängen. Ist das Aushängen beschäftigt, lässt MiniOS den Backing-Daemon, das Loop-Device oder das DynBlk-Gerät verbunden, anstatt den Speicher unter einem laufenden Dateisystem zu trennen.\nDas eigenständige CLI hält die Einbindung aufrecht, bis die Standardeingabe geschlossen wird oder es ein Ctrl+C erhält:\nsudo minios-session mount <id>\nDer Befehl verweigert die aktive oder laufende Sitzung und formatiert niemals ein bestehendes Dateisystem, weil das Einbinden fehlgeschlagen ist.\nBackups und fehlgeschlagene Sitzungen\nFür Native-, DynFileFS-, DynBlk-, VMDK- und Raw-Sitzungen, einschließlich verschlüsselter Varianten, verwenden Sie export für logische Backups, anstatt ein eingebundenes Sitzungsverzeichnis zu kopieren. Bewahren Sie das resultierende Archiv auf einem anderen Gerät auf und prüfen Sie, ob es importiert werden kann, bevor Sie sich darauf verlassen. Der Import erstellt immer eine neue nummerierte Sitzung; aktivieren Sie sie explizit, wenn sie einsatzbereit ist.\nFür SquashFS- und Komplettgeräte-Backups siehe Backups von MiniOS.\nWenn eine Sitzung nach Speicherüberlauf, unterbrochenem Schreibvorgang oder wiederholtem Erstellen leerer Sitzungen fehlschlägt, stoppen Sie Änderungen am betroffenen Speicher. Exportieren Sie zuerst eine lesbare, nicht laufende Sitzung, wenn möglich, und folgen Sie dann Fehlerbehebung.\nBeginnen Sie die Diagnose, ohne Sitzungsdaten zu verändern:\nsudo minios-session list\nsudo minios-session active\nsudo minios-session running\nsudo minios-session status\nsudo minios-session info\nBeim Booten werden Container-Dateisysteme vor der beschreibbaren Aktivierung geprüft. Schwere Dateisystemprüfungsfehler bewahren den Container zur Wiederherstellung, anstatt ihn beschreibbar einzubinden. SquashFS erkennt einen unsauberen vorherigen Zustand und stellt den zuletzt erfolgreich gespeicherten Snapshot wieder her. Löschen Sie Sitzungen nur über den MiniOS-Sitzungsmanager oder minios-session delete; entfernen Sie Sitzungsverzeichnisse nicht manuell.\nNicht genutzten DynFileFS-, DynBlk- und VMDK-Speicher freigeben\nIm Sitzungsmanager klicken Sie mit der rechten Maustaste auf eine DynFileFS-, DynBlk- oder VMDK-Sitzung und wählen Sie Freier Speicher.... Der Dialog funktioniert für eine laufende oder inaktive unterstützte Sitzung und kann auch eine Sitzung wiederverwenden, die bereits über den Sitzungsmanager eingebunden ist. Bei einer Klartext-Sitzung führt MiniOS FITRIM auf dem tatsächlichen inneren ext4-Dateisystem aus und bittet anschließend das Backend, den als frei bekannten Speicherplatz freizugeben. Getrennte Sitzungen werden temporär eingebunden und erst nach sauberem Aushängen wieder freigegeben.\nDynFileFS-Freigabe erfordert DynFileFS 4.6.0 oder neuer. Wurde das Paket aktualisiert, während ein älterer DynFileFS-Daemon noch aktiv ist, starten Sie in das aktualisierte Backend neu, bevor Sie die Freigabe für diese laufende Sitzung durchführen.\nsudo minios-session reclaim 3 --json\n# Explicitly permit live-data relocation (additional flash writes):\nsudo minios-session reclaim 3 --compact --json\nDie Kompaktierungs-Checkbox ist standardmäßig deaktiviert, auch auf exFAT. Es gibt keine\nautomatische Kompaktierungs-Alternative. Verschlüsselte Sitzungen geben nur Speicher frei, der dem Backend bereits bekannt ist; dieser Vorgang aktiviert kein Discard über LUKS oder\nzeigt dessen Belegungsmuster. Gerätefehler und fehlgeschlagene Trims beenden den Vorgang.\n.\nLow-Level-Treiberbefehle\nMit dem aktuellen DynBlk nativen oder geteilten VMDK-Backend wird beim Verwerfen kompletter Grains\nderen Platz wiederverwendbar. Auf einem ext4-Backing-Dateisystem können ausgemusterte Bereiche\nauch automatisch gelocht werden. Unter exFAT entfernt die automatische Bereinigung nur\nvollständig freie Dateiende.Automatische Bereinigung verschiebt niemals aktive Daten.\nVerwenden Sie fstrim auf dem gemounteten inneren Changes-Dateisystem (nicht auf dem kombinierten AUFS/OverlayFS\nRoot), um gelöschte Blöcke zu melden, dann dynblk reclaim /dev/dynblkN --execute für\neine bereinigende, nicht verschiebende Aktion. Wählen Sie das tatsächliche Sitzungsgerät aus, nicht einen angenommenen Index.\nUm eine schreibintensive In-Place-Kompaktierung manuell anzufordern, fügen Sie --compacthinzu.\nDies funktioniert, ohne das Abbild zu konvertieren oder die Größe des virtuellen Dateisystems zu ändern;\nandere Lese-/Schreibvorgänge können zwischen den Bereinigungsschritten stattfinden. Es ist kein automatisches Fallback.\nDie optionale Funktion --scan-zeroesliest zugeordnete Grains und ist standardmäßig nicht aktiviert.\nDiese Befehle sind auch im neu aufgebauten initrd DynBlk CLI verfügbar. Keine automatische\nKompaktierung beim Start ist aktiviert. Verschlüsselte Sitzungen behalten ihre bestehende Discard-\nRichtlinie bei; die Tools aktivieren dm-crypt Discard-Passthrough nicht stillschweigend.\nSchreibgeschützte oder cache=unsafeAnhänge können nicht bereinigt werden. Gemeldete gelochte\nBereiche und gekürzte Längen entsprechen nicht dem gemessenen freien Speicherplatz des Dateisystems.\nVMDK-Sitzungs-Workflows\nVMDK ist ein separater Sitzungsmodus, kein neues Komprimierungsverfahren. Erstellen, aktivieren,\nvergrößern, exportieren/importieren, kopieren, klonen und konvertieren nutzen die gleichen Sitzungsmanager-\nBefehle wie andere Containermodi:\nminios-session create vmdk 16384 --activate\nminios-session copy 3 --to-mode vmdk --size 16384\nminios-session import /path/to/session.tar.zst --force-mode vmdk\nSitzungsarchive enthalten logische Dateien und Metadaten, aber keine beliebigen externen\nVMDK-Einbindungen. Verwaltete VMDK-Sitzungen verwenden den kanonischen volume.vmdkDeskriptor\nund alle seine volume-sNNN.vmdkTeile. Benennen Sie keine Teile um und kopieren Sie kein laufendes Image\nhinter dem Treiber. Das Wechseln zwischen nativen DynBlk- und VMDK-Modus erfordert eine explizite\nKopie/Konvertierung; das manuelle Ändern von session_mode ist keine Konvertierung.\nDer Installer bietet VMDK nur an, wenn dies zur Laufzeit unterstützt wird, und lehnt Quell-\nImages ab, deren kopierte initrds die vmdk-session-v1-Fähigkeit nicht besitzen. Aktualisieren Sie CLI,\nTreiber, Sitzungstools und Bootskripte gemeinsam, bevor Sie VMDK-Sitzungen erstellen.",
+  "plain_text": "Sitzungen und Persistenz\nMiniOS-Sitzungen bewahren Änderungen am laufenden System auch nach einem Neustart. Jede Sitzung ist ein nummeriertes Verzeichnis unter minios/changes/; die schreibgeschützten MiniOS-Module bleiben unverändert und die gewählte Sitzung stellt die beschreibbare Union-Dateisystemschicht bereit.\nNutzen Sie den MiniOS-Sitzungsmanager aus einem laufenden MiniOS-System:\nminios-session-manager\nDas entsprechende Kommandozeilen-Tool ist minios-session. Alle Befehle außer Hilfe erfordern Administratorrechte; führen Sie die Beispiele mit sudo. aus.\nDiese Workflows mit nummerierten Sitzungen stehen bei ausgewähltem Ventoy Persistence Plugin-Abbild nicht zur Verfügung. Dieses Abbild bietet eine persistente Umgebung, die in Ventoy ausgewählt wird, ohne MiniOS-Sitzungsmetadaten. Normale Ventoy-Starts ohne ausgewähltes Plugin-Backend behalten MiniOS-Sitzungen bei; siehe Ventoy.\nSitzungsmodi\nModus | Speicher | Hauptbeschränkungen | MiniOS LUKS2-Schicht\nnative | Änderungen werden direkt im Sitzungsverzeichnis gespeichert | Erfordert ein beschreibbares Dateisystem, das die Linux-Metadaten und Operationen erhält, die MiniOS prüft. Die Kapazität entspricht dem verfügbaren Speicherplatz im Hintergrund; perchsize ist nicht anwendbar. | Nein\ndynfilefs | Erweiterbares ext4-virtual.dat-Dateisystem, unterstützt durch format-400 Segmentdateien | Funktioniert auf beschreibbaren POSIX-, FAT32-, NTFS- und exFAT-Dateisystemen. Die Nutzlast ist schlank, aber der Mapping-Index skaliert mit der deklarierten logischen Kapazität. | Ja\ndynblk | Schlankes ext4-Dateisystem auf einem Kernel-Blockgerät, das von volumeNNN.db-Dateien unterstützt wird | Erfordert das DynBlk CLI, Kernelmodul und initrd-Fähigkeit. Die beim Booten erstellte Größe beträgt standardmäßig bis zu 16 GiB; das Maximum wird von dynblk limits gemeldet. Festplattenbasierte Zuordnungen verwenden einen begrenzten Metadatencache. | Ja\nvmdk | Schlankes ext4-Dateisystem auf einer standardmäßig geteilten Sparse-VMDK, bereitgestellt durch den DynBlk-Treiber | Verwendet volume.vmdk und volume-sNNN.vmdk. Keine Komprimierung. Erfordert vmdk-session-v1 im laufenden initrd-Fähigkeitsmarker. Derselbe manuelle Standardwert von 16 GiB wie DynBlk; prüfen Sie dynblk limits --format vmdk für Grenzwerte. | Ja\nraw | Einzelne changes.img-Datei mit ext4 | Feste logische Kapazität mit explizitem Wachstum. Funktioniert auf beschreibbaren POSIX-, FAT32-, NTFS- und exFAT-Dateisystemen; FAT32 ist auf 4000 MiB begrenzt. | Ja\nsquashfs | Komprimierter Snapshot in changes.sb; die zur Laufzeit beschreibbare obere Schicht wird in RAM rekonstruiert | perchsize ist nicht anwendbar. Vorhandene Snapshots können von unterstützten beschreibbaren Medien wiederhergestellt werden; exaktes Speichern erfordert einen geeigneten POSIX-fähigen Persistenzspeicher. | Nein\nRaw-, DynFileFS-, DynBlk- und VMDK-Sitzungen können optional eine LUKS2-Verschlüsselungsschicht enthalten. Das Speicher-Backend bleibt der Sitzungsmodus, und Sitzungsmetadaten erfassen die Verschlüsselung separat. DynFileFS und Raw, die mit minios-session erstellt wurden, haben standardmäßig 4000 MiB; DynBlk und VMDK standardmäßig 16 GiB. Größenwerte werden in MiB zugewiesen; GB und TB-Suffixe entsprechen 1000 bzw. 1.000.000 MiB. Raw ist auf FAT32 unabhängig von der Verschlüsselung auf 4000 MiB begrenzt. DynFileFS-Nutzdaten wachsen bei Bedarf, aber sein format-400-Index ist für die gesamte logische Kapazität dimensioniert und benötigt etwa 2 MiB RAM plus etwa 2 MiB Speicherplatz pro GiB. DynBlk speichert Mapping-Tabellen auf der Festplatte und einen begrenzten Metadatencache in RAM, standardmäßig 1 MiB statt eines Prozentsatzes von RAM. Seine Extent-/Dateivektoren und Verzeichnisse wachsen mit deklarierten Teilen, während die Nutzlastfüllung keine vollständige Residenzkarte benötigt. Die installierte Kapazitätsgrenze kann mit dynblk limits --format dynblk abgefragt werden. Tatsächliche Schreibvorgänge sind weiterhin durch den freien Speicherplatz des unteren Dateisystems und die Ressourcenaufnahme des Backends begrenzt. Container-Resize-Operationen können eine Sitzung nur vergrößern; eine Verkleinerung wird nicht unterstützt.\nDer Native-Modus ist die einfachste und schnellste Wahl auf einem kompatiblen Dateisystem.\nVerwenden Sie DynFileFS, wenn das Persistenz-Dateisystem keine Linux-Metadaten speichern kann.\nVerwenden Sie DynBlk, wenn Sie ein echtes Kernel-Blockgerät mit Thin-Backed-Dateien wünschen; der Treiber kann mehrere unabhängige DynBlk-Volumes gleichzeitig einbinden, und der Sitzungsmanager verwendet den vom Treiber zurückgegebenen Gerätepfad, anstatt anzunehmen, dass /dev/dynblk0 frei ist. DynBlk und VMDK sind nicht verfügbar, solange UEFI Secure Boot aktiviert ist, da MiniOS das externe DynBlk-Kernelmodul nicht signiert. Der Installer und der Sitzungsmanager blenden diese Modi daher aus und lehnen explizite Erstellung ab, bevor versucht wird, das Modul zu laden.\nVerwenden Sie Raw, wenn eine feste Zuweisung erforderlich ist, fügen Sie LUKS2 hinzu, wenn die Sitzung verschlüsselt werden muss, und verwenden Sie SquashFS für einen exakten komprimierten Snapshot.\nFühren Sie die folgenden Befehle aus, um das tatsächliche Persistenz-Dateisystem und die darauf verfügbaren Modi zu prüfen:\nsudo minios-session info\nsudo minios-session status\nEs kann keine Sitzung auf schreibgeschützten Medien erstellt werden. Das initrd kann einen vorhandenen SquashFS-Snapshot, der auf FAT, exFAT oder NTFS gespeichert ist, lesen und aktivieren, da es den Snapshot in ein temporäres ext4-Upper extrahiert. Das Erstellen oder exakte Speichern eines Snapshots ist anders: Der Persistenzspeicher muss die erforderlichen POSIX-Metadaten sowie private, dauerhafte Veröffentlichung unterstützen. Der exakte Arbeitsbaum nutzt vertrauenswürdige RAM, wenn verfügbar, mit einer Festplatten-Workspace-Alternative, falls RAM nicht ausreicht.\nBoot-Auswahl\nJeder erkannte Persistenz-Parameter aktiviert die Persistenzverwaltung. MiniOS-Bootmenüs bieten in der Regel Einträge für Fortsetzen, Neu, Auswahl und Nicht-persistent. Die maßgebliche Beschreibung von Selektor-, Kompatibilitäts-, Fallback- und Aktivierungslogik findet sich unter Initrd-Persistenz.\nParameter | Bedeutung\nperch | Verwendet den Legacy-Best-Effort-Fortsetzungsmodus. Es wird versucht, den Metadaten-Standard zu nutzen, aber es wird kein Ersatz erstellt, wenn keiner verfügbar ist.\nperchdir=resume | Setzt den Metadaten-Standard fort und erlaubt, falls dieser fehlt oder inkompatibel ist, dem Initrd, einen neuen kompatiblen Ersatz zu erstellen. Dies entspricht dem aktuellen Fortsetzungsverhalten im Boot-Menü.\nperchdir=setup | Öffnet den interaktiven Persistenz-Backend-Auswahldialog und legt anschließend eine neue nummerierte Sitzung an. Dies ist das aktuelle Neue Sitzung beginnen-Verhalten.\nperchdir=new | Legt eine neue nummerierte Sitzung direkt anhand der gewünschten oder voreingestellten Backend-, Verschlüsselungs-, Komprimierungs- und Größeneinstellungen an, ohne den Backend-Auswahldialog zu öffnen.\nperchdir=ask | Wählt eine bestehende Sitzung aus; ist der Speicher leer, wird automatisch derselbe Einrichtungsablauf wie bei perchdir=setup gestartet.\nperchdir=<id> | Wählt diese nummerierte Sitzung direkt aus.\nperchdir=<device/path> | Verwendet einen Persistenzspeicherort auf einem Gerät, einschließlich /dev/... und label:...-Formaten, die vom Initrd verarbeitet werden.\nperchmode=<mode> | Setzt native, dynfilefs, dynblk, vmdk, raw oder squashfs.\nperchencrypt=luks | Verschlüsselt eine neu erstellte Raw-, DynFileFS-, DynBlk- oder VMDK-Sitzung mit LUKS2. Bestehende Sitzungen übernehmen die Verschlüsselung nur aus den Metadaten.\nperchcomp=<codec> | Wählt DynBlk-Backend-Komprimierung für eine neue DynBlk-Sitzung. Die Komprimierung wird auf none erzwungen, wenn DynBlk in LUKS2 eingebettet ist.\nperchsize=<size> | Legt eine neue oder größere Containergröße fest; reine Zahlenwerte werden in MiB zugewiesen und MB, GB sowie TB-Suffixe werden akzeptiert.\nWenn für eine neue Sitzung kein Modus angegeben ist, verwendet der Bootvorgang den nativen Modus. Auf FAT32/NTFS/exFAT oder wenn die nativen Dateisystemprüfungen fehlschlagen, bevorzugt der Start DynBlk, sofern dessen Helfer verfügbar ist und Secure Boot dies zulässt; andernfalls wird auf DynFileFS zurückgegriffen. Ein Aktivierungsfehler wandelt eine bestehende Sitzung nicht stillschweigend um. Ein neuer Raw-Container ist standardmäßig 4000 MiB groß. Neue DynFileFS-, DynBlk- und VMDK-Boot-Sitzungen ohne perchsize nutzen bis zu 16 GiB; wenn nach der Sicherheitsreserve weniger Speicherplatz verbleibt, wird die automatische Größe reduziert. DynFileFS berücksichtigt auch den Index-Overhead und das RAM-Limit. Explizites DynBlk-Wachstum folgt dem installierten Backend-Limit, das mit dynblk limits --format dynblk abgefragt werden kann. Unter Secure Boot bietet das Initrd keine DynBlk/VMDK-Option an und behandelt eine explizite oder fortgesetzte DynBlk/VMDK-Sitzung als nicht verfügbar, anstatt das unsignierte Modul zu laden.\nSquashFS-Sitzungen können aus dem laufenden System mit dem MiniOS-Sitzungsmanager oder minios-session create squashfs. Die Initrd-Einrichtung erzeugt nur Generation-Null-Sitzungsmetadaten und hält die beschreibbare obere Ebene in RAM. Das laufende System erstellt das erste changes.sb-Schnappschuss bei Bedarf oder beim Herunterfahren.\nBeim Fortsetzen prüft MiniOS die gespeicherte Version, Edition, das Union-Dateisystem und den Modus. Durch die Angabe von perchdir=resume kann eine neue Sitzung erstellt werden, anstatt einen fehlenden oder inkompatiblen Standard zu verwenden. Reine perch-, direkte numerische Auswahl und andere Legacy-Fortsetzungsanfragen erstellen diesen Ersatz nicht automatisch.\nBei der interaktiven Auswahl wird vor dem Zulassen einer inkompatiblen Sitzung eine Warnung angezeigt. Falls Auswahl oder Aktivierung dennoch fehlschlagen, startet das System in der Regel mit einem RAM-Upper und einer Persistenzwarnung.\nDer Sitzungspeicher hat folgendes Format:\nminios/changes/\n|-- session.conf\n|-- 1/\n|-- 2/\n`-- N/\nsession.conf speichert die Standard- und laufenden IDs sowie den Modus, die Version, Edition, das Union-Dateisystem, die Größe, den Status und die modusspezifischen Einstellungen pro Sitzung.\nEs handelt sich um persistente Metadaten, die von der Boot-Implementierung geschrieben werden, aber nicht für den aktuellen Laufzeitstatus bürgen. Bearbeiten Sie diese Daten nicht und verschieben Sie keine nummerierten Sitzungsdaten, während eine Sitzung eingehängt ist; verwenden Sie stattdessen den MiniOS-Sitzungsmanager oder minios-session.\nAktive und laufende Sitzungen\nDiese Begriffe beschreiben unterschiedliche Zustände:\nDie aktive Sitzung ist standardmäßig für den nächsten Start ausgewählt.\nBegrifflich ist die laufende Sitzung diejenige, deren beschreibbare Ebene tatsächlich die Persistenz für den aktuellen Start bereitstellt.\nDas persistente running= Feld dokumentiert diese beabsichtigte Beziehung. Ein Absturz, ein fehlgeschlagener Union-Aufbau, ein kopierter Speicher oder ein unterbrochener Shutdown können dazu führen, dass es veraltet ist, selbst wenn der aktuelle Start RAM oder eine andere Sitzung verwendet. Vorgänge wie das Speichern von SquashFS erfordern daher den geschützten, boot-ID-gebundenen Current-Boot-Status des initrd und das verifizierte eingehängte obere Verzeichnis; sie vertrauen nicht nur auf running= allein. Siehe Aktiver, laufender und Current-Boot-Status.\nDas Aktivieren einer Sitzung ändert den nächsten Start, wechselt aber nicht das aktuelle Union-Dateisystem:\nsudo minios-session active\nsudo minios-session running\nsudo minios-session activate <id>\nDie aktive Sitzung kann weder gelöscht noch direkt umgewandelt werden. Eine laufende Sitzung kann in der Regel nicht gelöscht, exportiert, kopiert, vergrößert oder konvertiert werden. Die Bereinigung schützt außerdem beide IDs.\n<a id=\"command-reference\"></a>\nBefehlsreferenz\nSitzungen auflisten und Speicher prüfen:\nsudo minios-session list\nsudo minios-session active\nsudo minios-session running\nsudo minios-session info\nsudo minios-session status\nSitzungen erstellen:\nsudo minios-session create\nsudo minios-session create native\nsudo minios-session create dynfilefs\nsudo minios-session create dynblk 16GB\nsudo minios-session create vmdk 16GB\nsudo minios-session create raw 4GB\nsudo minios-session create raw 4GB --encryption luks\nsudo minios-session create squashfs --policy shutdown\nsudo minios-session create squashfs --policy manual --autosave 60\ncreate ohne Modus wählt Native. Die Erstellung von SquashFS erfasst die aktuellen Live-Änderungen und hat keine feste Größe. Die Abschalt-Strategie ist standardmäßig auf shutdown gesetzt; periodisches Speichern ist standardmäßig deaktiviert.\nEine laufende SquashFS-Sitzung oder eine unterstützte Persistenzsitzung, die der aktuelle Boot nach RAM kopiert hat, speichern:\nsudo minios-session save <running-session-id>\nsudo minios-session save <running-ram-session-id> --as-new\nFür SquashFS save wird der aktuelle Snapshot neu erstellt. Bei einer von RAM unterstützten Raw-, DynFileFS-, DynBlk-, VMDK- oder SquashFS-Sitzung wird die RAM-Kopie zurück in den ursprünglichen Persistenzspeicher geschrieben. --as-new bewahrt die ursprünglich gespeicherte Sitzung und veröffentlicht den RAM-Status stattdessen unter einer neuen Sitzungsnummer. Das ursprüngliche Medium muss weiterhin vorhanden, beschreibbar und mit der beim Boot aufgezeichneten Dateisystem-Identität übereinstimmen.\nAutomatisches SquashFS-Speichern separat konfigurieren:\nsudo minios-session settings <squashfs-id> --shutdown on\nsudo minios-session settings <squashfs-id> --shutdown off --autosave 0\nsudo minios-session settings <squashfs-id> --shutdown on --autosave 60\nGültige periodische Intervalle sind 30, 60, 120, 240, und 480 Minuten; 0 deaktiviert das periodische Speichern. Die Einstellungen für Abschalten und periodisches Speichern sind unabhängig.\nExportieren und Importieren von .tar.zst-Archiven:\nsudo minios-session export <id> /path/to/session.tar.zst\nsudo minios-session import /path/to/session.tar.zst\nsudo minios-session import /path/to/session.tar.zst --auto-convert\nsudo minios-session import /path/to/session.tar.zst --force-mode dynfilefs\nsudo minios-session import /path/to/session.tar.zst --force-mode dynblk\nsudo minios-session import /path/to/session.tar.zst --force-mode raw --force-encryption luks\nEs werden nur .tar.zst-Importe akzeptiert. Pfade und Archivmitglieder werden validiert und die Extraktion ist begrenzt. --auto-convert wählt einen kompatiblen Modus für das aktuelle Dateisystem. --force-mode <mode> wählt explizit einen verfügbaren Modus aus. Export, generisches Kopieren/Klonen und Konvertieren werden für SquashFS-Sitzungen nicht unterstützt; verwenden Sie dessen Speicher-Workflow und beachten Sie Backups von MiniOS anstatt Sitzungsinhalte manuell zu rekonstruieren oder zu kopieren.\nSitzung kopieren oder konvertieren:\nsudo minios-session copy <id>\nsudo minios-session copy <id> --to-mode raw --size 4GB\nsudo minios-session copy <id> --to-mode dynblk --size 16GB\nsudo minios-session clone <id>\nsudo minios-session convert <id> dynfilefs --size 4GB\nsudo minios-session convert <id> dynblk --size 16GB --new-session\nsudo minios-session convert <id> raw --to-encryption luks --size 4GB --new-session\ncopy ist eine logische Dateisystemkopie und weist immer eine neue Sitzungs-ID zu. Sie kann Backend, Kapazität oder Verschlüsselung ändern und erstellt neue ext4- und LUKS-Identitäten. clone kopiert ein getrenntes Backend physisch und bewahrt dessen LUKS-Header, Keyslots, LUKS-UUID und ext4-UUID. convert ersetzt standardmäßig die Quelle; verwenden Sie --new-session um die Quelle zu bewahren. Eine Größe ist nur für ein Container-Ziel relevant.\nSitzungen vergrößern, löschen oder bereinigen:\nsudo minios-session resize <id> 8GB\nsudo minios-session delete <id>\nsudo minios-session cleanup\nsudo minios-session cleanup --days 30\nResize unterstützt DynFileFS-, DynBlk-, VMDK- und Raw-Sitzungen, einschließlich verschlüsselter Formen, und erfordert eine größere Zielgröße als die aktuelle. DynBlk-Resize vergrößert zuerst das virtuelle Blockgerät und erweitert dann das ext4-Dateisystem; die neue virtuelle Kapazität wird nicht vorab zugewiesen. Die Bereinigung betrifft standardmäßig Sitzungen, die älter als 30 Tage sind.\nAlle Befehle akzeptieren --json, und ein anderer Sitzungspeicher kann mit --sessions-dir PATH ausgewählt werden:\nsudo minios-session --json list\nsudo minios-session --sessions-dir /mnt/store/minios/changes list\nRAM-gestütztes Sitzungs-Write-Back\nWenn initrd eine unterstützte Persistenzsitzung in RAM kopiert, perchtoramschreibt die laufende Sitzung nicht mehr direkt auf das ursprüngliche Backend. MiniOS speichert das ursprüngliche Medium anhand der Dateisystem-UUID und der Sitzungsnummer, anstatt sich auf einen /dev/sdXNamen zu verlassen. Der Session Manager zeigt diese RAM-Sitzung weiterhin an, selbst wenn das ursprüngliche Gerät vorübergehend entfernt wurde.\nIst das ursprüngliche Medium vorhanden, beschreibbar und unverändert, Jetzt speichernschreibt den RAM-Status zurück in die ursprüngliche Sitzung. Als neue Sitzung auf Speicher sichernbelässt die gespeicherte Quelle unverändert und veröffentlicht den RAM-Status als neue, nummerierte Sitzung. Die entsprechenden CLI-Befehle sind minios-session save <id>und minios-session save <id> --as-new. Während des Speicherns wird der Kopiervorgang angezeigt und kann vor der Veröffentlichungsphase abgebrochen werden; die Veröffentlichung selbst erfolgt nach dem Start atomar.\nFehlt das ursprüngliche Medium, ist es schreibgeschützt, stimmt die Identität beim Booten nicht mehr überein oder wurde die ursprüngliche Sitzung unabhängig verändert, wird das Write-Back abgelehnt, anstatt auf ein anderes Gerät mit demselben Namen zuzugreifen. Schließen Sie das ursprüngliche Medium wieder an und versuchen Sie es erneut, oder verwenden Sie \"Als neue Sitzung speichern\", wenn die ursprüngliche Sitzung abweicht. Native Verzeichnis-Sitzungen werden von perchtoram: eine erfolgreiche RAM-Anfrage startet stattdessen einen neuen, leeren Container, ohne native Daten zu importieren. Verwenden Sie perchtoram=offum diese native Sitzung zu behalten. Während eines Native-Session-Resets ist das Kopieren für diesen Bootvorgang deaktiviert, um die erhaltenen Daten zu schützen.\nEine inkompatible Sitzung zurücksetzen\nDas Boot-Menü Gespeicherte Sitzung auswählen kann eine inkompatible Sitzung vor der Aktivierung zurücksetzen. Zurücksetzen, Einstellungen behalten entfernt systemweit installierte Software, behält jedoch System­einstellungen und Daten bei. Zurücksetzen, Daten behalten setzt auch die Standard-Systemkonfiguration zurück. Beide Optionen bewahren /home und /root – darunter persönliche Einstellungen sowie im Home-Verzeichnis installierte Anwendungen, Konten, Passwörter und Schlüssel. Nicht aufgeführte, manuell an anderen Orten installierte Dateien können ebenfalls erhalten bleiben; dies ist keine vollständige Softwarebereinigung.\nFür das Zurücksetzen wird ausreichend freier Speicherplatz für eine zweite Kopie der zu behaltenden Daten benötigt. Ein fehlgeschlagener oder unterbrochener Austausch von Verzeichnissen wird beim nächsten Einhängen zurückgesetzt oder wiederhergestellt. Ein automatischer Neustart setzt eine Sitzung niemals stillschweigend zurück. Bei SquashFS wirkt sich das Zurücksetzen nur auf die wiederhergestellte RAM-Schicht aus, bis ein erfolgreiches Speichern den neuen Snapshot und dessen Kompatibilitätsinformationen veröffentlicht. Sichern Sie wichtige Daten vor dem Zurücksetzen; siehe Details zur Persistenz.\nSquashFS-Speicherverhalten\nEine SquashFS-Sitzung wird für die laufende beschreibbare Ebene in RAM entpackt. Beim Speichern wird ein exakter Schnappschuss erstellt und validiert und anschließend atomar ersetzt.changes.sb.\nEs wird keine Rollback-Generation aufbewahrt. \"Jetzt speichern\" ist über das Tray-Symbol, den MiniOS-Sitzungsmanager oder minios-session save unabhängig von der automatischen Richtlinie verfügbar.\nBei jedem Speichervorgang kopiert MiniOS eine stabile Ansicht des geänderten Baums in den privaten RAM-Speicher, sofern genügend Arbeitsspeicher vorhanden ist. Die Komprimierung schreibt ein Abbild in ein privates Verzeichnis innerhalb der nummerierten Sitzung. Erst nachdem die Dateisysteminhalte, der Hashwert, die Identität und das dauerhafte Sync überprüft wurden, ersetzt der Speicherprozess changes.sb. Es gibt kein vollständiges zweites komprimiertes Abbild in RAM und auch keinen zweiten Schreibvorgang dieses Abbilds auf das Persistenzgerät. Ist zu wenig RAM für den Baum vorhanden, wird nur dieser Arbeitsbaum auf die Festplatte ausgelagert; das komprimierte Kandidatenabbild benötigt dennoch einen Schreibvorgang. Siehe Leistung für Cache- und Protokoll-Schreibrichtlinien.\nBoot-Diagnosen für eine dauerhafte SquashFS-Sitzung werden unter deren boot-logs/minios/ und boot-logs/live/ Verzeichnissen gespeichert. Sie sind nicht von einem erfolgreichen Shutdown-Schnappschuss abhängig und bleiben auch dann verfügbar, wenn die letzten Änderungen am RAM-Upper nicht gespeichert werden konnten. Das zugrundeliegende Speichermedium muss weiterhin beschreibbar sein; normale Journaldateien können stattdessen temporär sein, falls LIVE_LOG_STORAGE=volatile ausgewählt ist.\nDas Speichern beim Herunterfahren wird durch den Kern-MiniOS-Shutdown-Trigger und das minios-squashfs-save Backend umgesetzt, sodass es nicht davon abhängt, dass der MiniOS-Sitzungsmanager geöffnet oder installiert ist. Das periodische Speichern wird alle 30 Minuten durch einen systemd-Timer oder einen SysV-Worker überprüft; beide rufen dasselbe Autosave-Backend auf. Das Erstellen des Schnappschusses beansprucht CPU und schreibt den vollständigen Schnappschuss; Intervalle von einer Stunde oder länger werden empfohlen.\nWährend des RAM-gestützten SquashFS-Betriebs kann ein neu erstellter und aktivierter SquashFS-Schnappschuss das Ziel des laufenden Speicherns übernehmen. Nach dieser Übergabe kann der alte laufende Schnappschuss ohne Neustart entfernt werden:\nsudo minios-session activate <new-squashfs-id>\nsudo minios-session delete <old-running-squashfs-id> --handoff\nDiese Ausnahme gilt nur für eine gültige Übergabe des aktuellen Boot-SquashFS. Andere laufende Persistenzmodi bleiben vor dem Löschen geschützt.\nVerschlüsselung\nLUKS2 ist eine optionale Verschlüsselungsschicht über Raw, DynFileFS, DynBlk oder VMDK-Sitzungsspeicher; es handelt sich nicht um einen eigenen Sitzungsmodus. Diese Option steht nur zur Verfügung, wenn /run/initramfs/etc/minios-initramfs-crypt enthalten ist luks-layer-v1 und die Tools sowie Funktionen des gewählten Backends verfügbar sind. Die DynBlk Backend-Komprimierung ist deaktiviert, wenn LUKS2 ausgewählt ist.\nDie interaktive LUKS-Erstellung fordert die Passphrase zweimal ab. Vorgänge, die LUKS-Daten lesen oder erstellen, können diese über die Standard-Eingabe mit --password-stdin. Passphrasen werden nicht in Befehlsargumenten oder Sitzungsmetadaten gespeichert. Beim Systemstart fordert das initrd die Passphrase auf der Konsole an. Drei abgelehnte Versuche führen zu einem fatalen Abbruch des Bootvorgangs; MiniOS fährt nicht im Klartext fort, RAM, mit einem anderen Backend oder einer Ersatzsitzung unter derselben Anforderung.\nFür eine inaktive, getrennte verschlüsselte Raw-, DynFileFS-, DynBlk- oder VMDK-Sitzung bietet der Sitzungsmanager die Option Passphrase ändern.... Das entsprechende CLI-Kommando lautet:\nsudo minios-session change-passphrase <id>\nEs werden die aktuelle Passphrase, die neue Passphrase und eine Bestätigung abgefragt. Mit --password-stdin, geben Sie diese drei Zeilen in dieser Reihenfolge ein. Der ausgewählte Keyslot wird ersetzt, ohne alle Dateien neu zu formatieren oder zu verschlüsseln. Aktive, laufende oder eingehängte Sitzungen müssen vorher getrennt werden; zusätzliche LUKS-Keyslots, die außerhalb des Sitzungsmanagers verwaltet werden, bleiben unverändert.\nVerschlüsselte Exporte enthalten entschlüsselte logische Sitzungsdateien, nicht das verschlüsselte Backend. Beim Importieren, Kopieren oder Konvertieren nach LUKS wird ein neues verschlüsseltes Backend mit neuen Identitäten erstellt.\nEinbinden einer inaktiven Sitzung\nMit dem Session Manager können Sie eine inaktive, nicht laufende Raw-, DynFileFS-, DynBlk- oder VMDK-Sitzung im Lese-/Schreibmodus einbinden, ohne sie als Boot-Standard festzulegen. Klicken Sie mit der rechten Maustaste auf die Sitzung und wählen Sie Sitzung einbinden; bei verschlüsselten Sitzungen wird nach der LUKS-Passphrase gefragt. Mehrere verschiedene Sitzungs-IDs können gleichzeitig eingebunden werden. Eingebundenen Ordner öffnen öffnet das zugehörige Dateisystem, während Sitzungsordner öffnen das nummerierte Verzeichnis mit den zugehörigen Backing-Dateien öffnet.\nDas Schließen des Session Managers hebt eine von der GUI verwaltete Einbindung nicht auf. Öffnen Sie die Anwendung erneut, um sie anzuzeigen, und wählen Sie Sitzung aushängen. Ist das Aushängen ausgelastet, lässt MiniOS den Backing-Daemon, das Loop-Gerät oder das DynBlk-Gerät verbunden, anstatt den Speicher unterhalb eines laufenden Dateisystems zu trennen.\nDas eigenständige CLI hält die Einbindung aufrecht, bis die Standardeingabe geschlossen wird oder ein Ctrl+C empfangen wird:\nsudo minios-session mount <id>\nDer Befehl verweigert die aktive oder laufende Sitzung und formatiert niemals ein bestehendes Dateisystem, weil das Einbinden fehlgeschlagen ist.\nBackups und fehlgeschlagene Sitzungen\nFür native, DynFileFS, DynBlk, VMDK und Raw-Sitzungen, einschließlich verschlüsselter Varianten, verwenden Sie export für logische Backups anstelle des Kopierens eines gemounteten Sitzungsverzeichnisses. Bewahren Sie das resultierende Archiv auf einem anderen Gerät auf und überprüfen Sie vor der Nutzung, ob es importiert werden kann. Beim Import wird immer eine neue, nummerierte Sitzung erstellt; aktivieren Sie diese explizit, sobald sie einsatzbereit ist.\nFür SquashFS und vollständige Geräte-Backup-Verfahren siehe Backup von MiniOS.\nWenn eine Sitzung nach vollem Speicher, unterbrochenem Schreibvorgang oder wiederholt leeren Sitzungen fehlschlägt, nehmen Sie keine weiteren Änderungen am betroffenen Speicher vor. Exportieren Sie nach Möglichkeit zuerst eine lesbare, nicht laufende Sitzung und folgen Sie dann Fehlerbehebung.\nBeginnen Sie die Diagnose, ohne Sitzungsdaten zu verändern:\nsudo minios-session list\nsudo minios-session active\nsudo minios-session running\nsudo minios-session status\nsudo minios-session info\nBeim Start werden Container-Dateisysteme vor der schreibbaren Aktivierung überprüft. Bei schwerwiegenden Fehlern bei der Dateisystemprüfung bleibt der Container zum Zweck der Wiederherstellung erhalten und wird nicht schreibbar eingehängt. SquashFS erkennt einen nicht ordnungsgemäß beendeten vorherigen Zustand und stellt den zuletzt erfolgreich gespeicherten Snapshot wieder her. Löschen Sie Sitzungen ausschließlich über den MiniOS-Sitzungsmanager oder minios-session delete; entfernen Sie Sitzungsverzeichnisse nicht manuell.\nNicht verwendete DynFileFS, DynBlk und VMDK-Speicher zurückgeben\nKlicken Sie im Session Manager mit der rechten Maustaste auf eine DynFileFS, DynBlk oder eine VMDK-Sitzung und wählen Sie Speicher freigeben.... Der Dialog funktioniert sowohl für laufende als auch für inaktive unterstützte Sitzungen und verwendet auch eine bereits über den Session Manager eingebundene Sitzung erneut. Bei einer Klartext-Sitzung führt MiniOS FITRIM auf dem tatsächlichen inneren ext4-Dateisystem aus und fordert anschließend das zugehörige Backend auf, als frei bekannten Speicherplatz zurückzugeben. Getrennte Sitzungen werden vorübergehend eingebunden und erst nach sauberem Aushängen ihres Dateisystems wieder freigegeben.\nFür die Rückgewinnung von DynFileFS ist DynFileFS 4.6.0 oder neuer erforderlich. Wurde das Paket aktualisiert, während noch ein älterer DynFileFS-Daemon aktiv ist, starten Sie das aktualisierte Backend neu, bevor Sie die laufende Sitzung zurückgewinnen.\nsudo minios-session reclaim 3 --json\n# Explicitly permit live-data relocation (additional flash writes):\nsudo minios-session reclaim 3 --compact --json\nDas Komprimierungs-Kontrollkästchen ist standardmäßig deaktiviert, auch bei exFAT. Es gibt keine\nautomatische Komprimierungs-Alternative. Verschlüsselte Sitzungen geben nur Speicherplatz frei, der bereits\ndem Backend bekannt ist; dieser Vorgang aktiviert kein Discard über LUKS und\ngibt das Belegungsmuster nicht preis. Gerätefehler und fehlgeschlagene Trim-Vorgänge beenden den Vorgang.\nLow-Level-Treiberbefehle\nMit dem aktuellen DynBlk-Backend (nativ oder gesplittetes VMDK) wird das Verwerfen kompletter Grains\nderen Speicherplatz wiederverwendbar gemacht. Auf einem ext4-Backingsystem können ausgemusterte Bereiche\nauch automatisch gelocht werden. Bei exFAT werden beim automatischen Bereinigen nur\nvollständig freie Dateiende gekürzt.Automatische Bereinigung verschiebt niemals aktive Daten.\nVerwenden Sie fstrim auf dem gemounteten inneren Changes-Dateisystem (nicht auf dem kombinierten AUFS/OverlayFS\nRoot), um gelöschte Blöcke zu melden, dann dynblk reclaim /dev/dynblkN --execute für\neine Bereinigung ohne Datenverschiebung. Wählen Sie das tatsächliche Sitzungsgerät aus, nicht einen angenommenen Index.\nUm eine schreibintensive In-Place-Komprimierung manuell anzufordern, fügen Sie --compacthinzu.\nDies funktioniert, ohne das Abbild zu konvertieren oder die Größe des virtuellen Dateisystems zu ändern;\nandere Lese-/Schreibvorgänge können zwischen den Rückgewinnungsschritten stattfinden. Es ist kein automatischer Fallback.\nDie optionale Funktion --scan-zeroesliest zugeordnete Grains aus und ist standardmäßig deaktiviert.\nDiese Befehle stehen auch in der neu aufgebauten initrd-DynBlk-CLI zur Verfügung. Es ist keine automatische\nKompaktierung beim Start aktiviert. Verschlüsselte Sitzungen behalten ihre bestehende Discard-\nRichtlinie bei; die Tools aktivieren dm-crypt-Discard-Passthrough nicht stillschweigend.\nSchreibgeschützte oder cache=unsafeAnhänge können nicht zurückgewonnen werden. Gemeldete gelochte\nBereiche und gekürzte Längen entsprechen nicht dem tatsächlich gemessenen freien Speicherplatz des Dateisystems.\nVMDK-Session-Workflows\nVMDK ist ein separater Sitzungsmodus und kein neuer Komprimierungscodec. Sie können Sitzungen erstellen, aktivieren,\nvergrößern/verkleinern, exportieren/importieren, kopieren, klonen und konvertieren – alles mit demselben Session Manager\nwie bei anderen Containermodi:\nminios-session create vmdk 16384 --activate\nminios-session copy 3 --to-mode vmdk --size 16384\nminios-session import /path/to/session.tar.zst --force-mode vmdk\nSitzungsarchive enthalten logische Dateien und Metadaten, nicht jedoch eine beliebige externe\nVMDK-Anbindung. Verwaltete VMDK-Sitzungen nutzen den kanonischenvolume.vmdk Deskriptor\nund alle dazugehörigenvolume-sNNN.vmdk Teile. Benennen Sie keine Komponenten um und kopieren Sie kein laufendes Abbild\nhinter dem Treiber. Das Wechseln zwischen nativen DynBlk- und VMDK-Modus erfordert eine explizite\nKopie/Konvertierung; das manuelle Ändern vonsession_mode ist keine Konvertierung.\nDer Installer bietet VMDK nur an, wenn es von der Laufzeitumgebung unterstützt wird, und lehnt Quellabbilder ab,\nderen kopierte initrds nicht über dievmdk-session-v1-Funktion verfügen. Aktualisieren Sie CLI,\nTreiber, Session-Tools und Boot-Skripte gemeinsam, bevor Sie VMDK-Sitzungen erstellen.",
   "product_kind": "minios-markup-document",
   "schema_version": 1
 }

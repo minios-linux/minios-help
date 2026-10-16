@@ -11,9 +11,9 @@
       "title": "En lenguaje sencillo"
     },
     {
-      "anchor": "parámetros-explicados",
+      "anchor": "explicación-de-los-parámetros",
       "level": 2,
-      "title": "Parámetros explicados"
+      "title": "Explicación de los parámetros"
     },
     {
       "anchor": "niveles-de-candidatos",
@@ -21,9 +21,9 @@
       "title": "Niveles de candidatos"
     },
     {
-      "anchor": "orden-y-precedencia",
+      "anchor": "orden-y-prioridad",
       "level": 2,
-      "title": "Orden y precedencia"
+      "title": "Orden y prioridad"
     },
     {
       "anchor": "extensión-de-paquete",
@@ -48,7 +48,7 @@
     {
       "anchor": "recorte-toram",
       "level": 2,
-      "title": "Recorte toram"
+      "title": "Recorte Toram"
     },
     {
       "anchor": "rootcopy-y-la-entrega-de-la-raíz",
@@ -244,11 +244,11 @@
     [
       "heading",
       2,
-      "parámetros-explicados",
+      "explicación-de-los-parámetros",
       [
         [
           "text",
-          "Parámetros explicados"
+          "Explicación de los parámetros"
         ]
       ]
     ],
@@ -273,7 +273,7 @@
               [
                 [
                   "text",
-                  "Qué le indica a MiniOS"
+                  "Lo que indica MiniOS"
                 ]
               ]
             ],
@@ -312,7 +312,7 @@
               [
                 [
                   "text",
-                  "Mantener solo los candidatos a módulo cuyas rutas coincidan con el patrón."
+                  "Mantiene solo los módulos candidatos cuyos caminos coincidan con el patrón."
                 ]
               ]
             ],
@@ -351,7 +351,7 @@
               [
                 [
                   "text",
-                  "Excluir candidatos coincidentes después de aplicar "
+                  "Excluye los candidatos coincidentes después de "
                 ],
                 [
                   "span",
@@ -365,7 +365,7 @@
                 ],
                 [
                   "text",
-                  "."
+                  " se haya aplicado."
                 ]
               ]
             ],
@@ -404,7 +404,7 @@
               [
                 [
                   "text",
-                  "Tratar otra extensión de archivo como sufijo candidato a módulo."
+                  "Trata otra extensión de archivo como un sufijo candidato de módulo."
                 ]
               ]
             ],
@@ -413,7 +413,7 @@
               [
                 [
                   "text",
-                  "No convierte archivos ni coordina completamente módulos de kernel."
+                  "No convierte archivos ni coordina completamente los módulos del kernel."
                 ]
               ]
             ]
@@ -457,7 +457,7 @@
               [
                 [
                   "text",
-                  "Solicitar el sistema de archivos usado para combinar módulos con la capa escribible."
+                  "Solicita el sistema de archivos utilizado para combinar módulos con la capa de escritura."
                 ]
               ]
             ],
@@ -466,7 +466,7 @@
               [
                 [
                   "text",
-                  "La activación de módulos en tiempo de ejecución difiere entre AUFS y OverlayFS."
+                  "La activación de módulos en tiempo de ejecución varía entre AUFS y OverlayFS."
                 ]
               ]
             ]
@@ -496,7 +496,7 @@
               [
                 [
                   "text",
-                  "Copiar solo módulos seleccionados y datos requeridos limitados a RAM."
+                  "Copia solo los módulos seleccionados y los datos requeridos limitados a RAM."
                 ]
               ]
             ],
@@ -505,7 +505,7 @@
               [
                 [
                   "text",
-                  "Los módulos y directorios omitidos no estarán disponibles tras desconectar la fuente."
+                  "Los módulos y directorios omitidos no estarán disponibles después de desconectar la fuente."
                 ]
               ]
             ]
@@ -519,7 +519,21 @@
       [
         [
           "text",
-          "Antes de cambiar filtros, registra la línea de comandos y el conjunto de módulos actual. Prueba un cambio a la vez y mantén disponible una entrada de arranque conocida y funcional."
+          "Antes de modificar los filtros, guarda la línea de comandos actual y el conjunto de módulos. Prueba un cambio a la vez y mantén disponible una entrada de arranque comprobada."
+        ]
+      ]
+    ],
+    [
+      "block",
+      "paragraph",
+      [
+        [
+          "text",
+          "<a id=\"candidate-tiers\">"
+        ],
+        [
+          "text",
+          "</a>"
         ]
       ]
     ],
@@ -554,7 +568,17 @@
         ],
         [
           "text",
-          ", el initrd examina los módulos candidatos en este orden:"
+          ", el initrd detecta opcionalmente un árbol externo de MiniOS antes de copiar o activar la sesión de RAM. Una partición de persistencia en la misma unidad o un esquema de datos de Ventoy escribible puede proporcionar ese árbol incluso en un arranque sin sesión guardada. El backend del complemento de persistencia Ventoy seleccionado es un modelo independiente y no ofrece este árbol de módulo externo."
+        ]
+      ]
+    ],
+    [
+      "block",
+      "paragraph",
+      [
+        [
+          "text",
+          "Los candidatos se agrupan en dos categorías:"
         ]
       ]
     ],
@@ -575,7 +599,7 @@
               [
                 [
                   "text",
-                  "Entradas ubicadas directamente dentro de "
+                  "Nombres de módulos de nivel superior del árbol de datos seleccionado y del árbol externo "
                 ],
                 [
                   "span",
@@ -589,7 +613,7 @@
                 ],
                 [
                   "text",
-                  ". Esta búsqueda no es recursiva."
+                  " , ordenados y sin duplicados por nombre relativo."
                 ]
               ]
             ]
@@ -605,7 +629,7 @@
               [
                 [
                   "text",
-                  "Entradas ubicadas recursivamente debajo de "
+                  "Archivos y enlaces simbólicos de forma recursiva bajo "
                 ],
                 [
                   "span",
@@ -613,43 +637,13 @@
                   [
                     [
                       "text",
-                      "minios/modules/"
+                      "modules/"
                     ]
                   ]
                 ],
                 [
                   "text",
-                  "."
-                ]
-              ]
-            ]
-          ]
-        ],
-        [
-          "item",
-          null,
-          [
-            [
-              "block",
-              "paragraph",
-              [
-                [
-                  "text",
-                  "Entradas ubicadas recursivamente debajo de "
-                ],
-                [
-                  "span",
-                  "code",
-                  [
-                    [
-                      "text",
-                      "minios/modules/"
-                    ]
-                  ]
-                ],
-                [
-                  "text",
-                  " en la fuente de persistencia con permisos de escritura registrada por el initrd."
+                  " en ambos árboles, ordenados y sin duplicados por ruta relativa."
                 ]
               ]
             ]
@@ -663,21 +657,7 @@
       [
         [
           "text",
-          "El tercer nivel es independiente del directorio "
-        ],
-        [
-          "span",
-          "code",
-          [
-            [
-              "text",
-              "minios/modules/"
-            ]
-          ]
-        ],
-        [
-          "text",
-          " en el árbol de datos seleccionado de solo lectura. Permite que los módulos de usuario persistentes sobrescriban archivos de una ISO u otra fuente de solo lectura. Solo está disponible cuando el sistema de persistencia ha publicado una raíz con permisos de escritura que contiene ese directorio."
+          "Para la misma ruta relativa, un archivo regular externo tiene prioridad sobre el ISO u otra fuente seleccionada. Esto aplica tanto a módulos del sistema reemplazados como a módulos adicionales. Los filtros se aplican a las rutas relativas combinadas antes de montar o copiar RAM recortados. La raíz de la partición de persistencia permanece separada de su almacén de sesiones numeradas."
         ]
       ]
     ],
@@ -687,7 +667,7 @@
       [
         [
           "text",
-          "Las rutas candidatas se simplifican a su nombre base exacto al montarse. Por ejemplo, "
+          "Los puntos de montaje siguen aplanándose a nombres base exactos. Por ejemplo, "
         ],
         [
           "span",
@@ -715,7 +695,7 @@
         ],
         [
           "text",
-          " usan ambos el punto de montaje llamado "
+          " ambos apuntan a "
         ],
         [
           "span",
@@ -729,15 +709,7 @@
         ],
         [
           "text",
-          ". No se convierten en dos capas independientes. Un candidato en un nivel posterior con el mismo nombre base se monta en el mismo punto de montaje y reemplaza al candidato anterior visible para el ensamblado de la unión."
-        ],
-        [
-          "text",
-          "\n"
-        ],
-        [
-          "text",
-          "Por lo tanto, el mismo nombre base debe considerarse como un único espacio de reemplazo, no como una forma de cargar varios módulos desde diferentes directorios."
+          "; no son capas de unión independientes. Utiliza nombres base distintos salvo que se pretenda un reemplazo por ruta exacta. No confíes en duplicar nombres base en diferentes directorios como mecanismo de reemplazo."
         ]
       ]
     ],
@@ -747,21 +719,7 @@
       [
         [
           "text",
-          "El formato normal de módulo es una imagen de sistema de archivos SquashFS regular. El escaneo de initrd se basa en el nombre de archivo: selecciona rutas que terminan con la extensión configurada y no verifica primero que cada ruta sea un archivo regular o un SquashFS válido. Por lo tanto, los escaneos recursivos pueden encontrar otro tipo de objeto de sistema de archivos con un nombre coincidente. Un bucle fallido o un montaje de SquashFS se informa mediante "
-        ],
-        [
-          "span",
-          "code",
-          [
-            [
-              "text",
-              "mount"
-            ]
-          ]
-        ],
-        [
-          "text",
-          ", pero el bucle candidato no hace que ese fallo sea fatal por sí solo y el arranque puede continuar con una capa faltante. Valide archivos dudosos con el flujo de trabajo en "
+          "El formato normal de módulo es una imagen de sistema de archivos SquashFS. Un nombre de archivo coincidente no valida su contenido. Los escaneos recursivos consideran archivos y enlaces simbólicos, mientras que el escaneo de nivel superior se basa en el nombre de archivo. Si falla la vinculación de un reemplazo externo o el montaje de un módulo seleccionado, ahora se entra en la ruta fatal de initramfs en lugar de omitir silenciosamente esa capa. Valida archivos dudosos con "
         ],
         [
           "link",
@@ -783,11 +741,11 @@
     [
       "heading",
       2,
-      "orden-y-precedencia",
+      "orden-y-prioridad",
       [
         [
           "text",
-          "Orden y precedencia"
+          "Orden y prioridad"
         ]
       ]
     ],
@@ -797,7 +755,7 @@
       [
         [
           "text",
-          "Durante el descubrimiento, las rutas se ordenan numéricamente por basename. El número inicial en nombres como "
+          "Dentro del proceso de descubrimiento, las rutas se ordenan numéricamente según el nombre base. El número inicial en nombres como "
         ],
         [
           "span",
@@ -839,7 +797,7 @@
         ],
         [
           "text",
-          " es el orden del módulo. Un basename sin número inicial se ordena numéricamente como cero."
+          " indica el orden del módulo. Un nombre base sin número inicial se ordena numéricamente como cero."
         ],
         [
           "text",
@@ -857,7 +815,7 @@
       [
         [
           "text",
-          "La unión final da prioridad a los módulos posteriores y de número más alto sobre los anteriores y de número más bajo. Si dos módulos seleccionados contienen la misma ruta relativa a la raíz, el archivo del módulo de mayor prioridad será el visible. La capa de cambios escribible tiene precedencia sobre todos los módulos de solo lectura."
+          "En la unión final, los módulos posteriores con números más altos tienen prioridad sobre los anteriores con números más bajos. Si dos módulos seleccionados contienen la misma ruta relativa a la raíz, el archivo del módulo con mayor prioridad será visible. La capa de cambios editables tiene prioridad sobre todos los módulos de solo lectura."
         ]
       ]
     ],
@@ -867,7 +825,7 @@
       [
         [
           "text",
-          "El reemplazo por nivel ocurre antes de este orden efectivo de módulos. Un "
+          "El reemplazo externo por ruta relativa ocurre antes de este orden efectivo de módulos. Un reemplazo "
         ],
         [
           "span",
@@ -875,13 +833,13 @@
           [
             [
               "text",
-              "50-extra.sb"
+              "modules/50-extra.sb"
             ]
           ]
         ],
         [
           "text",
-          " de un nivel posterior reemplaza un archivo de un nivel anterior con ese mismo basename, luego su prefijo "
+          " ocupa la misma posición seleccionada que el archivo original, y su "
         ],
         [
           "span",
@@ -895,7 +853,7 @@
         ],
         [
           "text",
-          " determina dónde pertenece ese montaje sobreviviente en la unión."
+          " prefijo determina su prioridad en la unión."
         ]
       ]
     ],
@@ -1061,7 +1019,7 @@
         ],
         [
           "text",
-          " son expresiones regulares extendidas no ancladas que se aplican a las cadenas de ruta de los candidatos producidos por cada nivel. No son listas de nombres exactos. Un valor simple como "
+          " son expresiones regulares extendidas sin anclaje que se aplican a las cadenas de ruta candidatas generadas por cada nivel. No son listas de nombres exactos. Un valor simple como "
         ],
         [
           "span",
@@ -1075,7 +1033,7 @@
         ],
         [
           "text",
-          " coincide con ese texto en cualquier parte de una ruta, mientras que los anclajes deben suministrarse explícitamente cuando se requiere una posición exacta."
+          " coincide con ese texto en cualquier parte de una ruta, mientras que los anclajes deben especificarse explícitamente cuando se requiere una posición exacta."
         ],
         [
           "text",
@@ -1083,7 +1041,7 @@
         ],
         [
           "text",
-          "Las rutas varían según el nivel: los candidatos de nivel superior son basenames, los candidatos de datos recursivos incluyen "
+          "Los candidatos de nivel superior son nombres base y los candidatos recursivos incluyen "
         ],
         [
           "span",
@@ -1097,7 +1055,7 @@
         ],
         [
           "text",
-          ", y los de persistencia son rutas absolutas."
+          ". Los candidatos externos usan la misma forma de ruta relativa, no rutas absolutas de montaje persistente."
         ]
       ]
     ],
@@ -1107,7 +1065,7 @@
       [
         [
           "text",
-          "Las comas se convierten en alternancia de expresiones regulares. Por ejemplo:"
+          "Las comas se convierten en alternancias de expresiones regulares. Por ejemplo:"
         ]
       ]
     ],
@@ -1137,7 +1095,7 @@
         ],
         [
           "text",
-          ". Otros caracteres de expresión regular no se escapan."
+          ". Los demás caracteres de expresiones regulares no se escapan."
         ]
       ]
     ],
@@ -1189,7 +1147,7 @@
         ],
         [
           "text",
-          ", con cada valor generado rellenado a al menos dos dígitos. Un rango incrustado en una lista separada por comas u otra expresión no se expande y mantiene su significado ERE ordinario."
+          ", con cada valor generado rellenado hasta al menos dos dígitos. Un rango incluido en una lista separada por comas u otra expresión no se expande y mantiene su significado ERE habitual."
         ]
       ]
     ],
@@ -1199,7 +1157,7 @@
       [
         [
           "text",
-          "Cuando ambos parámetros están presentes, el initrd aplica primero "
+          "Cuando ambos parámetros están presentes, el initrd aplica "
         ],
         [
           "span",
@@ -1213,7 +1171,7 @@
         ],
         [
           "text",
-          " y luego elimina coincidencias con "
+          " primero y luego elimina las coincidencias con "
         ],
         [
           "span",
@@ -1241,7 +1199,7 @@
         ],
         [
           "text",
-          " prevalece. No existe un conjunto protegido de módulos esenciales o de kernel: los filtros pueden excluir "
+          " prevalece. No existe un conjunto protegido de módulos core o kernel: los filtros pueden excluir "
         ],
         [
           "span",
@@ -1255,7 +1213,7 @@
         ],
         [
           "text",
-          ", el "
+          ", el coordinado "
         ],
         [
           "span",
@@ -1269,7 +1227,7 @@
         ],
         [
           "text",
-          " coordinado o cualquier otro candidato. Tal selección puede construir una raíz incompleta o impedir el arranque."
+          ", o cualquier otro candidato. Tal selección puede construir una raíz incompleta o impedir el arranque."
         ]
       ]
     ],
@@ -1290,7 +1248,7 @@
       [
         [
           "text",
-          "La versión del kernel en ejecución se toma de un token "
+          "La versión del kernel en ejecución se obtiene de un "
         ],
         [
           "span",
@@ -1304,7 +1262,7 @@
         ],
         [
           "text",
-          " en la línea de comandos del kernel cuando está disponible, con "
+          " token en la línea de comandos del kernel cuando está disponible, utilizando "
         ],
         [
           "span",
@@ -1318,7 +1276,7 @@
         ],
         [
           "text",
-          " como alternativa. Antes de montar los módulos, el initrd coordina este triplete de nivel superior:"
+          " como alternativa. Antes de montar los módulos, el initrd coordina este triplete principal:"
         ]
       ]
     ],
@@ -1334,7 +1292,7 @@
       [
         [
           "text",
-          "Si falta algún miembro, el initrd busca los tres archivos en:"
+          "Si falta algún elemento, el initrd busca los tres archivos en:"
         ]
       ]
     ],
@@ -1350,7 +1308,7 @@
       [
         [
           "text",
-          "Cuando el triplete del repositorio está completo, copia el módulo a "
+          "Cuando el triplete del repositorio está completo, copia el módulo en "
         ],
         [
           "span",
@@ -1364,7 +1322,7 @@
         ],
         [
           "text",
-          " y los archivos de arranque a "
+          " y los archivos de arranque en "
         ],
         [
           "span",
@@ -1378,7 +1336,7 @@
         ],
         [
           "text",
-          ". Una copia parcial se limpia. Si el triplete no está completo, la configuración del kernel devuelve un fallo, pero el proceso continúa con la etapa normal de montaje de módulos. El sistema resultante aún puede fallar más adelante porque al sistema de archivos raíz le faltan los archivos de soporte para el kernel en ejecución."
+          ". Si la copia es parcial, se limpia. Si el triplete no está completo, la configuración del kernel devuelve un error, pero el proceso continúa con la etapa normal de montaje de módulos. El sistema resultante aún puede fallar más adelante si el sistema de archivos raíz no tiene los archivos de soporte para el kernel en ejecución."
         ]
       ]
     ],
@@ -1388,7 +1346,7 @@
       [
         [
           "text",
-          "Otros archivos de nivel superior que coinciden con "
+          "Otros archivos principales que coincidan con "
         ],
         [
           "span",
@@ -1402,7 +1360,7 @@
         ],
         [
           "text",
-          " se tratan como inactivos. El initrd intenta mover cada módulo inactivo y sus archivos "
+          " se consideran inactivos. El initrd intenta mover cada módulo inactivo y su correspondiente "
         ],
         [
           "span",
@@ -1430,7 +1388,7 @@
         ],
         [
           "text",
-          " correspondientes a "
+          " archivos a "
         ],
         [
           "span",
@@ -1444,7 +1402,7 @@
         ],
         [
           "text",
-          ". Estas operaciones de repositorio de respaldo y reubicación requieren un árbol de datos escribible; los fallos individuales de reubicación no son fatales. Siempre usan "
+          ". Estas operaciones de repositorio alternativo y reubicación requieren un árbol de datos con permisos de escritura; los fallos individuales de reubicación no son críticos. Siempre utilizan "
         ],
         [
           "span",
@@ -1472,7 +1430,21 @@
         ],
         [
           "text",
-          ". Consulta "
+          ". El escaneo de candidatos combinados también excluye los módulos "
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              "01-kernel-*"
+            ]
+          ]
+        ],
+        [
+          "text",
+          " que no coinciden con el kernel en ejecución, incluidos los candidatos externos. Consulta "
         ],
         [
           "link",
@@ -1481,13 +1453,27 @@
           [
             [
               "text",
-              "Gestión de kernels"
+              "Gestión de kernel"
             ]
           ]
         ],
         [
           "text",
-          " para flujos de trabajo compatibles de instalación y activación de kernels."
+          " para conocer los flujos de trabajo admitidos para la instalación y activación del kernel."
+        ]
+      ]
+    ],
+    [
+      "block",
+      "paragraph",
+      [
+        [
+          "text",
+          "<a id=\"union-construction\">"
+        ],
+        [
+          "text",
+          "</a>"
         ]
       ]
     ],
@@ -1788,7 +1774,7 @@
       [
         [
           "text",
-          "Recorte toram"
+          "Recorte Toram"
         ]
       ]
     ],
@@ -1808,15 +1794,7 @@
         ],
         [
           "text",
-          " crea un árbol de datos RAM antes de la persistencia y la coordinación del kernel."
-        ],
-        [
-          "text",
-          "\n"
-        ],
-        [
-          "text",
-          "Copia exactamente estos elementos del árbol de datos MiniOS seleccionado:"
+          " crea un árbol de datos de sistema RAM después de la detección de módulos externos y antes de la activación de la sesión y la coordinación del kernel. Copia:"
         ]
       ]
     ],
@@ -1847,7 +1825,7 @@
                 ],
                 [
                   "text",
-                  ", que es requerido por esta ruta de copia."
+                  ", que es necesario para esta ruta de copia."
                 ]
               ]
             ]
@@ -1889,7 +1867,7 @@
               [
                 [
                   "text",
-                  "Candidatos de nivel superior que coincidan con la extensión seleccionados por "
+                  "Candidatos principales de extensión seleccionados por "
                 ],
                 [
                   "span",
@@ -1903,7 +1881,7 @@
                 ],
                 [
                   "text",
-                  " y "
+                  ", "
                 ],
                 [
                   "span",
@@ -1917,7 +1895,7 @@
                 ],
                 [
                   "text",
-                  "."
+                  ", y el filtro de kernel en ejecución."
                 ]
               ]
             ]
@@ -1933,7 +1911,7 @@
               [
                 [
                   "text",
-                  "Candidatos seleccionados que coincidan con la extensión recursivamente bajo "
+                  "Candidatos seleccionados de extensión de forma recursiva bajo "
                 ],
                 [
                   "span",
@@ -1963,21 +1941,7 @@
               [
                 [
                   "text",
-                  "El árbol completo "
-                ],
-                [
-                  "span",
-                  "code",
-                  [
-                    [
-                      "text",
-                      "changes/"
-                    ]
-                  ]
-                ],
-                [
-                  "text",
-                  " cuando la línea de comandos solicita persistencia."
+                  "Reemplazos y adiciones externas seleccionados por las mismas reglas, copiados en sus rutas relativas correspondientes."
                 ]
               ]
             ]
@@ -1991,7 +1955,35 @@
       [
         [
           "text",
-          "No copia "
+          "Crea un directorio vacío "
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              "changes/"
+            ]
+          ]
+        ],
+        [
+          "text",
+          "; la copia de sesión se gestiona por separado mediante "
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              "perchtoram"
+            ]
+          ]
+        ],
+        [
+          "text",
+          ". No copia "
         ],
         [
           "span",
@@ -2047,7 +2039,7 @@
         ],
         [
           "text",
-          ", logs, otros datos que no sean módulos, módulos no seleccionados, ni el nivel de módulo de persistencia escribible por separado. En particular, el respaldo de repositorio no puede usar un directorio "
+          ", logs, otros datos que no son módulos o módulos no seleccionados. En particular, la recuperación del repositorio no puede usar un "
         ],
         [
           "span",
@@ -2061,7 +2053,7 @@
         ],
         [
           "text",
-          " que se omitió del árbol RAM recortado. El conjunto de módulos copiado se filtra antes de descubrir el nivel de módulo de persistencia."
+          " directorio omitido del árbol recortado RAM. Los módulos externos ya están incluidos, por lo que el arranque RAM no vuelve a abrir sus archivos originales después de la copia."
         ]
       ]
     ],
@@ -2071,7 +2063,7 @@
       [
         [
           "text",
-          "No hay una comprobación previa de capacidad de RAM. Un fallo al copiar "
+          "La copia del sistema no realiza una comprobación previa de capacidad de RAM. Si falla la copia de "
         ],
         [
           "span",
@@ -2085,21 +2077,7 @@
         ],
         [
           "text",
-          " o "
-        ],
-        [
-          "span",
-          "code",
-          [
-            [
-              "text",
-              "changes/"
-            ]
-          ]
-        ],
-        [
-          "text",
-          " solicitados sale del contexto de ejecución de la función de copia, pero sus llamadores no siempre convierten ese estado en una detención limpia del arranque. Un fallo al copiar "
+          " o de un módulo seleccionado, el error se propaga a la entrada de inicio y entra en su ruta de fallo. Si falla la copia de "
         ],
         [
           "span",
@@ -2113,7 +2091,22 @@
         ],
         [
           "text",
-          " se informa pero no detiene la copia. Los módulos seleccionados se copian mediante una canalización; un fallo individual de copia de módulo se informa, pero su estado no se propaga de forma fiable para detener la ruta de arranque externa. No hay reversión transaccional de un árbol RAM parcialmente poblado."
+          " opcional, se informa sin abortar. No hay reversión transaccional de un árbol de datos del sistema parcialmente poblado. La copia de sesión tiene su propia comprobación previa de memoria y vuelve a la sesión original en almacenamiento si no se puede preparar la copia; consulta "
+        ],
+        [
+          "link",
+          "/reference/boot-process/Persistence-Internals.md",
+          null,
+          [
+            [
+              "text",
+              "Internos de persistencia"
+            ]
+          ]
+        ],
+        [
+          "text",
+          "."
         ]
       ]
     ],
@@ -2123,7 +2116,7 @@
       [
         [
           "text",
-          "Tras la copia, el initrd intenta desmontar el origen, eliminar su antigua ruta de datos y mover el árbol RAM a esa ruta. Solo el éxito de toda esa cadena marca el origen como desconectado. Si la cadena falla, el arranque continúa usando la ruta de staging RAM. Las operaciones relacionadas de desconexión de ISO y Ventoy son \"mejor esfuerzo\"."
+          "Después de copiar, el initrd intenta desmontar el origen, eliminar su antigua ruta de datos y mover el árbol RAM a esa ruta. Solo el éxito de toda esa cadena marca el origen como desvinculado. Si la cadena falla, el arranque continúa usando la ruta de staging RAM en su lugar. Las operaciones relacionadas de ISO y de desvinculación de Ventoy se realizan como mejor esfuerzo."
         ],
         [
           "text",
@@ -2145,7 +2138,7 @@
         ],
         [
           "text",
-          " no es prueba de que el dispositivo de arranque sea extraíble. No lo desconectes a menos que los diagnósticos confirmen que su sistema de archivos, dispositivo loop y mapeos device-mapper ya no están montados ni en uso."
+          " no es prueba de que el dispositivo de arranque sea extraíble. No lo desconectes a menos que los diagnósticos confirmen que su sistema de archivos, dispositivo loop y mapeos de device-mapper ya no están montados ni en uso."
         ]
       ]
     ],
@@ -2851,7 +2844,7 @@
       ]
     ]
   ],
-  "plain_text": "Carga de módulos\nEsta página explica qué modifican los parámetros de arranque load, noload, bext, union y toram=trim. Son controles avanzados. Un arranque normal carga automáticamente el conjunto de módulos proporcionado por la imagen seleccionada de MiniOS.\nMiniOS selecciona y monta su conjunto de módulos en el initrd, antes de entregar la raíz unificada al sistema init instalado. Utiliza esta página cuando un módulo del medio de arranque no aparece en el sistema en ejecución o cuando un filtro cambia el inicio de manera inesperada.\nEn lenguaje sencillo\nMiniOS se ensambla a partir de módulos .sb numerados y de solo lectura. Los números más bajos se cargan primero; los números más altos pueden reemplazar archivos de módulos con números más bajos. Una sesión escribible, cuando está activa, se sitúa por encima de todos los módulos de solo lectura.\nLos parámetros load= y noload= filtran las rutas de los módulos antes del ensamblado. Utilizan coincidencia por expresiones regulares en lugar de una lista segura de nombres exactos, por lo que un filtro amplio puede dejar fuera módulos esenciales del núcleo o del sistema necesarios para el arranque.\nParámetros explicados\nParámetro | Qué le indica a MiniOS | Riesgo principal\nload=PATTERN | Mantener solo los candidatos a módulo cuyas rutas coincidan con el patrón. | Un patrón incompleto puede omitir módulos necesarios.\nnoload=PATTERN | Excluir candidatos coincidentes después de aplicar load=. | Módulos esenciales del núcleo, kernel, firmware o escritorio pueden quedar fuera del arranque.\nbext=EXTENSION | Tratar otra extensión de archivo como sufijo candidato a módulo. | No convierte archivos ni coordina completamente módulos de kernel.\nunion=aufs o union=overlayfs | Solicitar el sistema de archivos usado para combinar módulos con la capa escribible. | La activación de módulos en tiempo de ejecución difiere entre AUFS y OverlayFS.\ntoram=trim | Copiar solo módulos seleccionados y datos requeridos limitados a RAM. | Los módulos y directorios omitidos no estarán disponibles tras desconectar la fuente.\nAntes de cambiar filtros, registra la línea de comandos y el conjunto de módulos actual. Prueba un cambio a la vez y mantén disponible una entrada de arranque conocida y funcional.\nNiveles de candidatos\nDespués de localizar el directorio de datos MiniOS, normalmente minios/, el initrd examina los módulos candidatos en este orden:\nEntradas ubicadas directamente dentro de minios/. Esta búsqueda no es recursiva.\nEntradas ubicadas recursivamente debajo de minios/modules/.\nEntradas ubicadas recursivamente debajo de minios/modules/ en la fuente de persistencia con permisos de escritura registrada por el initrd.\nEl tercer nivel es independiente del directorio minios/modules/ en el árbol de datos seleccionado de solo lectura. Permite que los módulos de usuario persistentes sobrescriban archivos de una ISO u otra fuente de solo lectura. Solo está disponible cuando el sistema de persistencia ha publicado una raíz con permisos de escritura que contiene ese directorio.\nLas rutas candidatas se simplifican a su nombre base exacto al montarse. Por ejemplo, modules/work/50-extra.sb y modules/test/50-extra.sb usan ambos el punto de montaje llamado 50-extra.sb. No se convierten en dos capas independientes. Un candidato en un nivel posterior con el mismo nombre base se monta en el mismo punto de montaje y reemplaza al candidato anterior visible para el ensamblado de la unión.\nPor lo tanto, el mismo nombre base debe considerarse como un único espacio de reemplazo, no como una forma de cargar varios módulos desde diferentes directorios.\nEl formato normal de módulo es una imagen de sistema de archivos SquashFS regular. El escaneo de initrd se basa en el nombre de archivo: selecciona rutas que terminan con la extensión configurada y no verifica primero que cada ruta sea un archivo regular o un SquashFS válido. Por lo tanto, los escaneos recursivos pueden encontrar otro tipo de objeto de sistema de archivos con un nombre coincidente. Un bucle fallido o un montaje de SquashFS se informa mediante mount, pero el bucle candidato no hace que ese fallo sea fatal por sí solo y el arranque puede continuar con una capa faltante. Valide archivos dudosos con el flujo de trabajo en Inspeccionar y extraer módulos.\nOrden y precedencia\nDurante el descubrimiento, las rutas se ordenan numéricamente por basename. El número inicial en nombres como 00-core.sb, 01-kernel-VERSION.sb y 50-extra.sb es el orden del módulo. Un basename sin número inicial se ordena numéricamente como cero.\nUtiliza prefijos numéricos explícitos y distintos en lugar de depender del orden en caso de empate.\nLa unión final da prioridad a los módulos posteriores y de número más alto sobre los anteriores y de número más bajo. Si dos módulos seleccionados contienen la misma ruta relativa a la raíz, el archivo del módulo de mayor prioridad será el visible. La capa de cambios escribible tiene precedencia sobre todos los módulos de solo lectura.\nEl reemplazo por nivel ocurre antes de este orden efectivo de módulos. Un 50-extra.sb de un nivel posterior reemplaza un archivo de un nivel anterior con ese mismo basename, luego su prefijo 50 determina dónde pertenece ese montaje sobreviviente en la unión.\nExtensión de paquete\nEl parámetro de arranque bext= selecciona la extensión de archivo utilizada para el descubrimiento de datos, el filtrado de candidatos y el montaje de módulos. Su valor predeterminado es sb, por lo que el sufijo habitual de los candidatos es .sb:\nbext=sb\nCambiar bext modifica el sufijo de archivo seleccionado; no convierte un archivo ni verifica su formato de sistema de archivos. La coordinación con el kernel es una excepción: siempre busca 01-kernel-VERSION.sb. Con una extensión personalizada, el escaneo normal de candidatos no selecciona estos módulos de kernel .sb.\nFiltros load y noload\nload= y noload= son expresiones regulares extendidas no ancladas que se aplican a las cadenas de ruta de los candidatos producidos por cada nivel. No son listas de nombres exactos. Un valor simple como kernel coincide con ese texto en cualquier parte de una ruta, mientras que los anclajes deben suministrarse explícitamente cuando se requiere una posición exacta.\nLas rutas varían según el nivel: los candidatos de nivel superior son basenames, los candidatos de datos recursivos incluyen modules/, y los de persistencia son rutas absolutas.\nLas comas se convierten en alternancia de expresiones regulares. Por ejemplo:\nload=core,kernel,firmware\nse evalúa como core|kernel|firmware. Otros caracteres de expresión regular no se escapan.\nUn rango numérico solo se expande cuando todo el filtro es un rango ascendente que coincide con ^[0-9]+-[0-9]+$. Por ejemplo, load=04-06 se convierte en las alternativas 04|05|06, con cada valor generado rellenado a al menos dos dígitos. Un rango incrustado en una lista separada por comas u otra expresión no se expande y mantiene su significado ERE ordinario.\nCuando ambos parámetros están presentes, el initrd aplica primero load= y luego elimina coincidencias con noload=. Así, noload= prevalece. No existe un conjunto protegido de módulos esenciales o de kernel: los filtros pueden excluir 00-core, el 01-kernel coordinado o cualquier otro candidato. Tal selección puede construir una raíz incompleta o impedir el arranque.\nCoordinación del kernel en ejecución\nLa versión del kernel en ejecución se toma de un token vmlinuz-VERSION en la línea de comandos del kernel cuando está disponible, con uname -r como alternativa. Antes de montar los módulos, el initrd coordina este triplete de nivel superior:\nminios/01-kernel-VERSION.sb\nminios/boot/vmlinuz-VERSION\nminios/boot/initrfs-VERSION.img\nSi falta algún miembro, el initrd busca los tres archivos en:\nminios/kernels/VERSION/\nCuando el triplete del repositorio está completo, copia el módulo a minios/ y los archivos de arranque a minios/boot/. Una copia parcial se limpia. Si el triplete no está completo, la configuración del kernel devuelve un fallo, pero el proceso continúa con la etapa normal de montaje de módulos. El sistema resultante aún puede fallar más adelante porque al sistema de archivos raíz le faltan los archivos de soporte para el kernel en ejecución.\nOtros archivos de nivel superior que coinciden con 01-kernel-*.sb se tratan como inactivos. El initrd intenta mover cada módulo inactivo y sus archivos vmlinuz y initrfs correspondientes a minios/kernels/VERSION/. Estas operaciones de repositorio de respaldo y reubicación requieren un árbol de datos escribible; los fallos individuales de reubicación no son fatales. Siempre usan .sb, independientemente de bext=. Consulta Gestión de kernels para flujos de trabajo compatibles de instalación y activación de kernels.\nConstrucción de unión\nMiniOS selecciona AUFS cuando el kernel en ejecución lo soporta; de lo contrario, utiliza OverlayFS. union=overlayfs selecciona OverlayFS. union=aufs solicita AUFS pero recurre a OverlayFS si AUFS no está disponible. Cuando UEFI Secure Boot está habilitado, initrd no carga el módulo sin firmar aufs-ng; si no hay otra implementación utilizable de AUFS ya disponible, se usa OverlayFS incluso cuando union=aufs fue solicitada.\nCon AUFS, el initrd primero monta una unión vacía con la rama de cambios en modo escritura y luego inserta cada módulo montado como una rama de solo lectura. Si falla la creación de la unión, el proceso de arranque se detiene. Si ocurre un error al agregar una rama individual de AUFS módulos, se intenta continuar: el arranque sigue con las ramas que se hayan añadido, mientras que MiniOS no marca la persistencia como activa para una unión incompleta.\nCon OverlayFS, el conjunto completo de módulos se proporciona como una única lista de lowerdir en orden inverso cuando se monta la unión. La capa de escritura proporciona su upperdir y workdir. Si falla el montaje de esa unión, el proceso es fatal. El orden de las capas inferiores de izquierda a derecha y AUFS el orden de inserción implementan la misma regla: los módulos agregados más tarde y con números más altos ocultan rutas en conflicto de los módulos anteriores.\nEsta composición en tiempo de arranque es distinta de la activación en tiempo de ejecución. Después del inicio, sb activate y sb deactivate solo pueden modificar una raíz que esté actualmente montada como AUFS. Las capas inferiores de OverlayFS no se pueden cambiar en el lugar. La activación en tiempo de ejecución no modifica la selección de Next Boot, y agregar un módulo de Next Boot no lo activa en la raíz actual. Consulte Gestor de módulos de MiniOS.\nRecorte toram\ntoram=trim crea un árbol de datos RAM antes de la persistencia y la coordinación del kernel.\nCopia exactamente estos elementos del árbol de datos MiniOS seleccionado:\nconfig.conf, que es requerido por esta ruta de copia.\nauthorized_keys cuando existe como archivo regular.\nCandidatos de nivel superior que coincidan con la extensión seleccionados por load= y noload=.\nCandidatos seleccionados que coincidan con la extensión recursivamente bajo modules/, conservando sus directorios relativos.\nEl árbol completo changes/ cuando la línea de comandos solicita persistencia.\nNo copia boot/, kernels/, rootcopy/, config.conf.d/, logs, otros datos que no sean módulos, módulos no seleccionados, ni el nivel de módulo de persistencia escribible por separado. En particular, el respaldo de repositorio no puede usar un directorio kernels/ que se omitió del árbol RAM recortado. El conjunto de módulos copiado se filtra antes de descubrir el nivel de módulo de persistencia.\nNo hay una comprobación previa de capacidad de RAM. Un fallo al copiar config.conf o changes/ solicitados sale del contexto de ejecución de la función de copia, pero sus llamadores no siempre convierten ese estado en una detención limpia del arranque. Un fallo al copiar authorized_keys se informa pero no detiene la copia. Los módulos seleccionados se copian mediante una canalización; un fallo individual de copia de módulo se informa, pero su estado no se propaga de forma fiable para detener la ruta de arranque externa. No hay reversión transaccional de un árbol RAM parcialmente poblado.\nTras la copia, el initrd intenta desmontar el origen, eliminar su antigua ruta de datos y mover el árbol RAM a esa ruta. Solo el éxito de toda esa cadena marca el origen como desconectado. Si la cadena falla, el arranque continúa usando la ruta de staging RAM. Las operaciones relacionadas de desconexión de ISO y Ventoy son \"mejor esfuerzo\".\nPor lo tanto, toram=trim no es prueba de que el dispositivo de arranque sea extraíble. No lo desconectes a menos que los diagnósticos confirmen que su sistema de archivos, dispositivo loop y mapeos device-mapper ya no están montados ni en uso.\nRootcopy y la entrega de la raíz\nDespués de montar los módulos y construir la unión, el initrd copia el contenido visible de minios/rootcopy/ directamente en la unión ensamblada. El glob de shell * omite las entradas con punto al inicio directamente dentro de rootcopy/, aunque los archivos ocultos dentro de un directorio copiado siguen formando parte de esa copia. Esta es una copia de archivos en la vista escribible, no otra capa de módulo de solo lectura, por lo que puede sobrescribir rutas proporcionadas por módulos. Los errores de copia no se consideran fatales en esta función.\nLuego, MiniOS realiza su configuración inicial, escribe el fstab de la nueva raíz y ejecuta rootcopy/run/preinit.sh si está presente, pasando la ruta de la unión como primer argumento. Este script se ejecuta en el entorno del initrd antes de la entrega de la raíz y debe tratarse como código privilegiado de arranque.\nEn el límite final, el initrd de LiveKit pivota la unión ensamblada a /, mantiene el antiguo initrd bajo /run/initramfs para tareas de apagado y ejecuta el init de la nueva raíz. La ruta de Dracut prepara la misma unión y deja que Dracut realice la switch_root final. Una vez cruzado este límite, el arranque ordinario se ejecuta dentro de la raíz compuesta; cambiar archivos en el medio de arranque ya no reconstruye el conjunto de capas inferiores seleccionadas para ese arranque.\nDiagnóstico seguro\nPrefiere la inspección de solo lectura y registra la línea de comandos original antes de cambiar filtros:\ncat /proc/cmdline\nsb next-boot\nsb list\nfindmnt -no FSTYPE,OPTIONS /\nfindmnt -R /run/initramfs 2>/dev/null\nsb next-boot muestra la selección actual basada en reglas, mientras que sb list muestra las capas que realmente componen la raíz en ejecución. Una diferencia puede indicar un fallo de montaje, reemplazo de basename, un cambio en AUFS en tiempo de ejecución o una fuente de selección que cambió tras el arranque.\nPara un fallo temprano, añade debug para mostrar el trazado de shell, timing para los tiempos de las etapas o rd.break para abrir una shell tras la configuración del initrd y antes de la entrega final de la raíz. En esa shell, inspecciona /memory/data, /memory/bundles, los montajes y /proc/cmdline; no repares sistemas de archivos ni retires medios mientras estén montados. Captura el primer error de montaje o copia, no solo el síntoma posterior. Consulta Solución de problemas para un flujo de diagnóstico seguro más amplio.\nDocumentación relacionada\nModos de arranque\nDetección del sistema\nPersistencia\nGestor de módulos de MiniOS\nCreación de módulos\nGestión del kernel\nSolución de problemas",
+  "plain_text": "Carga de módulos\nEsta página explica qué modifican los parámetros de arranque load, noload, bext, union y toram=trim. Son controles avanzados. Un arranque normal carga automáticamente el conjunto de módulos proporcionado por la imagen seleccionada de MiniOS.\nMiniOS selecciona y monta su conjunto de módulos en el initrd, antes de entregar la raíz unificada al sistema init instalado. Utiliza esta página cuando un módulo del medio de arranque no aparece en el sistema en ejecución o cuando un filtro cambia el inicio de manera inesperada.\nEn lenguaje sencillo\nMiniOS se ensambla a partir de módulos .sb numerados y de solo lectura. Los números más bajos se cargan primero; los números más altos pueden reemplazar archivos de módulos con números más bajos. Una sesión escribible, cuando está activa, se sitúa por encima de todos los módulos de solo lectura.\nLos parámetros load= y noload= filtran las rutas de los módulos antes del ensamblado. Utilizan coincidencia por expresiones regulares en lugar de una lista segura de nombres exactos, por lo que un filtro amplio puede dejar fuera módulos esenciales del núcleo o del sistema necesarios para el arranque.\nExplicación de los parámetros\nParámetro | Lo que indica MiniOS | Riesgo principal\nload=PATTERN | Mantiene solo los módulos candidatos cuyos caminos coincidan con el patrón. | Un patrón incompleto puede omitir módulos necesarios.\nnoload=PATTERN | Excluye los candidatos coincidentes después de load= se haya aplicado. | Módulos esenciales del núcleo, kernel, firmware o escritorio pueden quedar fuera del arranque.\nbext=EXTENSION | Trata otra extensión de archivo como un sufijo candidato de módulo. | No convierte archivos ni coordina completamente los módulos del kernel.\nunion=aufs o union=overlayfs | Solicita el sistema de archivos utilizado para combinar módulos con la capa de escritura. | La activación de módulos en tiempo de ejecución varía entre AUFS y OverlayFS.\ntoram=trim | Copia solo los módulos seleccionados y los datos requeridos limitados a RAM. | Los módulos y directorios omitidos no estarán disponibles después de desconectar la fuente.\nAntes de modificar los filtros, guarda la línea de comandos actual y el conjunto de módulos. Prueba un cambio a la vez y mantén disponible una entrada de arranque comprobada.\n<a id=\"candidate-tiers\"></a>\nNiveles de candidatos\nDespués de localizar el directorio de datos MiniOS, normalmente minios/, el initrd detecta opcionalmente un árbol externo de MiniOS antes de copiar o activar la sesión de RAM. Una partición de persistencia en la misma unidad o un esquema de datos de Ventoy escribible puede proporcionar ese árbol incluso en un arranque sin sesión guardada. El backend del complemento de persistencia Ventoy seleccionado es un modelo independiente y no ofrece este árbol de módulo externo.\nLos candidatos se agrupan en dos categorías:\nNombres de módulos de nivel superior del árbol de datos seleccionado y del árbol externo minios/ , ordenados y sin duplicados por nombre relativo.\nArchivos y enlaces simbólicos de forma recursiva bajo modules/ en ambos árboles, ordenados y sin duplicados por ruta relativa.\nPara la misma ruta relativa, un archivo regular externo tiene prioridad sobre el ISO u otra fuente seleccionada. Esto aplica tanto a módulos del sistema reemplazados como a módulos adicionales. Los filtros se aplican a las rutas relativas combinadas antes de montar o copiar RAM recortados. La raíz de la partición de persistencia permanece separada de su almacén de sesiones numeradas.\nLos puntos de montaje siguen aplanándose a nombres base exactos. Por ejemplo, modules/work/50-extra.sb y modules/test/50-extra.sb ambos apuntan a 50-extra.sb; no son capas de unión independientes. Utiliza nombres base distintos salvo que se pretenda un reemplazo por ruta exacta. No confíes en duplicar nombres base en diferentes directorios como mecanismo de reemplazo.\nEl formato normal de módulo es una imagen de sistema de archivos SquashFS. Un nombre de archivo coincidente no valida su contenido. Los escaneos recursivos consideran archivos y enlaces simbólicos, mientras que el escaneo de nivel superior se basa en el nombre de archivo. Si falla la vinculación de un reemplazo externo o el montaje de un módulo seleccionado, ahora se entra en la ruta fatal de initramfs en lugar de omitir silenciosamente esa capa. Valida archivos dudosos con Inspeccionar y extraer módulos.\nOrden y prioridad\nDentro del proceso de descubrimiento, las rutas se ordenan numéricamente según el nombre base. El número inicial en nombres como 00-core.sb, 01-kernel-VERSION.sb y 50-extra.sb indica el orden del módulo. Un nombre base sin número inicial se ordena numéricamente como cero.\nUtiliza prefijos numéricos explícitos y distintos en lugar de depender del orden en caso de empate.\nEn la unión final, los módulos posteriores con números más altos tienen prioridad sobre los anteriores con números más bajos. Si dos módulos seleccionados contienen la misma ruta relativa a la raíz, el archivo del módulo con mayor prioridad será visible. La capa de cambios editables tiene prioridad sobre todos los módulos de solo lectura.\nEl reemplazo externo por ruta relativa ocurre antes de este orden efectivo de módulos. Un reemplazo modules/50-extra.sb ocupa la misma posición seleccionada que el archivo original, y su 50 prefijo determina su prioridad en la unión.\nExtensión de paquete\nEl parámetro de arranque bext= selecciona la extensión de archivo utilizada para el descubrimiento de datos, el filtrado de candidatos y el montaje de módulos. Su valor predeterminado es sb, por lo que el sufijo habitual de los candidatos es .sb:\nbext=sb\nCambiar bext modifica el sufijo de archivo seleccionado; no convierte un archivo ni verifica su formato de sistema de archivos. La coordinación con el kernel es una excepción: siempre busca 01-kernel-VERSION.sb. Con una extensión personalizada, el escaneo normal de candidatos no selecciona estos módulos de kernel .sb.\nFiltros load y noload\nload= y noload= son expresiones regulares extendidas sin anclaje que se aplican a las cadenas de ruta candidatas generadas por cada nivel. No son listas de nombres exactos. Un valor simple como kernel coincide con ese texto en cualquier parte de una ruta, mientras que los anclajes deben especificarse explícitamente cuando se requiere una posición exacta.\nLos candidatos de nivel superior son nombres base y los candidatos recursivos incluyen modules/. Los candidatos externos usan la misma forma de ruta relativa, no rutas absolutas de montaje persistente.\nLas comas se convierten en alternancias de expresiones regulares. Por ejemplo:\nload=core,kernel,firmware\nse evalúa como core|kernel|firmware. Los demás caracteres de expresiones regulares no se escapan.\nUn rango numérico solo se expande cuando todo el filtro es un rango ascendente que coincide con ^[0-9]+-[0-9]+$. Por ejemplo, load=04-06 se convierte en las alternativas 04|05|06, con cada valor generado rellenado hasta al menos dos dígitos. Un rango incluido en una lista separada por comas u otra expresión no se expande y mantiene su significado ERE habitual.\nCuando ambos parámetros están presentes, el initrd aplica load= primero y luego elimina las coincidencias con noload=. Así, noload= prevalece. No existe un conjunto protegido de módulos core o kernel: los filtros pueden excluir 00-core, el coordinado 01-kernel, o cualquier otro candidato. Tal selección puede construir una raíz incompleta o impedir el arranque.\nCoordinación del kernel en ejecución\nLa versión del kernel en ejecución se obtiene de un vmlinuz-VERSION token en la línea de comandos del kernel cuando está disponible, utilizando uname -r como alternativa. Antes de montar los módulos, el initrd coordina este triplete principal:\nminios/01-kernel-VERSION.sb\nminios/boot/vmlinuz-VERSION\nminios/boot/initrfs-VERSION.img\nSi falta algún elemento, el initrd busca los tres archivos en:\nminios/kernels/VERSION/\nCuando el triplete del repositorio está completo, copia el módulo en minios/ y los archivos de arranque en minios/boot/. Si la copia es parcial, se limpia. Si el triplete no está completo, la configuración del kernel devuelve un error, pero el proceso continúa con la etapa normal de montaje de módulos. El sistema resultante aún puede fallar más adelante si el sistema de archivos raíz no tiene los archivos de soporte para el kernel en ejecución.\nOtros archivos principales que coincidan con 01-kernel-*.sb se consideran inactivos. El initrd intenta mover cada módulo inactivo y su correspondiente vmlinuz y initrfs archivos a minios/kernels/VERSION/. Estas operaciones de repositorio alternativo y reubicación requieren un árbol de datos con permisos de escritura; los fallos individuales de reubicación no son críticos. Siempre utilizan .sb, independientemente de bext=. El escaneo de candidatos combinados también excluye los módulos 01-kernel-* que no coinciden con el kernel en ejecución, incluidos los candidatos externos. Consulta Gestión de kernel para conocer los flujos de trabajo admitidos para la instalación y activación del kernel.\n<a id=\"union-construction\"></a>\nConstrucción de unión\nMiniOS selecciona AUFS cuando el kernel en ejecución lo soporta; de lo contrario, utiliza OverlayFS. union=overlayfs selecciona OverlayFS. union=aufs solicita AUFS pero recurre a OverlayFS si AUFS no está disponible. Cuando UEFI Secure Boot está habilitado, initrd no carga el módulo sin firmar aufs-ng; si no hay otra implementación utilizable de AUFS ya disponible, se usa OverlayFS incluso cuando union=aufs fue solicitada.\nCon AUFS, el initrd primero monta una unión vacía con la rama de cambios en modo escritura y luego inserta cada módulo montado como una rama de solo lectura. Si falla la creación de la unión, el proceso de arranque se detiene. Si ocurre un error al agregar una rama individual de AUFS módulos, se intenta continuar: el arranque sigue con las ramas que se hayan añadido, mientras que MiniOS no marca la persistencia como activa para una unión incompleta.\nCon OverlayFS, el conjunto completo de módulos se proporciona como una única lista de lowerdir en orden inverso cuando se monta la unión. La capa de escritura proporciona su upperdir y workdir. Si falla el montaje de esa unión, el proceso es fatal. El orden de las capas inferiores de izquierda a derecha y AUFS el orden de inserción implementan la misma regla: los módulos agregados más tarde y con números más altos ocultan rutas en conflicto de los módulos anteriores.\nEsta composición en tiempo de arranque es distinta de la activación en tiempo de ejecución. Después del inicio, sb activate y sb deactivate solo pueden modificar una raíz que esté actualmente montada como AUFS. Las capas inferiores de OverlayFS no se pueden cambiar en el lugar. La activación en tiempo de ejecución no modifica la selección de Next Boot, y agregar un módulo de Next Boot no lo activa en la raíz actual. Consulte Gestor de módulos de MiniOS.\nRecorte Toram\ntoram=trim crea un árbol de datos de sistema RAM después de la detección de módulos externos y antes de la activación de la sesión y la coordinación del kernel. Copia:\nconfig.conf, que es necesario para esta ruta de copia.\nauthorized_keys cuando existe como archivo regular.\nCandidatos principales de extensión seleccionados por load=, noload=, y el filtro de kernel en ejecución.\nCandidatos seleccionados de extensión de forma recursiva bajo modules/, conservando sus directorios relativos.\nReemplazos y adiciones externas seleccionados por las mismas reglas, copiados en sus rutas relativas correspondientes.\nCrea un directorio vacío changes/; la copia de sesión se gestiona por separado mediante perchtoram. No copia boot/, kernels/, rootcopy/, config.conf.d/, logs, otros datos que no son módulos o módulos no seleccionados. En particular, la recuperación del repositorio no puede usar un kernels/ directorio omitido del árbol recortado RAM. Los módulos externos ya están incluidos, por lo que el arranque RAM no vuelve a abrir sus archivos originales después de la copia.\nLa copia del sistema no realiza una comprobación previa de capacidad de RAM. Si falla la copia de config.conf o de un módulo seleccionado, el error se propaga a la entrada de inicio y entra en su ruta de fallo. Si falla la copia de authorized_keys opcional, se informa sin abortar. No hay reversión transaccional de un árbol de datos del sistema parcialmente poblado. La copia de sesión tiene su propia comprobación previa de memoria y vuelve a la sesión original en almacenamiento si no se puede preparar la copia; consulta Internos de persistencia.\nDespués de copiar, el initrd intenta desmontar el origen, eliminar su antigua ruta de datos y mover el árbol RAM a esa ruta. Solo el éxito de toda esa cadena marca el origen como desvinculado. Si la cadena falla, el arranque continúa usando la ruta de staging RAM en su lugar. Las operaciones relacionadas de ISO y de desvinculación de Ventoy se realizan como mejor esfuerzo.\nPor lo tanto, toram=trim no es prueba de que el dispositivo de arranque sea extraíble. No lo desconectes a menos que los diagnósticos confirmen que su sistema de archivos, dispositivo loop y mapeos de device-mapper ya no están montados ni en uso.\nRootcopy y la entrega de la raíz\nDespués de montar los módulos y construir la unión, el initrd copia el contenido visible de minios/rootcopy/ directamente en la unión ensamblada. El glob de shell * omite las entradas con punto al inicio directamente dentro de rootcopy/, aunque los archivos ocultos dentro de un directorio copiado siguen formando parte de esa copia. Esta es una copia de archivos en la vista escribible, no otra capa de módulo de solo lectura, por lo que puede sobrescribir rutas proporcionadas por módulos. Los errores de copia no se consideran fatales en esta función.\nLuego, MiniOS realiza su configuración inicial, escribe el fstab de la nueva raíz y ejecuta rootcopy/run/preinit.sh si está presente, pasando la ruta de la unión como primer argumento. Este script se ejecuta en el entorno del initrd antes de la entrega de la raíz y debe tratarse como código privilegiado de arranque.\nEn el límite final, el initrd de LiveKit pivota la unión ensamblada a /, mantiene el antiguo initrd bajo /run/initramfs para tareas de apagado y ejecuta el init de la nueva raíz. La ruta de Dracut prepara la misma unión y deja que Dracut realice la switch_root final. Una vez cruzado este límite, el arranque ordinario se ejecuta dentro de la raíz compuesta; cambiar archivos en el medio de arranque ya no reconstruye el conjunto de capas inferiores seleccionadas para ese arranque.\nDiagnóstico seguro\nPrefiere la inspección de solo lectura y registra la línea de comandos original antes de cambiar filtros:\ncat /proc/cmdline\nsb next-boot\nsb list\nfindmnt -no FSTYPE,OPTIONS /\nfindmnt -R /run/initramfs 2>/dev/null\nsb next-boot muestra la selección actual basada en reglas, mientras que sb list muestra las capas que realmente componen la raíz en ejecución. Una diferencia puede indicar un fallo de montaje, reemplazo de basename, un cambio en AUFS en tiempo de ejecución o una fuente de selección que cambió tras el arranque.\nPara un fallo temprano, añade debug para mostrar el trazado de shell, timing para los tiempos de las etapas o rd.break para abrir una shell tras la configuración del initrd y antes de la entrega final de la raíz. En esa shell, inspecciona /memory/data, /memory/bundles, los montajes y /proc/cmdline; no repares sistemas de archivos ni retires medios mientras estén montados. Captura el primer error de montaje o copia, no solo el síntoma posterior. Consulta Solución de problemas para un flujo de diagnóstico seguro más amplio.\nDocumentación relacionada\nModos de arranque\nDetección del sistema\nPersistencia\nGestor de módulos de MiniOS\nCreación de módulos\nGestión del kernel\nSolución de problemas",
   "product_kind": "minios-markup-document",
   "schema_version": 1
 }

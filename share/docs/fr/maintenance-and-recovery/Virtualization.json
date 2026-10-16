@@ -11,24 +11,24 @@
       "title": "Exécuter MiniOS en tant qu’invité"
     },
     {
-      "anchor": "disposition-recommandée-pour-la-vm",
+      "anchor": "configuration-de-machine-virtuelle-recommandée",
       "level": 3,
-      "title": "Disposition recommandée pour la VM"
+      "title": "Configuration de machine virtuelle recommandée"
     },
     {
-      "anchor": "prise-en-charge-du-stockage-au-démarrage-précoce",
+      "anchor": "prise-en-charge-du-stockage-au-démarrage",
       "level": 3,
-      "title": "Prise en charge du stockage au démarrage précoce"
+      "title": "Prise en charge du stockage au démarrage"
     },
     {
-      "anchor": "intégration-de-linvité",
+      "anchor": "intégration-des-systèmes-invités",
       "level": 3,
-      "title": "Intégration de l’invité"
+      "title": "Intégration des systèmes invités"
     },
     {
-      "anchor": "gestion-de-la-résolution-xfce",
+      "anchor": "gestion-de-la-résolution-sous-xfce",
       "level": 3,
-      "title": "Gestion de la résolution Xfce"
+      "title": "Gestion de la résolution sous Xfce"
     },
     {
       "anchor": "utiliser-minios-comme-hôte-de-virtualisation",
@@ -67,7 +67,7 @@
         ],
         [
           "text",
-          "Toolbox et Ultra incluent également des logiciels permettant d’exécuter des machines virtuelles QEMU/KVM directement depuis MiniOS."
+          "Toolbox et Ultra incluent également des logiciels permettant d’exécuter des machines virtuelles QEMU/KVM depuis MiniOS lui-même."
         ]
       ]
     ],
@@ -77,7 +77,7 @@
       [
         [
           "text",
-          "Cette page documente le comportement spécifique à la virtualisation de MiniOS. Pour la création classique de VM et la configuration de l’hyperviseur, veuillez consulter la documentation de l’hyperviseur."
+          "Cette page décrit le comportement de virtualisation propre à MiniOS. Pour créer des machines virtuelles et configurer les hyperviseurs de manière générale, consultez la documentation de l’hyperviseur."
         ]
       ]
     ],
@@ -95,11 +95,11 @@
     [
       "heading",
       3,
-      "disposition-recommandée-pour-la-vm",
+      "configuration-de-machine-virtuelle-recommandée",
       [
         [
           "text",
-          "Disposition recommandée pour la VM"
+          "Configuration de machine virtuelle recommandée"
         ]
       ]
     ],
@@ -109,7 +109,7 @@
       [
         [
           "text",
-          "Pour une compatibilité maximale, connectez le support de démarrage MiniOS et tout disque virtuel destiné à contenir une installation live de MiniOS via un "
+          "Pour une compatibilité maximale, connectez le support de démarrage MiniOS et tout disque virtuel destiné à contenir une installation live de MiniOS à un contrôleur "
         ],
         [
           "span",
@@ -117,13 +117,13 @@
           [
             [
               "text",
-              "contrôleur IDE ou SATA"
+              "IDE ou SATA"
             ]
           ]
         ],
         [
           "text",
-          ". Cette recommandation s’applique à VirtualBox, VMware, QEMU/KVM et Hyper-V dès qu’un tel contrôleur est disponible."
+          ". Cette recommandation s’applique à VirtualBox, VMware, QEMU/KVM et Hyper-V, lorsqu’un tel contrôleur est disponible."
         ]
       ]
     ],
@@ -133,7 +133,7 @@
       [
         [
           "text",
-          "D’autres contrôleurs de stockage virtuel peuvent fonctionner, mais MiniOS doit pouvoir accéder à sa source live pendant la phase initramfs, avant que l’arborescence complète des modules noyau depuis "
+          "D’autres contrôleurs de stockage virtuels peuvent fonctionner, mais MiniOS doit pouvoir accéder à sa source live pendant l’étape initramfs, avant que l’arborescence complète des modules du noyau de "
         ],
         [
           "span",
@@ -147,18 +147,18 @@
         ],
         [
           "text",
-          " ne soit disponible."
+          " soit disponible."
         ]
       ]
     ],
     [
       "heading",
       3,
-      "prise-en-charge-du-stockage-au-démarrage-précoce",
+      "prise-en-charge-du-stockage-au-démarrage",
       [
         [
           "text",
-          "Prise en charge du stockage au démarrage précoce"
+          "Prise en charge du stockage au démarrage"
         ]
       ]
     ],
@@ -168,7 +168,7 @@
       [
         [
           "text",
-          "MiniOS n’embarque volontairement qu’un ensemble restreint de pilotes de stockage dans l’initramfs. Les outils Dracut et LiveKit actuels appliquent la même politique :"
+          "MiniOS n’embarque volontairement qu’un ensemble limité de pilotes de stockage dans l’initramfs. Les générateurs Dracut et LiveKit actuels appliquent la même politique :"
         ]
       ]
     ],
@@ -461,7 +461,7 @@
       [
         [
           "text",
-          "Les pilotes SAS/RAID courants comme "
+          "Les pilotes SAS/RAID courants, tels que "
         ],
         [
           "span",
@@ -531,7 +531,7 @@
         ],
         [
           "text",
-          " sont présents dans l’arborescence complète des modules noyau mais ne sont pas inclus dans l’initramfs de MiniOS."
+          " sont présents dans l’arborescence complète des modules du noyau, mais ne sont pas inclus dans l’initramfs de MiniOS."
         ]
       ]
     ],
@@ -541,7 +541,7 @@
       [
         [
           "text",
-          "Cette distinction n’a d’importance que tant que la source live de MiniOS n’a pas été trouvée et que le système complet n’a pas démarré. Un matériel fonctionnant normalement après le démarrage n’est pas forcément adapté pour héberger la source live elle-même."
+          "Cette distinction ne compte que tant que la source live MiniOS n’a pas été trouvée et que le système complet n’a pas démarré. Un matériel qui fonctionne normalement après le démarrage ne convient pas forcément pour héberger la source live elle-même."
         ]
       ]
     ],
@@ -551,7 +551,7 @@
       [
         [
           "text",
-          "Pour cette raison, "
+          "C’est pourquoi, "
         ],
         [
           "span",
@@ -559,24 +559,24 @@
           [
             [
               "text",
-              "IDE ou SATA reste le choix de stockage VM recommandé"
+              "IDE ou SATA reste le type de stockage recommandé pour les machines virtuelles"
             ]
           ]
         ],
         [
           "text",
-          ", même pour les éditions dont l’initramfs inclut aussi la prise en charge de VirtIO ou VMware PVSCSI."
+          ", même pour les éditions dont l’initramfs prend également en charge VirtIO ou VMware PVSCSI."
         ]
       ]
     ],
     [
       "heading",
       3,
-      "intégration-de-linvité",
+      "intégration-des-systèmes-invités",
       [
         [
           "text",
-          "Intégration de l’invité"
+          "Intégration des systèmes invités"
         ]
       ]
     ],
@@ -586,7 +586,7 @@
       [
         [
           "text",
-          "Le noyau fournit déjà les pilotes matériels virtuels de base utilisés par les principaux hyperviseurs. Toolbox et Ultra ajoutent des paquets de services invités pour une intégration renforcée :"
+          "Le noyau fournit déjà les pilotes de base du matériel virtuel utilisés par les principaux hyperviseurs. Toolbox et Ultra ajoutent des paquets de services invités pour une intégration plus poussée :"
         ]
       ]
     ],
@@ -733,7 +733,7 @@
                 ],
                 [
                   "text",
-                  " sur bases compatibles"
+                  " sur les systèmes de base pris en charge"
                 ]
               ]
             ]
@@ -777,18 +777,18 @@
       [
         [
           "text",
-          "Le noyau Debian actuel utilisé par amd64 MiniOS contient également les pilotes invités VirtualBox, les pilotes graphiques/réseau VMware, VirtIO et Hyper-V. Les paquets de services invités ajoutent des fonctionnalités d’intégration ; ils ne sont pas nécessaires pour le simple démarrage d’une VM."
+          "Le noyau Debian actuel utilisé par amd64 MiniOS comprend également les pilotes invités VirtualBox, les pilotes graphiques et réseau VMware, VirtIO et les pilotes Hyper-V. Les paquets de services invités ajoutent des fonctionnalités d’intégration ; ils ne sont pas nécessaires au démarrage de base de la machine virtuelle."
         ]
       ]
     ],
     [
       "heading",
       3,
-      "gestion-de-la-résolution-xfce",
+      "gestion-de-la-résolution-sous-xfce",
       [
         [
           "text",
-          "Gestion de la résolution Xfce"
+          "Gestion de la résolution sous Xfce"
         ]
       ]
     ],
@@ -826,7 +826,7 @@
         ],
         [
           "text",
-          " et le lance depuis la session de démarrage automatique Xfce. Il détecte les machines virtuelles courantes et utilise XRandR uniquement si des outils invités actifs ne gèrent pas déjà l’affichage."
+          " et le lance au démarrage de la session Xfce. Il détecte les machines virtuelles courantes et n’utilise XRandR que si les outils invités actifs ne gèrent pas déjà l’affichage."
         ]
       ]
     ],
@@ -836,7 +836,7 @@
       [
         [
           "text",
-          "Sans modification, la résolution demandée est "
+          "Sans remplacement, la résolution demandée est "
         ],
         [
           "span",
@@ -900,7 +900,7 @@
         ],
         [
           "text",
-          ". Dans une session persistante, il n’appliquera plus l’ajustement automatique tant que ce marqueur n’aura pas été supprimé."
+          ". Dans une session persistante, il ne réappliquera pas l’ajustement automatique tant que ce marqueur n’aura pas été supprimé."
         ]
       ]
     ],
@@ -952,7 +952,7 @@
                 ],
                 [
                   "text",
-                  " ;"
+                  ";"
                 ]
               ]
             ]
@@ -978,7 +978,7 @@
                 ],
                 [
                   "text",
-                  " ;"
+                  ";"
                 ]
               ]
             ]
@@ -1004,7 +1004,7 @@
                 ],
                 [
                   "text",
-                  " ;"
+                  ";"
                 ]
               ]
             ]
@@ -1044,7 +1044,7 @@
       [
         [
           "text",
-          "Ultra inclut en plus sa pile Docker et "
+          "Ultra inclut également sa pile Docker et "
         ],
         [
           "span",
@@ -1058,7 +1058,7 @@
         ],
         [
           "text",
-          " pour les charges de travail en conteneur."
+          " pour les charges de travail conteneurisées."
         ]
       ]
     ],
@@ -1128,7 +1128,7 @@
                   [
                     [
                       "text",
-                      "Découverte du système initrd"
+                      "Détection du système par l’initrd"
                     ]
                   ]
                 ]
@@ -1185,7 +1185,7 @@
       ]
     ]
   ],
-  "plain_text": "Virtualisation\nMiniOS peut fonctionner en tant qu’invité dans VirtualBox, VMware, QEMU/KVM et Hyper-V.\nToolbox et Ultra incluent également des logiciels permettant d’exécuter des machines virtuelles QEMU/KVM directement depuis MiniOS.\nCette page documente le comportement spécifique à la virtualisation de MiniOS. Pour la création classique de VM et la configuration de l’hyperviseur, veuillez consulter la documentation de l’hyperviseur.\nExécuter MiniOS en tant qu’invité\nDisposition recommandée pour la VM\nPour une compatibilité maximale, connectez le support de démarrage MiniOS et tout disque virtuel destiné à contenir une installation live de MiniOS via un contrôleur IDE ou SATA. Cette recommandation s’applique à VirtualBox, VMware, QEMU/KVM et Hyper-V dès qu’un tel contrôleur est disponible.\nD’autres contrôleurs de stockage virtuel peuvent fonctionner, mais MiniOS doit pouvoir accéder à sa source live pendant la phase initramfs, avant que l’arborescence complète des modules noyau depuis 01-kernel-*.sb ne soit disponible.\nPrise en charge du stockage au démarrage précoce\nMiniOS n’embarque volontairement qu’un ensemble restreint de pilotes de stockage dans l’initramfs. Les outils Dracut et LiveKit actuels appliquent la même politique :\nInterface de stockage | Flux | Standard / Toolbox / Ultra\nIDE / PATA / SATA | Oui | Oui\nNVMe | Oui | Oui\nStockage de masse USB / UAS | Oui | Oui\nStockage Hyper-V (hv_storvsc) | Oui | Oui\nVirtIO block / SCSI | Non | Oui\nVMware PVSCSI | Non | Oui\nXen block frontend | Non | Non\nLes pilotes SAS/RAID courants comme mpt3sas, mptspi, mptsas, megaraid_sas et aacraid sont présents dans l’arborescence complète des modules noyau mais ne sont pas inclus dans l’initramfs de MiniOS.\nCette distinction n’a d’importance que tant que la source live de MiniOS n’a pas été trouvée et que le système complet n’a pas démarré. Un matériel fonctionnant normalement après le démarrage n’est pas forcément adapté pour héberger la source live elle-même.\nPour cette raison, IDE ou SATA reste le choix de stockage VM recommandé, même pour les éditions dont l’initramfs inclut aussi la prise en charge de VirtIO ou VMware PVSCSI.\nIntégration de l’invité\nLe noyau fournit déjà les pilotes matériels virtuels de base utilisés par les principaux hyperviseurs. Toolbox et Ultra ajoutent des paquets de services invités pour une intégration renforcée :\nPlateforme | Intégration invitée incluse dans Toolbox / Ultra\nVMware | open-vm-tools, open-vm-tools-desktop\nQEMU/KVM | qemu-guest-agent\nVirtualBox | virtualbox-guest-utils, virtualbox-guest-x11 sur bases compatibles\nHyper-V | hyperv-daemons\nLe noyau Debian actuel utilisé par amd64 MiniOS contient également les pilotes invités VirtualBox, les pilotes graphiques/réseau VMware, VirtIO et Hyper-V. Les paquets de services invités ajoutent des fonctionnalités d’intégration ; ils ne sont pas nécessaires pour le simple démarrage d’une VM.\nGestion de la résolution Xfce\nMiniOS fournit /usr/bin/minios-virtual-resolution via minios-tools et le lance depuis la session de démarrage automatique Xfce. Il détecte les machines virtuelles courantes et utilise XRandR uniquement si des outils invités actifs ne gèrent pas déjà l’affichage.\nSans modification, la résolution demandée est 1280x800. Utilisez virtres=WIDTHxHEIGHT pour demander une autre résolution ou novirtres pour désactiver cet ajustement MiniOS.\nAprès un ajustement réussi, l’utilitaire crée ~/.config/minios/virtual-resolution-configured. Dans une session persistante, il n’appliquera plus l’ajustement automatique tant que ce marqueur n’aura pas été supprimé.\nUtiliser MiniOS comme hôte de virtualisation\nToolbox et Ultra incluent la pile QEMU/KVM utilisée pour les machines virtuelles locales :\nqemu-system-x86 ;\nqemu-utils ;\nlibvirt-daemon-system ;\nvirt-manager.\nUltra inclut en plus sa pile Docker et lazydocker pour les charges de travail en conteneur.\nCette documentation ne décrit pas l’installation de produits de virtualisation qui ne font pas partie d’une édition.\nVoir aussi\nCompatibilité matérielle\nDécouverte du système initrd\nParamètres de démarrage\nPaquets et éditions",
+  "plain_text": "Virtualisation\nMiniOS peut fonctionner en tant qu’invité dans VirtualBox, VMware, QEMU/KVM et Hyper-V.\nToolbox et Ultra incluent également des logiciels permettant d’exécuter des machines virtuelles QEMU/KVM depuis MiniOS lui-même.\nCette page décrit le comportement de virtualisation propre à MiniOS. Pour créer des machines virtuelles et configurer les hyperviseurs de manière générale, consultez la documentation de l’hyperviseur.\nExécuter MiniOS en tant qu’invité\nConfiguration de machine virtuelle recommandée\nPour une compatibilité maximale, connectez le support de démarrage MiniOS et tout disque virtuel destiné à contenir une installation live de MiniOS à un contrôleur IDE ou SATA. Cette recommandation s’applique à VirtualBox, VMware, QEMU/KVM et Hyper-V, lorsqu’un tel contrôleur est disponible.\nD’autres contrôleurs de stockage virtuels peuvent fonctionner, mais MiniOS doit pouvoir accéder à sa source live pendant l’étape initramfs, avant que l’arborescence complète des modules du noyau de 01-kernel-*.sb soit disponible.\nPrise en charge du stockage au démarrage\nMiniOS n’embarque volontairement qu’un ensemble limité de pilotes de stockage dans l’initramfs. Les générateurs Dracut et LiveKit actuels appliquent la même politique :\nInterface de stockage | Flux | Standard / Toolbox / Ultra\nIDE / PATA / SATA | Oui | Oui\nNVMe | Oui | Oui\nStockage de masse USB / UAS | Oui | Oui\nStockage Hyper-V (hv_storvsc) | Oui | Oui\nVirtIO block / SCSI | Non | Oui\nVMware PVSCSI | Non | Oui\nXen block frontend | Non | Non\nLes pilotes SAS/RAID courants, tels que mpt3sas, mptspi, mptsas, megaraid_sas et aacraid sont présents dans l’arborescence complète des modules du noyau, mais ne sont pas inclus dans l’initramfs de MiniOS.\nCette distinction ne compte que tant que la source live MiniOS n’a pas été trouvée et que le système complet n’a pas démarré. Un matériel qui fonctionne normalement après le démarrage ne convient pas forcément pour héberger la source live elle-même.\nC’est pourquoi, IDE ou SATA reste le type de stockage recommandé pour les machines virtuelles, même pour les éditions dont l’initramfs prend également en charge VirtIO ou VMware PVSCSI.\nIntégration des systèmes invités\nLe noyau fournit déjà les pilotes de base du matériel virtuel utilisés par les principaux hyperviseurs. Toolbox et Ultra ajoutent des paquets de services invités pour une intégration plus poussée :\nPlateforme | Intégration invitée incluse dans Toolbox / Ultra\nVMware | open-vm-tools, open-vm-tools-desktop\nQEMU/KVM | qemu-guest-agent\nVirtualBox | virtualbox-guest-utils, virtualbox-guest-x11 sur les systèmes de base pris en charge\nHyper-V | hyperv-daemons\nLe noyau Debian actuel utilisé par amd64 MiniOS comprend également les pilotes invités VirtualBox, les pilotes graphiques et réseau VMware, VirtIO et les pilotes Hyper-V. Les paquets de services invités ajoutent des fonctionnalités d’intégration ; ils ne sont pas nécessaires au démarrage de base de la machine virtuelle.\nGestion de la résolution sous Xfce\nMiniOS fournit /usr/bin/minios-virtual-resolution via minios-tools et le lance au démarrage de la session Xfce. Il détecte les machines virtuelles courantes et n’utilise XRandR que si les outils invités actifs ne gèrent pas déjà l’affichage.\nSans remplacement, la résolution demandée est 1280x800. Utilisez virtres=WIDTHxHEIGHT pour demander une autre résolution ou novirtres pour désactiver cet ajustement MiniOS.\nAprès un ajustement réussi, l’utilitaire crée ~/.config/minios/virtual-resolution-configured. Dans une session persistante, il ne réappliquera pas l’ajustement automatique tant que ce marqueur n’aura pas été supprimé.\nUtiliser MiniOS comme hôte de virtualisation\nToolbox et Ultra incluent la pile QEMU/KVM utilisée pour les machines virtuelles locales :\nqemu-system-x86;\nqemu-utils;\nlibvirt-daemon-system;\nvirt-manager.\nUltra inclut également sa pile Docker et lazydocker pour les charges de travail conteneurisées.\nCette documentation ne décrit pas l’installation de produits de virtualisation qui ne font pas partie d’une édition.\nVoir aussi\nCompatibilité matérielle\nDétection du système par l’initrd\nParamètres de démarrage\nPaquets et éditions",
   "product_kind": "minios-markup-document",
   "schema_version": 1
 }

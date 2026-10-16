@@ -36,9 +36,9 @@
       "title": "Konfigurationsdateien"
     },
     {
-      "anchor": "minios-cache-und-log-variablen",
+      "anchor": "minios-und-log-variablen",
       "level": 2,
-      "title": "MiniOS Cache- und Log-Variablen"
+      "title": "MiniOS- und Log-Variablen"
     },
     {
       "anchor": "anpassung",
@@ -118,7 +118,7 @@
         ],
         [
           "text",
-          " – Systemkonfigurations-Komponenten"
+          " - Systemkonfigurations-Komponenten"
         ]
       ]
     ],
@@ -142,7 +142,7 @@
         ],
         [
           "text",
-          " enthält die Komponenten, die ein Live-System während des Bootvorgangs (spätes Userspace) konfigurieren."
+          " enthält die Komponenten, die ein Live-System während des Bootvorgangs (später Userspace) konfigurieren."
         ]
       ]
     ],
@@ -152,7 +152,7 @@
       [
         [
           "text",
-          "Die Richtlinie für persistenten Sitzungs-Cache und Protokollierung wird bereits zuvor durch "
+          "Die Richtlinie für den persistenten Sitzungs-Cache und das Log wird vorher von "
         ],
         [
           "span",
@@ -166,7 +166,7 @@
         ],
         [
           "text",
-          " festgelegt, nachdem das Live-Root und dessen Konfiguration vorbereitet wurden, aber bevor die regulären Dienste starten. Die "
+          "festgelegt, nachdem das Live-Root und dessen Konfiguration vorbereitet wurden, aber bevor die regulären Dienste starten. Das "
         ],
         [
           "span",
@@ -180,21 +180,7 @@
         ],
         [
           "text",
-          " live-config-Komponente richtet die benutzerspezifischen Mounts nach der Benutzererstellung ein. Diese Richtlinien erfordern eine funktionierende, dauerhafte "
-        ],
-        [
-          "span",
-          "code",
-          [
-            [
-              "text",
-              "perch"
-            ]
-          ]
-        ],
-        [
-          "text",
-          " Sitzung und ein aktuelles initrd mit "
+          "-Modul wendet benutzerspezifische Mounts nach der Benutzererstellung an. Diese Richtlinien setzen eine erfolgreiche Aktivierung der Persistenz auf einem dauerhaften Speicher oder als beschreibbare RAM-kopierte Sitzung mit geschützter Ursprungsinformation sowie eine initrd mit Unterstützung für "
         ],
         [
           "span",
@@ -208,11 +194,11 @@
         ],
         [
           "text",
-          "; siehe "
+          "voraus. RAM-kopierte Sitzungen bleiben nicht dauerhaft, bis sie gespeichert werden; siehe "
         ],
         [
           "link",
-          "/maintenance-and-recovery/Performance.md#reduzieren-sie-cache-und-protokollschreibvorg%C3%A4nge-mit-perch",
+          "/maintenance-and-recovery/Performance.md#reduzieren-sie-cache-und-log-schreibvorg%C3%A4nge-mit-perch",
           null,
           [
             [
@@ -223,7 +209,7 @@
         ],
         [
           "text",
-          " für Auswirkungen und Grenzen."
+          "."
         ]
       ]
     ],
@@ -233,7 +219,7 @@
       [
         [
           "text",
-          "Netzwerk-Boot im initramfs ("
+          "Netzwerk-Boot im Initramfs ("
         ],
         [
           "span",
@@ -261,7 +247,7 @@
         ],
         [
           "text",
-          ") ist eine separate LiveKit-Schicht und wird "
+          ") ist eine eigene LiveKit-Schicht und wird "
         ],
         [
           "span",
@@ -314,7 +300,7 @@
         ],
         [
           "text",
-          " kann über Boot-Parameter oder Laufzeit-Konfigurationsdateien, die vom initramfs vorbereitet werden, konfiguriert werden. Die tatsächliche Kernel-Befehlszeile wird nach den dateibasierten "
+          " kann über Boot-Parameter oder die vom Initramfs vorbereiteten Laufzeit-Konfigurationsdateien angepasst werden. Die tatsächliche Kernel-Befehlszeile wird nach den dateibasierten "
         ],
         [
           "span",
@@ -328,7 +314,7 @@
         ],
         [
           "text",
-          " Werten angehängt, sodass spätere übereinstimmende Boot-Parameter Vorrang haben. Komponenten, die ihren Status unter "
+          "-Werten angehängt, sodass später übereinstimmende Boot-Parameter Vorrang haben. Komponenten, die ihren Status unter "
         ],
         [
           "span",
@@ -342,7 +328,7 @@
         ],
         [
           "text",
-          " speichern, werden normalerweise nur einmal ausgeführt; synchronisierende und zustandslose Komponenten können bei jedem Aufruf laufen."
+          "speichern, laufen normalerweise nur einmal; synchronisierende und zustandslose Komponenten können bei jedem Aufruf ausgeführt werden."
         ]
       ]
     ],
@@ -380,7 +366,7 @@
         ],
         [
           "text",
-          " Option gesetzt werden, siehe "
+          "-Option festgelegt werden, siehe "
         ],
         [
           "span",
@@ -2329,7 +2315,7 @@
         ],
         [
           "text",
-          " gelesen, bevor die regulären Dienste starten. Sie erfordern eine funktionierende, dauerhafte "
+          " vor dem Start der regulären Dienste eingelesen. Sie erfordern eine erfolgreiche Persistenzaktivierung auf dauerhaftem Speicher oder eine beschreibbare RAM-Sitzung mit geschützten "
         ],
         [
           "span",
@@ -2337,13 +2323,13 @@
           [
             [
               "text",
-              "perch"
+              "ram-origin"
             ]
           ]
         ],
         [
           "text",
-          " Sitzung und aktivieren diese nicht eigenständig."
+          " Informationen. Sie aktivieren die Persistenz nicht selbst und können RAM-Änderungen ohne Speichern nicht dauerhaft machen."
         ]
       ]
     ],
@@ -2392,7 +2378,7 @@
                 ],
                 [
                   "text",
-                  " legt das systemd-Journal und die regulären "
+                  " legt das systemd-Journal und reguläre "
                 ],
                 [
                   "span",
@@ -2406,7 +2392,7 @@
                 ],
                 [
                   "text",
-                  "-Dateien in einer begrenzten RAM ab; Boot-Diagnosen verbleiben auf dauerhaftem Speicher. Standard: "
+                  " Dateien in einem begrenzten RAM ab; Boot-Diagnosen verbleiben auf dauerhaftem Speicher. Standard: "
                 ],
                 [
                   "span",
@@ -2464,7 +2450,7 @@
                 ],
                 [
                   "text",
-                  " speichert heruntergeladene APT-Archive in einem begrenzten tmpfs, wenn RAM und Swap-Bedingungen dies erlauben. Paketdatenbanken und Repository-Listen bleiben persistent. Standard: "
+                  " speichert heruntergeladene APT-Archive in einem begrenzten tmpfs, sofern RAM und Swap dies zulassen. Paketdatenbanken und Repository-Listen bleiben persistent. Standard: "
                 ],
                 [
                   "span",
@@ -2536,7 +2522,7 @@
                 ],
                 [
                   "text",
-                  "-Komponente mountet die ausgewählten Cache-Verzeichnisse des Live-Benutzers nach dessen Erstellung. Standard: "
+                  " Komponente bindet die vom Live-Benutzer ausgewählten Cache-Verzeichnisse ein, sobald das Konto existiert. Standard: "
                 ],
                 [
                   "span",
@@ -5902,11 +5888,11 @@
     [
       "heading",
       2,
-      "minios-cache-und-log-variablen",
+      "minios-und-log-variablen",
       [
         [
           "text",
-          "MiniOS Cache- und Log-Variablen"
+          "MiniOS- und Log-Variablen"
         ]
       ]
     ],
@@ -5969,7 +5955,7 @@
                 ],
                 [
                   "text",
-                  ": Unabhängige MiniOS Boot-Zeit-Richtlinien. Sie funktionieren auch in "
+                  ": Unabhängige MiniOS-Bootzeit-Richtlinien. Sie funktionieren außerdem in "
                 ],
                 [
                   "span",
@@ -6040,7 +6026,7 @@
         ],
         [
           "text",
-          "-Komponente liest die dauerhafte "
+          "-Komponente liest die validierte "
         ],
         [
           "span",
@@ -6054,7 +6040,7 @@
         ],
         [
           "text",
-          "-Richtlinie, nachdem der Live-Benutzer existiert, und bindet Standardverzeichnisse für native Browser-Caches in ein gemeinsames, begrenztes RAM-Dateisystem ein. Eine separat eingerichtete Firefox-Richtlinie deaktiviert dessen Festplatten-Cache, ohne Browser-Profile zu verschieben. Wird diese Komponente durch "
+          "-Richtlinie, nachdem der Live-Benutzer existiert, und bindet Standardverzeichnisse für native Browser-Caches in ein gemeinsames, begrenztes RAM-Dateisystem ein, abhängig von Speicher- und Swap-Prüfungen. Eine separat erstellte Firefox-Richtlinie deaktiviert dessen Festplatten-Cache, ohne die Browser-Profile zu verschieben. Wird diese Komponente durch "
         ],
         [
           "span",
@@ -6082,7 +6068,7 @@
         ],
         [
           "text",
-          " ausgeschlossen, richtet die frühe browser-cache-Anforderung allein die benutzerspezifischen Mounts nicht ein."
+          " ausgeschlossen, richtet die frühe Browser-Cache-Anfrage allein die benutzerspezifischen Mounts nicht ein."
         ]
       ]
     ],
@@ -6092,7 +6078,7 @@
       [
         [
           "text",
-          "Helfer im Merged-Modus behalten normale Fehler bei, erzeugen aber detaillierte Befehlsprotokolle und Debug-Kopien nur, wenn "
+          "Helfer im Merged-Modus behalten normale Fehler bei, erstellen aber detaillierte Befehlsprotokolle und Debug-Kopien nur, wenn "
         ],
         [
           "span",
@@ -6106,7 +6092,7 @@
         ],
         [
           "text",
-          " gesetzt ist."
+          "."
         ]
       ]
     ],
@@ -6252,7 +6238,7 @@
         ],
         [
           "text",
-          " bietet derzeit die folgenden Komponenten in /usr/lib/live/config an."
+          " enthält derzeit die folgenden Komponenten in /usr/lib/live/config."
         ]
       ]
     ],
@@ -6317,7 +6303,7 @@
                 ],
                 [
                   "text",
-                  ": ermöglicht das Anwenden beliebiger Preseed-Dateien, die auf dem Live-Medium oder einem http/ftp-Server abgelegt sind."
+                  ": ermöglicht das Anwenden beliebiger Preseed-Dateien, die sich auf dem Live-Medium oder auf einem http/ftp-Server befinden."
                 ]
               ]
             ]
@@ -6467,7 +6453,7 @@
                 ],
                 [
                   "text",
-                  ": fügt den Live-Benutzer zu zusätzlichen Gruppen hinzu, die von installierten Modulen deklariert werden. Bereits vorhandene Gruppen, die in "
+                  ": fügt den Live-Benutzer zu zusätzlichen Gruppen hinzu, die von installierten Modulen deklariert werden. Vorhandene Gruppen, die in "
                 ],
                 [
                   "span",
@@ -6541,7 +6527,7 @@
                 ],
                 [
                   "text",
-                  ": gewährt dem Live-Benutzer Sudo-Rechte."
+                  ": gewährt dem Live-Benutzer sudo-Rechte."
                 ]
               ]
             ]
@@ -6585,7 +6571,7 @@
                 ],
                 [
                   "text",
-                  "-Dateien zwischen dem Live-Medium und den einzelnen Benutzer-Homeverzeichnissen. Unterstützt mehrere Benutzer gleichzeitig (z. B. "
+                  " Dateien zwischen dem Live-Medium und den jeweiligen Home-Verzeichnissen der Benutzer. Unterstützt mehrere Benutzer gleichzeitig (z. B. "
                 ],
                 [
                   "span",
@@ -6655,7 +6641,7 @@
                 ],
                 [
                   "text",
-                  " und "
+                  ", und "
                 ],
                 [
                   "span",
@@ -6699,7 +6685,7 @@
                 ],
                 [
                   "text",
-                  ": verlinkt oder bindet validierte Benutzerverzeichnisse auf dem vorhandenen, beschreibbaren MiniOS-Datenträger ein, mit sicherer Migration und Rückkopieren bei Deaktivierung."
+                  ": verlinkt oder bindet validierte Benutzerverzeichnisse auf dem vorhandenen beschreibbaren MiniOS-Datenträger ein, mit sicherer Migration und Rückkopieren beim Deaktivieren."
                 ]
               ]
             ]
@@ -6729,7 +6715,7 @@
                 ],
                 [
                   "text",
-                  ": konfiguriert Locales."
+                  ": konfiguriert die Sprach- und Gebietsschemaeinstellungen."
                 ]
               ]
             ]
@@ -6789,7 +6775,7 @@
                 ],
                 [
                   "text",
-                  ": konfiguriert den Benutzernamen in xorg.service und setzt X11-Optionen, wenn unterstützt."
+                  ": konfiguriert den Benutzernamen in xorg.service und setzt X11-Einstellungen, sofern unterstützt."
                 ]
               ]
             ]
@@ -6819,7 +6805,7 @@
                 ],
                 [
                   "text",
-                  ": konfiguriert Autologin in gdm3."
+                  ": richtet Autologin in gdm3 ein."
                 ]
               ]
             ]
@@ -6849,7 +6835,7 @@
                 ],
                 [
                   "text",
-                  ": konfiguriert Autologin in sddm."
+                  ": richtet Autologin in sddm ein."
                 ]
               ]
             ]
@@ -6879,7 +6865,7 @@
                 ],
                 [
                   "text",
-                  ": konfiguriert Autologin in kdm."
+                  ": richtet Autologin in kdm ein."
                 ]
               ]
             ]
@@ -6909,7 +6895,7 @@
                 ],
                 [
                   "text",
-                  ": konfiguriert Autologin in lightdm."
+                  ": richtet Autologin in lightdm ein."
                 ]
               ]
             ]
@@ -6939,7 +6925,7 @@
                 ],
                 [
                   "text",
-                  ": konfiguriert Autologin in lxdm."
+                  ": richtet Autologin in lxdm ein."
                 ]
               ]
             ]
@@ -6969,7 +6955,7 @@
                 ],
                 [
                   "text",
-                  ": konfiguriert Autologin in nodm."
+                  ": richtet Autologin in nodm ein."
                 ]
               ]
             ]
@@ -6999,7 +6985,7 @@
                 ],
                 [
                   "text",
-                  ": konfiguriert Autologin in slim."
+                  ": richtet Autologin in slim ein."
                 ]
               ]
             ]
@@ -7089,7 +7075,7 @@
                 ],
                 [
                   "text",
-                  ": konfiguriert Konsolen-Autologin über "
+                  ": richtet Konsolen-Autologin über "
                 ],
                 [
                   "span",
@@ -7103,7 +7089,7 @@
                 ],
                 [
                   "text",
-                  " wenn sysvinit installiert ist. Die "
+                  " ein, wenn sysvinit installiert ist. Die "
                 ],
                 [
                   "span",
@@ -7131,7 +7117,7 @@
                 ],
                 [
                   "text",
-                  " Kurzbefehle unterdrücken diese Einrichtung."
+                  " Tastenkombinationen unterdrücken diese Einrichtung."
                 ]
               ]
             ]
@@ -7415,7 +7401,7 @@
                 ],
                 [
                   "text",
-                  ": erstellt SSL snake-oil-Zertifikate neu."
+                  ": erstellt SSL Snakeoil-Zertifikate neu."
                 ]
               ]
             ]
@@ -7445,7 +7431,7 @@
                 ],
                 [
                   "text",
-                  ": konfiguriert entspanntes, gehärtetes oder deaktiviertes XRDP-Verhalten, wenn XRDP installiert ist."
+                  ": konfiguriert XRDP auf entspannten, gehärteten oder deaktivierten Modus, wenn XRDP installiert ist."
                 ]
               ]
             ]
@@ -7595,7 +7581,7 @@
                 ],
                 [
                   "text",
-                  ": konfiguriert dauerhafte kabelgebundene IPv4-Richtlinien über eine sichere NetworkManager-Keyfile- oder ifupdown-Stanza. Läuft vor den Netzwerkdiensten, prüft alle Werte und stempelt nur nach erfolgreichem Schreiben."
+                  ": konfiguriert eine dauerhafte kabelgebundene IPv4-Richtlinie über eine sichere NetworkManager-Keyfile oder ifupdown-Stanza. Läuft vor den Netzwerkdiensten, prüft alle Werte und schreibt erst nach erfolgreicher Validierung."
                 ]
               ]
             ]
@@ -7655,7 +7641,7 @@
                 ],
                 [
                   "text",
-                  ": konfiguriert xfce4-panel auf Standardeinstellungen."
+                  ": setzt das xfce4-panel auf die Standardeinstellungen zurück."
                 ]
               ]
             ]
@@ -7685,7 +7671,7 @@
                 ],
                 [
                   "text",
-                  ": steuert die xscreensaver-Sperre gemäß "
+                  ": steuert die Sperrfunktion von xscreensaver gemäß "
                 ],
                 [
                   "span",
@@ -7759,7 +7745,7 @@
                 ],
                 [
                   "text",
-                  ": konfiguriert X11-Einstellungen zur Verbesserung der Kompatibilität auf Microsoft Hyper-V-Plattformen."
+                  ": passt X11-Einstellungen für bessere Kompatibilität auf Microsoft Hyper-V-Plattformen an."
                 ]
               ]
             ]
@@ -7819,7 +7805,37 @@
                 ],
                 [
                   "text",
-                  ": konfiguriert den Systemmodulmodus und aktualisiert Caches, Benutzereinstellungen und dpkg."
+                  ": konfiguriert den Systemmodul-Modus und aktualisiert Caches, Benutzereinstellungen und dpkg."
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          "item",
+          null,
+          [
+            [
+              "block",
+              "paragraph",
+              [
+                [
+                  "text",
+                  ""
+                ],
+                [
+                  "span",
+                  "strong",
+                  [
+                    [
+                      "text",
+                      "browser-cache"
+                    ]
+                  ]
+                ],
+                [
+                  "text",
+                  ": wendet die validierte Browser-Cache-Richtlinie nach der Benutzererstellung an, abhängig von verfügbarem Speicher, Swap, sicheren Cache-Pfaden und vorhandenen Firefox-Policy-Dateien."
                 ]
               ]
             ]
@@ -8599,7 +8615,7 @@
       ]
     ]
   ],
-  "plain_text": "live-config\nlive-config – Systemkonfigurations-Komponenten\nlive-config enthält die Komponenten, die ein Live-System während des Bootvorgangs (spätes Userspace) konfigurieren.\nDie Richtlinie für persistenten Sitzungs-Cache und Protokollierung wird bereits zuvor durch minios-boot festgelegt, nachdem das Live-Root und dessen Konfiguration vorbereitet wurden, aber bevor die regulären Dienste starten. Die browser-cache live-config-Komponente richtet die benutzerspezifischen Mounts nach der Benutzererstellung ein. Diese Richtlinien erfordern eine funktionierende, dauerhafte perch Sitzung und ein aktuelles initrd mit perch-storage-v1; siehe Leistung für Auswirkungen und Grenzen.\nNetzwerk-Boot im initramfs (ip=, PXE, from=http://…) ist eine separate LiveKit-Schicht und wird nicht von live-config verwaltet. Siehe Netzwerk-Boot.\nlive-config kann über Boot-Parameter oder Laufzeit-Konfigurationsdateien, die vom initramfs vorbereitet werden, konfiguriert werden. Die tatsächliche Kernel-Befehlszeile wird nach den dateibasierten LIVE_CONFIG_CMDLINE Werten angehängt, sodass spätere übereinstimmende Boot-Parameter Vorrang haben. Komponenten, die ihren Status unter /var/lib/live/config speichern, werden normalerweise nur einmal ausgeführt; synchronisierende und zustandslose Komponenten können bei jedem Aufruf laufen.\nWenn live-build(7) zum Erstellen des Live-Systems verwendet wird, können die standardmäßig genutzten live-config-Parameter über die --bootappend-live Option gesetzt werden, siehe lb_config(1) Handbuchseite.\nBoot-Parameter (Komponenten)\nlive-config wird nur aktiviert, wenn boot=live als Boot-Parameter verwendet wird. Standardmäßig werden alle Komponenten ausgeführt. Der live-config.components Parameter kann einschränken, welche Komponenten ausgeführt werden, und live-config.nocomponents kann Komponenten ausschließen. Wenn beide Parameter verwendet werden oder einer von beiden mehrfach angegeben ist, hat das letzte Vorkommen Vorrang.\nlive-config.components | components: Alle Komponenten werden ausgeführt. Dies ist die Standardeinstellung für Live-Images.\nlive-config.components=COMPONENT1,COMPONENT2,...COMPONENTn | components=COMPONENT1,COMPONENT2,...COMPONENTn: Es werden nur die angegebenen Komponenten ausgeführt. Die Ausführung erfolgt in der Reihenfolge, die durch die Dateinamen unter /usr/lib/live/config, unabhängig von der Reihenfolge in dieser Liste, festgelegt ist.\nlive-config.nocomponents | nocomponents: Es wird keine Komponente ausgeführt.\nlive-config.nocomponents=COMPONENT1,COMPONENT2,...COMPONENTn | nocomponents=COMPONENT1,COMPONENT2,...COMPONENTn: Alle Komponenten werden ausgeführt, außer den angegebenen.\nBoot-Parameter (Optionen)\nEinige einzelne Komponenten können ihr Verhalten durch einen Boot-Parameter ändern.\nlive-config.debconf-preseed=filesystem|medium|URL1|URL2|...|URLn | debconf-preseed=medium|filesystem|URL1|URL2|...|URLn: Ruft ein oder mehrere debconf-Preseed-Dateien ab und wendet sie an. URLs werden von wget verarbeitet und können HTTP, FTP oder file:// verwenden. Das Schlüsselwort filesystem erweitert Dateien in /usr/lib/live/config-preseed/; medium erweitert Dateien in minios/config-preseed/ auf dem erkannten Live-Medium. Explizite lokale Dateien können Pfade wie file:///run/initramfs/memory/data/minios/config-preseed/FILE oder file:///PATH im Live-Root nutzen. Durch Pipe getrennte Einträge werden in der angegebenen Reihenfolge verarbeitet; durch ein Schlüsselwort erweiterte Dateien folgen der Shell-Glob-Reihenfolge.\nlive-config.hostname=HOSTNAME | hostname=HOSTNAME: Ermöglicht das Setzen des System-Hostnamens. Standard ist minios.\nlive-config.network-method=dhcp|static|off | network-method=dhcp|static|off: Wählt die Richtlinie für kabelgebundene Netzwerke. Nicht gesetzt und dhcp belassen das Image-Standardverhalten. static schreibt die Konfiguration für das gewählte Backend; off deaktiviert die automatische IPv4-Konfiguration für das gewählte Interface.\nlive-config.network-interface=INTERFACE | network-interface=INTERFACE: Wählt das kabelgebundene Interface. Wird es für static oder off, nicht angegeben, wird automatisch das einzige kabelgebundene Nicht-Loopback-Interface ausgewählt; bei keinem oder mehreren Kandidaten ist ein expliziter Wert erforderlich.\nlive-config.network-address=IPV4 | network-address=IPV4: Setzt die statische IPv4-Adresse.\nlive-config.network-prefix=PREFIX | network-prefix=PREFIX: Setzt die IPv4-Präfixlänge von 0 bis 32. Standard für statisch ist 24.\nlive-config.network-gateway=IPV4 | network-gateway=IPV4: Setzt das optionale IPv4-Gateway.\nlive-config.network-dns=ADDRESS1,ADDRESS2 | network-dns=ADDRESS1,ADDRESS2: Setzt optionale, durch Kommas getrennte DNS-Server-Adressen.\nlive-config.network-backend=auto|nm|ifupdown | network-backend=auto|nm|ifupdown: Wählt das Netzwerk-Backend. auto bevorzugt NetworkManager und fällt auf ifupdown zurück. Erzwungenes ifupdown markiert das Interface als nicht verwaltet durch NetworkManager, wenn beide Stacks installiert sind.\nlive-config.username=USERNAME | username=USERNAME: Ermöglicht das Setzen des Benutzernamens, der für den Autologin erstellt wird. Standard ist live.\nlive-config.user-default-groups=GROUP1,GROUP2,...GROUPn | user-default-groups=GROUP1,GROUP2,...GROUPn: Legt die zusätzlichen Gruppen für den Benutzer fest, der für den Autologin erstellt wird. Gruppennamen können durch Kommas oder Leerzeichen getrennt werden. Die MiniOS-Voreinstellung ist dialout cdrom floppy audio video plugdev users fuse plugdev netdev powerdev scanner bluetooth weston-launch kvm libvirt libvirt-qemu vboxusers lpadmin dip sambashare docker wireshark.\nlive-config.user-fullname=\"USER FULLNAME\" | user-fullname=\"USER FULLNAME\": Ermöglicht das Setzen des vollständigen Namens des Benutzers, der für den Autologin erstellt wird. Die MiniOS-Voreinstellung ist MiniOS Live User.\nlive-config.root-password=PASSWORD | root-password=PASSWORD: Ermöglicht das Setzen des Root-Passworts im Klartext.\nlive-config.root-password-crypted=PASSWORD | root-password-crypted=PASSWORD: Ermöglicht das Setzen des Root-Passworts in verschlüsselter Form.\nlive-config.user-password=PASSWORD | user-password=PASSWORD: Ermöglicht das Setzen des Benutzerpassworts im Klartext.\nlive-config.user-password-crypted=PASSWORD | user-password-crypted=PASSWORD: Ermöglicht das Setzen des Benutzerpassworts in verschlüsselter Form.\nlive-config.locales=LOCALE1,LOCALE2,...LOCALEn | locales=LOCALE1,LOCALE2,...LOCALEn: Ermöglicht das Setzen der System-Locale, z. B. de_CH.UTF-8. Standard ist en_US.UTF-8. Falls die gewählte Locale noch nicht auf dem System verfügbar ist, wird sie automatisch generiert.\nlive-config.timezone=TIMEZONE | timezone=TIMEZONE: Ermöglicht das Setzen der System-Zeitzone, z. B. Europe/Zurich. Standard ist UTC.\nlive-config.keyboard-model=KEYBOARD_MODEL | keyboard-model=KEYBOARD_MODEL: Ermöglicht das Ändern des Tastaturmodells. Es ist kein Standardwert gesetzt.\nlive-config.keyboard-layouts=KEYBOARD_LAYOUT1,KEYBOARD_LAYOUT2,...KEYBOARD_LAYOUTn | keyboard-layouts=KEYBOARD_LAYOUT1,KEYBOARD_LAYOUT2,...KEYBOARD_LAYOUTn: Ermöglicht das Ändern der Tastaturbelegungen. Bei Angabe mehrerer Layouts kann im Desktop-Umfeld unter X11 zwischen ihnen gewechselt werden. Es ist kein Standardwert gesetzt.\nlive-config.keyboard-variants=KEYBOARD_VARIANT1,KEYBOARD_VARIANT2,...KEYBOARD_VARIANTn | keyboard-variants=KEYBOARD_VARIANT1,KEYBOARD_VARIANT2,...KEYBOARD_VARIANTn: Ermöglicht das Ändern der Tastatur-Varianten. Bei mehreren Varianten sollte die gleiche Anzahl wie bei den Layouts angegeben werden, da sie eins zu eins zugeordnet werden. Leere Werte sind erlaubt. Die Desktop-Tools erlauben den Wechsel zwischen den Layout-/Variant-Paaren unter X11. Es ist kein Standardwert gesetzt.\nlive-config.keyboard-options=KEYBOARD_OPTIONS | keyboard-options=KEYBOARD_OPTIONS: Ermöglicht das Ändern der Tastaturoptionen. Es ist kein Standardwert gesetzt.\nlive-config.sysv-rc=SERVICE1,SERVICE2,...SERVICEn | sysv-rc=SERVICE1,SERVICE2,...SERVICEn: Ermöglicht das Deaktivieren von sysv-Diensten über update-rc.d.\nlive-config.utc=yes|no | utc=yes|no: Ermöglicht das Festlegen, ob das System davon ausgeht, dass die Hardware-Uhr auf UTC steht. Standard ist yes.\nlive-config.xorg-xsession-manager=X_SESSION_MANAGER | x-session-manager=X_SESSION_MANAGER: Ermöglicht das Setzen des x-session-managers über update-alternatives.\nlive-config.xorg-driver=XORG_DRIVER | xorg-driver=XORG_DRIVER: Ermöglicht das Setzen des xorg-Treibers anstelle der automatischen Erkennung. Wird eine PCI-ID in /usr/share/live/config/xserver-xorg/*DRIVER*.ids innerhalb des Live-Systems angegeben, wird für diese Geräte der TREIBER erzwungen. Wenn sowohl ein Boot-Parameter als auch ein Override gefunden werden, hat der Boot-Parameter Vorrang.\nlive-config.xorg-resolution=XORG_RESOLUTION | xorg-resolution=XORG_RESOLUTION: Ermöglicht das Setzen der xorg-Auflösung anstelle der automatischen Erkennung, z. B. 1024x768.\nlive-config.wlan-driver=WLAN_DRIVER | wlan-driver=WLAN_DRIVER: Ermöglicht das Setzen des WLAN-Treibers anstelle der automatischen Erkennung. Wird eine PCI-ID in /usr/share/live/config/broadcom-sta/*DRIVER*.ids innerhalb des Live-Systems angegeben, wird für diese Geräte der TREIBER erzwungen. Wenn sowohl ein Boot-Parameter als auch ein Override gefunden werden, hat der Boot-Parameter Vorrang.\nlive-config.module-mode=simple|merged | module-mode=simple|merged: Ermöglicht die Angabe des Modus für die Live-Konfiguration. Bei Einstellung auf merged, werden Benutzerkonten aktualisiert, Caches neu aufgebaut und Paketkonfigurationen so aktualisiert, dass Änderungen dynamisch ins laufende System übernommen werden.\nlive-config.link-user-dirs | link-user-dirs: Verlinkt die verwalteten Benutzerverzeichnisse mit dem konfigurierten Pfad auf dem MiniOS-Datenträger. Dies ist nicht mit Bind-Modus kombinierbar und nicht verfügbar bei toram-Modus oder wenn die aktive Persistenz-Sitzung LUKS-verschlüsselt ist.\nlive-config.bind-user-dirs | bind-user-dirs: Bindet die verwalteten Benutzerverzeichnisse vom konfigurierten Pfad auf dem MiniOS-Datenträger ein. Dies ist nicht mit Link-Modus kombinierbar und unterliegt denselben toram- und Verschlüsselungsbeschränkungen.\nlive-config.user-dirs-path=PATH | user-dirs-path=PATH: Legt den medienrelativen Pfad fest, der von link-user-dirs oder bind-user-dirs verwendet wird. Standard ist /minios/userdata.\nlive-config.hooks=filesystem|medium|URL1|URL2|...|URLn | hooks=medium|filesystem|URL1|URL2|...|URLn: Ruft beliebige Dateien ab und führt sie von einer temporären Datei im laufenden Live-System aus. URLs werden von wget verarbeitet und können HTTP, FTP oder file:// verwenden; erforderliche Interpreter und andere Abhängigkeiten müssen bereits installiert sein. Das Schlüsselwort filesystem erweitert Dateien in /usr/lib/live/config-hooks/; medium erweitert Dateien in minios/config-hooks/ auf dem erkannten Live-Medium (mit ISO-Pfad-Fallback in der Hook-Komponente). Explizite lokale Dateien können file:///run/initramfs/memory/data/minios/config-hooks/FILE oder file:///PATH im Live-Root nutzen. Pipe-getrennte Einträge werden in der angegebenen Reihenfolge ausgeführt; durch ein Schlüsselwort erweiterte Dateien folgen der Shell-Glob-Reihenfolge. Beispiele sind installiert unter /usr/share/doc/live-config/examples/hooks/.\nSicherheitswarnung: live-config wird als root ausgeführt. Hooks werden ausführbar gemacht und als root ausgeführt, und Preseeds verändern die System-debconf-Datenbank mit Root-Rechten. Einfaches HTTP und FTP authentifizieren die heruntergeladenen Inhalte nicht und bieten keinen Integritätsschutz. Verwenden Sie bevorzugt geprüfte lokale Dateien oder vertrauenswürdigen, authentifizierten Transport mit unabhängiger Integritätsprüfung; verwenden Sie keine Remote-Hooks oder Preseeds aus unsicheren Netzwerken.\nMiniOS frühe Speicheroptionen\nDiese Optionen werden von minios-boot gelesen, bevor die regulären Dienste starten. Sie erfordern eine funktionierende, dauerhafte perch Sitzung und aktivieren diese nicht eigenständig.\nlive-config.log-storage=persistent|volatile | log-storage=persistent|volatile: volatile legt das systemd-Journal und die regulären /var/log-Dateien in einer begrenzten RAM ab; Boot-Diagnosen verbleiben auf dauerhaftem Speicher. Standard: persistent.\nlive-config.apt-cache=persistent|volatile | apt-cache=persistent|volatile: volatile speichert heruntergeladene APT-Archive in einem begrenzten tmpfs, wenn RAM und Swap-Bedingungen dies erlauben. Paketdatenbanken und Repository-Listen bleiben persistent. Standard: persistent.\nlive-config.browser-cache=persistent|volatile | browser-cache=persistent|volatile: volatile fordert native Browser-Caches in RAM an. Die browser-cache-Komponente mountet die ausgewählten Cache-Verzeichnisse des Live-Benutzers nach dessen Erstellung. Standard: persistent.\nBoot-Parameter (Kurzbefehle)\nFür einige häufige Anwendungsfälle, bei denen mehrere Einzelparameter kombiniert werden müssten, bietet live-config Kurzbefehle. Damit bleibt die volle Kontrolle über alle Optionen erhalten und die Bedienung wird dennoch vereinfacht.\nlive-config.noroot | noroot: Deaktiviert die Root-Passwort-Einrichtung sowie die MiniOS Sudo- und PolicyKit-Privilegien.\nlive-config.sudo-mode=passwordless|password|disabled | sudo-mode=passwordless|password|disabled: Steuert die Sudo-Konfiguration für den Live-Benutzer. Die Voreinstellung und das bisherige MiniOS Verhalten, wenn nicht gesetzt, ist passwordless. Der password Modus behält Sudo-Zugriff, verlangt aber das Passwort des Live-Benutzers. Der disabled Modus entfernt die MiniOS Sudo-Berechtigung und nimmt den Live-Benutzer bei der Erstellung nicht in die Sudo-Gruppe auf. Der ältere noroot Kurzbefehl überschreibt dies und deaktiviert die Root-Privilegien umfassender.\nlive-config.polkit-mode=passwordless|password|disabled | polkit-mode=passwordless|password|disabled: Steuert die MiniOS PolicyKit-Komfortregeln. Die Voreinstellung und das bisherige MiniOS Verhalten, wenn nicht gesetzt, ist passwordless. Die password und disabled Modi entfernen diese Regel, sodass die normale PolicyKit-Authentifizierung der Distribution greift. disabled ist keine strikte Ablehnung aller Rechte; verwenden Sie noroot wenn der Live-Benutzer keine administrativen Rechte erhalten darf.\nlive-config.ssh-permit-root-login=true|false | ssh-permit-root-login=true|false: Schreibt eine OpenSSH-PermitRootLogin-Richtlinie, falls explizit gesetzt und openssh-server installiert ist.\nlive-config.ssh-password-authentication=true|false | ssh-password-authentication=true|false: Schreibt eine OpenSSH-PasswordAuthentication-Richtlinie, falls explizit gesetzt und openssh-server installiert ist.\nlive-config.xrdp-mode=relaxed|hardened|disabled | xrdp-mode=relaxed|hardened|disabled: Steuert das XRDP-Verhalten, wenn xrdp installiert ist. relaxed bewahrt die bisherigen MiniOS-Standards. hardened bindet XRDP an localhost, stellt hohe Sicherheitsoptionen wieder her und deaktiviert den XRDP-Root-Login. disabled deaktiviert und stoppt XRDP über minios-svc sofern verfügbar.\nlive-config.x11-mode=relaxed|hardened | x11-mode=relaxed|hardened: Steuert die MiniOS X11-Komforteinstellungen. relaxed bewahrt die bisherige Kompatibilität. hardened entfernt die großzügige -ac X-Server-Option und verschärft Xwrapper.config falls vorhanden.\nlive-config.issue-password-hints=true|false | issue-password-hints=true|false: Steuert, ob /etc/issue die Standard-MiniOS Root/Live-Passworthinweise anzeigt.\nlive-config.lockscreen-mode=relaxed|hardened | lockscreen-mode=relaxed|hardened: Steuert, ob live-config die Bildschirmsperre lockert. relaxed bewahrt die bisherige Live-Session-Bequemlichkeit. hardened verhindert das Deaktivieren der GNOME-Sperre und aktiviert xscreensaver-Sperre, falls vorhanden.\nlive-config.noautologin | noautologin: Verhindert, dass live-config Konsolen- und grafischen Autologin einrichtet. Bereits in einer persistenten Sitzung konfigurierter Autologin wird nicht entfernt.\nlive-config.nottyautologin | nottyautologin: Verhindert, dass live-config Konsolen-Autologin einrichtet, ohne die grafische Einrichtung zu beeinflussen. Bestehende persistente Konfiguration wird nicht entfernt.\nlive-config.nox11autologin | nox11autologin: Verhindert, dass live-config Display-Manager-Autologin einrichtet, ohne die TTY-Einrichtung zu beeinflussen. Bestehende persistente Konfiguration wird nicht entfernt.\nBoot-Parameter (Sonderoptionen)\nFür spezielle Anwendungsfälle gibt es einige besondere Boot-Parameter.\nlive-config.debug | debug: Aktiviert die Debug-Ausgabe in live-config.\nKonfigurationsdateien\nlive-config kann über Konfigurationsdateien konfiguriert (aber nicht aktiviert) werden. Jeder unterstützte Boot-Parameter kann in LIVE_CONFIG_CMDLINE eingetragen werden, und die meisten Optionen können alternativ über einzelne Variablen gesetzt werden. Der boot=live Parameter ist weiterhin erforderlich, um live-config zu aktivieren.\nHinweis: Wenn Konfigurationsdateien verwendet werden, sollten vorzugsweise alle Boot-Parameter in die LIVE_CONFIG_CMDLINE Variable eingetragen werden, oder einzelne Variablen können gesetzt werden. Bei Nutzung einzelner Variablen muss der Benutzer sicherstellen, dass alle erforderlichen Variablen gesetzt sind, um eine gültige Konfiguration zu erzeugen.\nlive-config selbst liest /etc/live/config.conf und dann /etc/live/config.conf.d/*.conf in Shell-Glob-Reihenfolge ein. Spätere Fragmente können daher Werte aus der Hauptdatei oder früheren Fragmenten überschreiben. Es wird keine zweite Medien-Konfigurationsschicht separat eingelesen.\nAuf MiniOS-Medien sind die Quelldateien minios/config.conf und minios/config.conf.d/*.conf. Bevor live-config startet, synchronisiert das MiniOS-initramfs diese mit den /etc/live/ Laufzeitdateien anhand des Änderungsdatums. Eine neuere Quelldatei ersetzt ihr Laufzeit-Gegenstück; eine neuere Laufzeitdatei wird nur zurückkopiert, wenn das gewählte MiniOS-Datenverzeichnis beschreibbar ist. Bei gleichen Zeitstempeln erfolgt keine Kopie, fehlende Dateien werden ergänzt, und Dateien werden nicht gelöscht. Dies ist eine Synchronisation beim Booten, keine kontinuierliche Überwachung. Siehe Konfigurationsdatei für die vollständigen Synchronisations- und Prioritätsregeln zwischen Konfigurationsdatei und Kommandozeile.\nAls Fallback für initramfs-Implementierungen, die die Laufzeitdatei nicht vorbereitet haben, kopieren die systemd- und SysV-Startskripte minios/config.conf nur vom erkannten Medium, wenn /etc/live/config.conf fehlt. Dieser Fallback kopiert keine config.conf.d Fragmente. Das aktuelle Standard-MiniOS-LiveKit-initramfs führt stattdessen die frühere Synchronisation durch.\nFragmentdateien müssen auf *.conf enden. Namen wie vendor.conf oder project.conf werden empfohlen; wählen Sie die Namen bewusst, da spätere Fragmente frühere überschreiben.\nDer eigentliche Inhalt der Konfigurationsdateien besteht aus einer oder mehreren der folgenden Variablen.\nLIVE_CONFIG_CMDLINE=PARAMETER1 PARAMETER2...PARAMETERn: Diese Variable entspricht der Bootloader-Kommandozeile.\nLIVE_CONFIG_COMPONENTS=COMPONENT1,COMPONENT2,...COMPONENTn: Diese Variable entspricht dem **live-config.components**=*COMPONENT1*,*COMPONENT2*,...*COMPONENTn* Parameter.\nLIVE_CONFIG_NOCOMPONENTS=COMPONENT1,COMPONENT2,...COMPONENTn: Diese Variable entspricht dem **live-config.nocomponents**=*COMPONENT1*,*COMPONENT2*,...*COMPONENTn* Parameter.\nLIVE_DEBCONF_PRESEED=filesystem|medium|URL1|URL2|...|URLn: Diese Variable entspricht dem **live-config.debconf-preseed**=filesystem|medium|*URL1*\\|*URL2*\\|...|*URLn* Parameter.\nLIVE_HOSTNAME=HOSTNAME: Diese Variable entspricht dem **live-config.hostname**=*HOSTNAME* Parameter. Standard ist minios.\nLIVE_NETWORK_METHOD=dhcp|static|off: Wählt die Richtlinie für kabelgebundene Netzwerke. dhcp und ein nicht gesetzter Wert bewirken nichts und entfernen kein zuvor erstelltes MiniOS-statisches Profil.\nLIVE_NETWORK_INTERFACE=INTERFACE: Wählt das kabelgebundene Interface für static oder off-Richtlinie.\nLIVE_NETWORK_ADDRESS=IPV4: Setzt die statische IPv4-Adresse.\nLIVE_NETWORK_PREFIX=PREFIX: Setzt die statische Präfixlänge; Standard ist 24.\nLIVE_NETWORK_GATEWAY=IPV4: Setzt das optionale statische Gateway.\nLIVE_NETWORK_DNS=ADDRESS1,ADDRESS2: Setzt optionale, durch Kommas getrennte DNS-Server.\nLIVE_NETWORK_BACKEND=auto|nm|ifupdown: Wählt das implementierte Backend.\nDie Netzwerk-Komponente schreibt /var/lib/live/config/network nach erfolgreicher Richtlinienerstellung. Entfernen Sie diesen Stempel, um geänderte Richtlinien auf einem persistenten System anzuwenden. Um ein vorheriges statisches Profil zu entfernen, verwenden Sie network-method=off oder entfernen Sie das von MiniOS verwaltete Profil und den Stempel manuell.\nLIVE_USERNAME=USERNAME: Diese Variable entspricht dem **live-config.username**=*USERNAME* Parameter. Standard ist live.\nLIVE_USER_DEFAULT_GROUPS=GROUP1,GROUP2,...GROUPn: Diese Variable entspricht dem **live-config.user-default-groups**=\"*GROUP1*,*GROUP2*...*GROUPn*\" Parameter.\nLIVE_USER_FULLNAME=\"USER FULLNAME\": Diese Variable entspricht dem **live-config.user-fullname**=\"*USER FULLNAME*\" Parameter.\nLIVE_ROOT_PASSWORD=PASSWORD: Diese Variable entspricht dem **live-config.root-password**=*PASSWORD* Parameter. Sie gibt das Root-Passwort im Klartext an.\nLIVE_ROOT_PASSWORD_CRYPTED=PASSWORD: Diese Variable entspricht dem **live-config.root-password-crypted**=*PASSWORD* Parameter. Sie gibt das Root-Passwort in verschlüsselter Form an.\nLIVE_USER_PASSWORD=PASSWORD: Diese Variable entspricht dem **live-config.user-password**=*PASSWORD* Parameter. Sie gibt das Benutzerpasswort im Klartext an.\nLIVE_USER_PASSWORD_CRYPTED=PASSWORD: Diese Variable entspricht dem **live-config.user-password-crypted**=*PASSWORD* Parameter. Sie gibt das Benutzerpasswort in verschlüsselter Form an.\nLIVE_CONFIG_NOROOT=true|false: Diese Variable entspricht dem **live-config.noroot** Parameter und deaktiviert Root-, Sudo- und PolicyKit-Privilegien, wenn auf true gesetzt.\nLIVE_SUDO_MODE=passwordless|password|disabled: Diese Variable entspricht dem **live-config.sudo-mode**=... Parameter. Wenn nicht gesetzt, behält MiniOS das bisherige passwortlose Sudo-Verhalten.\nLIVE_POLKIT_MODE=passwordless|password|disabled: Diese Variable entspricht dem **live-config.polkit-mode**=... Parameter. password und disabled entfernen die MiniOS-Regel für passwortlos und stellen die normale PolicyKit-Authentifizierung der Distribution wieder her.\nLIVE_SSH_PERMIT_ROOT_LOGIN=true|false: Diese Variable entspricht dem **live-config.ssh-permit-root-login**=... Parameter.\nLIVE_SSH_PASSWORD_AUTHENTICATION=true|false: Diese Variable entspricht dem **live-config.ssh-password-authentication**=... Parameter.\nLIVE_XRDP_MODE=relaxed|hardened|disabled: Diese Variable entspricht dem **live-config.xrdp-mode**=... Parameter.\nLIVE_X11_MODE=relaxed|hardened: Diese Variable entspricht dem **live-config.x11-mode**=... Parameter.\nLIVE_ISSUE_PASSWORD_HINTS=true|false: Diese Variable entspricht dem **live-config.issue-password-hints**=... Parameter.\nLIVE_LOCKSCREEN_MODE=relaxed|hardened: Diese Variable entspricht dem **live-config.lockscreen-mode**=... Parameter.\nLIVE_LOCALES=LOCALE1,LOCALE2,...LOCALEn: Diese Variable entspricht dem **live-config.locales**=*LOCALE1*,*LOCALE2*...*LOCALEn* Parameter.\nLIVE_TIMEZONE=TIMEZONE: Diese Variable entspricht dem **live-config.timezone**=*TIMEZONE* Parameter.\nLIVE_KEYBOARD_MODEL=KEYBOARD_MODEL: Diese Variable entspricht dem **live-config.keyboard-model**=*KEYBOARD_MODEL* Parameter.\nLIVE_KEYBOARD_LAYOUTS=KEYBOARD_LAYOUT1,KEYBOARD_LAYOUT2,...KEYBOARD_LAYOUTn: Diese Variable entspricht dem **live-config.keyboard-layouts**=*KEYBOARD_LAYOUT1*,*KEYBOARD_LAYOUT2*...*KEYBOARD_LAYOUTn* Parameter.\nLIVE_KEYBOARD_VARIANTS=KEYBOARD_VARIANT1,KEYBOARD_VARIANT2,...KEYBOARD_VARIANTn: Diese Variable entspricht dem **live-config.keyboard-variants**=*KEYBOARD_VARIANT1*,*KEYBOARD_VARIANT2*...*KEYBOARD_VARIANTn* Parameter.\nLIVE_KEYBOARD_OPTIONS=KEYBOARD_OPTIONS: Diese Variable entspricht dem **live-config.keyboard-options**=*KEYBOARD_OPTIONS* Parameter.\nLIVE_SYSV_RC=SERVICE1,SERVICE2,...SERVICEn: Diese Variable entspricht dem **live-config.sysv-rc**=*SERVICE1*,*SERVICE2*...*SERVICEn* Parameter.\nLIVE_UTC=yes|no: Diese Variable entspricht dem **live-config.utc**=**yes**|no Parameter.\nLIVE_X_SESSION_MANAGER=X_SESSION_MANAGER: Diese Variable entspricht dem **live-config.xorg-xsession-manager**=*X_SESSION_MANAGER* Parameter.\nLIVE_XORG_DRIVER=XORG_DRIVER: Diese Variable entspricht dem **live-config.xorg-driver**=*XORG_DRIVER* Parameter.\nLIVE_XORG_RESOLUTION=XORG_RESOLUTION: Diese Variable entspricht dem **live-config.xorg-resolution**=*XORG_RESOLUTION* Parameter.\nLIVE_WLAN_DRIVER=WLAN_DRIVER: Diese Variable entspricht dem **live-config.wlan-driver**=*WLAN_DRIVER* Parameter.\nLIVE_HOOKS=filesystem|medium|URL1|URL2|...|URLn: Diese Variable entspricht dem **live-config.hooks**=filesystem|medium|*URL1*\\|*URL2*\\|...|*URLn* Parameter.\nLIVE_LINK_USER_DIRS=true|false: Aktiviert oder deaktiviert Links von den Standarddatenverzeichnissen des Benutzers zum beschreibbaren MiniOS-Laufwerk. Der zugehörige Boot-Parameter ist das einfache live-config.link-user-dirs-Flag. Link-Modus kann nicht mit Bind-Modus oder einem toram-Modus kombiniert werden.\nLIVE_BIND_USER_DIRS=true|false: Aktiviert oder deaktiviert Bind-Mounts der Standarddatenverzeichnisse des Benutzers vom beschreibbaren MiniOS-Laufwerk. Der zugehörige Boot-Parameter ist das einfache live-config.bind-user-dirs-Flag. Bind-Modus kann nicht mit Link-Modus oder einem toram-Modus kombiniert werden.\nLIVE_USER_DIRS_PATH=PATH: Diese Variable entspricht dem **live-config.user-dirs-path**=*PATH* Parameter. Sie gibt einen sicheren Pfad innerhalb des FAT32-, exFAT- oder NTFS-MiniOS-Laufwerks an. Standard ist /minios/userdata; Punkt- und Parent-Verzeichnisse werden abgelehnt.\nDie Benutzer-Medien-Einrichtung führt niemals automatisch zwei nicht-leere Verzeichnisse zusammen. Ein lokales, nicht-leeres Verzeichnis wird nur migriert, wenn das Medienziel leer ist. Wird die Funktion deaktiviert, werden verwaltete Mediendaten vor dem Entfernen der Links zurückkopiert. Die Benutzer-Medien-Aktivierung und das Zurückkopieren sind blockiert, solange die aktive Persistenz-Sitzung LUKS-verschlüsselt ist, um zu verhindern, dass Sitzungsdaten auf unverschlüsselte MiniOS-Medien verschoben werden. Die Entscheidung basiert auf dem tatsächlichen aktiven Verschlüsselungsstatus: perchencrypt=luks fordert die Verschlüsselung nur bei der Erstellung einer neuen Sitzung an und beschreibt keine bestehende Sitzung. Ein fehlgeschlagener Abgleich oder Kopiervorgang belässt die bestehenden Benutzerverzeichnisse und protokolliert den Grund in /var/lib/live/config/user-media.status.\nLIVE_MODULE_MODE=simple|merged: Diese Variable hält den Zustand, der durch den live-config.module-mode (oder module-mode)-Parameter festgelegt wurde. Wenn sie auf merged gesetzt ist, übernimmt das Live-System Aktualisierungen (über minios-update-users, minios-update-cache und minios-update-dpkg), um benutzerdefinierte Konfigurationen mit der Basisumgebung zu verschmelzen.\nLIVE_CONFIG_DEBUG=true|false: Diese Variable entspricht dem **live-config.debug** Parameter.\nMiniOS Cache- und Log-Variablen\nLIVE_LOG_STORAGE=persistent|volatile, LIVE_APT_CACHE=persistent|volatile, und LIVE_BROWSER_CACHE=persistent|volatile: Unabhängige MiniOS Boot-Zeit-Richtlinien. Sie funktionieren auch in config.conf.d und LIVE_CONFIG_CMDLINE. Sie aktivieren die Persistenz nicht eigenständig. Siehe Konfigurationsdatei.\nDie browser-cache-Komponente liest die dauerhafte minios-boot-Richtlinie, nachdem der Live-Benutzer existiert, und bindet Standardverzeichnisse für native Browser-Caches in ein gemeinsames, begrenztes RAM-Dateisystem ein. Eine separat eingerichtete Firefox-Richtlinie deaktiviert dessen Festplatten-Cache, ohne Browser-Profile zu verschieben. Wird diese Komponente durch components= oder nocomponents= ausgeschlossen, richtet die frühe browser-cache-Anforderung allein die benutzerspezifischen Mounts nicht ein.\nHelfer im Merged-Modus behalten normale Fehler bei, erzeugen aber detaillierte Befehlsprotokolle und Debug-Kopien nur, wenn LIVE_CONFIG_DEBUG=true gesetzt ist.\nANPASSUNG\nlive-config kann einfach für nachgelagerte Projekte oder lokale Nutzung angepasst werden.\nHinzufügen neuer Konfigurationskomponenten\nNachgelagerte Projekte können ihre Komponenten in /usr/lib/live/config ablegen und müssen sonst nichts weiter tun; die Komponenten werden beim Booten automatisch ausgeführt.\nDie Komponenten werden am besten in ein eigenes Debian-Paket gepackt. Ein Beispielpaket mit einer Beispielkomponente befindet sich unter /usr/share/doc/live-config/examples.\nEntfernen vorhandener Konfigurationskomponenten\nEs ist derzeit nicht wirklich möglich, Komponenten selbst sinnvoll zu entfernen, ohne entweder ein lokal angepasstes live-config-Paket zu liefern oder dpkg-divert zu verwenden. Das gleiche Ziel kann jedoch erreicht werden, indem die jeweiligen Komponenten über den Mechanismus live-config.nocomponents deaktiviert werden (siehe oben). Um zu vermeiden, dass deaktivierte Komponenten immer über den Boot-Parameter angegeben werden müssen, sollte eine Konfigurationsdatei verwendet werden (siehe oben).\nDie Konfigurationsdateien für das Live-System selbst werden am besten in ein eigenes Debian-Paket gepackt. Ein Beispielpaket mit einer Beispielkonfiguration befindet sich unter /usr/share/doc/live-config/examples.\nKOMPONENTEN\nlive-config bietet derzeit die folgenden Komponenten in /usr/lib/live/config an.\nnss-systemd: entfernt oder stellt das systemd-NSS-Modul in /etc/nsswitch.conf wieder her, um ein bekanntes systemd-Problem zu umgehen.\ndebconf: ermöglicht das Anwenden beliebiger Preseed-Dateien, die auf dem Live-Medium oder einem http/ftp-Server abgelegt sind.\nhostname: konfiguriert /etc/hostname und /etc/hosts.\nissue-setup: richtet die Datei /etc/issue mit einem Willkommensbanner und Distributionsinformationen ein.\nlive-debconfig_passwd: konfiguriert Benutzer- und Root-Passwörter über live-debconfig.\nuser-setup: legt ein Live-Benutzerkonto an.\nuser-groups: fügt den Live-Benutzer zu zusätzlichen Gruppen hinzu, die von installierten Modulen deklariert werden. Bereits vorhandene Gruppen, die in /usr/share/live/config/user-default-groups.d/*.groups aufgeführt sind, werden nach der Benutzererstellung und bei späteren live-config-Läufen angewendet.\nroot-setup: setzt oder aktualisiert das Root-Passwort und konfiguriert die Root-Umgebung.\nsudo: gewährt dem Live-Benutzer Sudo-Rechte.\nuser-ssh-keys: synchronisiert benutzerspezifische authorized_keys.<username>-Dateien zwischen dem Live-Medium und den einzelnen Benutzer-Homeverzeichnissen. Unterstützt mehrere Benutzer gleichzeitig (z. B. authorized_keys.root, authorized_keys.live, authorized_keys.admin) und erkennt einfache toram, toram=trim und toram=full als RAM-Boot-Formen, um zu entscheiden, ob das Live-Medium sicher aktualisiert werden kann.\nuser-media: verlinkt oder bindet validierte Benutzerverzeichnisse auf dem vorhandenen, beschreibbaren MiniOS-Datenträger ein, mit sicherer Migration und Rückkopieren bei Deaktivierung.\nlocales: konfiguriert Locales.\ntzdata: konfiguriert /etc/timezone.\nxorg-service: konfiguriert den Benutzernamen in xorg.service und setzt X11-Optionen, wenn unterstützt.\ngdm3: konfiguriert Autologin in gdm3.\nsddm: konfiguriert Autologin in sddm.\nkdm: konfiguriert Autologin in kdm.\nlightdm: konfiguriert Autologin in lightdm.\nlxdm: konfiguriert Autologin in lxdm.\nnodm: konfiguriert Autologin in nodm.\nslim: konfiguriert Autologin in slim.\nxinit: konfiguriert Autologin mit xinit.\nkeyboard-configuration: konfiguriert die Tastatur.\nsysvinit: konfiguriert Konsolen-Autologin über /etc/inittab wenn sysvinit installiert ist. Die noautologin und nottyautologin Kurzbefehle unterdrücken diese Einrichtung.\nsysv-rc: konfiguriert sysv-rc durch Deaktivieren der aufgeführten Dienste.\napport: deaktiviert apport.\ngnome-panel-data: deaktiviert die Sperrtaste für den Bildschirm.\ngnome-power-manager: deaktiviert den Ruhezustand.\ngnome-screensaver: steuert die GNOME-Bildschirmsperre gemäß LIVE_LOCKSCREEN_MODE.\nkaboom: deaktiviert den KDE-Migrationsassistenten (ab Squeeze).\nkde-services: deaktiviert einige unerwünschte KDE-Dienste (ab Squeeze).\npolicykit: gewährt Benutzerrechte über PolicyKit.\nssl-cert: erstellt SSL snake-oil-Zertifikate neu.\nxrdp: konfiguriert entspanntes, gehärtetes oder deaktiviertes XRDP-Verhalten, wenn XRDP installiert ist.\nanacron: deaktiviert anacron.\nutil-linux: deaktiviert den util-linux-hwclock-Dienst.\nlogin: deaktiviert lastlog.\nxserver-xorg: konfiguriert xserver-xorg.\nnetwork: konfiguriert dauerhafte kabelgebundene IPv4-Richtlinien über eine sichere NetworkManager-Keyfile- oder ifupdown-Stanza. Läuft vor den Netzwerkdiensten, prüft alle Werte und stempelt nur nach erfolgreichem Schreiben.\nopenssh-server: erstellt OpenSSH-Hostschlüssel neu und schreibt explizit angeforderte Root-Login- oder Passwort-Authentifizierungsrichtlinien.\nxfce4-panel: konfiguriert xfce4-panel auf Standardeinstellungen.\nxscreensaver: steuert die xscreensaver-Sperre gemäß LIVE_LOCKSCREEN_MODE.\nbroadcom-sta: konfiguriert broadcom-sta-WLAN-Treiber.\nhyperv: konfiguriert X11-Einstellungen zur Verbesserung der Kompatibilität auf Microsoft Hyper-V-Plattformen.\nntfs3: verwaltet udev-Regeln für NTFS3-Unterstützung.\nconfig-module-mode: konfiguriert den Systemmodulmodus und aktualisiert Caches, Benutzereinstellungen und dpkg.\nhooks: ermöglicht das Ausführen beliebiger Befehle aus einer Datei auf dem Live-Medium oder einem http/ftp-Server.\nDATEIEN\nminios/config.conf auf dem ausgewählten MiniOS-Datenträger (Quellkopie)\nminios/config.conf.d/*.conf auf dem ausgewählten MiniOS-Datenträger (Quellfragmente)\n/etc/live/config.conf\n/etc/live/config.conf.d/*.conf\n/usr/lib/live/init-config.sh\n/usr/lib/live/config.sh\n/usr/lib/live/config/\n/usr/share/live/config/user-default-groups.d/*.groups\n/usr/share/minios/capabilities/minios-live-config.json\n/var/lib/live/config/\n/var/log/live/config.log\n/var/log/minios/minios-boot.log\nminios/log/YYYYMMDD_HHMMSS/ auf beschreibbaren ausgewählten Datenträgern, wenn der Log-Export aktiviert ist\n/usr/lib/live/config-hooks/* (filesystem Hooks)\nminios/config-hooks/* auf dem erkannten Live-Medium (medium Hooks)\n/usr/lib/live/config-preseed/* (filesystem Preseeds)\nminios/config-preseed/* auf dem erkannten Live-Medium (medium Preseeds)\nSIEHE AUCH\nlive-boot(7)\nlive-build(7)\nlive-tools(7)\nPROJEKTSEITE\nWeitere Informationen zu minios-live-config finden Sie im GitHub-Repository. Allgemeine MiniOS Informationen gibt es auf minios.dev.\nFEHLER\nFehler können im minios-live-config Issue Tracker gemeldet werden.\nAUTOR\nlive-config wurde ursprünglich von Daniel Baumann (mail@daniel-baumann.ch) geschrieben. Seit 2016 wird die Entwicklung vom Debian Live-Team fortgeführt. Seit 2025 wird die Entwicklung der angepassten minios-live-config-Version vom MiniOS Live-Team weitergeführt.",
+  "plain_text": "live-config\nlive-config - Systemkonfigurations-Komponenten\nlive-config enthält die Komponenten, die ein Live-System während des Bootvorgangs (später Userspace) konfigurieren.\nDie Richtlinie für den persistenten Sitzungs-Cache und das Log wird vorher von minios-bootfestgelegt, nachdem das Live-Root und dessen Konfiguration vorbereitet wurden, aber bevor die regulären Dienste starten. Das browser-cache-Modul wendet benutzerspezifische Mounts nach der Benutzererstellung an. Diese Richtlinien setzen eine erfolgreiche Aktivierung der Persistenz auf einem dauerhaften Speicher oder als beschreibbare RAM-kopierte Sitzung mit geschützter Ursprungsinformation sowie eine initrd mit Unterstützung für perch-storage-v1voraus. RAM-kopierte Sitzungen bleiben nicht dauerhaft, bis sie gespeichert werden; siehe Leistung.\nNetzwerk-Boot im Initramfs (ip=, PXE, from=http://…) ist eine eigene LiveKit-Schicht und wird nicht von live-config verwaltet. Siehe Netzwerk-Boot.\nlive-config kann über Boot-Parameter oder die vom Initramfs vorbereiteten Laufzeit-Konfigurationsdateien angepasst werden. Die tatsächliche Kernel-Befehlszeile wird nach den dateibasierten LIVE_CONFIG_CMDLINE-Werten angehängt, sodass später übereinstimmende Boot-Parameter Vorrang haben. Komponenten, die ihren Status unter /var/lib/live/configspeichern, laufen normalerweise nur einmal; synchronisierende und zustandslose Komponenten können bei jedem Aufruf ausgeführt werden.\nWenn live-build(7) zum Erstellen des Live-Systems verwendet wird, können die standardmäßig genutzten live-config-Parameter über die --bootappend-live-Option festgelegt werden, siehe lb_config(1) Handbuchseite.\nBoot-Parameter (Komponenten)\nlive-config wird nur aktiviert, wenn boot=live als Boot-Parameter verwendet wird. Standardmäßig werden alle Komponenten ausgeführt. Der live-config.components Parameter kann einschränken, welche Komponenten ausgeführt werden, und live-config.nocomponents kann Komponenten ausschließen. Wenn beide Parameter verwendet werden oder einer von beiden mehrfach angegeben ist, hat das letzte Vorkommen Vorrang.\nlive-config.components | components: Alle Komponenten werden ausgeführt. Dies ist die Standardeinstellung für Live-Images.\nlive-config.components=COMPONENT1,COMPONENT2,...COMPONENTn | components=COMPONENT1,COMPONENT2,...COMPONENTn: Es werden nur die angegebenen Komponenten ausgeführt. Die Ausführung erfolgt in der Reihenfolge, die durch die Dateinamen unter /usr/lib/live/config, unabhängig von der Reihenfolge in dieser Liste, festgelegt ist.\nlive-config.nocomponents | nocomponents: Es wird keine Komponente ausgeführt.\nlive-config.nocomponents=COMPONENT1,COMPONENT2,...COMPONENTn | nocomponents=COMPONENT1,COMPONENT2,...COMPONENTn: Alle Komponenten werden ausgeführt, außer den angegebenen.\nBoot-Parameter (Optionen)\nEinige einzelne Komponenten können ihr Verhalten durch einen Boot-Parameter ändern.\nlive-config.debconf-preseed=filesystem|medium|URL1|URL2|...|URLn | debconf-preseed=medium|filesystem|URL1|URL2|...|URLn: Ruft ein oder mehrere debconf-Preseed-Dateien ab und wendet sie an. URLs werden von wget verarbeitet und können HTTP, FTP oder file:// verwenden. Das Schlüsselwort filesystem erweitert Dateien in /usr/lib/live/config-preseed/; medium erweitert Dateien in minios/config-preseed/ auf dem erkannten Live-Medium. Explizite lokale Dateien können Pfade wie file:///run/initramfs/memory/data/minios/config-preseed/FILE oder file:///PATH im Live-Root nutzen. Durch Pipe getrennte Einträge werden in der angegebenen Reihenfolge verarbeitet; durch ein Schlüsselwort erweiterte Dateien folgen der Shell-Glob-Reihenfolge.\nlive-config.hostname=HOSTNAME | hostname=HOSTNAME: Ermöglicht das Setzen des System-Hostnamens. Standard ist minios.\nlive-config.network-method=dhcp|static|off | network-method=dhcp|static|off: Wählt die Richtlinie für kabelgebundene Netzwerke. Nicht gesetzt und dhcp belassen das Image-Standardverhalten. static schreibt die Konfiguration für das gewählte Backend; off deaktiviert die automatische IPv4-Konfiguration für das gewählte Interface.\nlive-config.network-interface=INTERFACE | network-interface=INTERFACE: Wählt das kabelgebundene Interface. Wird es für static oder off, nicht angegeben, wird automatisch das einzige kabelgebundene Nicht-Loopback-Interface ausgewählt; bei keinem oder mehreren Kandidaten ist ein expliziter Wert erforderlich.\nlive-config.network-address=IPV4 | network-address=IPV4: Setzt die statische IPv4-Adresse.\nlive-config.network-prefix=PREFIX | network-prefix=PREFIX: Setzt die IPv4-Präfixlänge von 0 bis 32. Standard für statisch ist 24.\nlive-config.network-gateway=IPV4 | network-gateway=IPV4: Setzt das optionale IPv4-Gateway.\nlive-config.network-dns=ADDRESS1,ADDRESS2 | network-dns=ADDRESS1,ADDRESS2: Setzt optionale, durch Kommas getrennte DNS-Server-Adressen.\nlive-config.network-backend=auto|nm|ifupdown | network-backend=auto|nm|ifupdown: Wählt das Netzwerk-Backend. auto bevorzugt NetworkManager und fällt auf ifupdown zurück. Erzwungenes ifupdown markiert das Interface als nicht verwaltet durch NetworkManager, wenn beide Stacks installiert sind.\nlive-config.username=USERNAME | username=USERNAME: Ermöglicht das Setzen des Benutzernamens, der für den Autologin erstellt wird. Standard ist live.\nlive-config.user-default-groups=GROUP1,GROUP2,...GROUPn | user-default-groups=GROUP1,GROUP2,...GROUPn: Legt die zusätzlichen Gruppen für den Benutzer fest, der für den Autologin erstellt wird. Gruppennamen können durch Kommas oder Leerzeichen getrennt werden. Die MiniOS-Voreinstellung ist dialout cdrom floppy audio video plugdev users fuse plugdev netdev powerdev scanner bluetooth weston-launch kvm libvirt libvirt-qemu vboxusers lpadmin dip sambashare docker wireshark.\nlive-config.user-fullname=\"USER FULLNAME\" | user-fullname=\"USER FULLNAME\": Ermöglicht das Setzen des vollständigen Namens des Benutzers, der für den Autologin erstellt wird. Die MiniOS-Voreinstellung ist MiniOS Live User.\nlive-config.root-password=PASSWORD | root-password=PASSWORD: Ermöglicht das Setzen des Root-Passworts im Klartext.\nlive-config.root-password-crypted=PASSWORD | root-password-crypted=PASSWORD: Ermöglicht das Setzen des Root-Passworts in verschlüsselter Form.\nlive-config.user-password=PASSWORD | user-password=PASSWORD: Ermöglicht das Setzen des Benutzerpassworts im Klartext.\nlive-config.user-password-crypted=PASSWORD | user-password-crypted=PASSWORD: Ermöglicht das Setzen des Benutzerpassworts in verschlüsselter Form.\nlive-config.locales=LOCALE1,LOCALE2,...LOCALEn | locales=LOCALE1,LOCALE2,...LOCALEn: Ermöglicht das Setzen der System-Locale, z. B. de_CH.UTF-8. Standard ist en_US.UTF-8. Falls die gewählte Locale noch nicht auf dem System verfügbar ist, wird sie automatisch generiert.\nlive-config.timezone=TIMEZONE | timezone=TIMEZONE: Ermöglicht das Setzen der System-Zeitzone, z. B. Europe/Zurich. Standard ist UTC.\nlive-config.keyboard-model=KEYBOARD_MODEL | keyboard-model=KEYBOARD_MODEL: Ermöglicht das Ändern des Tastaturmodells. Es ist kein Standardwert gesetzt.\nlive-config.keyboard-layouts=KEYBOARD_LAYOUT1,KEYBOARD_LAYOUT2,...KEYBOARD_LAYOUTn | keyboard-layouts=KEYBOARD_LAYOUT1,KEYBOARD_LAYOUT2,...KEYBOARD_LAYOUTn: Ermöglicht das Ändern der Tastaturbelegungen. Bei Angabe mehrerer Layouts kann im Desktop-Umfeld unter X11 zwischen ihnen gewechselt werden. Es ist kein Standardwert gesetzt.\nlive-config.keyboard-variants=KEYBOARD_VARIANT1,KEYBOARD_VARIANT2,...KEYBOARD_VARIANTn | keyboard-variants=KEYBOARD_VARIANT1,KEYBOARD_VARIANT2,...KEYBOARD_VARIANTn: Ermöglicht das Ändern der Tastatur-Varianten. Bei mehreren Varianten sollte die gleiche Anzahl wie bei den Layouts angegeben werden, da sie eins zu eins zugeordnet werden. Leere Werte sind erlaubt. Die Desktop-Tools erlauben den Wechsel zwischen den Layout-/Variant-Paaren unter X11. Es ist kein Standardwert gesetzt.\nlive-config.keyboard-options=KEYBOARD_OPTIONS | keyboard-options=KEYBOARD_OPTIONS: Ermöglicht das Ändern der Tastaturoptionen. Es ist kein Standardwert gesetzt.\nlive-config.sysv-rc=SERVICE1,SERVICE2,...SERVICEn | sysv-rc=SERVICE1,SERVICE2,...SERVICEn: Ermöglicht das Deaktivieren von sysv-Diensten über update-rc.d.\nlive-config.utc=yes|no | utc=yes|no: Ermöglicht das Festlegen, ob das System davon ausgeht, dass die Hardware-Uhr auf UTC steht. Standard ist yes.\nlive-config.xorg-xsession-manager=X_SESSION_MANAGER | x-session-manager=X_SESSION_MANAGER: Ermöglicht das Setzen des x-session-managers über update-alternatives.\nlive-config.xorg-driver=XORG_DRIVER | xorg-driver=XORG_DRIVER: Ermöglicht das Setzen des xorg-Treibers anstelle der automatischen Erkennung. Wird eine PCI-ID in /usr/share/live/config/xserver-xorg/*DRIVER*.ids innerhalb des Live-Systems angegeben, wird für diese Geräte der TREIBER erzwungen. Wenn sowohl ein Boot-Parameter als auch ein Override gefunden werden, hat der Boot-Parameter Vorrang.\nlive-config.xorg-resolution=XORG_RESOLUTION | xorg-resolution=XORG_RESOLUTION: Ermöglicht das Setzen der xorg-Auflösung anstelle der automatischen Erkennung, z. B. 1024x768.\nlive-config.wlan-driver=WLAN_DRIVER | wlan-driver=WLAN_DRIVER: Ermöglicht das Setzen des WLAN-Treibers anstelle der automatischen Erkennung. Wird eine PCI-ID in /usr/share/live/config/broadcom-sta/*DRIVER*.ids innerhalb des Live-Systems angegeben, wird für diese Geräte der TREIBER erzwungen. Wenn sowohl ein Boot-Parameter als auch ein Override gefunden werden, hat der Boot-Parameter Vorrang.\nlive-config.module-mode=simple|merged | module-mode=simple|merged: Ermöglicht die Angabe des Modus für die Live-Konfiguration. Bei Einstellung auf merged, werden Benutzerkonten aktualisiert, Caches neu aufgebaut und Paketkonfigurationen so aktualisiert, dass Änderungen dynamisch ins laufende System übernommen werden.\nlive-config.link-user-dirs | link-user-dirs: Verlinkt die verwalteten Benutzerverzeichnisse mit dem konfigurierten Pfad auf dem MiniOS-Datenträger. Dies ist nicht mit Bind-Modus kombinierbar und nicht verfügbar bei toram-Modus oder wenn die aktive Persistenz-Sitzung LUKS-verschlüsselt ist.\nlive-config.bind-user-dirs | bind-user-dirs: Bindet die verwalteten Benutzerverzeichnisse vom konfigurierten Pfad auf dem MiniOS-Datenträger ein. Dies ist nicht mit Link-Modus kombinierbar und unterliegt denselben toram- und Verschlüsselungsbeschränkungen.\nlive-config.user-dirs-path=PATH | user-dirs-path=PATH: Legt den medienrelativen Pfad fest, der von link-user-dirs oder bind-user-dirs verwendet wird. Standard ist /minios/userdata.\nlive-config.hooks=filesystem|medium|URL1|URL2|...|URLn | hooks=medium|filesystem|URL1|URL2|...|URLn: Ruft beliebige Dateien ab und führt sie von einer temporären Datei im laufenden Live-System aus. URLs werden von wget verarbeitet und können HTTP, FTP oder file:// verwenden; erforderliche Interpreter und andere Abhängigkeiten müssen bereits installiert sein. Das Schlüsselwort filesystem erweitert Dateien in /usr/lib/live/config-hooks/; medium erweitert Dateien in minios/config-hooks/ auf dem erkannten Live-Medium (mit ISO-Pfad-Fallback in der Hook-Komponente). Explizite lokale Dateien können file:///run/initramfs/memory/data/minios/config-hooks/FILE oder file:///PATH im Live-Root nutzen. Pipe-getrennte Einträge werden in der angegebenen Reihenfolge ausgeführt; durch ein Schlüsselwort erweiterte Dateien folgen der Shell-Glob-Reihenfolge. Beispiele sind installiert unter /usr/share/doc/live-config/examples/hooks/.\nSicherheitswarnung: live-config wird als root ausgeführt. Hooks werden ausführbar gemacht und als root ausgeführt, und Preseeds verändern die System-debconf-Datenbank mit Root-Rechten. Einfaches HTTP und FTP authentifizieren die heruntergeladenen Inhalte nicht und bieten keinen Integritätsschutz. Verwenden Sie bevorzugt geprüfte lokale Dateien oder vertrauenswürdigen, authentifizierten Transport mit unabhängiger Integritätsprüfung; verwenden Sie keine Remote-Hooks oder Preseeds aus unsicheren Netzwerken.\nMiniOS frühe Speicheroptionen\nDiese Optionen werden von minios-boot vor dem Start der regulären Dienste eingelesen. Sie erfordern eine erfolgreiche Persistenzaktivierung auf dauerhaftem Speicher oder eine beschreibbare RAM-Sitzung mit geschützten ram-origin Informationen. Sie aktivieren die Persistenz nicht selbst und können RAM-Änderungen ohne Speichern nicht dauerhaft machen.\nlive-config.log-storage=persistent|volatile | log-storage=persistent|volatile: volatile legt das systemd-Journal und reguläre /var/log Dateien in einem begrenzten RAM ab; Boot-Diagnosen verbleiben auf dauerhaftem Speicher. Standard: persistent.\nlive-config.apt-cache=persistent|volatile | apt-cache=persistent|volatile: volatile speichert heruntergeladene APT-Archive in einem begrenzten tmpfs, sofern RAM und Swap dies zulassen. Paketdatenbanken und Repository-Listen bleiben persistent. Standard: persistent.\nlive-config.browser-cache=persistent|volatile | browser-cache=persistent|volatile: volatile fordert native Browser-Caches in RAM an. Die browser-cache Komponente bindet die vom Live-Benutzer ausgewählten Cache-Verzeichnisse ein, sobald das Konto existiert. Standard: persistent.\nBoot-Parameter (Kurzbefehle)\nFür einige häufige Anwendungsfälle, bei denen mehrere Einzelparameter kombiniert werden müssten, bietet live-config Kurzbefehle. Damit bleibt die volle Kontrolle über alle Optionen erhalten und die Bedienung wird dennoch vereinfacht.\nlive-config.noroot | noroot: Deaktiviert die Root-Passwort-Einrichtung sowie die MiniOS Sudo- und PolicyKit-Privilegien.\nlive-config.sudo-mode=passwordless|password|disabled | sudo-mode=passwordless|password|disabled: Steuert die Sudo-Konfiguration für den Live-Benutzer. Die Voreinstellung und das bisherige MiniOS Verhalten, wenn nicht gesetzt, ist passwordless. Der password Modus behält Sudo-Zugriff, verlangt aber das Passwort des Live-Benutzers. Der disabled Modus entfernt die MiniOS Sudo-Berechtigung und nimmt den Live-Benutzer bei der Erstellung nicht in die Sudo-Gruppe auf. Der ältere noroot Kurzbefehl überschreibt dies und deaktiviert die Root-Privilegien umfassender.\nlive-config.polkit-mode=passwordless|password|disabled | polkit-mode=passwordless|password|disabled: Steuert die MiniOS PolicyKit-Komfortregeln. Die Voreinstellung und das bisherige MiniOS Verhalten, wenn nicht gesetzt, ist passwordless. Die password und disabled Modi entfernen diese Regel, sodass die normale PolicyKit-Authentifizierung der Distribution greift. disabled ist keine strikte Ablehnung aller Rechte; verwenden Sie noroot wenn der Live-Benutzer keine administrativen Rechte erhalten darf.\nlive-config.ssh-permit-root-login=true|false | ssh-permit-root-login=true|false: Schreibt eine OpenSSH-PermitRootLogin-Richtlinie, falls explizit gesetzt und openssh-server installiert ist.\nlive-config.ssh-password-authentication=true|false | ssh-password-authentication=true|false: Schreibt eine OpenSSH-PasswordAuthentication-Richtlinie, falls explizit gesetzt und openssh-server installiert ist.\nlive-config.xrdp-mode=relaxed|hardened|disabled | xrdp-mode=relaxed|hardened|disabled: Steuert das XRDP-Verhalten, wenn xrdp installiert ist. relaxed bewahrt die bisherigen MiniOS-Standards. hardened bindet XRDP an localhost, stellt hohe Sicherheitsoptionen wieder her und deaktiviert den XRDP-Root-Login. disabled deaktiviert und stoppt XRDP über minios-svc sofern verfügbar.\nlive-config.x11-mode=relaxed|hardened | x11-mode=relaxed|hardened: Steuert die MiniOS X11-Komforteinstellungen. relaxed bewahrt die bisherige Kompatibilität. hardened entfernt die großzügige -ac X-Server-Option und verschärft Xwrapper.config falls vorhanden.\nlive-config.issue-password-hints=true|false | issue-password-hints=true|false: Steuert, ob /etc/issue die Standard-MiniOS Root/Live-Passworthinweise anzeigt.\nlive-config.lockscreen-mode=relaxed|hardened | lockscreen-mode=relaxed|hardened: Steuert, ob live-config die Bildschirmsperre lockert. relaxed bewahrt die bisherige Live-Session-Bequemlichkeit. hardened verhindert das Deaktivieren der GNOME-Sperre und aktiviert xscreensaver-Sperre, falls vorhanden.\nlive-config.noautologin | noautologin: Verhindert, dass live-config Konsolen- und grafischen Autologin einrichtet. Bereits in einer persistenten Sitzung konfigurierter Autologin wird nicht entfernt.\nlive-config.nottyautologin | nottyautologin: Verhindert, dass live-config Konsolen-Autologin einrichtet, ohne die grafische Einrichtung zu beeinflussen. Bestehende persistente Konfiguration wird nicht entfernt.\nlive-config.nox11autologin | nox11autologin: Verhindert, dass live-config Display-Manager-Autologin einrichtet, ohne die TTY-Einrichtung zu beeinflussen. Bestehende persistente Konfiguration wird nicht entfernt.\nBoot-Parameter (Sonderoptionen)\nFür spezielle Anwendungsfälle gibt es einige besondere Boot-Parameter.\nlive-config.debug | debug: Aktiviert die Debug-Ausgabe in live-config.\nKonfigurationsdateien\nlive-config kann über Konfigurationsdateien konfiguriert (aber nicht aktiviert) werden. Jeder unterstützte Boot-Parameter kann in LIVE_CONFIG_CMDLINE eingetragen werden, und die meisten Optionen können alternativ über einzelne Variablen gesetzt werden. Der boot=live Parameter ist weiterhin erforderlich, um live-config zu aktivieren.\nHinweis: Wenn Konfigurationsdateien verwendet werden, sollten vorzugsweise alle Boot-Parameter in die LIVE_CONFIG_CMDLINE Variable eingetragen werden, oder einzelne Variablen können gesetzt werden. Bei Nutzung einzelner Variablen muss der Benutzer sicherstellen, dass alle erforderlichen Variablen gesetzt sind, um eine gültige Konfiguration zu erzeugen.\nlive-config selbst liest /etc/live/config.conf und dann /etc/live/config.conf.d/*.conf in Shell-Glob-Reihenfolge ein. Spätere Fragmente können daher Werte aus der Hauptdatei oder früheren Fragmenten überschreiben. Es wird keine zweite Medien-Konfigurationsschicht separat eingelesen.\nAuf MiniOS-Medien sind die Quelldateien minios/config.conf und minios/config.conf.d/*.conf. Bevor live-config startet, synchronisiert das MiniOS-initramfs diese mit den /etc/live/ Laufzeitdateien anhand des Änderungsdatums. Eine neuere Quelldatei ersetzt ihr Laufzeit-Gegenstück; eine neuere Laufzeitdatei wird nur zurückkopiert, wenn das gewählte MiniOS-Datenverzeichnis beschreibbar ist. Bei gleichen Zeitstempeln erfolgt keine Kopie, fehlende Dateien werden ergänzt, und Dateien werden nicht gelöscht. Dies ist eine Synchronisation beim Booten, keine kontinuierliche Überwachung. Siehe Konfigurationsdatei für die vollständigen Synchronisations- und Prioritätsregeln zwischen Konfigurationsdatei und Kommandozeile.\nAls Fallback für initramfs-Implementierungen, die die Laufzeitdatei nicht vorbereitet haben, kopieren die systemd- und SysV-Startskripte minios/config.conf nur vom erkannten Medium, wenn /etc/live/config.conf fehlt. Dieser Fallback kopiert keine config.conf.d Fragmente. Das aktuelle Standard-MiniOS-LiveKit-initramfs führt stattdessen die frühere Synchronisation durch.\nFragmentdateien müssen auf *.conf enden. Namen wie vendor.conf oder project.conf werden empfohlen; wählen Sie die Namen bewusst, da spätere Fragmente frühere überschreiben.\nDer eigentliche Inhalt der Konfigurationsdateien besteht aus einer oder mehreren der folgenden Variablen.\nLIVE_CONFIG_CMDLINE=PARAMETER1 PARAMETER2...PARAMETERn: Diese Variable entspricht der Bootloader-Kommandozeile.\nLIVE_CONFIG_COMPONENTS=COMPONENT1,COMPONENT2,...COMPONENTn: Diese Variable entspricht dem **live-config.components**=*COMPONENT1*,*COMPONENT2*,...*COMPONENTn* Parameter.\nLIVE_CONFIG_NOCOMPONENTS=COMPONENT1,COMPONENT2,...COMPONENTn: Diese Variable entspricht dem **live-config.nocomponents**=*COMPONENT1*,*COMPONENT2*,...*COMPONENTn* Parameter.\nLIVE_DEBCONF_PRESEED=filesystem|medium|URL1|URL2|...|URLn: Diese Variable entspricht dem **live-config.debconf-preseed**=filesystem|medium|*URL1*\\|*URL2*\\|...|*URLn* Parameter.\nLIVE_HOSTNAME=HOSTNAME: Diese Variable entspricht dem **live-config.hostname**=*HOSTNAME* Parameter. Standard ist minios.\nLIVE_NETWORK_METHOD=dhcp|static|off: Wählt die Richtlinie für kabelgebundene Netzwerke. dhcp und ein nicht gesetzter Wert bewirken nichts und entfernen kein zuvor erstelltes MiniOS-statisches Profil.\nLIVE_NETWORK_INTERFACE=INTERFACE: Wählt das kabelgebundene Interface für static oder off-Richtlinie.\nLIVE_NETWORK_ADDRESS=IPV4: Setzt die statische IPv4-Adresse.\nLIVE_NETWORK_PREFIX=PREFIX: Setzt die statische Präfixlänge; Standard ist 24.\nLIVE_NETWORK_GATEWAY=IPV4: Setzt das optionale statische Gateway.\nLIVE_NETWORK_DNS=ADDRESS1,ADDRESS2: Setzt optionale, durch Kommas getrennte DNS-Server.\nLIVE_NETWORK_BACKEND=auto|nm|ifupdown: Wählt das implementierte Backend.\nDie Netzwerk-Komponente schreibt /var/lib/live/config/network nach erfolgreicher Richtlinienerstellung. Entfernen Sie diesen Stempel, um geänderte Richtlinien auf einem persistenten System anzuwenden. Um ein vorheriges statisches Profil zu entfernen, verwenden Sie network-method=off oder entfernen Sie das von MiniOS verwaltete Profil und den Stempel manuell.\nLIVE_USERNAME=USERNAME: Diese Variable entspricht dem **live-config.username**=*USERNAME* Parameter. Standard ist live.\nLIVE_USER_DEFAULT_GROUPS=GROUP1,GROUP2,...GROUPn: Diese Variable entspricht dem **live-config.user-default-groups**=\"*GROUP1*,*GROUP2*...*GROUPn*\" Parameter.\nLIVE_USER_FULLNAME=\"USER FULLNAME\": Diese Variable entspricht dem **live-config.user-fullname**=\"*USER FULLNAME*\" Parameter.\nLIVE_ROOT_PASSWORD=PASSWORD: Diese Variable entspricht dem **live-config.root-password**=*PASSWORD* Parameter. Sie gibt das Root-Passwort im Klartext an.\nLIVE_ROOT_PASSWORD_CRYPTED=PASSWORD: Diese Variable entspricht dem **live-config.root-password-crypted**=*PASSWORD* Parameter. Sie gibt das Root-Passwort in verschlüsselter Form an.\nLIVE_USER_PASSWORD=PASSWORD: Diese Variable entspricht dem **live-config.user-password**=*PASSWORD* Parameter. Sie gibt das Benutzerpasswort im Klartext an.\nLIVE_USER_PASSWORD_CRYPTED=PASSWORD: Diese Variable entspricht dem **live-config.user-password-crypted**=*PASSWORD* Parameter. Sie gibt das Benutzerpasswort in verschlüsselter Form an.\nLIVE_CONFIG_NOROOT=true|false: Diese Variable entspricht dem **live-config.noroot** Parameter und deaktiviert Root-, Sudo- und PolicyKit-Privilegien, wenn auf true gesetzt.\nLIVE_SUDO_MODE=passwordless|password|disabled: Diese Variable entspricht dem **live-config.sudo-mode**=... Parameter. Wenn nicht gesetzt, behält MiniOS das bisherige passwortlose Sudo-Verhalten.\nLIVE_POLKIT_MODE=passwordless|password|disabled: Diese Variable entspricht dem **live-config.polkit-mode**=... Parameter. password und disabled entfernen die MiniOS-Regel für passwortlos und stellen die normale PolicyKit-Authentifizierung der Distribution wieder her.\nLIVE_SSH_PERMIT_ROOT_LOGIN=true|false: Diese Variable entspricht dem **live-config.ssh-permit-root-login**=... Parameter.\nLIVE_SSH_PASSWORD_AUTHENTICATION=true|false: Diese Variable entspricht dem **live-config.ssh-password-authentication**=... Parameter.\nLIVE_XRDP_MODE=relaxed|hardened|disabled: Diese Variable entspricht dem **live-config.xrdp-mode**=... Parameter.\nLIVE_X11_MODE=relaxed|hardened: Diese Variable entspricht dem **live-config.x11-mode**=... Parameter.\nLIVE_ISSUE_PASSWORD_HINTS=true|false: Diese Variable entspricht dem **live-config.issue-password-hints**=... Parameter.\nLIVE_LOCKSCREEN_MODE=relaxed|hardened: Diese Variable entspricht dem **live-config.lockscreen-mode**=... Parameter.\nLIVE_LOCALES=LOCALE1,LOCALE2,...LOCALEn: Diese Variable entspricht dem **live-config.locales**=*LOCALE1*,*LOCALE2*...*LOCALEn* Parameter.\nLIVE_TIMEZONE=TIMEZONE: Diese Variable entspricht dem **live-config.timezone**=*TIMEZONE* Parameter.\nLIVE_KEYBOARD_MODEL=KEYBOARD_MODEL: Diese Variable entspricht dem **live-config.keyboard-model**=*KEYBOARD_MODEL* Parameter.\nLIVE_KEYBOARD_LAYOUTS=KEYBOARD_LAYOUT1,KEYBOARD_LAYOUT2,...KEYBOARD_LAYOUTn: Diese Variable entspricht dem **live-config.keyboard-layouts**=*KEYBOARD_LAYOUT1*,*KEYBOARD_LAYOUT2*...*KEYBOARD_LAYOUTn* Parameter.\nLIVE_KEYBOARD_VARIANTS=KEYBOARD_VARIANT1,KEYBOARD_VARIANT2,...KEYBOARD_VARIANTn: Diese Variable entspricht dem **live-config.keyboard-variants**=*KEYBOARD_VARIANT1*,*KEYBOARD_VARIANT2*...*KEYBOARD_VARIANTn* Parameter.\nLIVE_KEYBOARD_OPTIONS=KEYBOARD_OPTIONS: Diese Variable entspricht dem **live-config.keyboard-options**=*KEYBOARD_OPTIONS* Parameter.\nLIVE_SYSV_RC=SERVICE1,SERVICE2,...SERVICEn: Diese Variable entspricht dem **live-config.sysv-rc**=*SERVICE1*,*SERVICE2*...*SERVICEn* Parameter.\nLIVE_UTC=yes|no: Diese Variable entspricht dem **live-config.utc**=**yes**|no Parameter.\nLIVE_X_SESSION_MANAGER=X_SESSION_MANAGER: Diese Variable entspricht dem **live-config.xorg-xsession-manager**=*X_SESSION_MANAGER* Parameter.\nLIVE_XORG_DRIVER=XORG_DRIVER: Diese Variable entspricht dem **live-config.xorg-driver**=*XORG_DRIVER* Parameter.\nLIVE_XORG_RESOLUTION=XORG_RESOLUTION: Diese Variable entspricht dem **live-config.xorg-resolution**=*XORG_RESOLUTION* Parameter.\nLIVE_WLAN_DRIVER=WLAN_DRIVER: Diese Variable entspricht dem **live-config.wlan-driver**=*WLAN_DRIVER* Parameter.\nLIVE_HOOKS=filesystem|medium|URL1|URL2|...|URLn: Diese Variable entspricht dem **live-config.hooks**=filesystem|medium|*URL1*\\|*URL2*\\|...|*URLn* Parameter.\nLIVE_LINK_USER_DIRS=true|false: Aktiviert oder deaktiviert Links von den Standarddatenverzeichnissen des Benutzers zum beschreibbaren MiniOS-Laufwerk. Der zugehörige Boot-Parameter ist das einfache live-config.link-user-dirs-Flag. Link-Modus kann nicht mit Bind-Modus oder einem toram-Modus kombiniert werden.\nLIVE_BIND_USER_DIRS=true|false: Aktiviert oder deaktiviert Bind-Mounts der Standarddatenverzeichnisse des Benutzers vom beschreibbaren MiniOS-Laufwerk. Der zugehörige Boot-Parameter ist das einfache live-config.bind-user-dirs-Flag. Bind-Modus kann nicht mit Link-Modus oder einem toram-Modus kombiniert werden.\nLIVE_USER_DIRS_PATH=PATH: Diese Variable entspricht dem **live-config.user-dirs-path**=*PATH* Parameter. Sie gibt einen sicheren Pfad innerhalb des FAT32-, exFAT- oder NTFS-MiniOS-Laufwerks an. Standard ist /minios/userdata; Punkt- und Parent-Verzeichnisse werden abgelehnt.\nDie Benutzer-Medien-Einrichtung führt niemals automatisch zwei nicht-leere Verzeichnisse zusammen. Ein lokales, nicht-leeres Verzeichnis wird nur migriert, wenn das Medienziel leer ist. Wird die Funktion deaktiviert, werden verwaltete Mediendaten vor dem Entfernen der Links zurückkopiert. Die Benutzer-Medien-Aktivierung und das Zurückkopieren sind blockiert, solange die aktive Persistenz-Sitzung LUKS-verschlüsselt ist, um zu verhindern, dass Sitzungsdaten auf unverschlüsselte MiniOS-Medien verschoben werden. Die Entscheidung basiert auf dem tatsächlichen aktiven Verschlüsselungsstatus: perchencrypt=luks fordert die Verschlüsselung nur bei der Erstellung einer neuen Sitzung an und beschreibt keine bestehende Sitzung. Ein fehlgeschlagener Abgleich oder Kopiervorgang belässt die bestehenden Benutzerverzeichnisse und protokolliert den Grund in /var/lib/live/config/user-media.status.\nLIVE_MODULE_MODE=simple|merged: Diese Variable hält den Zustand, der durch den live-config.module-mode (oder module-mode)-Parameter festgelegt wurde. Wenn sie auf merged gesetzt ist, übernimmt das Live-System Aktualisierungen (über minios-update-users, minios-update-cache und minios-update-dpkg), um benutzerdefinierte Konfigurationen mit der Basisumgebung zu verschmelzen.\nLIVE_CONFIG_DEBUG=true|false: Diese Variable entspricht dem **live-config.debug** Parameter.\nMiniOS- und Log-Variablen\nLIVE_LOG_STORAGE=persistent|volatile, LIVE_APT_CACHE=persistent|volatile, und LIVE_BROWSER_CACHE=persistent|volatile: Unabhängige MiniOS-Bootzeit-Richtlinien. Sie funktionieren außerdem in config.conf.d und LIVE_CONFIG_CMDLINE. Sie aktivieren die Persistenz nicht eigenständig. Siehe Konfigurationsdatei.\nDie browser-cache-Komponente liest die validierte minios-boot-Richtlinie, nachdem der Live-Benutzer existiert, und bindet Standardverzeichnisse für native Browser-Caches in ein gemeinsames, begrenztes RAM-Dateisystem ein, abhängig von Speicher- und Swap-Prüfungen. Eine separat erstellte Firefox-Richtlinie deaktiviert dessen Festplatten-Cache, ohne die Browser-Profile zu verschieben. Wird diese Komponente durch components= oder nocomponents= ausgeschlossen, richtet die frühe Browser-Cache-Anfrage allein die benutzerspezifischen Mounts nicht ein.\nHelfer im Merged-Modus behalten normale Fehler bei, erstellen aber detaillierte Befehlsprotokolle und Debug-Kopien nur, wenn LIVE_CONFIG_DEBUG=true.\nANPASSUNG\nlive-config kann einfach für nachgelagerte Projekte oder lokale Nutzung angepasst werden.\nHinzufügen neuer Konfigurationskomponenten\nNachgelagerte Projekte können ihre Komponenten in /usr/lib/live/config ablegen und müssen sonst nichts weiter tun; die Komponenten werden beim Booten automatisch ausgeführt.\nDie Komponenten werden am besten in ein eigenes Debian-Paket gepackt. Ein Beispielpaket mit einer Beispielkomponente befindet sich unter /usr/share/doc/live-config/examples.\nEntfernen vorhandener Konfigurationskomponenten\nEs ist derzeit nicht wirklich möglich, Komponenten selbst sinnvoll zu entfernen, ohne entweder ein lokal angepasstes live-config-Paket zu liefern oder dpkg-divert zu verwenden. Das gleiche Ziel kann jedoch erreicht werden, indem die jeweiligen Komponenten über den Mechanismus live-config.nocomponents deaktiviert werden (siehe oben). Um zu vermeiden, dass deaktivierte Komponenten immer über den Boot-Parameter angegeben werden müssen, sollte eine Konfigurationsdatei verwendet werden (siehe oben).\nDie Konfigurationsdateien für das Live-System selbst werden am besten in ein eigenes Debian-Paket gepackt. Ein Beispielpaket mit einer Beispielkonfiguration befindet sich unter /usr/share/doc/live-config/examples.\nKOMPONENTEN\nlive-config enthält derzeit die folgenden Komponenten in /usr/lib/live/config.\nnss-systemd: entfernt oder stellt das systemd-NSS-Modul in /etc/nsswitch.conf wieder her, um ein bekanntes systemd-Problem zu umgehen.\ndebconf: ermöglicht das Anwenden beliebiger Preseed-Dateien, die sich auf dem Live-Medium oder auf einem http/ftp-Server befinden.\nhostname: konfiguriert /etc/hostname und /etc/hosts.\nissue-setup: richtet die Datei /etc/issue mit einem Willkommensbanner und Distributionsinformationen ein.\nlive-debconfig_passwd: konfiguriert Benutzer- und Root-Passwörter über live-debconfig.\nuser-setup: legt ein Live-Benutzerkonto an.\nuser-groups: fügt den Live-Benutzer zu zusätzlichen Gruppen hinzu, die von installierten Modulen deklariert werden. Vorhandene Gruppen, die in /usr/share/live/config/user-default-groups.d/*.groups aufgeführt sind, werden nach der Benutzererstellung und bei späteren live-config-Läufen angewendet.\nroot-setup: setzt oder aktualisiert das Root-Passwort und konfiguriert die Root-Umgebung.\nsudo: gewährt dem Live-Benutzer sudo-Rechte.\nuser-ssh-keys: synchronisiert benutzerspezifische authorized_keys.<username> Dateien zwischen dem Live-Medium und den jeweiligen Home-Verzeichnissen der Benutzer. Unterstützt mehrere Benutzer gleichzeitig (z. B. authorized_keys.root, authorized_keys.live, authorized_keys.admin) und erkennt einfache toram, toram=trim, und toram=full als RAM-Boot-Formen, um zu entscheiden, ob das Live-Medium sicher aktualisiert werden kann.\nuser-media: verlinkt oder bindet validierte Benutzerverzeichnisse auf dem vorhandenen beschreibbaren MiniOS-Datenträger ein, mit sicherer Migration und Rückkopieren beim Deaktivieren.\nlocales: konfiguriert die Sprach- und Gebietsschemaeinstellungen.\ntzdata: konfiguriert /etc/timezone.\nxorg-service: konfiguriert den Benutzernamen in xorg.service und setzt X11-Einstellungen, sofern unterstützt.\ngdm3: richtet Autologin in gdm3 ein.\nsddm: richtet Autologin in sddm ein.\nkdm: richtet Autologin in kdm ein.\nlightdm: richtet Autologin in lightdm ein.\nlxdm: richtet Autologin in lxdm ein.\nnodm: richtet Autologin in nodm ein.\nslim: richtet Autologin in slim ein.\nxinit: konfiguriert Autologin mit xinit.\nkeyboard-configuration: konfiguriert die Tastatur.\nsysvinit: richtet Konsolen-Autologin über /etc/inittab ein, wenn sysvinit installiert ist. Die noautologin und nottyautologin Tastenkombinationen unterdrücken diese Einrichtung.\nsysv-rc: konfiguriert sysv-rc durch Deaktivieren der aufgeführten Dienste.\napport: deaktiviert apport.\ngnome-panel-data: deaktiviert die Sperrtaste für den Bildschirm.\ngnome-power-manager: deaktiviert den Ruhezustand.\ngnome-screensaver: steuert die GNOME-Bildschirmsperre gemäß LIVE_LOCKSCREEN_MODE.\nkaboom: deaktiviert den KDE-Migrationsassistenten (ab Squeeze).\nkde-services: deaktiviert einige unerwünschte KDE-Dienste (ab Squeeze).\npolicykit: gewährt Benutzerrechte über PolicyKit.\nssl-cert: erstellt SSL Snakeoil-Zertifikate neu.\nxrdp: konfiguriert XRDP auf entspannten, gehärteten oder deaktivierten Modus, wenn XRDP installiert ist.\nanacron: deaktiviert anacron.\nutil-linux: deaktiviert den util-linux-hwclock-Dienst.\nlogin: deaktiviert lastlog.\nxserver-xorg: konfiguriert xserver-xorg.\nnetwork: konfiguriert eine dauerhafte kabelgebundene IPv4-Richtlinie über eine sichere NetworkManager-Keyfile oder ifupdown-Stanza. Läuft vor den Netzwerkdiensten, prüft alle Werte und schreibt erst nach erfolgreicher Validierung.\nopenssh-server: erstellt OpenSSH-Hostschlüssel neu und schreibt explizit angeforderte Root-Login- oder Passwort-Authentifizierungsrichtlinien.\nxfce4-panel: setzt das xfce4-panel auf die Standardeinstellungen zurück.\nxscreensaver: steuert die Sperrfunktion von xscreensaver gemäß LIVE_LOCKSCREEN_MODE.\nbroadcom-sta: konfiguriert broadcom-sta-WLAN-Treiber.\nhyperv: passt X11-Einstellungen für bessere Kompatibilität auf Microsoft Hyper-V-Plattformen an.\nntfs3: verwaltet udev-Regeln für NTFS3-Unterstützung.\nconfig-module-mode: konfiguriert den Systemmodul-Modus und aktualisiert Caches, Benutzereinstellungen und dpkg.\nbrowser-cache: wendet die validierte Browser-Cache-Richtlinie nach der Benutzererstellung an, abhängig von verfügbarem Speicher, Swap, sicheren Cache-Pfaden und vorhandenen Firefox-Policy-Dateien.\nhooks: ermöglicht das Ausführen beliebiger Befehle aus einer Datei auf dem Live-Medium oder einem http/ftp-Server.\nDATEIEN\nminios/config.conf auf dem ausgewählten MiniOS-Datenträger (Quellkopie)\nminios/config.conf.d/*.conf auf dem ausgewählten MiniOS-Datenträger (Quellfragmente)\n/etc/live/config.conf\n/etc/live/config.conf.d/*.conf\n/usr/lib/live/init-config.sh\n/usr/lib/live/config.sh\n/usr/lib/live/config/\n/usr/share/live/config/user-default-groups.d/*.groups\n/usr/share/minios/capabilities/minios-live-config.json\n/var/lib/live/config/\n/var/log/live/config.log\n/var/log/minios/minios-boot.log\nminios/log/YYYYMMDD_HHMMSS/ auf beschreibbaren ausgewählten Datenträgern, wenn der Log-Export aktiviert ist\n/usr/lib/live/config-hooks/* (filesystem Hooks)\nminios/config-hooks/* auf dem erkannten Live-Medium (medium Hooks)\n/usr/lib/live/config-preseed/* (filesystem Preseeds)\nminios/config-preseed/* auf dem erkannten Live-Medium (medium Preseeds)\nSIEHE AUCH\nlive-boot(7)\nlive-build(7)\nlive-tools(7)\nPROJEKTSEITE\nWeitere Informationen zu minios-live-config finden Sie im GitHub-Repository. Allgemeine MiniOS Informationen gibt es auf minios.dev.\nFEHLER\nFehler können im minios-live-config Issue Tracker gemeldet werden.\nAUTOR\nlive-config wurde ursprünglich von Daniel Baumann (mail@daniel-baumann.ch) geschrieben. Seit 2016 wird die Entwicklung vom Debian Live-Team fortgeführt. Seit 2025 wird die Entwicklung der angepassten minios-live-config-Version vom MiniOS Live-Team weitergeführt.",
   "product_kind": "minios-markup-document",
   "schema_version": 1
 }

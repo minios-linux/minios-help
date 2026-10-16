@@ -6,9 +6,9 @@
       "title": "Sauvegarde de MiniOS"
     },
     {
-      "anchor": "que-sauvegarder",
+      "anchor": "éléments-à-sauvegarder",
       "level": 2,
-      "title": "Que sauvegarder"
+      "title": "Éléments à sauvegarder"
     },
     {
       "anchor": "exporter-des-sessions-persistantes",
@@ -21,14 +21,19 @@
       "title": "Sessions SquashFS"
     },
     {
+      "anchor": "ram-et-images-de-persistance-ventoy",
+      "level": 2,
+      "title": "RAM et images de persistance Ventoy"
+    },
+    {
       "anchor": "sauvegarder-la-configuration-et-les-modules",
       "level": 2,
       "title": "Sauvegarder la configuration et les modules"
     },
     {
-      "anchor": "créer-une-image-complète-du-périphérique",
+      "anchor": "créer-une-image-complète-de-lappareil",
       "level": 2,
-      "title": "Créer une image complète du périphérique"
+      "title": "Créer une image complète de l’appareil"
     },
     {
       "anchor": "restaurer-une-archive-de-session",
@@ -54,18 +59,18 @@
       [
         [
           "text",
-          "Une sauvegarde est la solution fiable pour restaurer MiniOS. La documentation ne garantit pas de procédure de réparation générale pour un bootloader, un système de fichiers ou un conteneur de persistance endommagé. Conservez des copies récupérables avant de modifier une version, un noyau, la structure du stockage ou une session importante."
+          "Une sauvegarde est le moyen fiable de récupérer MiniOS. La documentation ne garantit pas l’existence d’une procédure générale de réparation d’un chargeur d’amorçage, d’un système de fichiers ou d’un conteneur de persistance endommagé. Conservez des copies récupérables avant de modifier une version, un noyau, la disposition du stockage ou une session importante."
         ]
       ]
     ],
     [
       "heading",
       2,
-      "que-sauvegarder",
+      "éléments-à-sauvegarder",
       [
         [
           "text",
-          "Que sauvegarder"
+          "Éléments à sauvegarder"
         ]
       ]
     ],
@@ -75,7 +80,7 @@
       [
         [
           "text",
-          "Conservez les éléments qui ne peuvent pas simplement être recréés à partir d’une image MiniOS :"
+          "Conservez les éléments qui ne peuvent pas être recréés simplement à partir d’une image MiniOS :"
         ]
       ]
     ],
@@ -96,7 +101,7 @@
               [
                 [
                   "text",
-                  "vos fichiers personnels, y compris les données d’application cachées qui vous sont importantes ;"
+                  "les fichiers personnels, y compris les données d’application cachées auxquelles vous tenez ;"
                 ]
               ]
             ]
@@ -122,7 +127,7 @@
                 ],
                 [
                   "text",
-                  ", vérifiés "
+                  ", les fichiers "
                 ],
                 [
                   "span",
@@ -136,7 +141,7 @@
                 ],
                 [
                   "text",
-                  " fichiers, ainsi que les modifications intentionnelles du menu ou des paramètres de démarrage ;"
+                  " vérifiés et les modifications intentionnelles apportées au menu ou aux paramètres d’amorçage ;"
                 ]
               ]
             ]
@@ -152,7 +157,7 @@
               [
                 [
                   "text",
-                  "modules créés par l’utilisateur "
+                  "les modules "
                 ],
                 [
                   "span",
@@ -166,7 +171,7 @@
                 ],
                 [
                   "text",
-                  " et notez la version de MiniOS pour laquelle ils ont été construits ;"
+                  " créés par l’utilisateur ainsi qu’une note indiquant la version MiniOS pour laquelle ils ont été compilés ;"
                 ]
               ]
             ]
@@ -182,7 +187,7 @@
               [
                 [
                   "text",
-                  "sessions persistantes contenant un état système ou applicatif dont vous avez besoin ;"
+                  "les sessions persistantes contenant l’état système ou applicatif dont vous avez besoin ;"
                 ]
               ]
             ]
@@ -198,7 +203,7 @@
               [
                 [
                   "text",
-                  "clés de chiffrement, identifiants de récupération et autres secrets stockés séparément de la sauvegarde qu’ils protègent."
+                  "les clés de chiffrement, les identifiants de récupération et autres secrets, stockés séparément de la sauvegarde qu’ils protègent."
                 ]
               ]
             ]
@@ -212,7 +217,7 @@
       [
         [
           "text",
-          "Les fichiers stockés en dehors de la couche session, par exemple dans un emplacement de données utilisateur séparé, doivent être sauvegardés séparément. N’assumez pas qu’une archive de session contient des données montées depuis un autre système de fichiers."
+          "Les fichiers stockés hors de la couche de session, par exemple dans un emplacement distinct réservé aux données utilisateur, doivent être sauvegardés séparément. Ne supposez pas qu’une archive de session contient les données montées depuis un autre système de fichiers."
         ]
       ]
     ],
@@ -233,7 +238,7 @@
       [
         [
           "text",
-          "Le Gestionnaire de sessions MiniOS peut exporter une session "
+          "Le Gestionnaire de sessions MiniOS permet d’exporter une session "
         ],
         [
           "span",
@@ -303,7 +308,7 @@
         ],
         [
           "text",
-          ", ou "
+          " ou "
         ],
         [
           "span",
@@ -317,7 +322,7 @@
         ],
         [
           "text",
-          " session, y compris les formats chiffrés LUKS2 pris en charge, vers une archive vérifiée "
+          " session, y compris les formats pris en charge chiffrés avec LUKS2, dans une archive "
         ],
         [
           "span",
@@ -331,20 +336,32 @@
         ],
         [
           "text",
-          ". Identifiez d’abord la session :"
+          " vérifiée. Commencez par identifier la session :"
         ]
       ]
     ],
     [
       "code_block",
-      "minios-session list\nminios-session running",
+      "sudo minios-session list\nsudo minios-session running",
       "bash",
       [
         [
           "syntax",
-          "minios-session",
+          "sudo",
           "#6F42C1",
           "#B392F0"
+        ],
+        [
+          "syntax",
+          " ",
+          "#24292E",
+          "#E1E4E8"
+        ],
+        [
+          "syntax",
+          "minios-session",
+          "#032F62",
+          "#9ECBFF"
         ],
         [
           "syntax",
@@ -366,9 +383,21 @@
         ],
         [
           "syntax",
-          "minios-session",
+          "sudo",
           "#6F42C1",
           "#B392F0"
+        ],
+        [
+          "syntax",
+          " ",
+          "#24292E",
+          "#E1E4E8"
+        ],
+        [
+          "syntax",
+          "minios-session",
+          "#032F62",
+          "#9ECBFF"
         ],
         [
           "syntax",
@@ -404,7 +433,7 @@
         ],
         [
           "text",
-          " et exportez la session inactive :"
+          " et exportez la session inactive :"
         ]
       ]
     ],
@@ -493,7 +522,7 @@
       [
         [
           "text",
-          "L’exportation est une copie logique du contenu de la session, et non une copie bit à bit de son conteneur de stockage. Enregistrez-la sur un autre périphérique."
+          "L’export est une copie logique du contenu de la session, et non une copie octet par octet de son conteneur de stockage. Enregistrez-la sur un autre appareil."
         ]
       ]
     ],
@@ -524,7 +553,7 @@
       [
         [
           "text",
-          "Le Gestionnaire de sessions actuel n’exporte ni ne copie les sessions SquashFS. Utilisez "
+          "La version actuelle du Gestionnaire de sessions n’exporte ni ne copie les sessions SquashFS. Utilisez "
         ],
         [
           "span",
@@ -538,7 +567,7 @@
         ],
         [
           "text",
-          " avant l’arrêt afin que l’instantané courant soit complet, puis protégez séparément les fichiers importants. Si vous avez besoin d’une copie complète et restaurable de tout le périphérique MiniOS, créez plutôt une image du périphérique hors ligne."
+          " avant l’arrêt afin que l’instantané actuel soit complet, puis protégez séparément les fichiers importants. Si vous avez besoin d’une copie complète et restaurable de l’ensemble du périphérique MiniOS, créez plutôt une image du périphérique hors ligne."
         ]
       ]
     ],
@@ -548,7 +577,7 @@
       [
         [
           "text",
-          "Ne vous fiez pas à la copie manuelle d’un répertoire de session monté ni à la reconstruction de "
+          "Ne vous fiez pas à la copie manuelle d’un répertoire de session monté ni à la reconstitution des "
         ],
         [
           "span",
@@ -562,7 +591,7 @@
         ],
         [
           "text",
-          ", segments DynFileFS, fichiers de support DynBlk ou autres métadonnées de conteneur comme méthode de sauvegarde. Une sauvegarde manuelle bit à bit DynBlk n’est sûre que lorsque le volume est détaché et doit préserver toutes les "
+          ", des segments DynFileFS, des fichiers de support DynBlk ou d’autres métadonnées du conteneur comme méthode de sauvegarde. Une sauvegarde manuelle octet par octet de DynBlk n’est sûre que lorsque le volume est détaché et doit conserver toutes les parties existantes, y compris celles dont le numéro comporte quatre chiffres ou plus, exactement comme elles sont ; la sauvegarde logique "
         ],
         [
           "span",
@@ -576,7 +605,7 @@
         ],
         [
           "text",
-          " parties existantes, y compris les numéros de quatre chiffres ou plus, exactement tels qu’ils sont ; la sauvegarde logique "
+          " est privilégiée."
         ],
         [
           "span",
@@ -587,10 +616,66 @@
               "minios-session export"
             ]
           ]
+        ]
+      ]
+    ],
+    [
+      "heading",
+      2,
+      "ram-et-images-de-persistance-ventoy",
+      [
+        [
+          "text",
+          "RAM et images de persistance Ventoy"
+        ]
+      ]
+    ],
+    [
+      "block",
+      "paragraph",
+      [
+        [
+          "text",
+          "Avant de sauvegarder le stockage utilisé par une "
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              "perchtoram"
+            ]
+          ]
         ],
         [
           "text",
-          " est préférable."
+          " session, enregistrez explicitement l’état RAM dans son espace de stockage d’origine ou en tant que nouvelle session. Sinon, une copie hors ligne du support d’origine ne contient que le dernier état enregistré. L’enregistrement nécessite le support inscriptible d’origine et son identité enregistrée ; voir "
+        ],
+        [
+          "link",
+          "/using-minios/Sessions-and-Persistence.md",
+          null,
+          [
+            [
+              "text",
+              "Sessions et persistance"
+            ]
+          ]
+        ],
+        [
+          "text",
+          "."
+        ]
+      ]
+    ],
+    [
+      "block",
+      "paragraph",
+      [
+        [
+          "text",
+          "Un backend Persistence Plugin sélectionné Ventoy correspond à un environnement ext4, et non à une session MiniOS numérotée ; il ne peut pas être exporté via Session Manager. Arrêtez-le correctement avant de copier l’image complète du backend depuis un autre système ; conservez également sa configuration Ventoy. Conservez des sauvegardes distinctes de vos fichiers personnels importants."
         ]
       ]
     ],
@@ -611,7 +696,7 @@
       [
         [
           "text",
-          "Sur un support MiniOS inscriptible, conservez "
+          "Sur les supports MiniOS inscriptibles, conservez "
         ],
         [
           "span",
@@ -639,7 +724,7 @@
         ],
         [
           "text",
-          ", ainsi que les modules créés par l’utilisateur stockés sous "
+          " et les modules créés par l’utilisateur stockés dans "
         ],
         [
           "span",
@@ -661,7 +746,7 @@
         ],
         [
           "text",
-          "Notez également les paramètres personnalisés de démarrage ou les modifications du menu de démarrage qui ne sont pas évidentes à partir de ces fichiers."
+          "Notez également les paramètres de démarrage personnalisés ou les modifications du menu de démarrage qui ne sont pas évidents à partir de ces fichiers."
         ]
       ]
     ],
@@ -671,7 +756,7 @@
       [
         [
           "text",
-          "Un module construit pour une version MiniOS n’est pas automatiquement compatible avec une autre."
+          "Un module conçu pour une version MiniOS n’est pas automatiquement compatible avec une autre."
         ],
         [
           "text",
@@ -679,18 +764,18 @@
         ],
         [
           "text",
-          "Conservez la source ou la recette nécessaire pour reconstruire les modules personnalisés importants."
+          "Conservez le code source ou la recette nécessaire pour reconstruire les modules personnalisés importants."
         ]
       ]
     ],
     [
       "heading",
       2,
-      "créer-une-image-complète-du-périphérique",
+      "créer-une-image-complète-de-lappareil",
       [
         [
           "text",
-          "Créer une image complète du périphérique"
+          "Créer une image complète de l’appareil"
         ]
       ]
     ],
@@ -700,7 +785,7 @@
       [
         [
           "text",
-          "Une image complète du périphérique est utile si vous souhaitez conserver la table de partitions, les fichiers de démarrage, les modules, la configuration, les sessions et d’autres données ensemble. Créez-la hors ligne : éteignez MiniOS et réalisez l’image du périphérique depuis un autre système en fonctionnement."
+          "Une image complète de l’appareil est utile pour conserver ensemble la table de partition, les fichiers de démarrage, les modules, la configuration, les sessions et les autres données. Créez-la hors ligne : arrêtez MiniOS et créez une image de l’appareil depuis un autre système en cours d’exécution."
         ]
       ]
     ],
@@ -749,7 +834,7 @@
         ],
         [
           "text",
-          ". Sauvegardez l’image sur un autre support physique. La restauration d’une image complète écrase la cible sélectionnée, vérifiez donc le modèle et la capacité avant d’écrire."
+          ". Enregistrez l’image sur un autre appareil physique. La restauration d’une image complète de l’appareil écrase la cible sélectionnée ; vérifiez donc le modèle et la capacité de la cible avant d’écrire l’image."
         ]
       ]
     ],
@@ -759,7 +844,7 @@
       [
         [
           "text",
-          "Une image de périphérique complète complète, mais ne remplace pas, une sauvegarde séparée de vos fichiers personnels importants."
+          "L’image d’un appareil complète, sans la remplacer, une sauvegarde distincte des fichiers personnels importants."
         ]
       ]
     ],
@@ -780,7 +865,7 @@
       [
         [
           "text",
-          "L’import d’une archive du Gestionnaire de sessions crée une nouvelle session numérotée ; la session existante n’est pas écrasée :"
+          "L’importation d’une archive Session Manager crée une nouvelle session numérotée ; elle n’écrase pas la session existante :"
         ]
       ]
     ],
@@ -851,7 +936,7 @@
       [
         [
           "text",
-          "Des vérifications de compatibilité sont effectuées lors de l’import. Examinez la session importée avant de l’activer et conservez la session fonctionnelle connue jusqu’à ce que la copie restaurée ait été testée."
+          "Les vérifications de compatibilité sont effectuées pendant l’importation. Examinez la session importée avant de l’activer et conservez la session dont le fonctionnement est connu jusqu’à ce que la copie restaurée ait été testée."
         ]
       ]
     ],
@@ -861,7 +946,7 @@
       [
         [
           "text",
-          "Lors du passage à une autre version de MiniOS, il est préférable de migrer uniquement les données personnelles et la configuration nécessaires. N’assumez pas qu’une ancienne session complète ou un module personnalisé est compatible avec la nouvelle version simplement parce qu’il peut y être copié."
+          "Lors du passage à une autre version MiniOS, privilégiez la migration des données personnelles et de la configuration de votre choix. Ne partez pas du principe qu’une ancienne session complète ou un module personnalisé est compatible avec la nouvelle version simplement parce qu’il peut y être copié."
         ]
       ]
     ],
@@ -901,12 +986,12 @@
         ],
         [
           "text",
-          " pour le passage entre différentes versions de MiniOS."
+          " pour passer d’une version MiniOS à une autre."
         ]
       ]
     ]
   ],
-  "plain_text": "Sauvegarde de MiniOS\nUne sauvegarde est la solution fiable pour restaurer MiniOS. La documentation ne garantit pas de procédure de réparation générale pour un bootloader, un système de fichiers ou un conteneur de persistance endommagé. Conservez des copies récupérables avant de modifier une version, un noyau, la structure du stockage ou une session importante.\nQue sauvegarder\nConservez les éléments qui ne peuvent pas simplement être recréés à partir d’une image MiniOS :\nvos fichiers personnels, y compris les données d’application cachées qui vous sont importantes ;\nconfig.conf, vérifiés config.conf.d fichiers, ainsi que les modifications intentionnelles du menu ou des paramètres de démarrage ;\nmodules créés par l’utilisateur .sb et notez la version de MiniOS pour laquelle ils ont été construits ;\nsessions persistantes contenant un état système ou applicatif dont vous avez besoin ;\nclés de chiffrement, identifiants de récupération et autres secrets stockés séparément de la sauvegarde qu’ils protègent.\nLes fichiers stockés en dehors de la couche session, par exemple dans un emplacement de données utilisateur séparé, doivent être sauvegardés séparément. N’assumez pas qu’une archive de session contient des données montées depuis un autre système de fichiers.\nExporter des sessions persistantes\nLe Gestionnaire de sessions MiniOS peut exporter une session inactive native, dynfilefs, dynblk, vmdk, ou raw session, y compris les formats chiffrés LUKS2 pris en charge, vers une archive vérifiée .tar.zst. Identifiez d’abord la session :\nminios-session list\nminios-session running\nDémarrez ensuite une autre session ou Démarrer sans enregistrer et exportez la session inactive :\nsudo minios-session export <id> /path/to/session.tar.zst\nL’exportation est une copie logique du contenu de la session, et non une copie bit à bit de son conteneur de stockage. Enregistrez-la sur un autre périphérique.\nPour une session dont le backend Raw, DynFileFS, DynBlk ou VMDK est encapsulé dans LUKS2, l’archive contient les fichiers logiques déchiffrés. Protégez l’archive séparément si les données doivent rester chiffrées.\nSessions SquashFS\nLe Gestionnaire de sessions actuel n’exporte ni ne copie les sessions SquashFS. Utilisez Enregistrer maintenant avant l’arrêt afin que l’instantané courant soit complet, puis protégez séparément les fichiers importants. Si vous avez besoin d’une copie complète et restaurable de tout le périphérique MiniOS, créez plutôt une image du périphérique hors ligne.\nNe vous fiez pas à la copie manuelle d’un répertoire de session monté ni à la reconstruction de session.conf, segments DynFileFS, fichiers de support DynBlk ou autres métadonnées de conteneur comme méthode de sauvegarde. Une sauvegarde manuelle bit à bit DynBlk n’est sûre que lorsque le volume est détaché et doit préserver toutes les volume*.db parties existantes, y compris les numéros de quatre chiffres ou plus, exactement tels qu’ils sont ; la sauvegarde logique minios-session export est préférable.\nSauvegarder la configuration et les modules\nSur un support MiniOS inscriptible, conservez minios/config.conf, minios/config.conf.d/, ainsi que les modules créés par l’utilisateur stockés sous minios/modules/.\nNotez également les paramètres personnalisés de démarrage ou les modifications du menu de démarrage qui ne sont pas évidentes à partir de ces fichiers.\nUn module construit pour une version MiniOS n’est pas automatiquement compatible avec une autre.\nConservez la source ou la recette nécessaire pour reconstruire les modules personnalisés importants.\nCréer une image complète du périphérique\nUne image complète du périphérique est utile si vous souhaitez conserver la table de partitions, les fichiers de démarrage, les modules, la configuration, les sessions et d’autres données ensemble. Créez-la hors ligne : éteignez MiniOS et réalisez l’image du périphérique depuis un autre système en fonctionnement.\nUtilitaire de disque propose les opérations Créer une image et Écrire une image. Sauvegardez l’image sur un autre support physique. La restauration d’une image complète écrase la cible sélectionnée, vérifiez donc le modèle et la capacité avant d’écrire.\nUne image de périphérique complète complète, mais ne remplace pas, une sauvegarde séparée de vos fichiers personnels importants.\nRestaurer une archive de session\nL’import d’une archive du Gestionnaire de sessions crée une nouvelle session numérotée ; la session existante n’est pas écrasée :\nsudo minios-session import /path/to/session.tar.zst --auto-convert\nDes vérifications de compatibilité sont effectuées lors de l’import. Examinez la session importée avant de l’activer et conservez la session fonctionnelle connue jusqu’à ce que la copie restaurée ait été testée.\nLors du passage à une autre version de MiniOS, il est préférable de migrer uniquement les données personnelles et la configuration nécessaires. N’assumez pas qu’une ancienne session complète ou un module personnalisé est compatible avec la nouvelle version simplement parce qu’il peut y être copié.\nVoir Sessions et persistance pour la gestion des sessions et Mise à jour de MiniOS pour le passage entre différentes versions de MiniOS.",
+  "plain_text": "Sauvegarde de MiniOS\nUne sauvegarde est le moyen fiable de récupérer MiniOS. La documentation ne garantit pas l’existence d’une procédure générale de réparation d’un chargeur d’amorçage, d’un système de fichiers ou d’un conteneur de persistance endommagé. Conservez des copies récupérables avant de modifier une version, un noyau, la disposition du stockage ou une session importante.\nÉléments à sauvegarder\nConservez les éléments qui ne peuvent pas être recréés simplement à partir d’une image MiniOS :\nles fichiers personnels, y compris les données d’application cachées auxquelles vous tenez ;\nconfig.conf, les fichiers config.conf.d vérifiés et les modifications intentionnelles apportées au menu ou aux paramètres d’amorçage ;\nles modules .sb créés par l’utilisateur ainsi qu’une note indiquant la version MiniOS pour laquelle ils ont été compilés ;\nles sessions persistantes contenant l’état système ou applicatif dont vous avez besoin ;\nles clés de chiffrement, les identifiants de récupération et autres secrets, stockés séparément de la sauvegarde qu’ils protègent.\nLes fichiers stockés hors de la couche de session, par exemple dans un emplacement distinct réservé aux données utilisateur, doivent être sauvegardés séparément. Ne supposez pas qu’une archive de session contient les données montées depuis un autre système de fichiers.\nExporter des sessions persistantes\nLe Gestionnaire de sessions MiniOS permet d’exporter une session inactive native, dynfilefs, dynblk, vmdk ou raw session, y compris les formats pris en charge chiffrés avec LUKS2, dans une archive .tar.zst vérifiée. Commencez par identifier la session :\nsudo minios-session list\nsudo minios-session running\nDémarrez ensuite une autre session ou Démarrer sans enregistrer et exportez la session inactive :\nsudo minios-session export <id> /path/to/session.tar.zst\nL’export est une copie logique du contenu de la session, et non une copie octet par octet de son conteneur de stockage. Enregistrez-la sur un autre appareil.\nPour une session dont le backend Raw, DynFileFS, DynBlk ou VMDK est encapsulé dans LUKS2, l’archive contient les fichiers logiques déchiffrés. Protégez l’archive séparément si les données doivent rester chiffrées.\nSessions SquashFS\nLa version actuelle du Gestionnaire de sessions n’exporte ni ne copie les sessions SquashFS. Utilisez Enregistrer maintenant avant l’arrêt afin que l’instantané actuel soit complet, puis protégez séparément les fichiers importants. Si vous avez besoin d’une copie complète et restaurable de l’ensemble du périphérique MiniOS, créez plutôt une image du périphérique hors ligne.\nNe vous fiez pas à la copie manuelle d’un répertoire de session monté ni à la reconstitution des session.conf, des segments DynFileFS, des fichiers de support DynBlk ou d’autres métadonnées du conteneur comme méthode de sauvegarde. Une sauvegarde manuelle octet par octet de DynBlk n’est sûre que lorsque le volume est détaché et doit conserver toutes les parties existantes, y compris celles dont le numéro comporte quatre chiffres ou plus, exactement comme elles sont ; la sauvegarde logique volume*.db est privilégiée.minios-session export\nRAM et images de persistance Ventoy\nAvant de sauvegarder le stockage utilisé par une perchtoram session, enregistrez explicitement l’état RAM dans son espace de stockage d’origine ou en tant que nouvelle session. Sinon, une copie hors ligne du support d’origine ne contient que le dernier état enregistré. L’enregistrement nécessite le support inscriptible d’origine et son identité enregistrée ; voir Sessions et persistance.\nUn backend Persistence Plugin sélectionné Ventoy correspond à un environnement ext4, et non à une session MiniOS numérotée ; il ne peut pas être exporté via Session Manager. Arrêtez-le correctement avant de copier l’image complète du backend depuis un autre système ; conservez également sa configuration Ventoy. Conservez des sauvegardes distinctes de vos fichiers personnels importants.\nSauvegarder la configuration et les modules\nSur les supports MiniOS inscriptibles, conservez minios/config.conf, minios/config.conf.d/ et les modules créés par l’utilisateur stockés dans minios/modules/.\nNotez également les paramètres de démarrage personnalisés ou les modifications du menu de démarrage qui ne sont pas évidents à partir de ces fichiers.\nUn module conçu pour une version MiniOS n’est pas automatiquement compatible avec une autre.\nConservez le code source ou la recette nécessaire pour reconstruire les modules personnalisés importants.\nCréer une image complète de l’appareil\nUne image complète de l’appareil est utile pour conserver ensemble la table de partition, les fichiers de démarrage, les modules, la configuration, les sessions et les autres données. Créez-la hors ligne : arrêtez MiniOS et créez une image de l’appareil depuis un autre système en cours d’exécution.\nUtilitaire de disque propose les opérations Créer une image et Écrire une image. Enregistrez l’image sur un autre appareil physique. La restauration d’une image complète de l’appareil écrase la cible sélectionnée ; vérifiez donc le modèle et la capacité de la cible avant d’écrire l’image.\nL’image d’un appareil complète, sans la remplacer, une sauvegarde distincte des fichiers personnels importants.\nRestaurer une archive de session\nL’importation d’une archive Session Manager crée une nouvelle session numérotée ; elle n’écrase pas la session existante :\nsudo minios-session import /path/to/session.tar.zst --auto-convert\nLes vérifications de compatibilité sont effectuées pendant l’importation. Examinez la session importée avant de l’activer et conservez la session dont le fonctionnement est connu jusqu’à ce que la copie restaurée ait été testée.\nLors du passage à une autre version MiniOS, privilégiez la migration des données personnelles et de la configuration de votre choix. Ne partez pas du principe qu’une ancienne session complète ou un module personnalisé est compatible avec la nouvelle version simplement parce qu’il peut y être copié.\nVoir Sessions et persistance pour la gestion des sessions et Mise à jour de MiniOS pour passer d’une version MiniOS à une autre.",
   "product_kind": "minios-markup-document",
   "schema_version": 1
 }

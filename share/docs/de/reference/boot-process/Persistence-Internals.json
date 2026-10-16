@@ -31,9 +31,14 @@
       "title": "Auswahl und Kompatibilität"
     },
     {
-      "anchor": "speicherreserve-und-größen",
+      "anchor": "zurücksetzen-einer-inkompatiblen-sitzung",
+      "level": 3,
+      "title": "Zurücksetzen einer inkompatiblen Sitzung"
+    },
+    {
+      "anchor": "reserven-und-größen-für-speicherbereiche",
       "level": 2,
-      "title": "Speicherreserve und Größen"
+      "title": "Reserven und Größen für Speicherbereiche"
     },
     {
       "anchor": "speicheraktivierung",
@@ -41,9 +46,9 @@
       "title": "Speicheraktivierung"
     },
     {
-      "anchor": "native",
+      "anchor": "nativ",
       "level": 3,
-      "title": "Native"
+      "title": "Nativ"
     },
     {
       "anchor": "dynfilefs",
@@ -76,9 +81,14 @@
       "title": "SquashFS"
     },
     {
-      "anchor": "union-aktivierung-und-wiederherstellungsgrenze",
+      "anchor": "grenze-für-union-aktivierung-und-wiederherstellung",
       "level": 2,
-      "title": "Union-Aktivierung und Wiederherstellungsgrenze"
+      "title": "Grenze für Union-Aktivierung und Wiederherstellung"
+    },
+    {
+      "anchor": "ventoy-persistence-plugin",
+      "level": 2,
+      "title": "Ventoy Persistence-Plugin"
     },
     {
       "anchor": "aktiver-laufender-und-aktueller-boot-status",
@@ -1218,7 +1228,7 @@
       [
         [
           "text",
-          "Das initrd aktiviert die Persistenz-Verwaltung nur, wenn die Kernel-Befehlszeile einen dieser anerkannten Tokens enthält:"
+          "Das initrd aktiviert die Persistenzverwaltung nur, wenn auf der Kernel-Befehlszeile einer der folgenden anerkannten Tokens vorhanden ist:"
         ]
       ]
     ],
@@ -1470,7 +1480,7 @@
               [
                 [
                   "text",
-                  "Versucht, den Standard aus den Metadaten wiederherzustellen. Erstellt keine Sitzung automatisch, wenn keine verwendbar ist oder Kompatibilitätsprüfungen fehlschlagen."
+                  "Versucht, den Standardwert aus den Metadaten wiederherzustellen. Erstellt keine Sitzung automatisch, wenn keine nutzbar ist oder Kompatibilitätsprüfungen fehlschlagen."
                 ]
               ]
             ]
@@ -1500,7 +1510,7 @@
               [
                 [
                   "text",
-                  "Versucht den Metadaten-Standard und kann automatisch einen neuen kompatiblen Ersatz erstellen. Dies ist das aktuelle Resume-Verhalten im Boot-Menü."
+                  "Versucht den Standardwert aus den Metadaten und kann bei Bedarf automatisch einen neuen kompatiblen Ersatz anlegen. Dies entspricht dem aktuellen Resume-Verhalten im Boot-Menü."
                 ]
               ]
             ]
@@ -1530,7 +1540,7 @@
               [
                 [
                   "text",
-                  "Öffnet zuerst den Backend-Auswahldialog, speichert die gewählten Backend-/Verschlüsselungs-/Komprimierungsoptionen und folgt dann dem Zuweisungspfad für neue Sitzungen."
+                  "Öffnet zuerst den Backend-Auswahldialog, speichert die gewählte Backend-/Verschlüsselungs-/Komprimierungsoption und folgt dann dem Pfad zur Neuanlage einer Sitzung."
                 ]
               ]
             ]
@@ -1560,7 +1570,7 @@
               [
                 [
                   "text",
-                  "Legt ein Verzeichnis mit einer numerischen ID an, die um eins höher ist als die höchste vorhandene ID. Es wird niemals ein bestehendes Verzeichnis wiederverwendet und der Backend-Auswahldialog wird nicht geöffnet."
+                  "Legt ein Verzeichnis mit einer numerischen ID an, die um eins höher ist als die höchste vorhandene numerische ID. Es wird nie ein bestehendes Verzeichnis wiederverwendet und der Backend-Auswahldialog wird nicht geöffnet."
                 ]
               ]
             ]
@@ -1590,7 +1600,7 @@
               [
                 [
                   "text",
-                  "Bietet vorhandene Sitzungen an, falls vorhanden; eine inkompatible Sitzung erfordert eine Bestätigung. Gibt es keinen Standard/Sitzung im Speicher, wird auf "
+                  "Bietet vorhandene Sitzungen an, sofern vorhanden; eine inkompatible Sitzung erfordert eine Bestätigung. Gibt es keinen Standard oder keine Sitzung im Speicher, wird zu "
                 ],
                 [
                   "span",
@@ -1604,7 +1614,7 @@
                 ],
                 [
                   "text",
-                  " umgeschaltet, sodass die erste Sitzung interaktiv erstellt werden kann."
+                  " gewechselt, sodass die erste Sitzung interaktiv erstellt werden kann."
                 ]
               ]
             ]
@@ -1634,7 +1644,7 @@
               [
                 [
                   "text",
-                  "Verwendet dieses Verzeichnis, wenn es existiert. Falls nicht, kann die Auswahl auf den in den Metadaten gespeicherten Standard zurückfallen; die angeforderte Nummer wird nicht reserviert."
+                  "Verwendet dieses Verzeichnis, wenn es existiert. Ist es nicht vorhanden, kann auf den in den Metadaten gespeicherten Standard zurückgegriffen werden; die gewünschte Nummer wird nicht reserviert."
                 ]
               ]
             ]
@@ -1648,7 +1658,7 @@
       [
         [
           "text",
-          "Andere anerkannte Persistenz-Parameter ohne Selektor führen denselben Legacy-Resume-Pfad wie ein reines "
+          "Andere anerkannte Persistenzparameter ohne Selektor führen denselben Legacy-Resume-Pfad wie ein reines "
         ],
         [
           "span",
@@ -1662,7 +1672,21 @@
         ],
         [
           "text",
-          ": Sie fordern Persistenz an, erlauben aber keine automatische Erstellung. Kann durch Auswahl oder Aktivierung keine verwendbare obere Ebene bereitgestellt werden, läuft der Bootvorgang normal mit dem RAM Upper weiter und gibt eine Fehlerwarnung aus."
+          ": Sie fordern Persistenz an, ermöglichen aber keine automatische Erstellung. "
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              "perchtoram"
+            ]
+          ]
+        ],
+        [
+          "text",
+          " allein ist keine Persistenzanforderung. Wenn Auswahl oder Aktivierung kein verwendbares Upper erzeugen kann, wird der Bootvorgang mit dem RAM Upper wie gewohnt fortgesetzt und eine Fehlermeldung ausgegeben."
         ]
       ]
     ],
@@ -1870,7 +1894,7 @@
       [
         [
           "text",
-          "Sitzungsmetadaten erfassen den Speichermodus und können die MiniOS-Version, Edition, Union-Dateisystem und Containergröße speichern. Resume vergleicht den gespeicherten Modus, die Version, Edition und Union mit dem gewünschten Modus und dem aktuellen System."
+          "Die Sitzungsmetadaten erfassen den Speicher-Modus und können die MiniOS-Version, Edition, das Union-Dateisystem und die Containergröße speichern. Beim Wiederherstellen werden der gespeicherte Modus, die Version, Edition und das Union-Dateisystem mit dem angeforderten Modus und dem aktuellen System verglichen."
         ],
         [
           "text",
@@ -1878,7 +1902,7 @@
         ],
         [
           "text",
-          "Fehlende Legacy-Kompatibilitätsfelder werden nicht als Inkompatibilität gewertet."
+          "Fehlende Kompatibilitätsfelder aus älteren Versionen werden nicht als Abweichungen behandelt."
         ]
       ]
     ],
@@ -1888,7 +1912,7 @@
       [
         [
           "text",
-          "Das Schlüsselwort "
+          "Wird \""
         ],
         [
           "span",
@@ -1902,7 +1926,7 @@
         ],
         [
           "text",
-          " erstellt eine neue nummerierte Sitzung, wenn der Standard fehlt oder wenn eine Abweichung bei Modus, Version, Edition oder Union den Standard ungeeignet macht. Ein reines "
+          "\" verwendet, wird eine neue nummerierte Sitzung erstellt, wenn der Standard fehlt oder wenn ein gespeicherter Modus, eine Version, Edition oder ein Union-Dateisystem nicht mit den Anforderungen übereinstimmt und der Standard dadurch ungeeignet ist. Einfache \""
         ],
         [
           "span",
@@ -1916,7 +1940,7 @@
         ],
         [
           "text",
-          ", eine direkte numerische Auswahl und andere Legacy-Resume-Anfragen lehnen einen automatischen Ersatz ab und setzen den Bootvorgang nach einem Auswahlfehler in RAM fort. "
+          "\", eine direkte numerische Auswahl und andere ältere Wiederherstellungsanfragen lehnen einen automatischen Ersatz ab und verbleiben nach einem Auswahlfehler in RAM."
         ],
         [
           "span",
@@ -1930,7 +1954,7 @@
         ],
         [
           "text",
-          " zeigt Kompatibilitätsinformationen an und erlaubt eine explizite Überschreibung. Eine neue Sitzung verwendet standardmäßig "
+          "\" zeigt Kompatibilitätsinformationen an und ermöglicht eine explizite Überschreibung. Eine neue Sitzung verwendet standardmäßig \""
         ],
         [
           "span",
@@ -1944,7 +1968,7 @@
         ],
         [
           "text",
-          ", sofern kein anderer Modus angefordert wurde."
+          "\", sofern kein anderer Modus angefordert wurde."
         ]
       ]
     ],
@@ -1954,7 +1978,7 @@
       [
         [
           "text",
-          "Der Speichermodus ist Teil der Kompatibilität. Erreicht die Auswahl das Backend-Dispatch, fällt ein unbekannter angeforderter Modus zurück auf "
+          "Der Speicher-Modus ist Teil der Kompatibilität. Wenn die Auswahl bis zur Backend-Weiterleitung reicht, wird bei einem unbekannten angeforderten Modus auf \""
         ],
         [
           "span",
@@ -1968,18 +1992,143 @@
         ],
         [
           "text",
-          ", dessen Probe dann ggf. DynFileFS auf ungeeignetem Speicher auswählt. Eine vorhandene Sitzung mit anderem gespeichertem Modus kann stattdessen bereits an der Kompatibilitätsprüfung scheitern; eine Legacy-Resume-Anfrage läuft dann in RAM weiter, anstatt diesen Fallback zu erreichen."
+          "\" zurückgegriffen, dessen Erkennung bei ungeeignetem Speicher DynBlk oder DynFileFS wählen kann. Eine bestehende Sitzung mit einem anderen gespeicherten Modus kann bereits bei der vorherigen Kompatibilitätsprüfung fehlschlagen; eine ältere Wiederherstellungsanfrage läuft dann in RAM weiter, anstatt auf dieses Fallback zuzugreifen."
+        ]
+      ]
+    ],
+    [
+      "heading",
+      3,
+      "zurücksetzen-einer-inkompatiblen-sitzung",
+      [
+        [
+          "text",
+          "Zurücksetzen einer inkompatiblen Sitzung"
+        ]
+      ]
+    ],
+    [
+      "block",
+      "paragraph",
+      [
+        [
+          "text",
+          "Die interaktive Auswahl bietet "
+        ],
+        [
+          "span",
+          "strong",
+          [
+            [
+              "text",
+              "Zurücksetzen, Einstellungen behalten"
+            ]
+          ]
+        ],
+        [
+          "text",
+          " und "
+        ],
+        [
+          "span",
+          "strong",
+          [
+            [
+              "text",
+              "Zurücksetzen, Daten behalten"
+            ]
+          ]
+        ],
+        [
+          "text",
+          " zusätzlich zur Rückkehr zur Liste oder dem expliziten Fortfahren ohne Zurücksetzen. Das Zurücksetzen erfolgt vor der Aktivierung der Union. Dabei werden System-Programm-/Bibliotheksverzeichnisse, der Systemzustand des Paketmanagers, systemweite Flatpak/Snap-Software und Caches entfernt. Paketdateilisten helfen, installierte Software an anderen Orten zu erkennen; nicht gelistete Dateien werden vorsichtshalber beibehalten."
+        ]
+      ]
+    ],
+    [
+      "block",
+      "paragraph",
+      [
+        [
+          "text",
+          "Beide Modi behalten "
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              "/home"
+            ]
+          ]
+        ],
+        [
+          "text",
+          " und "
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              "/root"
+            ]
+          ]
+        ],
+        [
+          "text",
+          ", einschließlich versteckter Konfigurationen, Caches, Browser-Profile und im Home-Verzeichnis installierter Programme. Auch Konten, UID/GID-Zuordnungen, Passwörter, SSH-Hostschlüssel, private TLS-Schlüssel und außerhalb der Home-Verzeichnisse gespeicherte Daten bleiben erhalten. Der Modus zum Beibehalten der Einstellungen bewahrt die üblichen "
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              "/etc"
+            ]
+          ]
+        ],
+        [
+          "text",
+          " und Paketkonfigurationen; der Nur-Daten-Modus setzt diese Systemeinstellungen zurück, behält jedoch persönliche Konfigurationen im Home-Verzeichnis. Dies erkennt nicht jedes manuell an beliebigen Orten installierte Programm."
+        ]
+      ]
+    ],
+    [
+      "block",
+      "paragraph",
+      [
+        [
+          "text",
+          "Ein Ersatz-Upper wird neben dem Original vorbereitet, wofür ausreichend freier Speicherplatz für eine zweite Kopie der beibehaltenen Daten erforderlich ist. Bei fehlgeschlagenem Kopieren oder Ersetzen erfolgt ein Rollback; unterbrochene Transaktionen werden beim nächsten Mount-Vorgang wiederhergestellt. SquashFS-Zurücksetzen verändert nur das rekonstruierte RAM-Upper: Der alte Snapshot und die Kompatibilitätsmetadaten bleiben maßgeblich, bis das Zurücksetzen des Uppers erfolgreich gespeichert wurde. Ein nativer Sitzungs-Reset deaktiviert "
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              "perchtoram"
+            ]
+          ]
+        ],
+        [
+          "text",
+          " für diesen Bootvorgang, um zu vermeiden, dass beibehaltene Daten durch einen leeren RAM-Container ersetzt werden. Ein automatisches Fortsetzen setzt eine Sitzung niemals stillschweigend zurück."
         ]
       ]
     ],
     [
       "heading",
       2,
-      "speicherreserve-und-größen",
+      "reserven-und-größen-für-speicherbereiche",
       [
         [
           "text",
-          "Speicherreserve und Größen"
+          "Reserven und Größen für Speicherbereiche"
         ]
       ]
     ],
@@ -1989,7 +2138,7 @@
       [
         [
           "text",
-          "MiniOS verwendet 256 MiB als Standard-Reserve und Warnschwelle für wenig Speicher. Die Berechnung basiert auf 1024-Byte-Dateisystemblöcken. "
+          "MiniOS verwendet standardmäßig 256 MiB als Allokationspuffer und Warnschwelle für geringen Speicherplatz. Die Berechnung basiert auf 1024-Byte-Dateisystemblöcken. "
         ],
         [
           "span",
@@ -2003,7 +2152,7 @@
         ],
         [
           "text",
-          " akzeptiert eine positive ganze Zahl ohne Einheit, ist auf 4096 begrenzt und fällt auf 256 zurück, wenn sie fehlt oder ungültig ist. Die Reserve reduziert den Speicherplatz, der einem neuen oder wachsenden Container angeboten wird. Es handelt sich nicht um ein Kontingent: Eine native Sitzung oder spätere Schreibvorgänge können den verbleibenden Dateisystemplatz weiterhin nutzen. Beim Booten wird gewarnt, wenn der aktuelle freie Speicher den Schwellenwert erreicht oder unterschreitet."
+          " akzeptiert eine positive ganze Zahl ohne Einheit, ist auf 4096 begrenzt und fällt auf 256 zurück, wenn kein Wert oder ein ungültiger Wert angegeben wird. Der Puffer verringert den Speicherplatz, der einem neuen oder wachsenden Container angeboten wird. Es handelt sich nicht um ein Quota: Eine native Sitzung oder spätere Schreibvorgänge können den verbleibenden Speicherplatz weiterhin nutzen. Beim Start erfolgt eine Warnung, wenn der aktuelle freie Speicherplatz die Schwelle erreicht oder unterschreitet."
         ]
       ]
     ],
@@ -2013,7 +2162,7 @@
       [
         [
           "text",
-          "Containergrößen verwenden ganze Werte, die in MiB zugewiesen werden:"
+          "Containergrößen werden als ganze Zahlen in MiB zugewiesen:"
         ]
       ]
     ],
@@ -2062,7 +2211,7 @@
                 ],
                 [
                   "text",
-                  " bedeutet MiB."
+                  " steht für MiB."
                 ]
               ]
             ]
@@ -2158,7 +2307,7 @@
               [
                 [
                   "text",
-                  "Raw-Container sind auf 1.000.000 MiB und durch den verfügbaren Speicher nach Reserve begrenzt. DynFileFS hat ein eigenes RAM-abhängiges Limit und eine harte Obergrenze von 2.000.000 MiB. DynBlk erhält sein natives Geometrie-Limit von "
+                  "Roh-Container sind auf 1.000.000 MiB und durch den verfügbaren Speicher nach Abzug der Reserve begrenzt. DynFileFS hat ein separates, RAM-abhängiges Limit und eine feste Obergrenze von 2.000.000 MiB. DynBlk erhält sein Geometrie-Limit im nativen Format von "
                 ],
                 [
                   "span",
@@ -2172,7 +2321,7 @@
                 ],
                 [
                   "text",
-                  "; MiniOS erzwingt keine separate 512-GiB-Grenze."
+                  "; MiniOS setzt keine separate 512-GiB-Obergrenze."
                 ]
               ]
             ]
@@ -2188,7 +2337,7 @@
               [
                 [
                   "text",
-                  "Raw ist eine einzelne Backing-Datei, daher begrenzt FAT32 sie auf 4000 MiB in MiniOS. Das gleiche Limit gilt, wenn Raw in LUKS2 eingebettet ist."
+                  "Raw ist eine einzelne Backing-Datei, daher begrenzt FAT32 sie in MiniOS auf 4000 MiB. Das gleiche Limit gilt, wenn Raw in LUKS2 eingebettet ist."
                 ]
               ]
             ]
@@ -2204,7 +2353,7 @@
               [
                 [
                   "text",
-                  "Eine neue Raw-Sitzung verwendet standardmäßig 4000 MiB. Verschlüsselung erzeugt keine eigene LUKS-Größenrichtlinie: Ein verschlüsselter Raw-, DynFileFS-, DynBlk- oder VMDK-Sitzung behält die Größenregeln des zugrunde liegenden Backends bei."
+                  "Eine neue Raw-Sitzung verwendet standardmäßig 4000 MiB. Die Verschlüsselung legt keine eigene LUKS-Größenrichtlinie fest: Ein verschlüsselter Raw-, DynFileFS-, DynBlk- oder VMDK-Container behält die Größenregeln seines zugrundeliegenden Backends bei."
                 ]
               ]
             ]
@@ -2220,7 +2369,7 @@
               [
                 [
                   "text",
-                  "Eine neue, vom initrd erstellte DynFileFS-Sitzung ohne "
+                  "Eine neue, durch initrd erstellte DynFileFS-Sitzung ohne "
                 ],
                 [
                   "span",
@@ -2234,7 +2383,7 @@
                 ],
                 [
                   "text",
-                  " nutzt bis zu 16 GiB logische Kapazität. Falls der zugrunde liegende Speicher nach "
+                  " nutzt bis zu 16 GiB logische Kapazität. Falls das Backing-Storage nach "
                 ],
                 [
                   "span",
@@ -2248,7 +2397,7 @@
                 ],
                 [
                   "text",
-                  " und DynFileFS-Index-Overhead nicht so viel aufnehmen kann, wird der Standard auf die verfügbare Kapazität reduziert. Das Format-400-Index benötigt etwa 2 MiB RAM und etwa 2 MiB Backing-Speicher pro GiB deklarierter Kapazität, auch wenn die Nutzdaten noch leer sind. MiniOS begrenzt daher auch die DynFileFS-Kapazität durch physischen RAM und eine getestete harte Obergrenze von 2.000.000 MiB."
+                  " und DynFileFS-Index-Overhead letztlich nicht so viel aufnehmen kann, wird der Standardwert auf die verfügbare Kapazität reduziert. Der Format-400-Index benötigt etwa 2 MiB RAM und etwa 2 MiB Backing-Speicher pro GiB deklarierter logischer Kapazität, selbst wenn die Nutzdaten noch leer sind. MiniOS begrenzt daher die DynFileFS-Kapazität zusätzlich durch den physischen RAM und eine getestete Obergrenze von 2.000.000 MiB."
                 ]
               ]
             ]
@@ -2278,7 +2427,7 @@
                 ],
                 [
                   "text",
-                  " folgt derselben automatischen 16-GiB-Grenze und wird reduziert, wenn nach "
+                  " folgt ebenfalls der automatischen Obergrenze von 16 GiB, die reduziert wird, wenn nach "
                 ],
                 [
                   "span",
@@ -2292,7 +2441,7 @@
                 ],
                 [
                   "text",
-                  ". Eine explizite DynBlk-Größe ist eine Thin-Capacity-Anforderung, die gegen das installierte Backend-Limit geprüft wird. Metadaten für deklarierte Teile werden initial erstellt, aber der Nutzdatenspeicher wächst bei Bedarf. DynBlk verwaltet einen begrenzten Metadatencache, unabhängig vom Nutzdatenfüllstand."
+                  ". Eine explizite DynBlk-Größe ist eine Thin-Capacity-Anforderung, die gegen das installierte Backend-Limit geprüft wird. Metadaten für deklarierte Teile werden initial angelegt, aber der Nutzdatenspeicher wächst nach Bedarf. DynBlk verwaltet einen begrenzten Metadatencache, unabhängig vom Nutzdatenfüllstand."
                 ]
               ]
             ]
@@ -2306,7 +2455,7 @@
       [
         [
           "text",
-          "Containerwachstum ist best-effort, Verkleinerung wird nicht unterstützt. "
+          "Das Vergrößern von Containern erfolgt nach dem Best-Effort-Prinzip; Verkleinerungen werden nicht unterstützt. "
         ],
         [
           "span",
@@ -2320,7 +2469,7 @@
         ],
         [
           "text",
-          " bestimmt nicht die Größe nativer oder SquashFS-Sitzungen. Der MiniOS-Sitzungsmanager setzt manuell erstellte Raw- und DynFileFS-Container standardmäßig auf 4000 MiB und DynBlk/VMDK-Container auf 16 GiB; verschlüsselte Varianten nutzen die gleichen Backend-Standards. Siehe "
+          " legt keine Größe für native oder SquashFS-Sitzungen fest. Der MiniOS-Sitzungsmanager setzt manuell erstellte Raw- und DynFileFS-Container standardmäßig auf 4000 MiB und DynBlk/VMDK-Container auf 16 GiB; verschlüsselte Varianten übernehmen die gleichen Backend-Standards. Siehe "
         ],
         [
           "link",
@@ -2356,7 +2505,7 @@
       [
         [
           "text",
-          "Alle erfolgreichen Backends müssen die beschreibbare obere Ebene bereitstellen, die vom gewählten Union-Dateisystem erwartet wird. Das Einhängen eines Backends beweist für sich genommen nicht, dass Persistenz aktiv ist. Native, DynFileFS, DynBlk, VMDK und Raw können die persistenten Sitzungsmetadaten vor der Union-Validierung aktualisieren; SquashFS verzögert dieses Metadaten-Commit. Raw, DynFileFS, DynBlk und VMDK können zusätzlich LUKS2-Verschlüsselung verwenden. Der geschützte Status des aktuellen Boots wird erst veröffentlicht, nachdem die finale Root-Union bestätigt, dass die erwartete obere Ebene verwendet wird."
+          "Alle erfolgreichen Backends müssen das beschreibbare Upper bereitstellen, das vom ausgewählten Union-Dateisystem erwartet wird. Das Einbinden eines Backends allein beweist nicht, dass Persistenz aktiv ist. Native, DynFileFS, DynBlk, VMDK und Raw können persistente Sitzungsmetadaten vor der Union-Validierung aktualisieren; SquashFS verzögert dieses Metadaten-Commit. Raw, DynFileFS, DynBlk und VMDK können zusätzlich LUKS2-Verschlüsselung nutzen. Der geschützte Current-Boot-Status wird erst veröffentlicht, nachdem bestätigt wurde, dass das finale Root-Union das erwartete Upper verwendet."
         ]
       ]
     ],
@@ -2381,7 +2530,7 @@
               [
                 [
                   "text",
-                  "Persistente Repräsentation"
+                  "Persistente Darstellung"
                 ]
               ]
             ],
@@ -2399,7 +2548,7 @@
               [
                 [
                   "text",
-                  "Anforderungen an den Speicherspeicher"
+                  "Anforderungen an das Backing-Storage"
                 ]
               ]
             ],
@@ -2461,7 +2610,7 @@
                 ],
                 [
                   "text",
-                  " ist nicht relevant"
+                  "nicht zutreffend"
                 ]
               ]
             ],
@@ -2470,7 +2619,7 @@
               [
                 [
                   "text",
-                  "Beschreibbares Dateisystem, das die POSIX-Verhaltensprüfung besteht"
+                  "Beschreibbares Dateisystem, das den POSIX-Kompatibilitätstest besteht"
                 ]
               ]
             ],
@@ -2523,7 +2672,7 @@
                 ],
                 [
                   "text",
-                  " plus Segmentdateien, die ein ext4-"
+                  "plus Segmentdateien, die ein ext4 bereitstellen "
                 ],
                 [
                   "span",
@@ -2542,7 +2691,7 @@
               [
                 [
                   "text",
-                  "Dünne Nutzdaten mit dichtem, kapazitätsgroßem Index"
+                  "Schlankes Nutzlastformat mit einem dichten, kapazitätsgroßen Index"
                 ]
               ]
             ],
@@ -2604,7 +2753,7 @@
                 ],
                 [
                   "text",
-                  "-Dateien, die "
+                  "Dateien, die "
                 ],
                 [
                   "span",
@@ -2618,7 +2767,7 @@
                 ],
                 [
                   "text",
-                  ", mit ext4 darüber, bereitstellen"
+                  "bereitstellen, mit ext4 darüber"
                 ]
               ]
             ],
@@ -2627,7 +2776,7 @@
               [
                 [
                   "text",
-                  "Dünnes virtuelles Blockgerät mit plattengespeicherten Zuordnungen und begrenztem Cache"
+                  "Schlankes virtuelles Blockgerät mit festplattenbasierten Zuordnungen und begrenztem Cache"
                 ]
               ]
             ],
@@ -2636,7 +2785,7 @@
               [
                 [
                   "text",
-                  "Dateisystem, das vom DynBlk-Kernel-Backend akzeptiert wird, und genügend Backend-Ressourcen"
+                  "Dateisystem, das vom DynBlk Kernel-Backend akzeptiert wird, sowie ausreichende Backend-Ressourcen"
                 ]
               ]
             ],
@@ -2685,7 +2834,7 @@
                 ],
                 [
                   "text",
-                  " plus gesplittete Sparse-"
+                  "plus gesplittete Sparse-"
                 ],
                 [
                   "span",
@@ -2708,7 +2857,7 @@
               [
                 [
                   "text",
-                  "Dünnes gesplittetes Sparse-Blockgerät"
+                  "Schlankes, gesplittetes Sparse-Blockgerät"
                 ]
               ]
             ],
@@ -2717,7 +2866,7 @@
               [
                 [
                   "text",
-                  "Dateisystem, das vom DynBlk-VMDK-Backend akzeptiert wird, und die "
+                  "Dateisystem, das vom DynBlk VMDK-Backend akzeptiert wird, und die "
                 ],
                 [
                   "span",
@@ -2731,7 +2880,7 @@
                 ],
                 [
                   "text",
-                  "-Fähigkeit"
+                  "Fähigkeit"
                 ]
               ]
             ],
@@ -2770,7 +2919,7 @@
               [
                 [
                   "text",
-                  "Einzelne Datei fester Größe"
+                  "Einzelne Datei fester Größe "
                 ],
                 [
                   "span",
@@ -2784,7 +2933,7 @@
                 ],
                 [
                   "text",
-                  "-Datei mit ext4-Inhalt"
+                  "mit ext4-Inhalt"
                 ]
               ]
             ],
@@ -2802,7 +2951,7 @@
               [
                 [
                   "text",
-                  "Beschreibbares Dateisystem, das das Image aufnehmen kann; FAT32 ist auf 4000 MiB begrenzt"
+                  "Beschreibbares Dateisystem, das das Abbild aufnehmen kann; FAT32 ist auf 4000 MiB begrenzt"
                 ]
               ]
             ],
@@ -2841,7 +2990,7 @@
               [
                 [
                   "text",
-                  "Komprimiertes "
+                  "Komprimierter "
                 ],
                 [
                   "span",
@@ -2855,7 +3004,7 @@
                 ],
                 [
                   "text",
-                  "-Snapshot; beschreibbares Laufzeit-Upper wird in RAM rekonstruiert"
+                  "Snapshot; beschreibbares Runtime-Upper wird in RAM rekonstruiert"
                 ]
               ]
             ],
@@ -2878,7 +3027,7 @@
                 ],
                 [
                   "text",
-                  " ist nicht relevant"
+                  "nicht zutreffend"
                 ]
               ]
             ],
@@ -2887,7 +3036,7 @@
               [
                 [
                   "text",
-                  "Vorhandene Snapshots können von unterstützten beschreibbaren Medien gelesen werden; exaktes Speichern erfordert einen geeigneten POSIX-fähigen Persistenzspeicher"
+                  "Vorhandene Snapshots können von unterstützten beschreibbaren Medien gelesen werden; exaktes Speichern erfordert einen geeigneten, POSIX-fähigen Persistenzspeicher"
                 ]
               ]
             ],
@@ -2907,11 +3056,11 @@
     [
       "heading",
       3,
-      "native",
+      "nativ",
       [
         [
           "text",
-          "Native"
+          "Nativ"
         ]
       ]
     ],
@@ -2921,7 +3070,7 @@
       [
         [
           "text",
-          "Im Native-Modus werden die beschreibbaren Union-Inhalte direkt im nummerierten Sitzungsverzeichnis gespeichert. Es gibt kein inneres Image, kein Loop-Device, keinen FUSE-Container und kein separates Blockdateisystem, daher richtet sich die Kapazität einfach nach dem freien Speicherplatz des Backing-Dateisystems und "
+          "Im nativen Modus werden die beschreibbaren Union-Inhalte direkt im nummerierten Sitzungsverzeichnis gespeichert. Es gibt kein internes Abbild, kein Loop-Device, keinen FUSE-Container und kein separates Block-Dateisystem, sodass die Kapazität einfach dem freien Speicherplatz des zugrunde liegenden Dateisystems folgt und "
         ],
         [
           "span",
@@ -2935,7 +3084,7 @@
         ],
         [
           "text",
-          " ist nicht relevant. Dies verursacht den geringsten Container-Overhead und erhält die normale Dateisichtbarkeit für Wiederherstellung und Backup."
+          " nicht zutrifft. Dies verursacht den geringsten Overhead und erhält die normale Dateisichtbarkeit für Wiederherstellung und Backup."
         ]
       ]
     ],
@@ -2945,7 +3094,7 @@
       [
         [
           "text",
-          "MiniOS schließt zunächst bekannte nicht-POSIX-Dateisysteme wie FAT, exFAT und NTFS aus. Anschließend prüft es das tatsächliche Dateisystemverhalten, indem es eine Datei und einen Symlink erstellt und Änderungen am Ausführungsmodus testet. Bei erfolgreicher Prüfung wird das nummerierte Sitzungsverzeichnis direkt als beschreibbarer Bereich bind-gemountet. Ist das Dateisystem ungeeignet oder schlägt die POSIX-Prüfung fehl, fällt der Native-Modus auf DynFileFS zurück. Ein Fehler nach der Native-Aktivierung wird rückgängig gemacht; ein neuer leerer Kandidat wird entfernt, sofern dies sicher möglich ist."
+          "MiniOS schließt zunächst bekannte nicht-POSIX-Dateisysteme wie FAT, exFAT und NTFS aus. Anschließend wird das tatsächliche Verhalten des Dateisystems geprüft, indem eine Datei und ein Symlink erstellt und Änderungen des Ausführungsmodus getestet werden. Bei erfolgreicher Prüfung wird das nummerierte Sitzungsverzeichnis direkt als beschreibbarer Bereich eingebunden. Bei ungeeignetem Speicher oder fehlgeschlagener Prüfung bevorzugt die native Erstellung DynBlk, sofern dessen CLI vorhanden ist und Secure Boot dies zulässt, andernfalls DynFileFS. Dieser erste Fallback garantiert nicht, dass der ausgewählte Treiber angebunden werden kann oder dass jedes zugrunde liegende Dateisystem unterstützt wird. Ein Fehler nach der nativen Aktivierung wird rückgängig gemacht; ein neuer, leerer Kandidat wird entfernt, wenn dies sicher möglich ist."
         ]
       ]
     ],
@@ -2955,7 +3104,7 @@
       [
         [
           "text",
-          "Die MiniOS-LUKS2-Persistenzschicht umschließt den Native-Modus nicht, da Native keinen Container oder Blockgeräte-Grenze zur Verschlüsselung hat. Native-Persistenz kann jedoch auf extern verschlüsseltem Speicher liegen."
+          "Die MiniOS LUKS2-Persistenzschicht umschließt den nativen Modus nicht, da es im nativen Modus keine Container- oder Blockgerätgrenze zum Verschlüsseln gibt. Native Persistenz kann jedoch weiterhin auf extern verschlüsseltem Speicher liegen, der außerhalb dieser Persistenzschicht verschlüsselt ist."
         ]
       ]
     ],
@@ -2976,7 +3125,7 @@
       [
         [
           "text",
-          "DynFileFS ist das FUSE-basierte Format-400-Container-Backend. Es stellt ein logisches "
+          "DynFileFS ist das FUSE-basierte format-400 Container-Backend. Es stellt ein logisches"
         ],
         [
           "span",
@@ -2990,7 +3139,7 @@
         ],
         [
           "text",
-          "-Image bereit und speichert Daten in "
+          " Image bereit, während die Daten in"
         ],
         [
           "span",
@@ -3004,7 +3153,7 @@
         ],
         [
           "text",
-          " sowie nummerierten Segmentdateien. Der Helfer muss erfolgreich einhängen und "
+          " plus nummerierten Segmentdateien gespeichert werden. Der Helper muss erfolgreich eingehängt werden und"
         ],
         [
           "span",
@@ -3018,7 +3167,7 @@
         ],
         [
           "text",
-          " bereitstellen; andernfalls schlägt die Aktivierung fehl, anstatt versehentlich eine reine RAM-Datei mit persistent wirkendem Namen zu erzeugen."
+          " bereitstellen; andernfalls schlägt die Aktivierung fehl, anstatt versehentlich eine reine RAM-Datei mit einem persistent wirkenden Namen zu erzeugen."
         ]
       ]
     ],
@@ -3028,7 +3177,7 @@
       [
         [
           "text",
-          "Der Mapping-Index ist bezüglich der deklarierten logischen Kapazität dicht: Jeder 4-KiB-Block hat einen 8-Byte-Offset. Das entspricht etwa 2 MiB Index-RAM pro GiB virtueller Kapazität, und etwa genauso viel wird in den Segmentindexen gespeichert, noch bevor Nutzdaten geschrieben werden. Die Nutzdatenbelegung bleibt dynamisch. Da das statische initrd-Binary i686 ist, setzt MiniOS auch ein RAM-abhängiges Logikgrößenlimit und eine harte Obergrenze von 2.000.000 MiB unterhalb der getesteten Adressraumgrenze."
+          "Der Mapping-Index ist in Bezug auf die deklarierte logische Kapazität dicht: Jeder 4-KiB-Logikblock besitzt einen 8-Byte-Offset. Das entspricht etwa 2 MiB Index-RAM pro GiB virtueller Kapazität, und ungefähr die gleiche Menge wird in den zugrunde liegenden Segmentindizes gespeichert, noch bevor Nutzdaten geschrieben werden. Die Zuweisung der Nutzdaten bleibt dabei dynamisch. Da das statische initrd-Binary i686 ist, setzt MiniOS außerdem ein RAM-bewusstes Logikgrößen-Limit sowie eine feste Obergrenze von 2.000.000 MiB unterhalb des getesteten Adressraum-Fehlerpunkts."
         ]
       ]
     ],
@@ -3038,7 +3187,7 @@
       [
         [
           "text",
-          "Das logische Image enthält ext4. Vorhandene Images werden vor dem beschreibbaren Einhängen geprüft; Dateisystem-Checks mit Status \"Fehler korrigiert\" oder schlechter lehnen die Sitzung ab, anstatt sie beschreibbar einzuhängen. Resize ist nur wachstumsorientiert, und das innere ext4-Dateisystem wird nach Möglichkeit erweitert. Für benutzerseitige Diagnose siehe "
+          "Das logische Image enthält ext4. Vor dem schreibbaren Einhängen werden vorhandene Images überprüft; Dateisystem-Checks mit einem Status über \"korrigierte Fehler\" lehnen die Sitzung ab, anstatt sie schreibbar einzuhängen. Die Größenänderung ist nur wachstumsorientiert, und das interne ext4-Dateisystem wird, wenn möglich, erweitert. Für benutzerorientierte Diagnosen siehe"
         ],
         [
           "link",
@@ -3088,7 +3237,7 @@
         ],
         [
           "text",
-          "-Modus verwendet ein Kernel-Blockgerät, getrennt von DynFileFS. Jede nummerierte Sitzung besitzt "
+          "-Modus verwendet ein Kernel-Blockgerät, das von DynFileFS getrennt ist. Jede nummerierte Sitzung besitzt "
         ],
         [
           "span",
@@ -3130,7 +3279,7 @@
         ],
         [
           "text",
-          ", und darüber hinaus). Das native Layout ist "
+          ", usw.). Das native Layout ist "
         ],
         [
           "span",
@@ -3144,7 +3293,7 @@
         ],
         [
           "text",
-          ", Disk-Format "
+          ", Festplattenformat "
         ],
         [
           "span",
@@ -3158,7 +3307,7 @@
         ],
         [
           "text",
-          ". Nicht unterstützte Layouts werden abgelehnt, anstatt sie stillschweigend zu konvertieren. Halten Sie die installierte CLI- und Modulversion synchron."
+          ". Nicht unterstützte Layouts werden abgelehnt und nicht stillschweigend konvertiert. Stellen Sie sicher, dass die installierten CLI- und Modulversionen übereinstimmen."
         ]
       ]
     ],
@@ -3168,7 +3317,7 @@
       [
         [
           "text",
-          "MiniOS erstellt ext4 auf dem gesamten von "
+          "MiniOS erstellt ext4 auf der gesamten Festplatte, die von "
         ],
         [
           "span",
@@ -3182,7 +3331,7 @@
         ],
         [
           "text",
-          " zurückgegebenen Datenträger, z. B. "
+          " zurückgegeben wird, zum Beispiel "
         ],
         [
           "span",
@@ -3196,7 +3345,7 @@
         ],
         [
           "text",
-          "; es wird nicht angenommen, dass "
+          "; es wird nicht davon ausgegangen, dass "
         ],
         [
           "span",
@@ -3210,7 +3359,7 @@
         ],
         [
           "text",
-          " frei ist. Vorhandenes ext4 wird vor der beschreibbaren Nutzung geprüft. Der geschützte Boot-Status zeichnet genau dieses Gerät auf, sodass beim Herunterfahren die Trennung erst nach dem Schließen aller Nutzer und des oberen Dateisystems erfolgt. Mehrere unabhängige Geräte können koexistieren."
+          " frei ist. Vor dem beschreibbaren Zugriff wird ein vorhandenes ext4 geprüft. Ein geschützter Boot-Status protokolliert genau dieses Gerät, sodass es beim Herunterfahren erst getrennt wird, nachdem alle Nutzer und das übergeordnete Dateisystem geschlossen wurden. Mehrere unabhängige Geräte können gleichzeitig existieren."
         ]
       ]
     ],
@@ -3220,7 +3369,7 @@
       [
         [
           "text",
-          "Sitzungsmanager, Installer und initramfs fragen "
+          "Session Manager, Installer und Initramfs fragen "
         ],
         [
           "span",
@@ -3234,7 +3383,7 @@
         ],
         [
           "text",
-          " nach dem Geometrie-Limit des installierten Backends ab. Der aktuelle Ressourcenwächter erlaubt 65536 Teile: Standard-1-GiB-Logikspannen ermöglichen bis zu 64 TiB. Kleinere physische Teilgrenzen reduzieren das virtuelle Limit. Dies ist eine Geometrie-Obergrenze, kein Versprechen, dass der Host so viele Dateien offen halten oder genug RAM/Speicher hat. Wachstum wird unterstützt, Verkleinerung nicht."
+          " nach dem Geometrie-Limit des installierten Backends ab. Der aktuelle Ressourcenwächter erlaubt 65536 Teile: Standard-1-GiB-Logikbereiche ermöglichen bis zu 64 TiB. Kleinere physische Teile begrenzen das virtuelle Maximum entsprechend. Dies ist eine Geometrie-Obergrenze, kein Versprechen, dass der Host so viele Dateien gleichzeitig öffnen kann oder über genügend RAM/Speicherplatz verfügt. Wachstum wird unterstützt; Verkleinerung nicht."
         ]
       ]
     ],
@@ -3244,7 +3393,7 @@
       [
         [
           "text",
-          "Die Mapping-Tabellen liegen auf der Festplatte. "
+          "Die Zuordnungstabellen werden auf der Festplatte gespeichert. "
         ],
         [
           "span",
@@ -3258,7 +3407,7 @@
         ],
         [
           "text",
-          " steuert einen pro Gerät zugewiesenen Metadatencache (Standard 1 MiB, Bereich 1..64 MiB), nicht mehr als Prozentsatz von RAM oder als Limit für gemappte Daten. Extent-Beschreibungen, Open-File-Tabellen und kleine Verzeichnisse wachsen mit deklarierter Geometrie, nicht mit Nutzdatenfüllstand. Attach scannt Mapping-Metadaten und baut den Allokationsstatus temporär Teil für Teil wieder auf; es liest nicht jede Nutzlast. Ein vollständiges "
+          " steuert einen gerätespezifischen Metadaten-Cache (Standard 1 MiB, Bereich 1..64 MiB), nicht mehr als Prozentsatz von RAM oder als Grenze für gemappte Daten. Bereichsbeschreibungen, offene Dateivektoren und kleine Verzeichnisse wachsen mit der deklarierten Geometrie, nicht mit der Nutzdatenmenge. Beim Anhängen werden die Mapping-Metadaten gescannt und der Allokationsstatus temporär Teil für Teil wiederhergestellt; es werden nicht alle Nutzdaten gelesen. Ein vollständiges "
         ],
         [
           "span",
@@ -3286,7 +3435,7 @@
         ],
         [
           "text",
-          " schließt den Dateisystem-Page-Cache, Codec-Interna und andere Kernel-Reservierungen aus."
+          " schließt den Page-Cache des Dateisystems, Codec-Interna und andere Kernel-Allokationen aus."
         ]
       ]
     ],
@@ -3296,7 +3445,7 @@
       [
         [
           "text",
-          "Metadaten-Dateien für alle deklarierten Teile werden beim Erstellen/Wachsen initialisiert; tatsächliche Daten bleiben thin. Teile sind auf 4000 MiB begrenzt. Sichern Sie den vollständigen, abgetrennten Namensraum, ohne von dreistelligen Nummern oder einem festen letzten Teil auszugehen. Ein neues Volume kann Komprimierung mit "
+          "Metadaten-Dateien für alle deklarierten Teile werden beim Erstellen/Erweitern initialisiert; die eigentlichen Daten bleiben dünn belegt. Teile sind auf 4000 MiB begrenzt. Sichern Sie den kompletten abgetrennten Namensraum, ohne von dreistelligen Nummern oder einem festen letzten Teil auszugehen. Ein neues Volume kann bei der Erstellung Komprimierung mit "
         ],
         [
           "span",
@@ -3310,7 +3459,7 @@
         ],
         [
           "text",
-          " wählen; spätere Ladevorgänge verwenden den gespeicherten Codec. LUKS2 über DynBlk erzwingt Komprimierung auf "
+          " auswählen; spätere Ladevorgänge verwenden den gespeicherten Codec. LUKS2 oberhalb von DynBlk erzwingt Komprimierung auf "
         ],
         [
           "span",
@@ -3324,7 +3473,7 @@
         ],
         [
           "text",
-          ". Teilweise Schreibvorgänge auf komprimierte Daten komprimieren aktuell den entsprechenden 64-KiB-Grain neu. Speicher- oder Ressourcenerschöpfung kann weiterhin Schreibvorgänge fehlschlagen lassen; das obere Dateisystem muss vor dem Trennen ausgehängt werden."
+          ". Teilweise Schreibvorgänge auf komprimierte Daten führen derzeit zur Neukomprimierung des jeweiligen 64-KiB-Blocks. Speicher- oder Ressourcenerschöpfung kann weiterhin Schreibvorgänge fehlschlagen lassen; das übergeordnete Dateisystem muss vor dem Trennen ausgehängt werden."
         ]
       ]
     ],
@@ -3359,7 +3508,7 @@
         ],
         [
           "text",
-          "-Sitzungsmodus verwendet denselben Treiber mit echten "
+          "-Sitzungsmodus verwendet denselben Treiber wie bei echten "
         ],
         [
           "span",
@@ -3377,7 +3526,7 @@
         ],
         [
           "text",
-          "-Images. Das Primärimage ist "
+          "Images. Das Hauptmerkmal ist "
         ],
         [
           "span",
@@ -3405,7 +3554,7 @@
         ],
         [
           "text",
-          " und weiteren"
+          " und nachfolgenden"
         ],
         [
           "text",
@@ -3413,7 +3562,7 @@
         ],
         [
           "text",
-          "Teilen; jeder Teil umfasst bis zu 2 GiB logischen Speicherplatz. Der Deskriptor ist auf weniger als 1 MiB begrenzt, daher beschränken Dateinamenlänge und Extent-Anzahl die Kapazität."
+          "Teilen; jeder Teil umfasst bis zu 2 GiB logischen Speicherplatz. Der Deskriptor ist auf weniger als 1 MiB begrenzt, daher beschränken Dateinamenlänge und Anzahl der Extents die Kapazität."
         ],
         [
           "text",
@@ -3421,7 +3570,7 @@
         ],
         [
           "text",
-          "Session Manager, Installer und initramfs fragen"
+          "auf weniger als 1 MiB, sodass die Länge des Dateinamens und die Anzahl der Extents die Kapazität einschränken."
         ],
         [
           "text",
@@ -3429,7 +3578,7 @@
         ],
         [
           "text",
-          "ab."
+          "Session Manager, Installer und initramfs fragen "
         ],
         [
           "span",
@@ -3443,7 +3592,7 @@
         ],
         [
           "text",
-          "."
+          "ab."
         ],
         [
           "text",
@@ -3451,7 +3600,7 @@
         ],
         [
           "text",
-          "Der Native-Modus verwendet weiterhin "
+          "Das native DynBlk-Format verwendet weiterhin "
         ],
         [
           "span",
@@ -3465,7 +3614,7 @@
         ],
         [
           "text",
-          "; keiner der Modi interpretiert die Dateien des jeweils anderen neu."
+          "; keines der beiden Formate interpretiert die Dateien des anderen neu."
         ],
         [
           "text",
@@ -3473,7 +3622,7 @@
         ],
         [
           "text",
-          "Verwaltete Sitzungen importieren keine beliebig extern partitionierte VMDK-"
+          "Dateien. Verwaltete Sitzungen importieren keine beliebig extern partitionierte VMDK"
         ],
         [
           "text",
@@ -3491,7 +3640,7 @@
       [
         [
           "text",
-          "VMDK-Sitzungsunterstützung wird von "
+          "Die Unterstützung für VMDK-Sitzungen wird durch "
         ],
         [
           "span",
@@ -3505,7 +3654,7 @@
         ],
         [
           "text",
-          " in"
+          " im"
         ],
         [
           "text",
@@ -3523,7 +3672,7 @@
         ],
         [
           "text",
-          " im initrd angekündigt. Die aktuelle Laufzeit und jedes"
+          "innerhalb des initrd angezeigt. Die aktuelle Laufzeitumgebung und jedes"
         ],
         [
           "text",
@@ -3531,7 +3680,7 @@
         ],
         [
           "text",
-          "Quell-initrd, das vom Installer kopiert wird, müssen sie unterstützen. VMDK hat keine native Komprimierung;"
+          "Quell-initrd, das vom Installer kopiert wird, müssen dies unterstützen. VMDK bietet keine native Komprimierung;"
         ],
         [
           "text",
@@ -3549,7 +3698,7 @@
         ],
         [
           "text",
-          " wird beim Booten mit Warnung ignoriert und der Sitzungsmanager lehnt einen"
+          "wird beim Booten mit einer Warnung ignoriert und der Session Manager lehnt einen"
         ],
         [
           "text",
@@ -3571,7 +3720,7 @@
         ],
         [
           "text",
-          "-VMDK-Codec ab. LUKS2 bleibt eine optionale, separate Verschlüsselungsschicht. Beide Modi veröffentlichen"
+          "VMDK-Codec ab. LUKS2 bleibt eine optionale, separate Verschlüsselungsschicht. Beide Modi veröffentlichen"
         ],
         [
           "text",
@@ -3579,7 +3728,7 @@
         ],
         [
           "text",
-          "ihren tatsächlichen Sitzungsmodus und den zugehörigen "
+          "ihren tatsächlichen Sitzungsmodus und das zugehörige "
         ],
         [
           "span",
@@ -3593,7 +3742,7 @@
         ],
         [
           "text",
-          " im geschützten Boot-Status,"
+          "im geschützten Boot-Status,"
         ],
         [
           "text",
@@ -3601,7 +3750,7 @@
         ],
         [
           "text",
-          "und beide Shutdown-Implementierungen schließen dieses Gerät, nachdem alle Nutzer beendet sind."
+          "und beide Shutdown-Implementierungen schließen dieses Gerät, nachdem alle Nutzer beendet wurden."
         ]
       ]
     ],
@@ -3681,7 +3830,7 @@
         ],
         [
           "text",
-          "Anbindungsrichtlinien. Direkte Modi erfordern derzeit ext2/ext4 als Unterbau. "
+          "Anbindungsrichtlinien. Direkte Modi erfordern derzeit ext2/ext4 als Basis. "
         ],
         [
           "span",
@@ -3695,7 +3844,7 @@
         ],
         [
           "text",
-          " bindet ein bestehendes Dateisystem ein; "
+          "bindet ein bestehendes Dateisystem ein; "
         ],
         [
           "span",
@@ -3709,7 +3858,7 @@
         ],
         [
           "text",
-          " gibt das vom Helfer verwaltete Gerät nach dem letzten Nutzer frei. Manuelles "
+          "gibt das vom Helfer verwaltete Gerät frei, nachdem der letzte Nutzer geschlossen hat. Manuelle "
         ],
         [
           "span",
@@ -3723,7 +3872,59 @@
         ],
         [
           "text",
-          " hat eine explizite Lebensdauer. Dadurch wird kein Dateisystem erstellt oder LUKS entsperrt."
+          "haben eine explizite Lebensdauer. Dadurch wird kein Dateisystem erstellt oder LUKS entsperrt."
+        ]
+      ]
+    ],
+    [
+      "block",
+      "paragraph",
+      [
+        [
+          "text",
+          "Tmpfs-Backing wird für beide Formate mit "
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              "writeback"
+            ]
+          ]
+        ],
+        [
+          "text",
+          ", "
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              "writethrough"
+            ]
+          ]
+        ],
+        [
+          "text",
+          ", und "
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              "unsafe"
+            ]
+          ]
+        ],
+        [
+          "text",
+          "unterstützt; Direct-I/O-Modi werden abgelehnt, statt stillschweigend geändert zu werden. Die Flush-Reihenfolge macht eine tmpfs-gestützte Sitzung nicht über einen Shutdown hinaus dauerhaft. Diese Unterstützung bildet die Grundlage für DynBlk/VMDK RAM-Sitzungen, deren Änderungen explizit im Ursprungs-Store gespeichert werden müssen."
         ]
       ]
     ],
@@ -3744,7 +3945,7 @@
       [
         [
           "text",
-          "Im Raw-Modus wird eine "
+          "Im Raw-Modus wird eine einzelne "
         ],
         [
           "span",
@@ -3758,7 +3959,7 @@
         ],
         [
           "text",
-          "-Datei mit ext4 verwendet. Die Dateigröße wird bei der Erstellung auf die gewünschte logische Kapazität gesetzt, sodass – anders als bei dynamischen Backends – die Kapazität bis zu einer expliziten Erweiterung fest bleibt. Das untere Dateisystem kann unbeschriebene Bereiche zwar spärlich abbilden, aber MiniOS behandelt Raw dennoch als Speicher mit fester Kapazität und prüft den verfügbaren Speicherplatz vor dem Erstellen oder Erweitern. Da alles in einer Host-Datei liegt, ist FAT32 auf 4000 MiB begrenzt."
+          "-Datei mit ext4 verwendet. Die Dateigröße wird bei der Erstellung auf die gewünschte logische Kapazität festgelegt, sodass – im Gegensatz zu den dynamischen Backends – die Kapazität bis zu einer expliziten Erweiterung fest bleibt. Das darunterliegende Dateisystem kann nicht beschriebene Bereiche zwar spärlich speichern, aber MiniOS behandelt Raw dennoch als Speicher mit fester Kapazität und prüft vor dem Erstellen oder Erweitern auf ausreichend verfügbaren Speicherplatz. Da alles in einer Host-Datei liegt, ist FAT32 auf 4000 MiB begrenzt."
         ]
       ]
     ],
@@ -3768,7 +3969,7 @@
       [
         [
           "text",
-          "Vorhandene Raw-Images werden mit "
+          "Vor dem schreibbaren Einbinden werden vorhandene Raw-Images mit "
         ],
         [
           "span",
@@ -3782,7 +3983,7 @@
         ],
         [
           "text",
-          " vor dem beschreibbaren Einhängen geprüft. Beim Wachstum wird "
+          " überprüft. Beim Vergrößern wird zuerst "
         ],
         [
           "span",
@@ -3796,7 +3997,7 @@
         ],
         [
           "text",
-          " erweitert und ext4 mit "
+          " erweitert und anschließend ext4 mit "
         ],
         [
           "span",
@@ -3810,7 +4011,7 @@
         ],
         [
           "text",
-          " vergrößert; Verkleinerung wird nicht unterstützt. Ein fehlgeschlagener Check oder Mount erhält das Image zur Wiederherstellung und setzt den Boot in RAM fort. Raw benötigt keinen FUSE-Daemon oder spezielle Blockspeicher-Metadaten, was die Wiederherstellung einfach macht, aber es fehlt das Thin-Capacity-Verhalten von DynFileFS und DynBlk."
+          " vergrößert; Verkleinerungen werden nicht unterstützt. Bei einem fehlgeschlagenen Check oder Mount bleibt das Image zur Wiederherstellung erhalten und der Bootvorgang wird in RAM fortgesetzt. Raw benötigt weder einen FUSE-Daemon noch eigene Block-Storage-Metadaten, was das Wiederherstellungsmodell einfach macht, aber das Thin-Capacity-Verhalten von DynFileFS und DynBlk fehlt."
         ]
       ]
     ],
@@ -3831,7 +4032,7 @@
       [
         [
           "text",
-          "LUKS2 ist eine optionale Verschlüsselungsschicht, die beim Anlegen mit "
+          "LUKS2 ist eine optionale Verschlüsselungsschicht, die beim Anlegen einer "
         ],
         [
           "span",
@@ -3845,7 +4046,7 @@
         ],
         [
           "text",
-          " ausgewählt werden kann, wenn eine Raw-, DynFileFS-, DynBlk- oder VMDK-Session erstellt wird. Bestehende Sessions übernehmen ihren Verschlüsselungsstatus aus den Sitzungsmetadaten; die Angabe von "
+          " Raw-, DynFileFS-, DynBlk- oder VMDK-Session ausgewählt werden kann. Bestehende Sessions übernehmen ihren Verschlüsselungsstatus aus den Sitzungsmetadaten; eine spätere Angabe von "
         ],
         [
           "span",
@@ -3859,7 +4060,7 @@
         ],
         [
           "text",
-          " zu einem späteren Zeitpunkt ändert oder konvertiert eine bestehende unverschlüsselte Session nicht."
+          " ändert oder konvertiert eine bestehende unverschlüsselte Session nicht."
         ]
       ]
     ],
@@ -3869,7 +4070,7 @@
       [
         [
           "text",
-          "Die Verschlüsselungsgrenze hängt vom Backend ab: Bei Raw wird "
+          "Die Verschlüsselungsgrenze hängt vom Backend ab: Raw bindet "
         ],
         [
           "span",
@@ -3883,7 +4084,7 @@
         ],
         [
           "text",
-          " über ein Loop-Device eingebunden und LUKS2 innerhalb dieser Datei platziert; DynFileFS bindet das bereitgestellte "
+          " über ein Loop-Device ein und platziert LUKS2 innerhalb dieser Datei; DynFileFS bindet sein bereitgestelltes "
         ],
         [
           "span",
@@ -3897,7 +4098,7 @@
         ],
         [
           "text",
-          " ebenfalls über ein Loop-Device ein und verschlüsselt dieses logische Abbild; DynBlk nutzt das zugewiesene "
+          " ebenfalls über ein Loop-Device ein und verschlüsselt dieses logische Abbild; DynBlk verwendet sein zugewiesenes "
         ],
         [
           "span",
@@ -3911,7 +4112,7 @@
         ],
         [
           "text",
-          " Blockgerät direkt; VMDK verwendet das vom gleichen DynBlk-Treiber bereitgestellte Blockgerät für sein geteiltes Sparse-Image. In allen vier Fällen erstellt MiniOS ein ext4-Dateisystem innerhalb von "
+          " Blockgerät direkt; VMDK nutzt das vom selben DynBlk-Treiber bereitgestellte Blockgerät für sein gesplittetes Sparse-Image. In allen vier Fällen erstellt MiniOS ein ext4-Dateisystem innerhalb von "
         ],
         [
           "span",
@@ -3925,7 +4126,7 @@
         ],
         [
           "text",
-          ", sodass die Dateisysteminhalte und Metadaten innerhalb des Mappers im Ruhezustand verschlüsselt sind. Backend-Metadaten außerhalb der LUKS-Grenze, VMDK-Deskriptoren, Boot-Dateien, Sitzungsmetadaten und andere Dateien auf dem Speichermedium bleiben unverschlüsselt."
+          ", sodass die Dateisysteminhalte und Metadaten im Mapper im Ruhezustand verschlüsselt sind. Backend-Metadaten außerhalb der LUKS-Grenze, VMDK-Deskriptoren, Bootdateien, Sitzungsmetadaten und andere Dateien auf dem Speichermedium bleiben unverschlüsselt."
         ]
       ]
     ],
@@ -3935,7 +4136,7 @@
       [
         [
           "text",
-          "Größenvorgaben, Wachstumsgrenzen, FAT32-Einschränkungen und das Verhalten bei Thin/Fixed Allocation gehören weiterhin zum jeweiligen Backend. Das initrd authentifiziert vor dem Vergrößern eines bestehenden verschlüsselten Backends, schließt den Mapper vor dem Backend-Wachstum, öffnet ihn dann erneut, prüft ext4 und erweitert das Dateisystem vor dem Mounten. Für verschlüsselte DynBlk wird die Backend-Komprimierung auf "
+          "Größenvorgaben, Wachstumslimits, FAT32-Beschränkungen und das Verhalten bei Thin/Fixed Allocation gehören weiterhin zum jeweiligen Backend. Das initrd authentifiziert sich, bevor ein bestehendes verschlüsseltes Backend vergrößert wird, schließt den Mapper vor dem Backend-Wachstum, öffnet ihn anschließend wieder, prüft ext4 und erweitert das Dateisystem vor dem Mounten. Bei verschlüsselten DynBlk wird die Backend-Komprimierung auf "
         ],
         [
           "span",
@@ -3959,7 +4160,7 @@
       [
         [
           "text",
-          "Bei der Erstellung wird das Passwort zweimal abgefragt. Bestehende verschlüsselte Sessions erlauben drei Entsperrversuche an der Boot-Konsole. Nach drei abgelehnten Passwörtern wird ein fataler Boot-Pfad ausgelöst: MiniOS fährt in RAM nicht fort, interpretiert die gleiche Session nicht als unverschlüsselt, wählt kein anderes Backend und erstellt keinen Ersatz. Andere Fehler beim Erstellen, Prüfen, Vergrößern oder Einbinden behalten ihr backend-spezifisches Wiederherstellungsverhalten ohne Fallback auf unverschlüsselte Daten bei. Passwörter werden weder in den Sitzungsmetadaten gespeichert noch als Befehlsargumente übergeben. Logische Exporte enthalten entschlüsselte Sitzungsdateien statt eines verschlüsselten Backend-Abbilds."
+          "Bei der Erstellung wird das Passwort zweimal abgefragt. Bestehende verschlüsselte Sessions erlauben drei Entsperrversuche auf der Boot-Konsole. Nach drei abgelehnten Passwörtern wird ein kritischer Bootpfad ausgelöst: MiniOS fährt in RAM nicht fort, interpretiert die Session nicht als unverschlüsselt, wählt kein anderes Backend und erstellt keinen Ersatz. Andere Fehler beim Erstellen, Prüfen, Vergrößern oder Mounten behalten ihr backend-spezifisches Wiederherstellungsverhalten ohne Rückfall auf unverschlüsselte Daten bei. Passwörter werden weder in den Sitzungsmetadaten gespeichert noch als Befehlsargumente übergeben. Logische Exporte enthalten entschlüsselte Sitzungsdateien statt eines verschlüsselten Backend-Abbilds."
         ]
       ]
     ],
@@ -3984,7 +4185,7 @@
         ],
         [
           "text",
-          " für Informationen zur Schutzgrenze und zu Backup-Überlegungen."
+          " für Informationen zur Schutzgrenze und zu Backup-Aspekten."
         ]
       ]
     ],
@@ -4005,7 +4206,7 @@
       [
         [
           "text",
-          "Das initrd aktiviert normalerweise eine bestehende SquashFS-Sitzung. Die interaktive Einrichtung erstellt Generation-0-Metadaten mit aktiviertem Shutdown-Speichern, legt aber kein "
+          "Das initrd aktiviert normalerweise eine bestehende SquashFS-Sitzung. Die interaktive Einrichtung erzeugt Metadaten der Generation Null mit aktiviertem Speichern beim Herunterfahren, erstellt jedoch kein "
         ],
         [
           "span",
@@ -4019,7 +4220,7 @@
         ],
         [
           "text",
-          " an; die beschreibbare obere Ebene existiert nur in RAM, bis das laufende System erstmals auf Anforderung oder beim Herunterfahren speichert. Eine Generation-0-Sitzung ist nur gültig, wenn Snapshot-Artefaktfelder und "
+          "; die beschreibbare obere Ebene existiert nur in RAM, bis das laufende System das erste Mal auf Anforderung oder beim Herunterfahren speichert. Eine Sitzung der Generation Null ist nur gültig, wenn Snapshot-Artefaktfelder und "
         ],
         [
           "span",
@@ -4033,7 +4234,7 @@
         ],
         [
           "text",
-          " fehlen. Für spätere Generationen validiert die Aktivierung strikte, eindeutig gesetzte Metadaten für den Snapshot, einschließlich dessen Digest, komprimierter und unkomprimierter Größe, Eintragszahl, Union-Typ und Speicherpolitik. Außerdem werden Dateityp und exakte Größe, verfügbarer RAM und Swap, der SHA-256-Digest vor und nach der Extraktion sowie die aktuelle Union-Kompatibilität geprüft."
+          " fehlen. Bei späteren Generationen validiert die Aktivierung strikte, eindeutig zugewiesene Metadaten für den Snapshot, einschließlich seines Digests, der komprimierten und unkomprimierten Größe, der Eintragsanzahl, des Union-Typs und der Speicherpolitik. Außerdem werden Dateityp und exakte Größe, verfügbarer RAM und Swap, der SHA-256-Digest vor und nach der Extraktion sowie die aktuelle Union-Kompatibilität geprüft."
         ]
       ]
     ],
@@ -4043,7 +4244,7 @@
       [
         [
           "text",
-          "Der Snapshot wird mit striktem Fehler- und xattr-Handling in ein begrenztes, temporäres ext4-Image in RAM extrahiert. Für OverlayFS enthält dieses Image separate "
+          "Der Snapshot wird mit strikter Fehler- und xattr-Behandlung in ein begrenztes, temporäres ext4-Abbild in RAM extrahiert. Für OverlayFS enthält dieses Abbild getrennte "
         ],
         [
           "span",
@@ -4071,7 +4272,7 @@
         ],
         [
           "text",
-          "-Verzeichnisse; für AUFS ist dessen Root der beschreibbare Zweig."
+          " Verzeichnisse; bei AUFS ist das Root-Verzeichnis der beschreibbare Zweig."
         ],
         [
           "text",
@@ -4079,7 +4280,7 @@
         ],
         [
           "text",
-          "Fehlerhafte Metadaten, unzureichender Speicher, Digest-Änderungen, Extraktionsfehler oder eine ungültige Policy führen zum Aktivierungsfehler und lassen den Boot mit dem normalen RAM Upper weiterlaufen."
+          "Fehlerhafte Metadaten, unzureichender Speicher, Digest-Änderungen, Extraktionsfehler oder eine ungültige Richtlinie verhindern die Aktivierung und lassen den Bootvorgang auf dem gewöhnlichen RAM-Upper."
         ]
       ]
     ],
@@ -4103,7 +4304,7 @@
         ],
         [
           "text",
-          " bedeutet, dass der vorherige Boot den sauberen Shutdown-Übergang nicht abgeschlossen hat. SquashFS warnt dann und stellt den zuletzt erfolgreich gespeicherten "
+          " bedeutet, dass der vorherige Bootvorgang den sauberen Herunterfahrensübergang nicht abgeschlossen hat. SquashFS warnt dann und stellt den zuletzt erfolgreich gespeicherten "
         ],
         [
           "span",
@@ -4117,7 +4318,7 @@
         ],
         [
           "text",
-          " wieder her; nicht gespeicherte Änderungen aus dem unterbrochenen Boot sind keine zweite Rollback-Generation."
+          " wieder her; nicht gespeicherte Änderungen aus dem unterbrochenen Bootvorgang gelten nicht als zweite Rollback-Generation."
         ]
       ]
     ],
@@ -4127,7 +4328,7 @@
       [
         [
           "text",
-          "Der MiniOS-Sitzungsmanager und das System-Backend zum Speichern erstellen und ersetzen SquashFS-Snapshots atomar durch exakte Erfassung. Beim Booten kann ein vorhandener Snapshot von unterstützten beschreibbaren FAT-, exFAT- oder NTFS-Medien gelesen werden, da die Extraktion im temporären ext4-Upper erfolgt. Erstellung und exaktes Speichern bleiben dateisystemabhängig: Der Sitzungsspeicher muss privaten Arbeitsbereich, Linux-Metadaten und dauerhafte Veröffentlichung auf einem geeigneten POSIX-Dateisystem unterstützen."
+          "Der MiniOS-Sitzungsmanager und das System-Speicher-Backend erstellen und ersetzen SquashFS-Snapshots atomar durch exakte Erfassung. Die Boot-Aktivierung kann einen vorhandenen Snapshot von beschreibbarem FAT-, exFAT- oder NTFS-Speicher lesen, da die Extraktion im temporären ext4-Upper erfolgt. Erstellung und exaktes Speichern bleiben dateisystemabhängig: Der Sitzungspeicher muss die Erstellung eines privaten Arbeitsbereichs, Linux-Metadaten und eine dauerhafte Veröffentlichung auf einem geeigneten POSIX-Dateisystem unterstützen."
         ]
       ]
     ],
@@ -4137,7 +4338,7 @@
       [
         [
           "text",
-          "Beim Speichern erfasst das Backend zuerst einen stabilen Dateibaum im privaten, root-eigenen Speicher, wenn das initrd ein vertrauenswürdiges tmpfs mit genügend Platz bereitstellt. Ist RAM nicht ausreichend, wird stattdessen der vorherige Festplattenarbeitsbereich genutzt. Der Kompressor schreibt direkt in ein privates Modus-0700-Verzeichnis auf dem Sitzungsdateisystem, nicht in ein zusätzliches RAM-Image mit anschließendem Festplattenkopieren. MiniOS prüft das komprimierte Ergebnis und dessen Identität, synchronisiert es, verschiebt es auf einen privaten Kandidatennamen und validiert den Kandidaten erneut, bevor der aktive "
+          "Beim Speichern erfasst das Backend zunächst einen stabilen Dateibaum im privaten, root-eigenen Speicher, sofern das initrd ein vertrauenswürdiges tmpfs mit ausreichend Platz bereitstellt. Ist RAM unzureichend, wird stattdessen der vorherige Festplattenarbeitsbereich verwendet. Der Kompressor schreibt direkt in ein privates Verzeichnis mit Modus 0700 auf dem Sitzungsdateisystem, nicht in ein zusätzliches RAM-Abbild mit anschließendem Kopiervorgang. MiniOS prüft das komprimierte Ergebnis und dessen Identität, synchronisiert es, verschiebt es auf einen privaten Kandidatennamen und validiert den Kandidaten erneut, bevor der aktive "
         ],
         [
           "span",
@@ -4161,7 +4362,7 @@
       [
         [
           "text",
-          "Bei einer gesunden, dauerhaften Sitzung werden "
+          "Bei einer intakten, dauerhaft gespeicherten Sitzung werden "
         ],
         [
           "span",
@@ -4203,11 +4404,11 @@
         ],
         [
           "text",
-          " im nummerierten Sitzungsverzeichnis bind-gemountet. Diese Startdiagnosen werden daher unabhängig vom RAM Upper und dem Shutdown-Snapshot geschrieben. Ein Boot, dessen Persistenzspeicher nicht dauerhaft aktiviert wurde, kann nicht garantieren, dass diese Logs einen Neustart überstehen. Normale Logs und Caches können separat konfiguriert werden; siehe "
+          " innerhalb der nummerierten Sitzung eingebunden. Diese Startdiagnosen werden daher unabhängig vom RAM-Upper und dem Shutdown-Snapshot geschrieben. Ein Boot, dessen Persistenzspeicher nicht dauerhaft aktiviert wurde, kann nicht garantieren, dass diese Protokolle einen Neustart überstehen. Gewöhnliche Protokolle und Caches können separat konfiguriert werden; siehe "
         ],
         [
           "link",
-          "/maintenance-and-recovery/Performance.md#reduzieren-sie-cache-und-protokollschreibvorg%C3%A4nge-mit-perch",
+          "/maintenance-and-recovery/Performance.md#reduzieren-sie-cache-und-log-schreibvorg%C3%A4nge-mit-perch",
           null,
           [
             [
@@ -4228,7 +4429,7 @@
       [
         [
           "text",
-          "SquashFS hat keine "
+          "SquashFS besitzt keine "
         ],
         [
           "span",
@@ -4242,7 +4443,7 @@
         ],
         [
           "text",
-          ": Die gespeicherte Größe folgt den komprimierten erfassten Änderungen, während der Laufzeitspeicher durch das extrahierte beschreibbare Upper bestimmt wird. Die MiniOS-LUKS-Persistenzschicht umschließt "
+          ": Die gespeicherte Größe entspricht den komprimiert erfassten Änderungen, während der Arbeitsspeicher zur Laufzeit durch das extrahierte beschreibbare Upper bestimmt wird. Die MiniOS-LUKS-Persistenzschicht kapselt "
         ],
         [
           "span",
@@ -4256,7 +4457,7 @@
         ],
         [
           "text",
-          " nicht; falls Vertraulichkeit für Snapshots erforderlich ist, muss der zugrunde liegende Speicher außerhalb dieser Schicht verschlüsselt werden. Siehe "
+          " nicht; falls Vertraulichkeit des Snapshots erforderlich ist, muss der zugrundeliegende Speicher außerhalb dieser Schicht verschlüsselt werden. Siehe "
         ],
         [
           "link",
@@ -4278,11 +4479,11 @@
     [
       "heading",
       2,
-      "union-aktivierung-und-wiederherstellungsgrenze",
+      "grenze-für-union-aktivierung-und-wiederherstellung",
       [
         [
           "text",
-          "Union-Aktivierung und Wiederherstellungsgrenze"
+          "Grenze für Union-Aktivierung und Wiederherstellung"
         ]
       ]
     ],
@@ -4292,7 +4493,7 @@
       [
         [
           "text",
-          "Für AUFS wird das aktivierte Änderungs-Root zum beschreibbaren Branch 0. Bei OverlayFS erstellt das initrd "
+          "Für AUFS wird das aktivierte Änderungs-Root zu Zweig null mit Schreibzugriff. Bei OverlayFS erstellt das initrd "
         ],
         [
           "span",
@@ -4320,7 +4521,7 @@
         ],
         [
           "text",
-          " unterhalb des aktivierten Änderungs-Roots und mountet die schreibgeschützten Module als untere Verzeichnisse. Das initrd prüft dann den Live-AUFS-Branch oder OverlayFS "
+          " unterhalb des aktivierten Änderungs-Roots und bindet die schreibgeschützten Module als untergeordnete Verzeichnisse ein. Das initrd prüft anschließend den Live-AUFS-Zweig oder OverlayFS "
         ],
         [
           "span",
@@ -4334,7 +4535,7 @@
         ],
         [
           "text",
-          " bevor Persistenz als aktiv veröffentlicht wird."
+          " bevor die Persistenz als aktiv veröffentlicht wird."
         ]
       ]
     ],
@@ -4344,7 +4545,7 @@
       [
         [
           "text",
-          "Schlägt ein Persistenz-Backend, ein Metadaten-Update oder diese Prüfung fehl, werden die Mounts soweit möglich rückgängig gemacht, kein erfolgreicher Persistenzstatus veröffentlicht und der beschreibbare Boot läuft in RAM weiter. Ein Fehler beim Erstellen der Root-Union führt zur fatalen initramfs-Shell. Das Verlassen dieser Shell kann die Einrichtung mit einem ungültigen Root fortsetzen; dies ist keine Reparatur oder ein sicherer Fallback. AUFS behält best-effort-Modul-Branch-Anhänge bei, aber eine unvollständige Union überschreitet die Wiederherstellungsgrenze: MiniOS markiert Persistenz dann nicht als aktiv."
+          "Schlägt ein Persistenz-Backend, ein Metadaten-Update oder diese Überprüfung fehl, werden die entsprechenden Einbindungen – soweit möglich – rückgängig gemacht, es wird kein erfolgreicher Persistenzstatus veröffentlicht und der beschreibbare Bootvorgang läuft in RAM weiter. Gelingt der Aufbau der Root-Union nicht, wird die fatale Initramfs-Shell gestartet. Das Verlassen dieser Shell kann die Einrichtung mit einem ungültigen Root fortsetzen; dies ist jedoch weder eine Reparatur noch eine sichere Rückfallebene. AUFS behält nach Möglichkeit das Anfügen von Modulzweigen bei, aber eine unvollständige Union überschreitet die Wiederherstellungsgrenze: MiniOS markiert die Persistenz nicht als aktiv."
         ]
       ]
     ],
@@ -4354,7 +4555,7 @@
       [
         [
           "text",
-          "Fehler bei Container-Prüfungen vermeiden absichtlich das beschreibbare Einhängen einer verdächtigen Sitzung."
+          "Fehlschläge bei der Container-Prüfung verhindern absichtlich, dass eine verdächtige Sitzung mit Schreibrechten eingehängt wird."
         ],
         [
           "text",
@@ -4362,7 +4563,7 @@
         ],
         [
           "text",
-          "Ersetzen oder rekonstruieren Sie Sitzungsdateien nicht während des Bootvorgangs. Sichern Sie zuerst den betroffenen Speicher; siehe "
+          "Ersetzen oder rekonstruieren Sie während des Bootvorgangs keine Sitzungsdateien. Sichern Sie zuerst den betroffenen Speicher; siehe "
         ],
         [
           "link",
@@ -4371,7 +4572,7 @@
           [
             [
               "text",
-              "Backup von MiniOS"
+              "Sicherung von MiniOS"
             ]
           ]
         ],
@@ -4399,6 +4600,240 @@
     [
       "heading",
       2,
+      "ventoy-persistence-plugin",
+      [
+        [
+          "text",
+          "Ventoy Persistence-Plugin"
+        ]
+      ]
+    ],
+    [
+      "block",
+      "paragraph",
+      [
+        [
+          "text",
+          "Ein vom Ventoy Persistence-Plugin ausgewähltes Backend umgeht die Entdeckung von nummerierten Sitzungen. MiniOS löst die Zuordnung von Ventoy"
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              "vtoy_persistent"
+            ]
+          ]
+        ],
+        [
+          "text",
+          "-Geräten auf, erfordert ein ext4-Image mit Schreibzugriff und verwendet ein"
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              "changes/"
+            ]
+          ]
+        ],
+        [
+          "text",
+          "Verzeichnis als AUFS-Upper oder"
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              "changes/"
+            ]
+          ]
+        ],
+        [
+          "text",
+          "plus"
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              "workdir/"
+            ]
+          ]
+        ],
+        [
+          "text",
+          "für OverlayFS. Es erstellt keine"
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              "minios/changes/"
+            ]
+          ]
+        ],
+        [
+          "text",
+          ","
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              "session.conf"
+            ]
+          ]
+        ],
+        [
+          "text",
+          ", oder nummerierte Sitzungen innerhalb dieses Images. Persistenz erfordert weiterhin eine anerkannte Persistenz-Anfrage;"
+        ],
+        [
+          "span",
+          "strong",
+          [
+            [
+              "text",
+              "Ohne Speichern starten"
+            ]
+          ]
+        ],
+        [
+          "text",
+          "bleibt temporär."
+        ]
+      ]
+    ],
+    [
+      "block",
+      "paragraph",
+      [
+        [
+          "text",
+          "Beim ersten Einsatz wird das Union-Format in"
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              ".minios-union"
+            ]
+          ]
+        ],
+        [
+          "text",
+          "gespeichert. Ein anderes Union-Backend, fehlendes Gerät, falsches Dateisystem, nicht beschreibbares Image oder fehlgeschlagene Union-Aktivierung führt zu einer Warnung und einem neuen RAM-Upper. Ein anderes Image wird niemals nur wegen eines übereinstimmenden Dateisystem-Labels verwendet."
+        ]
+      ]
+    ],
+    [
+      "block",
+      "paragraph",
+      [
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              "perchdir"
+            ]
+          ]
+        ],
+        [
+          "text",
+          "Sitzungsauswahl und"
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              "perchtoram"
+            ]
+          ]
+        ],
+        [
+          "text",
+          "werden bei einem ausgewählten Plugin-Image ignoriert; Änderungen bleiben auf diesem Image, auch bei System"
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              "toram"
+            ]
+          ]
+        ],
+        [
+          "text",
+          ". Sitzungsmanager und"
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              "minios-session"
+            ]
+          ]
+        ],
+        [
+          "text",
+          "verweigern Vorgänge, einschließlich benutzerdefinierter Sitzungsverzeichnisse. Wählen Sie ein anderes Image in Ventoy, um die Umgebung zu wechseln. Ohne ausgewähltes Plugin-Backend verwenden normale Ventoy-Starts das übliche MiniOS-Modell für nummerierte Sitzungen. Siehe"
+        ],
+        [
+          "link",
+          "/installing-minios/installation-tools/Ventoy.md",
+          null,
+          [
+            [
+              "text",
+              "Ventoy"
+            ]
+          ]
+        ],
+        [
+          "text",
+          "."
+        ]
+      ]
+    ],
+    [
+      "block",
+      "paragraph",
+      [
+        [
+          "text",
+          "<a id=\"active-running-and-current-boot-state\">"
+        ],
+        [
+          "text",
+          "</a>"
+        ]
+      ]
+    ],
+    [
+      "heading",
+      2,
       "aktiver-laufender-und-aktueller-boot-status",
       [
         [
@@ -4413,7 +4848,7 @@
       [
         [
           "text",
-          "In dauerhaften Sitzungsmetadaten ist "
+          "In den dauerhaften Sitzungsmetadaten "
         ],
         [
           "span",
@@ -4427,7 +4862,7 @@
         ],
         [
           "text",
-          " die "
+          " ist die "
         ],
         [
           "span",
@@ -4441,7 +4876,7 @@
         ],
         [
           "text",
-          " Sitzung, die für das nächste Resume ausgewählt wurde, während "
+          " Sitzung, die für den nächsten Wiederanlauf ausgewählt wurde, während "
         ],
         [
           "span",
@@ -4455,7 +4890,7 @@
         ],
         [
           "text",
-          " die Sitzung ist, die als Quelle für das aktuelle Boot aufgezeichnet wurde. Die Aktivierung schreibt beide Felder und markiert diese Sitzung als "
+          " die Sitzung ist, die als Quelle für den aktuellen Boot-Vorgang aufgezeichnet wurde. Die Aktivierung schreibt beide Felder und markiert diese Sitzung als "
         ],
         [
           "span",
@@ -4477,7 +4912,7 @@
         ],
         [
           "text",
-          "Nachdem die Persistenz-Mounts bei einem sauberen Shutdown entfernt wurden, löscht MiniOS "
+          "Nachdem Persistenz-Mounts bei einem sauberen Shutdown entfernt wurden, entfernt MiniOS "
         ],
         [
           "span",
@@ -4515,7 +4950,7 @@
       [
         [
           "text",
-          "Diese Metadatenfelder können nach einem Absturz, fehlgeschriebenen Metadaten, fehlgeschlagener Union-Erstellung, kopiertem Speicher oder unterbrochenem Shutdown veraltet sein. Laufzeitkomponenten, die das Speichern erlauben, vertrauen nicht nur auf "
+          "Diese Metadatenfelder können nach einem Absturz, fehlgeschriebenen Metadaten, fehlgeschlagener Union-Erstellung, kopiertem Speicher oder unterbrochenem Shutdown veraltet sein. Laufzeitkomponenten, die das Speichern erlauben, vertrauen nicht allein auf "
         ],
         [
           "span",
@@ -4529,7 +4964,7 @@
         ],
         [
           "text",
-          ". Sie verwenden den geschützten aktuellen Boot-Status des initrd, der an Boot-ID, numerische Sitzung, Modus, tatsächliche Speicheridentität, Schreibstatus, Dauerhaftigkeit, verifizierte aktive Generation und – für DynBlk – das exakt angehängte "
+          ". Sie verwenden den geschützten aktuellen Boot-Status des initrd, der an die Boot-ID, die numerische Sitzung, den Modus, die tatsächliche Speicheridentität, den Schreibstatus, die Dauerhaftigkeit, die verifizierte aktive Generation und – bei DynBlk – das exakt angeschlossene "
         ],
         [
           "span",
@@ -4543,7 +4978,7 @@
         ],
         [
           "text",
-          "-Gerät gebunden ist. Ein fehlgeschlagener oder fehlender Current-Boot-Eintrag bedeutet, dass Persistenz nicht als genehmigtes Speicherziel verwendet werden darf."
+          " Gerät gebunden ist. Ein fehlender oder fehlerhafter aktueller Boot-Eintrag bedeutet, dass Persistenz nicht als zulässiges Speicherziel behandelt werden darf."
         ]
       ]
     ],
@@ -4581,7 +5016,7 @@
         ],
         [
           "text",
-          " werden unterstützte Sitzungscontainer vor der Aktivierung in ein dediziertes tmpfs kopiert. Die kopierte Sitzung kann beschreibbar sein und das laufende Upper bereitstellen, aber der geschützte aktuelle Boot-Status markiert sie als nicht dauerhaft und zeichnet eine separate "
+          " werden unterstützte Sitzungscontainer vor der Aktivierung in ein eigenes tmpfs kopiert. Die Kopie wird nur zugelassen, wenn sowohl der verfügbare Arbeitsspeicher als auch der freie tmpfs-Speicherplatz die Größe der Backing-Dateien zuzüglich Reserve abdecken; bei fehlgeschlagener Kopie bleibt der Betrieb auf dem Speicher mit Warnung erhalten. Die kopierte Sitzung kann das beschreibbare Upper bereitstellen, aber der geschützte aktuelle Boot-Status markiert sie als nicht dauerhaft und speichert eine separate "
         ],
         [
           "span",
@@ -4595,7 +5030,7 @@
         ],
         [
           "text",
-          "-Identität für den Originalspeicher auf. "
+          " Identität für den ursprünglichen Speicher. "
         ],
         [
           "span",
@@ -4623,21 +5058,7 @@
         ],
         [
           "text",
-          " kopiert jede unterstützte Raw-, DynFileFS-, DynBlk-, VMDK- oder SquashFS-Sitzung im Speicher. Native Verzeichnis-Sitzungen sind ausgeschlossen. Der aktuelle Sitzungsmanager nutzt "
-        ],
-        [
-          "span",
-          "code",
-          [
-            [
-              "text",
-              "ram-origin"
-            ]
-          ]
-        ],
-        [
-          "text",
-          " zur Auflösung des Originalspeichers per Dateisystem-UUID und kann die RAM-basierte Sitzung explizit zurückspeichern oder als neue nummerierte Sitzung veröffentlichen. Nicht gespeicherte RAM-Änderungen gehen dennoch verloren, wenn kein erfolgreiches Zurückschreiben erfolgt."
+          " kopiert jede unterstützte Raw-, DynFileFS-, DynBlk-, VMDK- oder SquashFS-Sitzung im Speicher. Native Verzeichnisdaten werden nicht kopiert: Ein erfolgreicher nativer RAM-Antrag startet einen neuen, leeren DynBlk- oder DynFileFS-Container, außer bei einem Reset, der das Kopieren deaktiviert. Der aktuelle Sitzungsmanager ermittelt den ursprünglichen Speicher über die Dateisystem-UUID und kann die von RAM unterstützte Sitzung explizit zurückspeichern oder als neue nummerierte Sitzung anlegen. Nicht gespeicherte Änderungen an RAM gehen verloren, wenn kein erfolgreicher Rückschreibvorgang stattfindet."
         ]
       ]
     ],
@@ -4768,7 +5189,7 @@
         ],
         [
           "text",
-          " unterstützt DynFileFS-, DynBlk- und VMDK-Sitzungen. Bei einer unverschlüsselten Sitzung wird FITRIM auf dem tatsächlichen inneren ext4-Dateisystem ausgeführt, niemals auf dem kombinierten AUFS/OverlayFS-Root, und anschließend die Speicherbereinigung des jeweiligen Backends aufgerufen. Die DynFileFS-Bereinigung erfordert DynFileFS 4.6.0 oder neuer."
+          "unterstützt DynFileFS, DynBlk und VMDK-Sitzungen. Bei einer Klartext-Sitzung wird FITRIM direkt auf das eigentliche ext4-Dateisystem im Container ausgeführt, niemals auf das kombinierte AUFS/OverlayFS-Root, und anschließend wird die Speicherbereinigung des zugehörigen Backends aufgerufen. Die Bereinigung von DynFileFS erfordert DynFileFS 4.6.0 oder neuer."
         ]
       ]
     ],
@@ -4778,7 +5199,7 @@
       [
         [
           "text",
-          "Bei einer laufenden DynFileFS-Sitzung wechselt der Sitzungsmanager in einen kurzlebigen privaten Mount-Namespace, um "
+          "Für eine laufende DynFileFS-Sitzung wechselt der Session Manager in einen kurzlebigen privaten Mount-Namespace, um Zugriff auf "
         ],
         [
           "span",
@@ -4792,7 +5213,7 @@
         ],
         [
           "text",
-          " unterhalb des Live-ext4-Overmounts zu erreichen, ohne den aktiven Systemdienst, das Loop-Device oder Union-Mounts zu stören. Laufende DynBlk-/VMDK-Geräte werden gegen den geschützten aktuellen Boot-Status validiert. Inaktive Sitzungen werden temporär angehängt und gemountet; eine bereits vom Sitzungsmanager gemountete Sitzung nutzt diese bestehende Verbindung. Ein blockiertes Unmounten stoppt das Teardown, anstatt den Speicher unter einem laufenden Dateisystem zu trennen."
+          "unterhalb des aktiven ext4-Overmounts zu erhalten, ohne den laufenden System-Daemon, Loop-Devices oder Union-Mounts zu beeinträchtigen. Laufende DynBlk-/VMDK-Geräte werden mit dem geschützten aktuellen Boot-Status abgeglichen. Inaktive Sitzungen werden vorübergehend eingebunden und gemountet; eine bereits vom Session Manager gemountete Sitzung nutzt diese bestehende Einbindung erneut. Ein ausgelastetes Unmounten unterbricht den Abbauprozess, anstatt den Speicher unterhalb eines aktiven Dateisystems zu trennen."
         ]
       ]
     ],
@@ -4802,7 +5223,7 @@
       [
         [
           "text",
-          "Weder Boot noch Shutdown führen automatisch eine Kompaktierung durch. "
+          "Weder beim Start noch beim Herunterfahren wird die Kompaktierung automatisch ausgeführt."
         ],
         [
           "span",
@@ -4816,12 +5237,12 @@
         ],
         [
           "text",
-          " ist eine explizite Benutzerentscheidung im CLI oder als nicht geprüfte Option im Sitzungsmanager-Dialog und kann Live-Daten verschieben, was zu erhöhten Flash-Schreibvorgängen führt. Ohne diese Option geben Backends nur Speicher frei, den sie ohne Verschieben von Live-Daten zurückgeben können, z. B. lochbare Bereiche oder vollständig freie Dateiende; auf Dateisystemen wie exFAT können freigegebene Innenbereiche weiterhin im Container wiederverwendbar bleiben, auch wenn sie nicht an das Host-Dateisystem zurückgegeben werden. Verschlüsselte Sitzungen geben nur Speicher frei, der dem Backend bereits bekannt ist, und aktivieren Discard nicht stillschweigend über dm-crypt."
+          "ist eine explizite Benutzeraktion in der CLI oder die nicht aktivierte Option im Session Manager-Dialog und kann zu einer Verlagerung von Live-Daten führen, was die Anzahl der Schreibvorgänge auf Flash erhöht. Ohne diese Aktion geben Backends nur den Speicherplatz frei, den sie zurückgeben können, ohne Live-Daten zu verschieben, etwa lochbare Bereiche oder vollständig freie Dateiende; auf Dateisystemen wie exFAT bleiben freigegebene innere Bereiche innerhalb des Containers wiederverwendbar, auch wenn sie nicht an das Host-Dateisystem zurückgegeben werden können. Verschlüsselte Sitzungen geben nur den Speicherplatz frei, der dem Backend bereits bekannt ist, und aktivieren Discard über dm-crypt nicht stillschweigend."
         ]
       ]
     ]
   ],
-  "plain_text": "Persistenz-Interna\nDiese Seite erläutert die perch, perchdir, perchmode, perchsize, perchreserve, perchencrypt, perchcomp, und perchtoram Boot-Parameter. Diese Parameter steuern, wo Änderungen aus einer Live-Sitzung gespeichert werden, wie eine neue Sitzung erstellt wird und ob unterstützter Sitzungsspeicher in RAM kopiert wird. Für den Normalbetrieb wählen Sie einen persistenten Eintrag im Boot-Menü oder nutzen Sie stattdessen den MiniOS-Sitzungsmanager, anstatt die Parameter manuell zu bearbeiten.\nMiniOS baut das Live-Root aus schreibgeschützten Modulen und einer beschreibbaren oberen Ebene auf.\nDas initrd entscheidet, ob diese obere Ebene eine nummerierte persistente Sitzung oder ein temporäres Verzeichnis in RAM ist. Diese Seite beschreibt die Entscheidung und den Aktivierungspfad beim Booten. Die benutzerseitigen Steuerungen finden Sie unter Boot-Modi und Boot-Parameter.\nEinfach erklärt\nOhne einen Persistenz-Parameter speichert MiniOS Änderungen in RAM und verwirft sie beim Herunterfahren. Ein Persistenz-Parameter veranlasst MiniOS, beschreibbaren Speicher zu finden, eine nummerierte Sitzung auszuwählen oder zu erstellen, die Kompatibilität zu prüfen und diese Sitzung als beschreibbare Ebene zu verwenden.\nDas Anfordern von Persistenz garantiert nicht, dass sie aktiviert wurde. Ist das Ziel schreibgeschützt, voll, beschädigt oder inkompatibel, kann MiniOS mit einer temporären RAM-Ebene fortfahren. Lesen Sie die Startwarnung, bevor Sie sich auf gespeicherte Änderungen verlassen.\nParameter erklärt\nParameter | Wofür MiniOS steht | Typische Auswahl\nperchdir=resume | Öffnet die standardmäßig kompatible Sitzung und erstellt unter unterstützten Bedingungen einen Ersatz, falls diese nicht verwendet werden kann. | Normale tägliche Arbeit.\nperchdir=setup | Interaktive Auswahl des Persistenz-Backends sowie der unterstützten Verschlüsselungs- und Komprimierungsoptionen, anschließend wird eine neue nummerierte Sitzung erstellt. | Aktueller Neue Sitzung beginnen Boot-Menü-Eintrag.\nperchdir=new | Erstellt direkt eine neue nummerierte Sitzung mit dem gewünschten/Standard-perchmode, Verschlüsselung, Komprimierung und Größe, ohne den Backend-Auswahldialog anzuzeigen. | Skripterstellte oder Experten-Boot-Einträge mit bereits festgelegten Speicheroptionen.\nperchdir=ask | Zeigt gespeicherte Sitzungen an und ermöglicht die Auswahl. Wenn kein gespeicherter Sitzungsstand vorhanden ist, startet der Auswahldialog denselben Einrichtungsprozess wie bei perchdir=setup. | Mehrere Arbeitsbereiche auf einem Gerät, einschließlich der ersten interaktiven Einrichtung auf leerem Speicher.\nperchdir=NUMBER | Fordert eine bestimmte nummerierte Sitzung an. | Stabiler, benutzerdefinierter Boot-Eintrag nach Überprüfung der Sitzungs-ID.\nperchmode=MODE | Auswahl von native, dynfilefs, dynblk, vmdk, raw, oder squashfs. | Das zugrundeliegende Dateisystem und das gewünschte Persistenzmodell auswählen.\nperchencrypt=luks | Fügt beim Erstellen einer Raw-, DynFileFS, DynBlk- oder VMDK-Sitzung eine LUKS2-Schicht hinzu. | Verschlüsselt ein unterstütztes Container-Backend.\nperchsize=SIZE | Größe einer neuen oder wachsenden Container-Sitzung anfordern. | DynFileFS, DynBlk, VMDK oder Raw; Verschlüsselung ändert nichts an der Größenlogik des Backends.\nperchcomp=CODEC | Wählen Sie DynBlk Backend-Komprimierung für eine neu erstellte DynBlk-Sitzung. | none, lz4, lz4hc, lzo, lzo-rle, zstd, deflate, oder 842; die Verfügbarkeit hängt weiterhin vom laufenden Kernel ab. Komprimierung ist deaktiviert, wenn LUKS DynBlk umschließt.\nperchreserve=MB | Beim Festlegen der Größe eines neuen oder wachsenden Containers wird eine Reserve abgezogen und die Warnschwelle für wenig Speicherplatz gesetzt. | Beim Zuweisen eines Containers wird Arbeitsbereich freigelassen; dies ist kein Laufzeit-Kontingent.\nperch | Verwendet das ältere Wiederaufnahmeverhalten ohne automatische Ersatz-Erstellung. | Kompatibilität mit einem bestehenden benutzerdefinierten Eintrag; bevorzugen Sie perchdir=resume für aktuelle Menüs.\nperchtoram=off, perchtoram=trim, perchtoram=full | Steuert das Kopieren der Persistenz unabhängig vom System-toram. | off behält den ursprünglichen Speicher aktiv; trim kopiert nur die ausgewählte unterstützte Sitzung; full kopiert alle unterstützten Container-/SquashFS-Sitzungen.\nWenn Persistenz angefordert wird, setzt das System-toram standardmäßig auf perchtoram=trim, sofern kein expliziter Persistenz-RAM-Modus angegeben ist. Ohne System-toram, bleibt Persistenz standardmäßig auf dem Speicher erhalten. Eine kopierte Sitzung ist während der Ausführung nicht dauerhaft, aber der aktuelle Sitzungsmanager kann unterstützten RAM-basierten Zustand explizit im ursprünglichen Speicher sichern oder als neue Sitzung veröffentlichen, wenn der ursprüngliche Speicher verfügbar ist und mit seiner Boot-Identität übereinstimmt.\nPersistenz ist explizit\nDas initrd aktiviert die Persistenz-Verwaltung nur, wenn die Kernel-Befehlszeile einen dieser anerkannten Tokens enthält:\nperch\nperchdir=...\nperchmode=...\nperchencrypt=...\nperchsize=...\nperchcomp=...\nperchreserve=...\nFehlt einer dieser Tokens, auch wenn nur ein nicht erkannter perch... Name vorhanden ist, erstellt MiniOS ein neues beschreibbares Upper in RAM. Änderungen während dieses Starts werden beim Herunterfahren verworfen.\nDie Selektoren sind nicht alle gleichwertig:\nSelektor | Initrd-Verhalten\nperch | Versucht, den Standard aus den Metadaten wiederherzustellen. Erstellt keine Sitzung automatisch, wenn keine verwendbar ist oder Kompatibilitätsprüfungen fehlschlagen.\nperchdir=resume | Versucht den Metadaten-Standard und kann automatisch einen neuen kompatiblen Ersatz erstellen. Dies ist das aktuelle Resume-Verhalten im Boot-Menü.\nperchdir=setup | Öffnet zuerst den Backend-Auswahldialog, speichert die gewählten Backend-/Verschlüsselungs-/Komprimierungsoptionen und folgt dann dem Zuweisungspfad für neue Sitzungen.\nperchdir=new | Legt ein Verzeichnis mit einer numerischen ID an, die um eins höher ist als die höchste vorhandene ID. Es wird niemals ein bestehendes Verzeichnis wiederverwendet und der Backend-Auswahldialog wird nicht geöffnet.\nperchdir=ask | Bietet vorhandene Sitzungen an, falls vorhanden; eine inkompatible Sitzung erfordert eine Bestätigung. Gibt es keinen Standard/Sitzung im Speicher, wird auf setup umgeschaltet, sodass die erste Sitzung interaktiv erstellt werden kann.\nperchdir=NUMBER | Verwendet dieses Verzeichnis, wenn es existiert. Falls nicht, kann die Auswahl auf den in den Metadaten gespeicherten Standard zurückfallen; die angeforderte Nummer wird nicht reserviert.\nAndere anerkannte Persistenz-Parameter ohne Selektor führen denselben Legacy-Resume-Pfad wie ein reines perch: Sie fordern Persistenz an, erlauben aber keine automatische Erstellung. Kann durch Auswahl oder Aktivierung keine verwendbare obere Ebene bereitgestellt werden, läuft der Bootvorgang normal mit dem RAM Upper weiter und gibt eine Fehlerwarnung aus.\nSitzungsspeicher und Speicherort\nDer normale Speicher ist das changes-Verzeichnis neben den MiniOS-Daten, mit nummerierten Sitzungsverzeichnissen und session.conf oder session.json Metadaten:\nminios/changes/\n|-- session.conf\n|-- session.json\n|-- 1/\n`-- 2/\nDer Speicher kann stattdessen als Gerät plus optionalem Pfad ausgewählt werden. Akzeptierte Formen sind ein direkter /dev/...-Pfad, /dev/disk/by-label/LABEL/..., /dev/mapper/..., label:LABEL/..., askdisk und askdisk:custom:path. Der durch Doppelpunkte getrennte Suffix wird zu einem Pfad unterhalb des gewählten Geräts; Slash-Syntax nach askdisk ignoriert diesen benutzerdefinierten Pfad stillschweigend. Ein ausgewähltes Unterverzeichnis wird als Sitzungsspeicher bind-gemountet. MiniOS kann auch eine Persistenz-Partition auf derselben Festplatte und unterstützten Ventoy-Persistenzspeicher erkennen.\nVor der Sitzungswahl muss das initrd den Speicherort beschreibbar einhängen und nachweisen, dass es im Speicher einen Marker anlegen und entfernen kann. Ein Blockgerät, das nicht zum Schreiben geöffnet werden kann, ein schreibgeschütztes Mount, ein nicht erreichbarer Pfad oder ein fehlgeschlagener Schreibtest lehnt die Persistenz für diesen Boot ab. Vorhandene Sitzungen werden nicht allein dadurch vertraut, dass ihre Dateien lesbar sind.\nAuswahl und Kompatibilität\nSitzungsmetadaten erfassen den Speichermodus und können die MiniOS-Version, Edition, Union-Dateisystem und Containergröße speichern. Resume vergleicht den gespeicherten Modus, die Version, Edition und Union mit dem gewünschten Modus und dem aktuellen System.\nFehlende Legacy-Kompatibilitätsfelder werden nicht als Inkompatibilität gewertet.\nDas Schlüsselwort perchdir=resume erstellt eine neue nummerierte Sitzung, wenn der Standard fehlt oder wenn eine Abweichung bei Modus, Version, Edition oder Union den Standard ungeeignet macht. Ein reines perch, eine direkte numerische Auswahl und andere Legacy-Resume-Anfragen lehnen einen automatischen Ersatz ab und setzen den Bootvorgang nach einem Auswahlfehler in RAM fort. perchdir=ask zeigt Kompatibilitätsinformationen an und erlaubt eine explizite Überschreibung. Eine neue Sitzung verwendet standardmäßig native, sofern kein anderer Modus angefordert wurde.\nDer Speichermodus ist Teil der Kompatibilität. Erreicht die Auswahl das Backend-Dispatch, fällt ein unbekannter angeforderter Modus zurück auf native, dessen Probe dann ggf. DynFileFS auf ungeeignetem Speicher auswählt. Eine vorhandene Sitzung mit anderem gespeichertem Modus kann stattdessen bereits an der Kompatibilitätsprüfung scheitern; eine Legacy-Resume-Anfrage läuft dann in RAM weiter, anstatt diesen Fallback zu erreichen.\nSpeicherreserve und Größen\nMiniOS verwendet 256 MiB als Standard-Reserve und Warnschwelle für wenig Speicher. Die Berechnung basiert auf 1024-Byte-Dateisystemblöcken. perchreserve akzeptiert eine positive ganze Zahl ohne Einheit, ist auf 4096 begrenzt und fällt auf 256 zurück, wenn sie fehlt oder ungültig ist. Die Reserve reduziert den Speicherplatz, der einem neuen oder wachsenden Container angeboten wird. Es handelt sich nicht um ein Kontingent: Eine native Sitzung oder spätere Schreibvorgänge können den verbleibenden Dateisystemplatz weiterhin nutzen. Beim Booten wird gewarnt, wenn der aktuelle freie Speicher den Schwellenwert erreicht oder unterschreitet.\nContainergrößen verwenden ganze Werte, die in MiB zugewiesen werden:\nEine reine Zahl, M, oder MB bedeutet MiB.\nG oder GB multipliziert die Zahl mit 1000 MiB.\nT oder TB multipliziert die Zahl mit 1.000.000 MiB.\nRaw-Container sind auf 1.000.000 MiB und durch den verfügbaren Speicher nach Reserve begrenzt. DynFileFS hat ein eigenes RAM-abhängiges Limit und eine harte Obergrenze von 2.000.000 MiB. DynBlk erhält sein natives Geometrie-Limit von dynblk limits --format dynblk; MiniOS erzwingt keine separate 512-GiB-Grenze.\nRaw ist eine einzelne Backing-Datei, daher begrenzt FAT32 sie auf 4000 MiB in MiniOS. Das gleiche Limit gilt, wenn Raw in LUKS2 eingebettet ist.\nEine neue Raw-Sitzung verwendet standardmäßig 4000 MiB. Verschlüsselung erzeugt keine eigene LUKS-Größenrichtlinie: Ein verschlüsselter Raw-, DynFileFS-, DynBlk- oder VMDK-Sitzung behält die Größenregeln des zugrunde liegenden Backends bei.\nEine neue, vom initrd erstellte DynFileFS-Sitzung ohne perchsize nutzt bis zu 16 GiB logische Kapazität. Falls der zugrunde liegende Speicher nach perchreserve und DynFileFS-Index-Overhead nicht so viel aufnehmen kann, wird der Standard auf die verfügbare Kapazität reduziert. Das Format-400-Index benötigt etwa 2 MiB RAM und etwa 2 MiB Backing-Speicher pro GiB deklarierter Kapazität, auch wenn die Nutzdaten noch leer sind. MiniOS begrenzt daher auch die DynFileFS-Kapazität durch physischen RAM und eine getestete harte Obergrenze von 2.000.000 MiB.\nEine neue DynBlk-Sitzung ohne perchsize folgt derselben automatischen 16-GiB-Grenze und wird reduziert, wenn nach perchreserve. Eine explizite DynBlk-Größe ist eine Thin-Capacity-Anforderung, die gegen das installierte Backend-Limit geprüft wird. Metadaten für deklarierte Teile werden initial erstellt, aber der Nutzdatenspeicher wächst bei Bedarf. DynBlk verwaltet einen begrenzten Metadatencache, unabhängig vom Nutzdatenfüllstand.\nContainerwachstum ist best-effort, Verkleinerung wird nicht unterstützt. perchsize bestimmt nicht die Größe nativer oder SquashFS-Sitzungen. Der MiniOS-Sitzungsmanager setzt manuell erstellte Raw- und DynFileFS-Container standardmäßig auf 4000 MiB und DynBlk/VMDK-Container auf 16 GiB; verschlüsselte Varianten nutzen die gleichen Backend-Standards. Siehe Sitzungsverwaltung.\nSpeicheraktivierung\nAlle erfolgreichen Backends müssen die beschreibbare obere Ebene bereitstellen, die vom gewählten Union-Dateisystem erwartet wird. Das Einhängen eines Backends beweist für sich genommen nicht, dass Persistenz aktiv ist. Native, DynFileFS, DynBlk, VMDK und Raw können die persistenten Sitzungsmetadaten vor der Union-Validierung aktualisieren; SquashFS verzögert dieses Metadaten-Commit. Raw, DynFileFS, DynBlk und VMDK können zusätzlich LUKS2-Verschlüsselung verwenden. Der geschützte Status des aktuellen Boots wird erst veröffentlicht, nachdem die finale Root-Union bestätigt, dass die erwartete obere Ebene verwendet wird.\nBackend | Persistente Repräsentation | Kapazitätsmodell | Anforderungen an den Speicherspeicher | MiniOS LUKS2-Schicht\nnative | Dateien und Verzeichnisse direkt im nummerierten Sitzungsverzeichnis | Verwendet direkt den Speicherplatz des Backing-Dateisystems; perchsize ist nicht relevant | Beschreibbares Dateisystem, das die POSIX-Verhaltensprüfung besteht | Nein\ndynfilefs | Format-400 changes.dat plus Segmentdateien, die ein ext4-virtual.dat | Dünne Nutzdaten mit dichtem, kapazitätsgroßem Index | Beschreibbarer POSIX-, FAT32-, NTFS- oder exFAT-Speicher | Ja\ndynblk | Format-1 volumeNNN.db-Dateien, die /dev/dynblkN, mit ext4 darüber, bereitstellen | Dünnes virtuelles Blockgerät mit plattengespeicherten Zuordnungen und begrenztem Cache | Dateisystem, das vom DynBlk-Kernel-Backend akzeptiert wird, und genügend Backend-Ressourcen | Ja\nvmdk | volume.vmdk plus gesplittete Sparse-volume-sNNN.vmdk-Extents, bereitgestellt durch den DynBlk-Treiber, mit ext4 darüber | Dünnes gesplittetes Sparse-Blockgerät | Dateisystem, das vom DynBlk-VMDK-Backend akzeptiert wird, und die vmdk-session-v1-Fähigkeit | Ja\nraw | Einzelne Datei fester Größechanges.img-Datei mit ext4-Inhalt | Datei wird mit der gewünschten logischen Größe erstellt; nur Wachstum möglich | Beschreibbares Dateisystem, das das Image aufnehmen kann; FAT32 ist auf 4000 MiB begrenzt | Ja\nsquashfs | Komprimiertes changes.sb-Snapshot; beschreibbares Laufzeit-Upper wird in RAM rekonstruiert | Snapshot-Größe folgt den erfassten Änderungen; perchsize ist nicht relevant | Vorhandene Snapshots können von unterstützten beschreibbaren Medien gelesen werden; exaktes Speichern erfordert einen geeigneten POSIX-fähigen Persistenzspeicher | Nein\nNative\nIm Native-Modus werden die beschreibbaren Union-Inhalte direkt im nummerierten Sitzungsverzeichnis gespeichert. Es gibt kein inneres Image, kein Loop-Device, keinen FUSE-Container und kein separates Blockdateisystem, daher richtet sich die Kapazität einfach nach dem freien Speicherplatz des Backing-Dateisystems und perchsize ist nicht relevant. Dies verursacht den geringsten Container-Overhead und erhält die normale Dateisichtbarkeit für Wiederherstellung und Backup.\nMiniOS schließt zunächst bekannte nicht-POSIX-Dateisysteme wie FAT, exFAT und NTFS aus. Anschließend prüft es das tatsächliche Dateisystemverhalten, indem es eine Datei und einen Symlink erstellt und Änderungen am Ausführungsmodus testet. Bei erfolgreicher Prüfung wird das nummerierte Sitzungsverzeichnis direkt als beschreibbarer Bereich bind-gemountet. Ist das Dateisystem ungeeignet oder schlägt die POSIX-Prüfung fehl, fällt der Native-Modus auf DynFileFS zurück. Ein Fehler nach der Native-Aktivierung wird rückgängig gemacht; ein neuer leerer Kandidat wird entfernt, sofern dies sicher möglich ist.\nDie MiniOS-LUKS2-Persistenzschicht umschließt den Native-Modus nicht, da Native keinen Container oder Blockgeräte-Grenze zur Verschlüsselung hat. Native-Persistenz kann jedoch auf extern verschlüsseltem Speicher liegen.\nDynFileFS\nDynFileFS ist das FUSE-basierte Format-400-Container-Backend. Es stellt ein logisches virtual.dat-Image bereit und speichert Daten in changes.dat sowie nummerierten Segmentdateien. Der Helfer muss erfolgreich einhängen und virtual.dat bereitstellen; andernfalls schlägt die Aktivierung fehl, anstatt versehentlich eine reine RAM-Datei mit persistent wirkendem Namen zu erzeugen.\nDer Mapping-Index ist bezüglich der deklarierten logischen Kapazität dicht: Jeder 4-KiB-Block hat einen 8-Byte-Offset. Das entspricht etwa 2 MiB Index-RAM pro GiB virtueller Kapazität, und etwa genauso viel wird in den Segmentindexen gespeichert, noch bevor Nutzdaten geschrieben werden. Die Nutzdatenbelegung bleibt dynamisch. Da das statische initrd-Binary i686 ist, setzt MiniOS auch ein RAM-abhängiges Logikgrößenlimit und eine harte Obergrenze von 2.000.000 MiB unterhalb der getesteten Adressraumgrenze.\nDas logische Image enthält ext4. Vorhandene Images werden vor dem beschreibbaren Einhängen geprüft; Dateisystem-Checks mit Status \"Fehler korrigiert\" oder schlechter lehnen die Sitzung ab, anstatt sie beschreibbar einzuhängen. Resize ist nur wachstumsorientiert, und das innere ext4-Dateisystem wird nach Möglichkeit erweitert. Für benutzerseitige Diagnose siehe Fehlerbehebung.\nDynBlk\nDer dynblk-Modus verwendet ein Kernel-Blockgerät, getrennt von DynFileFS. Jede nummerierte Sitzung besitzt volume000.db und alle ihre nummerierten Geschwister (volume001.db, ..., volume1000.db, und darüber hinaus). Das native Layout ist DBSPRS01, Disk-Format 1. Nicht unterstützte Layouts werden abgelehnt, anstatt sie stillschweigend zu konvertieren. Halten Sie die installierte CLI- und Modulversion synchron.\nMiniOS erstellt ext4 auf dem gesamten von /dev/dynblk-control zurückgegebenen Datenträger, z. B. /dev/dynblk3; es wird nicht angenommen, dass dynblk0 frei ist. Vorhandenes ext4 wird vor der beschreibbaren Nutzung geprüft. Der geschützte Boot-Status zeichnet genau dieses Gerät auf, sodass beim Herunterfahren die Trennung erst nach dem Schließen aller Nutzer und des oberen Dateisystems erfolgt. Mehrere unabhängige Geräte können koexistieren.\nSitzungsmanager, Installer und initramfs fragen dynblk limits --format dynblk nach dem Geometrie-Limit des installierten Backends ab. Der aktuelle Ressourcenwächter erlaubt 65536 Teile: Standard-1-GiB-Logikspannen ermöglichen bis zu 64 TiB. Kleinere physische Teilgrenzen reduzieren das virtuelle Limit. Dies ist eine Geometrie-Obergrenze, kein Versprechen, dass der Host so viele Dateien offen halten oder genug RAM/Speicher hat. Wachstum wird unterstützt, Verkleinerung nicht.\nDie Mapping-Tabellen liegen auf der Festplatte. --map-memory-mb steuert einen pro Gerät zugewiesenen Metadatencache (Standard 1 MiB, Bereich 1..64 MiB), nicht mehr als Prozentsatz von RAM oder als Limit für gemappte Daten. Extent-Beschreibungen, Open-File-Tabellen und kleine Verzeichnisse wachsen mit deklarierter Geometrie, nicht mit Nutzdatenfüllstand. Attach scannt Mapping-Metadaten und baut den Allokationsstatus temporär Teil für Teil wieder auf; es liest nicht jede Nutzlast. Ein vollständiges dynblk check liest die Nutzdaten. engine_memory_bytes schließt den Dateisystem-Page-Cache, Codec-Interna und andere Kernel-Reservierungen aus.\nMetadaten-Dateien für alle deklarierten Teile werden beim Erstellen/Wachsen initialisiert; tatsächliche Daten bleiben thin. Teile sind auf 4000 MiB begrenzt. Sichern Sie den vollständigen, abgetrennten Namensraum, ohne von dreistelligen Nummern oder einem festen letzten Teil auszugehen. Ein neues Volume kann Komprimierung mit perchcomp wählen; spätere Ladevorgänge verwenden den gespeicherten Codec. LUKS2 über DynBlk erzwingt Komprimierung auf none. Teilweise Schreibvorgänge auf komprimierte Daten komprimieren aktuell den entsprechenden 64-KiB-Grain neu. Speicher- oder Ressourcenerschöpfung kann weiterhin Schreibvorgänge fehlschlagen lassen; das obere Dateisystem muss vor dem Trennen ausgehängt werden.\nVMDK-Sitzungen\nDer vmdk-Sitzungsmodus verwendet denselben Treiber mit echten twoGbMaxExtentSparse\n-Images. Das Primärimage ist volume.vmdk, mit volume-s001.vmdk und weiteren\nTeilen; jeder Teil umfasst bis zu 2 GiB logischen Speicherplatz. Der Deskriptor ist auf weniger als 1 MiB begrenzt, daher beschränken Dateinamenlänge und Extent-Anzahl die Kapazität.\nSession Manager, Installer und initramfs fragen\nab.dynblk limits --format vmdk.\nDer Native-Modus verwendet weiterhin volume000.db; keiner der Modi interpretiert die Dateien des jeweils anderen neu.\nVerwaltete Sitzungen importieren keine beliebig extern partitionierte VMDK-\nals Sitzungsmetadaten.\nVMDK-Sitzungsunterstützung wird von vmdk-session-v1 in\n/etc/minios-initramfs-dynblk im initrd angekündigt. Die aktuelle Laufzeit und jedes\nQuell-initrd, das vom Installer kopiert wird, müssen sie unterstützen. VMDK hat keine native Komprimierung;\nperchcomp wird beim Booten mit Warnung ignoriert und der Sitzungsmanager lehnt einen\nnicht-none-VMDK-Codec ab. LUKS2 bleibt eine optionale, separate Verschlüsselungsschicht. Beide Modi veröffentlichen\nihren tatsächlichen Sitzungsmodus und den zugehörigen dynblk_device im geschützten Boot-Status,\nund beide Shutdown-Implementierungen schließen dieses Gerät, nachdem alle Nutzer beendet sind.\nBeide Treiberformate unterstützen writeback, writethrough, none, directsync und explizite unsafeAnbindungsrichtlinien. Direkte Modi erfordern derzeit ext2/ext4 als Unterbau. mount -t dynblk /path/to/image /mnt -o inner-fstype=ext4,cache=writeback bindet ein bestehendes Dateisystem ein; umount gibt das vom Helfer verwaltete Gerät nach dem letzten Nutzer frei. Manuelles dynblk load hat eine explizite Lebensdauer. Dadurch wird kein Dateisystem erstellt oder LUKS entsperrt.\nRaw\nIm Raw-Modus wird eine changes.img-Datei mit ext4 verwendet. Die Dateigröße wird bei der Erstellung auf die gewünschte logische Kapazität gesetzt, sodass – anders als bei dynamischen Backends – die Kapazität bis zu einer expliziten Erweiterung fest bleibt. Das untere Dateisystem kann unbeschriebene Bereiche zwar spärlich abbilden, aber MiniOS behandelt Raw dennoch als Speicher mit fester Kapazität und prüft den verfügbaren Speicherplatz vor dem Erstellen oder Erweitern. Da alles in einer Host-Datei liegt, ist FAT32 auf 4000 MiB begrenzt.\nVorhandene Raw-Images werden mit e2fsck vor dem beschreibbaren Einhängen geprüft. Beim Wachstum wird changes.img erweitert und ext4 mit resize2fs vergrößert; Verkleinerung wird nicht unterstützt. Ein fehlgeschlagener Check oder Mount erhält das Image zur Wiederherstellung und setzt den Boot in RAM fort. Raw benötigt keinen FUSE-Daemon oder spezielle Blockspeicher-Metadaten, was die Wiederherstellung einfach macht, aber es fehlt das Thin-Capacity-Verhalten von DynFileFS und DynBlk.\nLUKS-Verschlüsselungsschicht\nLUKS2 ist eine optionale Verschlüsselungsschicht, die beim Anlegen mit perchencrypt=luks ausgewählt werden kann, wenn eine Raw-, DynFileFS-, DynBlk- oder VMDK-Session erstellt wird. Bestehende Sessions übernehmen ihren Verschlüsselungsstatus aus den Sitzungsmetadaten; die Angabe von perchencrypt zu einem späteren Zeitpunkt ändert oder konvertiert eine bestehende unverschlüsselte Session nicht.\nDie Verschlüsselungsgrenze hängt vom Backend ab: Bei Raw wird changes.img über ein Loop-Device eingebunden und LUKS2 innerhalb dieser Datei platziert; DynFileFS bindet das bereitgestellte virtual.dat ebenfalls über ein Loop-Device ein und verschlüsselt dieses logische Abbild; DynBlk nutzt das zugewiesene /dev/dynblkN Blockgerät direkt; VMDK verwendet das vom gleichen DynBlk-Treiber bereitgestellte Blockgerät für sein geteiltes Sparse-Image. In allen vier Fällen erstellt MiniOS ein ext4-Dateisystem innerhalb von /dev/mapper/..., sodass die Dateisysteminhalte und Metadaten innerhalb des Mappers im Ruhezustand verschlüsselt sind. Backend-Metadaten außerhalb der LUKS-Grenze, VMDK-Deskriptoren, Boot-Dateien, Sitzungsmetadaten und andere Dateien auf dem Speichermedium bleiben unverschlüsselt.\nGrößenvorgaben, Wachstumsgrenzen, FAT32-Einschränkungen und das Verhalten bei Thin/Fixed Allocation gehören weiterhin zum jeweiligen Backend. Das initrd authentifiziert vor dem Vergrößern eines bestehenden verschlüsselten Backends, schließt den Mapper vor dem Backend-Wachstum, öffnet ihn dann erneut, prüft ext4 und erweitert das Dateisystem vor dem Mounten. Für verschlüsselte DynBlk wird die Backend-Komprimierung auf none erzwungen.\nBei der Erstellung wird das Passwort zweimal abgefragt. Bestehende verschlüsselte Sessions erlauben drei Entsperrversuche an der Boot-Konsole. Nach drei abgelehnten Passwörtern wird ein fataler Boot-Pfad ausgelöst: MiniOS fährt in RAM nicht fort, interpretiert die gleiche Session nicht als unverschlüsselt, wählt kein anderes Backend und erstellt keinen Ersatz. Andere Fehler beim Erstellen, Prüfen, Vergrößern oder Einbinden behalten ihr backend-spezifisches Wiederherstellungsverhalten ohne Fallback auf unverschlüsselte Daten bei. Passwörter werden weder in den Sitzungsmetadaten gespeichert noch als Befehlsargumente übergeben. Logische Exporte enthalten entschlüsselte Sitzungsdateien statt eines verschlüsselten Backend-Abbilds.\nSiehe Sicherheit für Informationen zur Schutzgrenze und zu Backup-Überlegungen.\nSquashFS\nDas initrd aktiviert normalerweise eine bestehende SquashFS-Sitzung. Die interaktive Einrichtung erstellt Generation-0-Metadaten mit aktiviertem Shutdown-Speichern, legt aber kein changes.sb an; die beschreibbare obere Ebene existiert nur in RAM, bis das laufende System erstmals auf Anforderung oder beim Herunterfahren speichert. Eine Generation-0-Sitzung ist nur gültig, wenn Snapshot-Artefaktfelder und changes.sb fehlen. Für spätere Generationen validiert die Aktivierung strikte, eindeutig gesetzte Metadaten für den Snapshot, einschließlich dessen Digest, komprimierter und unkomprimierter Größe, Eintragszahl, Union-Typ und Speicherpolitik. Außerdem werden Dateityp und exakte Größe, verfügbarer RAM und Swap, der SHA-256-Digest vor und nach der Extraktion sowie die aktuelle Union-Kompatibilität geprüft.\nDer Snapshot wird mit striktem Fehler- und xattr-Handling in ein begrenztes, temporäres ext4-Image in RAM extrahiert. Für OverlayFS enthält dieses Image separate changes und workdir-Verzeichnisse; für AUFS ist dessen Root der beschreibbare Zweig.\nFehlerhafte Metadaten, unzureichender Speicher, Digest-Änderungen, Extraktionsfehler oder eine ungültige Policy führen zum Aktivierungsfehler und lassen den Boot mit dem normalen RAM Upper weiterlaufen.\nEine Sitzung mit dem Status dirty bedeutet, dass der vorherige Boot den sauberen Shutdown-Übergang nicht abgeschlossen hat. SquashFS warnt dann und stellt den zuletzt erfolgreich gespeicherten changes.sb wieder her; nicht gespeicherte Änderungen aus dem unterbrochenen Boot sind keine zweite Rollback-Generation.\nDer MiniOS-Sitzungsmanager und das System-Backend zum Speichern erstellen und ersetzen SquashFS-Snapshots atomar durch exakte Erfassung. Beim Booten kann ein vorhandener Snapshot von unterstützten beschreibbaren FAT-, exFAT- oder NTFS-Medien gelesen werden, da die Extraktion im temporären ext4-Upper erfolgt. Erstellung und exaktes Speichern bleiben dateisystemabhängig: Der Sitzungsspeicher muss privaten Arbeitsbereich, Linux-Metadaten und dauerhafte Veröffentlichung auf einem geeigneten POSIX-Dateisystem unterstützen.\nBeim Speichern erfasst das Backend zuerst einen stabilen Dateibaum im privaten, root-eigenen Speicher, wenn das initrd ein vertrauenswürdiges tmpfs mit genügend Platz bereitstellt. Ist RAM nicht ausreichend, wird stattdessen der vorherige Festplattenarbeitsbereich genutzt. Der Kompressor schreibt direkt in ein privates Modus-0700-Verzeichnis auf dem Sitzungsdateisystem, nicht in ein zusätzliches RAM-Image mit anschließendem Festplattenkopieren. MiniOS prüft das komprimierte Ergebnis und dessen Identität, synchronisiert es, verschiebt es auf einen privaten Kandidatennamen und validiert den Kandidaten erneut, bevor der aktive changes.sb atomar ersetzt wird. Fehlgeschlagene Kopien oder Komprimierungen ersetzen den letzten erfolgreichen Snapshot nicht.\nBei einer gesunden, dauerhaften Sitzung werden /var/log/minios und /var/log/live aus boot-logs/ im nummerierten Sitzungsverzeichnis bind-gemountet. Diese Startdiagnosen werden daher unabhängig vom RAM Upper und dem Shutdown-Snapshot geschrieben. Ein Boot, dessen Persistenzspeicher nicht dauerhaft aktiviert wurde, kann nicht garantieren, dass diese Logs einen Neustart überstehen. Normale Logs und Caches können separat konfiguriert werden; siehe Leistung.\nSquashFS hat keine perchsize: Die gespeicherte Größe folgt den komprimierten erfassten Änderungen, während der Laufzeitspeicher durch das extrahierte beschreibbare Upper bestimmt wird. Die MiniOS-LUKS-Persistenzschicht umschließt changes.sb nicht; falls Vertraulichkeit für Snapshots erforderlich ist, muss der zugrunde liegende Speicher außerhalb dieser Schicht verschlüsselt werden. Siehe Sitzungsverwaltung.\nUnion-Aktivierung und Wiederherstellungsgrenze\nFür AUFS wird das aktivierte Änderungs-Root zum beschreibbaren Branch 0. Bei OverlayFS erstellt das initrd upperdir und workdir unterhalb des aktivierten Änderungs-Roots und mountet die schreibgeschützten Module als untere Verzeichnisse. Das initrd prüft dann den Live-AUFS-Branch oder OverlayFS upperdir bevor Persistenz als aktiv veröffentlicht wird.\nSchlägt ein Persistenz-Backend, ein Metadaten-Update oder diese Prüfung fehl, werden die Mounts soweit möglich rückgängig gemacht, kein erfolgreicher Persistenzstatus veröffentlicht und der beschreibbare Boot läuft in RAM weiter. Ein Fehler beim Erstellen der Root-Union führt zur fatalen initramfs-Shell. Das Verlassen dieser Shell kann die Einrichtung mit einem ungültigen Root fortsetzen; dies ist keine Reparatur oder ein sicherer Fallback. AUFS behält best-effort-Modul-Branch-Anhänge bei, aber eine unvollständige Union überschreitet die Wiederherstellungsgrenze: MiniOS markiert Persistenz dann nicht als aktiv.\nFehler bei Container-Prüfungen vermeiden absichtlich das beschreibbare Einhängen einer verdächtigen Sitzung.\nErsetzen oder rekonstruieren Sie Sitzungsdateien nicht während des Bootvorgangs. Sichern Sie zuerst den betroffenen Speicher; siehe Backup von MiniOS und Fehlerbehebung.\nAktiver, laufender und aktueller Boot-Status\nIn dauerhaften Sitzungsmetadaten ist default= die aktive Sitzung, die für das nächste Resume ausgewählt wurde, während running= die Sitzung ist, die als Quelle für das aktuelle Boot aufgezeichnet wurde. Die Aktivierung schreibt beide Felder und markiert diese Sitzung als dirty.\nNachdem die Persistenz-Mounts bei einem sauberen Shutdown entfernt wurden, löscht MiniOS running= und markiert die Sitzung als clean.\nDiese Metadatenfelder können nach einem Absturz, fehlgeschriebenen Metadaten, fehlgeschlagener Union-Erstellung, kopiertem Speicher oder unterbrochenem Shutdown veraltet sein. Laufzeitkomponenten, die das Speichern erlauben, vertrauen nicht nur auf running=. Sie verwenden den geschützten aktuellen Boot-Status des initrd, der an Boot-ID, numerische Sitzung, Modus, tatsächliche Speicheridentität, Schreibstatus, Dauerhaftigkeit, verifizierte aktive Generation und – für DynBlk – das exakt angehängte /dev/dynblkN-Gerät gebunden ist. Ein fehlgeschlagener oder fehlender Current-Boot-Eintrag bedeutet, dass Persistenz nicht als genehmigtes Speicherziel verwendet werden darf.\nMit perchtoram=trim oder full werden unterstützte Sitzungscontainer vor der Aktivierung in ein dediziertes tmpfs kopiert. Die kopierte Sitzung kann beschreibbar sein und das laufende Upper bereitstellen, aber der geschützte aktuelle Boot-Status markiert sie als nicht dauerhaft und zeichnet eine separate ram-origin-Identität für den Originalspeicher auf. trim kopiert nur die ausgewählte unterstützte Sitzung und die zugehörigen Metadaten; full kopiert jede unterstützte Raw-, DynFileFS-, DynBlk-, VMDK- oder SquashFS-Sitzung im Speicher. Native Verzeichnis-Sitzungen sind ausgeschlossen. Der aktuelle Sitzungsmanager nutzt ram-origin zur Auflösung des Originalspeichers per Dateisystem-UUID und kann die RAM-basierte Sitzung explizit zurückspeichern oder als neue nummerierte Sitzung veröffentlichen. Nicht gespeicherte RAM-Änderungen gehen dennoch verloren, wenn kein erfolgreiches Zurückschreiben erfolgt.\nWeitere Hinweise zum Betrieb finden Sie unter Boot-Modi, Boot-Parameter, Sitzungen und Persistenz, Backup von MiniOS, Sicherheit, und Fehlerbehebung.\nSitzungsbezogene Speicherbereinigung\nminios-session reclaim ID unterstützt DynFileFS-, DynBlk- und VMDK-Sitzungen. Bei einer unverschlüsselten Sitzung wird FITRIM auf dem tatsächlichen inneren ext4-Dateisystem ausgeführt, niemals auf dem kombinierten AUFS/OverlayFS-Root, und anschließend die Speicherbereinigung des jeweiligen Backends aufgerufen. Die DynFileFS-Bereinigung erfordert DynFileFS 4.6.0 oder neuer.\nBei einer laufenden DynFileFS-Sitzung wechselt der Sitzungsmanager in einen kurzlebigen privaten Mount-Namespace, um virtual.dat unterhalb des Live-ext4-Overmounts zu erreichen, ohne den aktiven Systemdienst, das Loop-Device oder Union-Mounts zu stören. Laufende DynBlk-/VMDK-Geräte werden gegen den geschützten aktuellen Boot-Status validiert. Inaktive Sitzungen werden temporär angehängt und gemountet; eine bereits vom Sitzungsmanager gemountete Sitzung nutzt diese bestehende Verbindung. Ein blockiertes Unmounten stoppt das Teardown, anstatt den Speicher unter einem laufenden Dateisystem zu trennen.\nWeder Boot noch Shutdown führen automatisch eine Kompaktierung durch. --compact ist eine explizite Benutzerentscheidung im CLI oder als nicht geprüfte Option im Sitzungsmanager-Dialog und kann Live-Daten verschieben, was zu erhöhten Flash-Schreibvorgängen führt. Ohne diese Option geben Backends nur Speicher frei, den sie ohne Verschieben von Live-Daten zurückgeben können, z. B. lochbare Bereiche oder vollständig freie Dateiende; auf Dateisystemen wie exFAT können freigegebene Innenbereiche weiterhin im Container wiederverwendbar bleiben, auch wenn sie nicht an das Host-Dateisystem zurückgegeben werden. Verschlüsselte Sitzungen geben nur Speicher frei, der dem Backend bereits bekannt ist, und aktivieren Discard nicht stillschweigend über dm-crypt.",
+  "plain_text": "Persistenz-Interna\nDiese Seite erläutert die perch, perchdir, perchmode, perchsize, perchreserve, perchencrypt, perchcomp, und perchtoram Boot-Parameter. Diese Parameter steuern, wo Änderungen aus einer Live-Sitzung gespeichert werden, wie eine neue Sitzung erstellt wird und ob unterstützter Sitzungsspeicher in RAM kopiert wird. Für den Normalbetrieb wählen Sie einen persistenten Eintrag im Boot-Menü oder nutzen Sie stattdessen den MiniOS-Sitzungsmanager, anstatt die Parameter manuell zu bearbeiten.\nMiniOS baut das Live-Root aus schreibgeschützten Modulen und einer beschreibbaren oberen Ebene auf.\nDas initrd entscheidet, ob diese obere Ebene eine nummerierte persistente Sitzung oder ein temporäres Verzeichnis in RAM ist. Diese Seite beschreibt die Entscheidung und den Aktivierungspfad beim Booten. Die benutzerseitigen Steuerungen finden Sie unter Boot-Modi und Boot-Parameter.\nEinfach erklärt\nOhne einen Persistenz-Parameter speichert MiniOS Änderungen in RAM und verwirft sie beim Herunterfahren. Ein Persistenz-Parameter veranlasst MiniOS, beschreibbaren Speicher zu finden, eine nummerierte Sitzung auszuwählen oder zu erstellen, die Kompatibilität zu prüfen und diese Sitzung als beschreibbare Ebene zu verwenden.\nDas Anfordern von Persistenz garantiert nicht, dass sie aktiviert wurde. Ist das Ziel schreibgeschützt, voll, beschädigt oder inkompatibel, kann MiniOS mit einer temporären RAM-Ebene fortfahren. Lesen Sie die Startwarnung, bevor Sie sich auf gespeicherte Änderungen verlassen.\nParameter erklärt\nParameter | Wofür MiniOS steht | Typische Auswahl\nperchdir=resume | Öffnet die standardmäßig kompatible Sitzung und erstellt unter unterstützten Bedingungen einen Ersatz, falls diese nicht verwendet werden kann. | Normale tägliche Arbeit.\nperchdir=setup | Interaktive Auswahl des Persistenz-Backends sowie der unterstützten Verschlüsselungs- und Komprimierungsoptionen, anschließend wird eine neue nummerierte Sitzung erstellt. | Aktueller Neue Sitzung beginnen Boot-Menü-Eintrag.\nperchdir=new | Erstellt direkt eine neue nummerierte Sitzung mit dem gewünschten/Standard-perchmode, Verschlüsselung, Komprimierung und Größe, ohne den Backend-Auswahldialog anzuzeigen. | Skripterstellte oder Experten-Boot-Einträge mit bereits festgelegten Speicheroptionen.\nperchdir=ask | Zeigt gespeicherte Sitzungen an und ermöglicht die Auswahl. Wenn kein gespeicherter Sitzungsstand vorhanden ist, startet der Auswahldialog denselben Einrichtungsprozess wie bei perchdir=setup. | Mehrere Arbeitsbereiche auf einem Gerät, einschließlich der ersten interaktiven Einrichtung auf leerem Speicher.\nperchdir=NUMBER | Fordert eine bestimmte nummerierte Sitzung an. | Stabiler, benutzerdefinierter Boot-Eintrag nach Überprüfung der Sitzungs-ID.\nperchmode=MODE | Auswahl von native, dynfilefs, dynblk, vmdk, raw, oder squashfs. | Das zugrundeliegende Dateisystem und das gewünschte Persistenzmodell auswählen.\nperchencrypt=luks | Fügt beim Erstellen einer Raw-, DynFileFS, DynBlk- oder VMDK-Sitzung eine LUKS2-Schicht hinzu. | Verschlüsselt ein unterstütztes Container-Backend.\nperchsize=SIZE | Größe einer neuen oder wachsenden Container-Sitzung anfordern. | DynFileFS, DynBlk, VMDK oder Raw; Verschlüsselung ändert nichts an der Größenlogik des Backends.\nperchcomp=CODEC | Wählen Sie DynBlk Backend-Komprimierung für eine neu erstellte DynBlk-Sitzung. | none, lz4, lz4hc, lzo, lzo-rle, zstd, deflate, oder 842; die Verfügbarkeit hängt weiterhin vom laufenden Kernel ab. Komprimierung ist deaktiviert, wenn LUKS DynBlk umschließt.\nperchreserve=MB | Beim Festlegen der Größe eines neuen oder wachsenden Containers wird eine Reserve abgezogen und die Warnschwelle für wenig Speicherplatz gesetzt. | Beim Zuweisen eines Containers wird Arbeitsbereich freigelassen; dies ist kein Laufzeit-Kontingent.\nperch | Verwendet das ältere Wiederaufnahmeverhalten ohne automatische Ersatz-Erstellung. | Kompatibilität mit einem bestehenden benutzerdefinierten Eintrag; bevorzugen Sie perchdir=resume für aktuelle Menüs.\nperchtoram=off, perchtoram=trim, perchtoram=full | Steuert das Kopieren der Persistenz unabhängig vom System-toram. | off behält den ursprünglichen Speicher aktiv; trim kopiert nur die ausgewählte unterstützte Sitzung; full kopiert alle unterstützten Container-/SquashFS-Sitzungen.\nWenn Persistenz angefordert wird, setzt das System-toram standardmäßig auf perchtoram=trim, sofern kein expliziter Persistenz-RAM-Modus angegeben ist. Ohne System-toram, bleibt Persistenz standardmäßig auf dem Speicher erhalten. Eine kopierte Sitzung ist während der Ausführung nicht dauerhaft, aber der aktuelle Sitzungsmanager kann unterstützten RAM-basierten Zustand explizit im ursprünglichen Speicher sichern oder als neue Sitzung veröffentlichen, wenn der ursprüngliche Speicher verfügbar ist und mit seiner Boot-Identität übereinstimmt.\nPersistenz ist explizit\nDas initrd aktiviert die Persistenzverwaltung nur, wenn auf der Kernel-Befehlszeile einer der folgenden anerkannten Tokens vorhanden ist:\nperch\nperchdir=...\nperchmode=...\nperchencrypt=...\nperchsize=...\nperchcomp=...\nperchreserve=...\nFehlt einer dieser Tokens, auch wenn nur ein nicht erkannter perch... Name vorhanden ist, erstellt MiniOS ein neues beschreibbares Upper in RAM. Änderungen während dieses Starts werden beim Herunterfahren verworfen.\nDie Selektoren sind nicht alle gleichwertig:\nSelektor | Initrd-Verhalten\nperch | Versucht, den Standardwert aus den Metadaten wiederherzustellen. Erstellt keine Sitzung automatisch, wenn keine nutzbar ist oder Kompatibilitätsprüfungen fehlschlagen.\nperchdir=resume | Versucht den Standardwert aus den Metadaten und kann bei Bedarf automatisch einen neuen kompatiblen Ersatz anlegen. Dies entspricht dem aktuellen Resume-Verhalten im Boot-Menü.\nperchdir=setup | Öffnet zuerst den Backend-Auswahldialog, speichert die gewählte Backend-/Verschlüsselungs-/Komprimierungsoption und folgt dann dem Pfad zur Neuanlage einer Sitzung.\nperchdir=new | Legt ein Verzeichnis mit einer numerischen ID an, die um eins höher ist als die höchste vorhandene numerische ID. Es wird nie ein bestehendes Verzeichnis wiederverwendet und der Backend-Auswahldialog wird nicht geöffnet.\nperchdir=ask | Bietet vorhandene Sitzungen an, sofern vorhanden; eine inkompatible Sitzung erfordert eine Bestätigung. Gibt es keinen Standard oder keine Sitzung im Speicher, wird zu setup gewechselt, sodass die erste Sitzung interaktiv erstellt werden kann.\nperchdir=NUMBER | Verwendet dieses Verzeichnis, wenn es existiert. Ist es nicht vorhanden, kann auf den in den Metadaten gespeicherten Standard zurückgegriffen werden; die gewünschte Nummer wird nicht reserviert.\nAndere anerkannte Persistenzparameter ohne Selektor führen denselben Legacy-Resume-Pfad wie ein reines perch: Sie fordern Persistenz an, ermöglichen aber keine automatische Erstellung. perchtoram allein ist keine Persistenzanforderung. Wenn Auswahl oder Aktivierung kein verwendbares Upper erzeugen kann, wird der Bootvorgang mit dem RAM Upper wie gewohnt fortgesetzt und eine Fehlermeldung ausgegeben.\nSitzungsspeicher und Speicherort\nDer normale Speicher ist das changes-Verzeichnis neben den MiniOS-Daten, mit nummerierten Sitzungsverzeichnissen und session.conf oder session.json Metadaten:\nminios/changes/\n|-- session.conf\n|-- session.json\n|-- 1/\n`-- 2/\nDer Speicher kann stattdessen als Gerät plus optionalem Pfad ausgewählt werden. Akzeptierte Formen sind ein direkter /dev/...-Pfad, /dev/disk/by-label/LABEL/..., /dev/mapper/..., label:LABEL/..., askdisk und askdisk:custom:path. Der durch Doppelpunkte getrennte Suffix wird zu einem Pfad unterhalb des gewählten Geräts; Slash-Syntax nach askdisk ignoriert diesen benutzerdefinierten Pfad stillschweigend. Ein ausgewähltes Unterverzeichnis wird als Sitzungsspeicher bind-gemountet. MiniOS kann auch eine Persistenz-Partition auf derselben Festplatte und unterstützten Ventoy-Persistenzspeicher erkennen.\nVor der Sitzungswahl muss das initrd den Speicherort beschreibbar einhängen und nachweisen, dass es im Speicher einen Marker anlegen und entfernen kann. Ein Blockgerät, das nicht zum Schreiben geöffnet werden kann, ein schreibgeschütztes Mount, ein nicht erreichbarer Pfad oder ein fehlgeschlagener Schreibtest lehnt die Persistenz für diesen Boot ab. Vorhandene Sitzungen werden nicht allein dadurch vertraut, dass ihre Dateien lesbar sind.\nAuswahl und Kompatibilität\nDie Sitzungsmetadaten erfassen den Speicher-Modus und können die MiniOS-Version, Edition, das Union-Dateisystem und die Containergröße speichern. Beim Wiederherstellen werden der gespeicherte Modus, die Version, Edition und das Union-Dateisystem mit dem angeforderten Modus und dem aktuellen System verglichen.\nFehlende Kompatibilitätsfelder aus älteren Versionen werden nicht als Abweichungen behandelt.\nWird \"perchdir=resume\" verwendet, wird eine neue nummerierte Sitzung erstellt, wenn der Standard fehlt oder wenn ein gespeicherter Modus, eine Version, Edition oder ein Union-Dateisystem nicht mit den Anforderungen übereinstimmt und der Standard dadurch ungeeignet ist. Einfache \"perch\", eine direkte numerische Auswahl und andere ältere Wiederherstellungsanfragen lehnen einen automatischen Ersatz ab und verbleiben nach einem Auswahlfehler in RAM.perchdir=ask\" zeigt Kompatibilitätsinformationen an und ermöglicht eine explizite Überschreibung. Eine neue Sitzung verwendet standardmäßig \"native\", sofern kein anderer Modus angefordert wurde.\nDer Speicher-Modus ist Teil der Kompatibilität. Wenn die Auswahl bis zur Backend-Weiterleitung reicht, wird bei einem unbekannten angeforderten Modus auf \"native\" zurückgegriffen, dessen Erkennung bei ungeeignetem Speicher DynBlk oder DynFileFS wählen kann. Eine bestehende Sitzung mit einem anderen gespeicherten Modus kann bereits bei der vorherigen Kompatibilitätsprüfung fehlschlagen; eine ältere Wiederherstellungsanfrage läuft dann in RAM weiter, anstatt auf dieses Fallback zuzugreifen.\nZurücksetzen einer inkompatiblen Sitzung\nDie interaktive Auswahl bietet Zurücksetzen, Einstellungen behalten und Zurücksetzen, Daten behalten zusätzlich zur Rückkehr zur Liste oder dem expliziten Fortfahren ohne Zurücksetzen. Das Zurücksetzen erfolgt vor der Aktivierung der Union. Dabei werden System-Programm-/Bibliotheksverzeichnisse, der Systemzustand des Paketmanagers, systemweite Flatpak/Snap-Software und Caches entfernt. Paketdateilisten helfen, installierte Software an anderen Orten zu erkennen; nicht gelistete Dateien werden vorsichtshalber beibehalten.\nBeide Modi behalten /home und /root, einschließlich versteckter Konfigurationen, Caches, Browser-Profile und im Home-Verzeichnis installierter Programme. Auch Konten, UID/GID-Zuordnungen, Passwörter, SSH-Hostschlüssel, private TLS-Schlüssel und außerhalb der Home-Verzeichnisse gespeicherte Daten bleiben erhalten. Der Modus zum Beibehalten der Einstellungen bewahrt die üblichen /etc und Paketkonfigurationen; der Nur-Daten-Modus setzt diese Systemeinstellungen zurück, behält jedoch persönliche Konfigurationen im Home-Verzeichnis. Dies erkennt nicht jedes manuell an beliebigen Orten installierte Programm.\nEin Ersatz-Upper wird neben dem Original vorbereitet, wofür ausreichend freier Speicherplatz für eine zweite Kopie der beibehaltenen Daten erforderlich ist. Bei fehlgeschlagenem Kopieren oder Ersetzen erfolgt ein Rollback; unterbrochene Transaktionen werden beim nächsten Mount-Vorgang wiederhergestellt. SquashFS-Zurücksetzen verändert nur das rekonstruierte RAM-Upper: Der alte Snapshot und die Kompatibilitätsmetadaten bleiben maßgeblich, bis das Zurücksetzen des Uppers erfolgreich gespeichert wurde. Ein nativer Sitzungs-Reset deaktiviert perchtoram für diesen Bootvorgang, um zu vermeiden, dass beibehaltene Daten durch einen leeren RAM-Container ersetzt werden. Ein automatisches Fortsetzen setzt eine Sitzung niemals stillschweigend zurück.\nReserven und Größen für Speicherbereiche\nMiniOS verwendet standardmäßig 256 MiB als Allokationspuffer und Warnschwelle für geringen Speicherplatz. Die Berechnung basiert auf 1024-Byte-Dateisystemblöcken. perchreserve akzeptiert eine positive ganze Zahl ohne Einheit, ist auf 4096 begrenzt und fällt auf 256 zurück, wenn kein Wert oder ein ungültiger Wert angegeben wird. Der Puffer verringert den Speicherplatz, der einem neuen oder wachsenden Container angeboten wird. Es handelt sich nicht um ein Quota: Eine native Sitzung oder spätere Schreibvorgänge können den verbleibenden Speicherplatz weiterhin nutzen. Beim Start erfolgt eine Warnung, wenn der aktuelle freie Speicherplatz die Schwelle erreicht oder unterschreitet.\nContainergrößen werden als ganze Zahlen in MiB zugewiesen:\nEine reine Zahl, M, oder MB steht für MiB.\nG oder GB multipliziert die Zahl mit 1000 MiB.\nT oder TB multipliziert die Zahl mit 1.000.000 MiB.\nRoh-Container sind auf 1.000.000 MiB und durch den verfügbaren Speicher nach Abzug der Reserve begrenzt. DynFileFS hat ein separates, RAM-abhängiges Limit und eine feste Obergrenze von 2.000.000 MiB. DynBlk erhält sein Geometrie-Limit im nativen Format von dynblk limits --format dynblk; MiniOS setzt keine separate 512-GiB-Obergrenze.\nRaw ist eine einzelne Backing-Datei, daher begrenzt FAT32 sie in MiniOS auf 4000 MiB. Das gleiche Limit gilt, wenn Raw in LUKS2 eingebettet ist.\nEine neue Raw-Sitzung verwendet standardmäßig 4000 MiB. Die Verschlüsselung legt keine eigene LUKS-Größenrichtlinie fest: Ein verschlüsselter Raw-, DynFileFS-, DynBlk- oder VMDK-Container behält die Größenregeln seines zugrundeliegenden Backends bei.\nEine neue, durch initrd erstellte DynFileFS-Sitzung ohne perchsize nutzt bis zu 16 GiB logische Kapazität. Falls das Backing-Storage nach perchreserve und DynFileFS-Index-Overhead letztlich nicht so viel aufnehmen kann, wird der Standardwert auf die verfügbare Kapazität reduziert. Der Format-400-Index benötigt etwa 2 MiB RAM und etwa 2 MiB Backing-Speicher pro GiB deklarierter logischer Kapazität, selbst wenn die Nutzdaten noch leer sind. MiniOS begrenzt daher die DynFileFS-Kapazität zusätzlich durch den physischen RAM und eine getestete Obergrenze von 2.000.000 MiB.\nEine neue DynBlk-Sitzung ohne perchsize folgt ebenfalls der automatischen Obergrenze von 16 GiB, die reduziert wird, wenn nach perchreserve. Eine explizite DynBlk-Größe ist eine Thin-Capacity-Anforderung, die gegen das installierte Backend-Limit geprüft wird. Metadaten für deklarierte Teile werden initial angelegt, aber der Nutzdatenspeicher wächst nach Bedarf. DynBlk verwaltet einen begrenzten Metadatencache, unabhängig vom Nutzdatenfüllstand.\nDas Vergrößern von Containern erfolgt nach dem Best-Effort-Prinzip; Verkleinerungen werden nicht unterstützt. perchsize legt keine Größe für native oder SquashFS-Sitzungen fest. Der MiniOS-Sitzungsmanager setzt manuell erstellte Raw- und DynFileFS-Container standardmäßig auf 4000 MiB und DynBlk/VMDK-Container auf 16 GiB; verschlüsselte Varianten übernehmen die gleichen Backend-Standards. Siehe Sitzungsverwaltung.\nSpeicheraktivierung\nAlle erfolgreichen Backends müssen das beschreibbare Upper bereitstellen, das vom ausgewählten Union-Dateisystem erwartet wird. Das Einbinden eines Backends allein beweist nicht, dass Persistenz aktiv ist. Native, DynFileFS, DynBlk, VMDK und Raw können persistente Sitzungsmetadaten vor der Union-Validierung aktualisieren; SquashFS verzögert dieses Metadaten-Commit. Raw, DynFileFS, DynBlk und VMDK können zusätzlich LUKS2-Verschlüsselung nutzen. Der geschützte Current-Boot-Status wird erst veröffentlicht, nachdem bestätigt wurde, dass das finale Root-Union das erwartete Upper verwendet.\nBackend | Persistente Darstellung | Kapazitätsmodell | Anforderungen an das Backing-Storage | MiniOS LUKS2-Schicht\nnative | Dateien und Verzeichnisse direkt im nummerierten Sitzungsverzeichnis | Verwendet direkt den Speicherplatz des Backing-Dateisystems; perchsizenicht zutreffend | Beschreibbares Dateisystem, das den POSIX-Kompatibilitätstest besteht | Nein\ndynfilefs | Format-400 changes.datplus Segmentdateien, die ein ext4 bereitstellen virtual.dat | Schlankes Nutzlastformat mit einem dichten, kapazitätsgroßen Index | Beschreibbarer POSIX-, FAT32-, NTFS- oder exFAT-Speicher | Ja\ndynblk | Format-1 volumeNNN.dbDateien, die /dev/dynblkNbereitstellen, mit ext4 darüber | Schlankes virtuelles Blockgerät mit festplattenbasierten Zuordnungen und begrenztem Cache | Dateisystem, das vom DynBlk Kernel-Backend akzeptiert wird, sowie ausreichende Backend-Ressourcen | Ja\nvmdk | volume.vmdkplus gesplittete Sparse-volume-sNNN.vmdk-Extents, bereitgestellt durch den DynBlk-Treiber, mit ext4 darüber | Schlankes, gesplittetes Sparse-Blockgerät | Dateisystem, das vom DynBlk VMDK-Backend akzeptiert wird, und die vmdk-session-v1Fähigkeit | Ja\nraw | Einzelne Datei fester Größe changes.imgmit ext4-Inhalt | Datei wird mit der gewünschten logischen Größe erstellt; nur Wachstum möglich | Beschreibbares Dateisystem, das das Abbild aufnehmen kann; FAT32 ist auf 4000 MiB begrenzt | Ja\nsquashfs | Komprimierter changes.sbSnapshot; beschreibbares Runtime-Upper wird in RAM rekonstruiert | Snapshot-Größe folgt den erfassten Änderungen; perchsizenicht zutreffend | Vorhandene Snapshots können von unterstützten beschreibbaren Medien gelesen werden; exaktes Speichern erfordert einen geeigneten, POSIX-fähigen Persistenzspeicher | Nein\nNativ\nIm nativen Modus werden die beschreibbaren Union-Inhalte direkt im nummerierten Sitzungsverzeichnis gespeichert. Es gibt kein internes Abbild, kein Loop-Device, keinen FUSE-Container und kein separates Block-Dateisystem, sodass die Kapazität einfach dem freien Speicherplatz des zugrunde liegenden Dateisystems folgt und perchsize nicht zutrifft. Dies verursacht den geringsten Overhead und erhält die normale Dateisichtbarkeit für Wiederherstellung und Backup.\nMiniOS schließt zunächst bekannte nicht-POSIX-Dateisysteme wie FAT, exFAT und NTFS aus. Anschließend wird das tatsächliche Verhalten des Dateisystems geprüft, indem eine Datei und ein Symlink erstellt und Änderungen des Ausführungsmodus getestet werden. Bei erfolgreicher Prüfung wird das nummerierte Sitzungsverzeichnis direkt als beschreibbarer Bereich eingebunden. Bei ungeeignetem Speicher oder fehlgeschlagener Prüfung bevorzugt die native Erstellung DynBlk, sofern dessen CLI vorhanden ist und Secure Boot dies zulässt, andernfalls DynFileFS. Dieser erste Fallback garantiert nicht, dass der ausgewählte Treiber angebunden werden kann oder dass jedes zugrunde liegende Dateisystem unterstützt wird. Ein Fehler nach der nativen Aktivierung wird rückgängig gemacht; ein neuer, leerer Kandidat wird entfernt, wenn dies sicher möglich ist.\nDie MiniOS LUKS2-Persistenzschicht umschließt den nativen Modus nicht, da es im nativen Modus keine Container- oder Blockgerätgrenze zum Verschlüsseln gibt. Native Persistenz kann jedoch weiterhin auf extern verschlüsseltem Speicher liegen, der außerhalb dieser Persistenzschicht verschlüsselt ist.\nDynFileFS\nDynFileFS ist das FUSE-basierte format-400 Container-Backend. Es stellt ein logischesvirtual.dat Image bereit, während die Daten inchanges.dat plus nummerierten Segmentdateien gespeichert werden. Der Helper muss erfolgreich eingehängt werden undvirtual.dat bereitstellen; andernfalls schlägt die Aktivierung fehl, anstatt versehentlich eine reine RAM-Datei mit einem persistent wirkenden Namen zu erzeugen.\nDer Mapping-Index ist in Bezug auf die deklarierte logische Kapazität dicht: Jeder 4-KiB-Logikblock besitzt einen 8-Byte-Offset. Das entspricht etwa 2 MiB Index-RAM pro GiB virtueller Kapazität, und ungefähr die gleiche Menge wird in den zugrunde liegenden Segmentindizes gespeichert, noch bevor Nutzdaten geschrieben werden. Die Zuweisung der Nutzdaten bleibt dabei dynamisch. Da das statische initrd-Binary i686 ist, setzt MiniOS außerdem ein RAM-bewusstes Logikgrößen-Limit sowie eine feste Obergrenze von 2.000.000 MiB unterhalb des getesteten Adressraum-Fehlerpunkts.\nDas logische Image enthält ext4. Vor dem schreibbaren Einhängen werden vorhandene Images überprüft; Dateisystem-Checks mit einem Status über \"korrigierte Fehler\" lehnen die Sitzung ab, anstatt sie schreibbar einzuhängen. Die Größenänderung ist nur wachstumsorientiert, und das interne ext4-Dateisystem wird, wenn möglich, erweitert. Für benutzerorientierte Diagnosen sieheFehlerbehebung.\nDynBlk\nDer dynblk-Modus verwendet ein Kernel-Blockgerät, das von DynFileFS getrennt ist. Jede nummerierte Sitzung besitzt volume000.db und alle ihre nummerierten Geschwister (volume001.db, ..., volume1000.db, usw.). Das native Layout ist DBSPRS01, Festplattenformat 1. Nicht unterstützte Layouts werden abgelehnt und nicht stillschweigend konvertiert. Stellen Sie sicher, dass die installierten CLI- und Modulversionen übereinstimmen.\nMiniOS erstellt ext4 auf der gesamten Festplatte, die von /dev/dynblk-control zurückgegeben wird, zum Beispiel /dev/dynblk3; es wird nicht davon ausgegangen, dass dynblk0 frei ist. Vor dem beschreibbaren Zugriff wird ein vorhandenes ext4 geprüft. Ein geschützter Boot-Status protokolliert genau dieses Gerät, sodass es beim Herunterfahren erst getrennt wird, nachdem alle Nutzer und das übergeordnete Dateisystem geschlossen wurden. Mehrere unabhängige Geräte können gleichzeitig existieren.\nSession Manager, Installer und Initramfs fragen dynblk limits --format dynblk nach dem Geometrie-Limit des installierten Backends ab. Der aktuelle Ressourcenwächter erlaubt 65536 Teile: Standard-1-GiB-Logikbereiche ermöglichen bis zu 64 TiB. Kleinere physische Teile begrenzen das virtuelle Maximum entsprechend. Dies ist eine Geometrie-Obergrenze, kein Versprechen, dass der Host so viele Dateien gleichzeitig öffnen kann oder über genügend RAM/Speicherplatz verfügt. Wachstum wird unterstützt; Verkleinerung nicht.\nDie Zuordnungstabellen werden auf der Festplatte gespeichert. --map-memory-mb steuert einen gerätespezifischen Metadaten-Cache (Standard 1 MiB, Bereich 1..64 MiB), nicht mehr als Prozentsatz von RAM oder als Grenze für gemappte Daten. Bereichsbeschreibungen, offene Dateivektoren und kleine Verzeichnisse wachsen mit der deklarierten Geometrie, nicht mit der Nutzdatenmenge. Beim Anhängen werden die Mapping-Metadaten gescannt und der Allokationsstatus temporär Teil für Teil wiederhergestellt; es werden nicht alle Nutzdaten gelesen. Ein vollständiges dynblk check liest die Nutzdaten. engine_memory_bytes schließt den Page-Cache des Dateisystems, Codec-Interna und andere Kernel-Allokationen aus.\nMetadaten-Dateien für alle deklarierten Teile werden beim Erstellen/Erweitern initialisiert; die eigentlichen Daten bleiben dünn belegt. Teile sind auf 4000 MiB begrenzt. Sichern Sie den kompletten abgetrennten Namensraum, ohne von dreistelligen Nummern oder einem festen letzten Teil auszugehen. Ein neues Volume kann bei der Erstellung Komprimierung mit perchcomp auswählen; spätere Ladevorgänge verwenden den gespeicherten Codec. LUKS2 oberhalb von DynBlk erzwingt Komprimierung auf none. Teilweise Schreibvorgänge auf komprimierte Daten führen derzeit zur Neukomprimierung des jeweiligen 64-KiB-Blocks. Speicher- oder Ressourcenerschöpfung kann weiterhin Schreibvorgänge fehlschlagen lassen; das übergeordnete Dateisystem muss vor dem Trennen ausgehängt werden.\nVMDK-Sitzungen\nDer vmdk-Sitzungsmodus verwendet denselben Treiber wie bei echten twoGbMaxExtentSparse\nImages. Das Hauptmerkmal ist volume.vmdk, mit volume-s001.vmdk und nachfolgenden\nTeilen; jeder Teil umfasst bis zu 2 GiB logischen Speicherplatz. Der Deskriptor ist auf weniger als 1 MiB begrenzt, daher beschränken Dateinamenlänge und Anzahl der Extents die Kapazität.\nauf weniger als 1 MiB, sodass die Länge des Dateinamens und die Anzahl der Extents die Kapazität einschränken.\nSession Manager, Installer und initramfs fragen dynblk limits --format vmdkab.\nDas native DynBlk-Format verwendet weiterhin volume000.db; keines der beiden Formate interpretiert die Dateien des anderen neu.\nDateien. Verwaltete Sitzungen importieren keine beliebig extern partitionierte VMDK\nals Sitzungsmetadaten.\nDie Unterstützung für VMDK-Sitzungen wird durch vmdk-session-v1 im\n/etc/minios-initramfs-dynblkinnerhalb des initrd angezeigt. Die aktuelle Laufzeitumgebung und jedes\nQuell-initrd, das vom Installer kopiert wird, müssen dies unterstützen. VMDK bietet keine native Komprimierung;\nperchcompwird beim Booten mit einer Warnung ignoriert und der Session Manager lehnt einen\nnicht-noneVMDK-Codec ab. LUKS2 bleibt eine optionale, separate Verschlüsselungsschicht. Beide Modi veröffentlichen\nihren tatsächlichen Sitzungsmodus und das zugehörige dynblk_deviceim geschützten Boot-Status,\nund beide Shutdown-Implementierungen schließen dieses Gerät, nachdem alle Nutzer beendet wurden.\nBeide Treiberformate unterstützen writeback, writethrough, none, directsync und explizite unsafeAnbindungsrichtlinien. Direkte Modi erfordern derzeit ext2/ext4 als Basis. mount -t dynblk /path/to/image /mnt -o inner-fstype=ext4,cache=writebackbindet ein bestehendes Dateisystem ein; umountgibt das vom Helfer verwaltete Gerät frei, nachdem der letzte Nutzer geschlossen hat. Manuelle dynblk loadhaben eine explizite Lebensdauer. Dadurch wird kein Dateisystem erstellt oder LUKS entsperrt.\nTmpfs-Backing wird für beide Formate mit writeback, writethrough, und unsafeunterstützt; Direct-I/O-Modi werden abgelehnt, statt stillschweigend geändert zu werden. Die Flush-Reihenfolge macht eine tmpfs-gestützte Sitzung nicht über einen Shutdown hinaus dauerhaft. Diese Unterstützung bildet die Grundlage für DynBlk/VMDK RAM-Sitzungen, deren Änderungen explizit im Ursprungs-Store gespeichert werden müssen.\nRaw\nIm Raw-Modus wird eine einzelne changes.img-Datei mit ext4 verwendet. Die Dateigröße wird bei der Erstellung auf die gewünschte logische Kapazität festgelegt, sodass – im Gegensatz zu den dynamischen Backends – die Kapazität bis zu einer expliziten Erweiterung fest bleibt. Das darunterliegende Dateisystem kann nicht beschriebene Bereiche zwar spärlich speichern, aber MiniOS behandelt Raw dennoch als Speicher mit fester Kapazität und prüft vor dem Erstellen oder Erweitern auf ausreichend verfügbaren Speicherplatz. Da alles in einer Host-Datei liegt, ist FAT32 auf 4000 MiB begrenzt.\nVor dem schreibbaren Einbinden werden vorhandene Raw-Images mit e2fsck überprüft. Beim Vergrößern wird zuerst changes.img erweitert und anschließend ext4 mit resize2fs vergrößert; Verkleinerungen werden nicht unterstützt. Bei einem fehlgeschlagenen Check oder Mount bleibt das Image zur Wiederherstellung erhalten und der Bootvorgang wird in RAM fortgesetzt. Raw benötigt weder einen FUSE-Daemon noch eigene Block-Storage-Metadaten, was das Wiederherstellungsmodell einfach macht, aber das Thin-Capacity-Verhalten von DynFileFS und DynBlk fehlt.\nLUKS-Verschlüsselungsschicht\nLUKS2 ist eine optionale Verschlüsselungsschicht, die beim Anlegen einer perchencrypt=luks Raw-, DynFileFS-, DynBlk- oder VMDK-Session ausgewählt werden kann. Bestehende Sessions übernehmen ihren Verschlüsselungsstatus aus den Sitzungsmetadaten; eine spätere Angabe von perchencrypt ändert oder konvertiert eine bestehende unverschlüsselte Session nicht.\nDie Verschlüsselungsgrenze hängt vom Backend ab: Raw bindet changes.img über ein Loop-Device ein und platziert LUKS2 innerhalb dieser Datei; DynFileFS bindet sein bereitgestelltes virtual.dat ebenfalls über ein Loop-Device ein und verschlüsselt dieses logische Abbild; DynBlk verwendet sein zugewiesenes /dev/dynblkN Blockgerät direkt; VMDK nutzt das vom selben DynBlk-Treiber bereitgestellte Blockgerät für sein gesplittetes Sparse-Image. In allen vier Fällen erstellt MiniOS ein ext4-Dateisystem innerhalb von /dev/mapper/..., sodass die Dateisysteminhalte und Metadaten im Mapper im Ruhezustand verschlüsselt sind. Backend-Metadaten außerhalb der LUKS-Grenze, VMDK-Deskriptoren, Bootdateien, Sitzungsmetadaten und andere Dateien auf dem Speichermedium bleiben unverschlüsselt.\nGrößenvorgaben, Wachstumslimits, FAT32-Beschränkungen und das Verhalten bei Thin/Fixed Allocation gehören weiterhin zum jeweiligen Backend. Das initrd authentifiziert sich, bevor ein bestehendes verschlüsseltes Backend vergrößert wird, schließt den Mapper vor dem Backend-Wachstum, öffnet ihn anschließend wieder, prüft ext4 und erweitert das Dateisystem vor dem Mounten. Bei verschlüsselten DynBlk wird die Backend-Komprimierung auf none erzwungen.\nBei der Erstellung wird das Passwort zweimal abgefragt. Bestehende verschlüsselte Sessions erlauben drei Entsperrversuche auf der Boot-Konsole. Nach drei abgelehnten Passwörtern wird ein kritischer Bootpfad ausgelöst: MiniOS fährt in RAM nicht fort, interpretiert die Session nicht als unverschlüsselt, wählt kein anderes Backend und erstellt keinen Ersatz. Andere Fehler beim Erstellen, Prüfen, Vergrößern oder Mounten behalten ihr backend-spezifisches Wiederherstellungsverhalten ohne Rückfall auf unverschlüsselte Daten bei. Passwörter werden weder in den Sitzungsmetadaten gespeichert noch als Befehlsargumente übergeben. Logische Exporte enthalten entschlüsselte Sitzungsdateien statt eines verschlüsselten Backend-Abbilds.\nSiehe Sicherheit für Informationen zur Schutzgrenze und zu Backup-Aspekten.\nSquashFS\nDas initrd aktiviert normalerweise eine bestehende SquashFS-Sitzung. Die interaktive Einrichtung erzeugt Metadaten der Generation Null mit aktiviertem Speichern beim Herunterfahren, erstellt jedoch kein changes.sb; die beschreibbare obere Ebene existiert nur in RAM, bis das laufende System das erste Mal auf Anforderung oder beim Herunterfahren speichert. Eine Sitzung der Generation Null ist nur gültig, wenn Snapshot-Artefaktfelder und changes.sb fehlen. Bei späteren Generationen validiert die Aktivierung strikte, eindeutig zugewiesene Metadaten für den Snapshot, einschließlich seines Digests, der komprimierten und unkomprimierten Größe, der Eintragsanzahl, des Union-Typs und der Speicherpolitik. Außerdem werden Dateityp und exakte Größe, verfügbarer RAM und Swap, der SHA-256-Digest vor und nach der Extraktion sowie die aktuelle Union-Kompatibilität geprüft.\nDer Snapshot wird mit strikter Fehler- und xattr-Behandlung in ein begrenztes, temporäres ext4-Abbild in RAM extrahiert. Für OverlayFS enthält dieses Abbild getrennte changes und workdir Verzeichnisse; bei AUFS ist das Root-Verzeichnis der beschreibbare Zweig.\nFehlerhafte Metadaten, unzureichender Speicher, Digest-Änderungen, Extraktionsfehler oder eine ungültige Richtlinie verhindern die Aktivierung und lassen den Bootvorgang auf dem gewöhnlichen RAM-Upper.\nEine Sitzung mit dem Status dirty bedeutet, dass der vorherige Bootvorgang den sauberen Herunterfahrensübergang nicht abgeschlossen hat. SquashFS warnt dann und stellt den zuletzt erfolgreich gespeicherten changes.sb wieder her; nicht gespeicherte Änderungen aus dem unterbrochenen Bootvorgang gelten nicht als zweite Rollback-Generation.\nDer MiniOS-Sitzungsmanager und das System-Speicher-Backend erstellen und ersetzen SquashFS-Snapshots atomar durch exakte Erfassung. Die Boot-Aktivierung kann einen vorhandenen Snapshot von beschreibbarem FAT-, exFAT- oder NTFS-Speicher lesen, da die Extraktion im temporären ext4-Upper erfolgt. Erstellung und exaktes Speichern bleiben dateisystemabhängig: Der Sitzungspeicher muss die Erstellung eines privaten Arbeitsbereichs, Linux-Metadaten und eine dauerhafte Veröffentlichung auf einem geeigneten POSIX-Dateisystem unterstützen.\nBeim Speichern erfasst das Backend zunächst einen stabilen Dateibaum im privaten, root-eigenen Speicher, sofern das initrd ein vertrauenswürdiges tmpfs mit ausreichend Platz bereitstellt. Ist RAM unzureichend, wird stattdessen der vorherige Festplattenarbeitsbereich verwendet. Der Kompressor schreibt direkt in ein privates Verzeichnis mit Modus 0700 auf dem Sitzungsdateisystem, nicht in ein zusätzliches RAM-Abbild mit anschließendem Kopiervorgang. MiniOS prüft das komprimierte Ergebnis und dessen Identität, synchronisiert es, verschiebt es auf einen privaten Kandidatennamen und validiert den Kandidaten erneut, bevor der aktive changes.sb atomar ersetzt wird. Fehlgeschlagene Kopien oder Komprimierungen ersetzen den letzten erfolgreichen Snapshot nicht.\nBei einer intakten, dauerhaft gespeicherten Sitzung werden /var/log/minios und /var/log/live aus boot-logs/ innerhalb der nummerierten Sitzung eingebunden. Diese Startdiagnosen werden daher unabhängig vom RAM-Upper und dem Shutdown-Snapshot geschrieben. Ein Boot, dessen Persistenzspeicher nicht dauerhaft aktiviert wurde, kann nicht garantieren, dass diese Protokolle einen Neustart überstehen. Gewöhnliche Protokolle und Caches können separat konfiguriert werden; siehe Leistung.\nSquashFS besitzt keine perchsize: Die gespeicherte Größe entspricht den komprimiert erfassten Änderungen, während der Arbeitsspeicher zur Laufzeit durch das extrahierte beschreibbare Upper bestimmt wird. Die MiniOS-LUKS-Persistenzschicht kapselt changes.sb nicht; falls Vertraulichkeit des Snapshots erforderlich ist, muss der zugrundeliegende Speicher außerhalb dieser Schicht verschlüsselt werden. Siehe Sitzungsverwaltung.\nGrenze für Union-Aktivierung und Wiederherstellung\nFür AUFS wird das aktivierte Änderungs-Root zu Zweig null mit Schreibzugriff. Bei OverlayFS erstellt das initrd upperdir und workdir unterhalb des aktivierten Änderungs-Roots und bindet die schreibgeschützten Module als untergeordnete Verzeichnisse ein. Das initrd prüft anschließend den Live-AUFS-Zweig oder OverlayFS upperdir bevor die Persistenz als aktiv veröffentlicht wird.\nSchlägt ein Persistenz-Backend, ein Metadaten-Update oder diese Überprüfung fehl, werden die entsprechenden Einbindungen – soweit möglich – rückgängig gemacht, es wird kein erfolgreicher Persistenzstatus veröffentlicht und der beschreibbare Bootvorgang läuft in RAM weiter. Gelingt der Aufbau der Root-Union nicht, wird die fatale Initramfs-Shell gestartet. Das Verlassen dieser Shell kann die Einrichtung mit einem ungültigen Root fortsetzen; dies ist jedoch weder eine Reparatur noch eine sichere Rückfallebene. AUFS behält nach Möglichkeit das Anfügen von Modulzweigen bei, aber eine unvollständige Union überschreitet die Wiederherstellungsgrenze: MiniOS markiert die Persistenz nicht als aktiv.\nFehlschläge bei der Container-Prüfung verhindern absichtlich, dass eine verdächtige Sitzung mit Schreibrechten eingehängt wird.\nErsetzen oder rekonstruieren Sie während des Bootvorgangs keine Sitzungsdateien. Sichern Sie zuerst den betroffenen Speicher; siehe Sicherung von MiniOS und Fehlerbehebung.\nVentoy Persistence-Plugin\nEin vom Ventoy Persistence-Plugin ausgewähltes Backend umgeht die Entdeckung von nummerierten Sitzungen. MiniOS löst die Zuordnung von Ventoyvtoy_persistent-Geräten auf, erfordert ein ext4-Image mit Schreibzugriff und verwendet einchanges/Verzeichnis als AUFS-Upper oderchanges/plusworkdir/für OverlayFS. Es erstellt keineminios/changes/,session.conf, oder nummerierte Sitzungen innerhalb dieses Images. Persistenz erfordert weiterhin eine anerkannte Persistenz-Anfrage;Ohne Speichern startenbleibt temporär.\nBeim ersten Einsatz wird das Union-Format in.minios-uniongespeichert. Ein anderes Union-Backend, fehlendes Gerät, falsches Dateisystem, nicht beschreibbares Image oder fehlgeschlagene Union-Aktivierung führt zu einer Warnung und einem neuen RAM-Upper. Ein anderes Image wird niemals nur wegen eines übereinstimmenden Dateisystem-Labels verwendet.\nperchdirSitzungsauswahl undperchtoramwerden bei einem ausgewählten Plugin-Image ignoriert; Änderungen bleiben auf diesem Image, auch bei Systemtoram. Sitzungsmanager undminios-sessionverweigern Vorgänge, einschließlich benutzerdefinierter Sitzungsverzeichnisse. Wählen Sie ein anderes Image in Ventoy, um die Umgebung zu wechseln. Ohne ausgewähltes Plugin-Backend verwenden normale Ventoy-Starts das übliche MiniOS-Modell für nummerierte Sitzungen. SieheVentoy.\n<a id=\"active-running-and-current-boot-state\"></a>\nAktiver, laufender und aktueller Boot-Status\nIn den dauerhaften Sitzungsmetadaten default= ist die aktive Sitzung, die für den nächsten Wiederanlauf ausgewählt wurde, während running= die Sitzung ist, die als Quelle für den aktuellen Boot-Vorgang aufgezeichnet wurde. Die Aktivierung schreibt beide Felder und markiert diese Sitzung als dirty.\nNachdem Persistenz-Mounts bei einem sauberen Shutdown entfernt wurden, entfernt MiniOS running= und markiert die Sitzung als clean.\nDiese Metadatenfelder können nach einem Absturz, fehlgeschriebenen Metadaten, fehlgeschlagener Union-Erstellung, kopiertem Speicher oder unterbrochenem Shutdown veraltet sein. Laufzeitkomponenten, die das Speichern erlauben, vertrauen nicht allein auf running=. Sie verwenden den geschützten aktuellen Boot-Status des initrd, der an die Boot-ID, die numerische Sitzung, den Modus, die tatsächliche Speicheridentität, den Schreibstatus, die Dauerhaftigkeit, die verifizierte aktive Generation und – bei DynBlk – das exakt angeschlossene /dev/dynblkN Gerät gebunden ist. Ein fehlender oder fehlerhafter aktueller Boot-Eintrag bedeutet, dass Persistenz nicht als zulässiges Speicherziel behandelt werden darf.\nMit perchtoram=trim oder full werden unterstützte Sitzungscontainer vor der Aktivierung in ein eigenes tmpfs kopiert. Die Kopie wird nur zugelassen, wenn sowohl der verfügbare Arbeitsspeicher als auch der freie tmpfs-Speicherplatz die Größe der Backing-Dateien zuzüglich Reserve abdecken; bei fehlgeschlagener Kopie bleibt der Betrieb auf dem Speicher mit Warnung erhalten. Die kopierte Sitzung kann das beschreibbare Upper bereitstellen, aber der geschützte aktuelle Boot-Status markiert sie als nicht dauerhaft und speichert eine separate ram-origin Identität für den ursprünglichen Speicher. trim kopiert nur die ausgewählte unterstützte Sitzung und die zugehörigen Metadaten; full kopiert jede unterstützte Raw-, DynFileFS-, DynBlk-, VMDK- oder SquashFS-Sitzung im Speicher. Native Verzeichnisdaten werden nicht kopiert: Ein erfolgreicher nativer RAM-Antrag startet einen neuen, leeren DynBlk- oder DynFileFS-Container, außer bei einem Reset, der das Kopieren deaktiviert. Der aktuelle Sitzungsmanager ermittelt den ursprünglichen Speicher über die Dateisystem-UUID und kann die von RAM unterstützte Sitzung explizit zurückspeichern oder als neue nummerierte Sitzung anlegen. Nicht gespeicherte Änderungen an RAM gehen verloren, wenn kein erfolgreicher Rückschreibvorgang stattfindet.\nWeitere Hinweise zum Betrieb finden Sie unter Boot-Modi, Boot-Parameter, Sitzungen und Persistenz, Backup von MiniOS, Sicherheit, und Fehlerbehebung.\nSitzungsbezogene Speicherbereinigung\nminios-session reclaim IDunterstützt DynFileFS, DynBlk und VMDK-Sitzungen. Bei einer Klartext-Sitzung wird FITRIM direkt auf das eigentliche ext4-Dateisystem im Container ausgeführt, niemals auf das kombinierte AUFS/OverlayFS-Root, und anschließend wird die Speicherbereinigung des zugehörigen Backends aufgerufen. Die Bereinigung von DynFileFS erfordert DynFileFS 4.6.0 oder neuer.\nFür eine laufende DynFileFS-Sitzung wechselt der Session Manager in einen kurzlebigen privaten Mount-Namespace, um Zugriff auf virtual.datunterhalb des aktiven ext4-Overmounts zu erhalten, ohne den laufenden System-Daemon, Loop-Devices oder Union-Mounts zu beeinträchtigen. Laufende DynBlk-/VMDK-Geräte werden mit dem geschützten aktuellen Boot-Status abgeglichen. Inaktive Sitzungen werden vorübergehend eingebunden und gemountet; eine bereits vom Session Manager gemountete Sitzung nutzt diese bestehende Einbindung erneut. Ein ausgelastetes Unmounten unterbricht den Abbauprozess, anstatt den Speicher unterhalb eines aktiven Dateisystems zu trennen.\nWeder beim Start noch beim Herunterfahren wird die Kompaktierung automatisch ausgeführt.--compactist eine explizite Benutzeraktion in der CLI oder die nicht aktivierte Option im Session Manager-Dialog und kann zu einer Verlagerung von Live-Daten führen, was die Anzahl der Schreibvorgänge auf Flash erhöht. Ohne diese Aktion geben Backends nur den Speicherplatz frei, den sie zurückgeben können, ohne Live-Daten zu verschieben, etwa lochbare Bereiche oder vollständig freie Dateiende; auf Dateisystemen wie exFAT bleiben freigegebene innere Bereiche innerhalb des Containers wiederverwendbar, auch wenn sie nicht an das Host-Dateisystem zurückgegeben werden können. Verschlüsselte Sitzungen geben nur den Speicherplatz frei, der dem Backend bereits bekannt ist, und aktivieren Discard über dm-crypt nicht stillschweigend.",
   "product_kind": "minios-markup-document",
   "schema_version": 1
 }

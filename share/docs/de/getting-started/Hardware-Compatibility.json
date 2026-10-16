@@ -26,9 +26,19 @@
       "title": "Grafik"
     },
     {
-      "anchor": "netzwerktechnik",
+      "anchor": "xfce-skalierung-und-fensterverwaltung",
+      "level": 3,
+      "title": "XFCE-Skalierung und Fensterverwaltung"
+    },
+    {
+      "anchor": "optionale-matebook-e-pakete",
+      "level": 3,
+      "title": "Optionale MateBook E-Pakete"
+    },
+    {
+      "anchor": "netzwerkhardware",
       "level": 2,
-      "title": "Netzwerktechnik"
+      "title": "Netzwerkhardware"
     },
     {
       "anchor": "speicher",
@@ -41,9 +51,9 @@
       "title": "Virtuelle Maschinen"
     },
     {
-      "anchor": "einen-computer-vor-dem-produktiven-einsatz-testen",
+      "anchor": "testen-sie-einen-computer-bevor-sie-sich-darauf-verlassen",
       "level": 2,
-      "title": "Einen Computer vor dem produktiven Einsatz testen"
+      "title": "Testen Sie einen Computer, bevor Sie sich darauf verlassen"
     }
   ],
   "nodes": [
@@ -231,7 +241,7 @@
       [
         [
           "text",
-          "MiniOS PC-Abbilder können sowohl über Legacy-BIOS als auch UEFI booten, sofern die erforderlichen Boot-Dateien im gewählten Abbild enthalten sind. Firmware-Implementierungen unterscheiden sich stark, daher kann dasselbe USB-Gerät im Boot-Menü auf verschiedenen Rechnern unterschiedlich erscheinen."
+          "MiniOS PC-Images können sowohl über das Legacy-BIOS als auch über UEFI booten, sofern die erforderlichen Boot-Dateien im ausgewählten Image vorhanden sind. Firmware-Implementierungen unterscheiden sich jedoch stark, daher kann dasselbe USB-Gerät im Boot-Menü verschiedener Computer unterschiedlich angezeigt werden."
         ]
       ]
     ],
@@ -241,29 +251,7 @@
       [
         [
           "text",
-          "Aktuelle 64-Bit-MiniOS-Abbilder verwenden den Debian-Kernel und Debian-EFI-Komponenten."
-        ],
-        [
-          "text",
-          "\n"
-        ],
-        [
-          "text",
-          "Daher wird "
-        ],
-        [
-          "span",
-          "strong",
-          [
-            [
-              "text",
-              "Secure Boot"
-            ]
-          ]
-        ],
-        [
-          "text",
-          " auf amd64-Systemen unterstützt."
+          "Secure Boot hängt von der vollständigen Kernel- und EFI-Kette des Images ab, nicht nur von dessen Architektur. Debian/Ubuntu amd64-Images, die den passenden signierten Distributions-Kernel und die entsprechenden EFI-Komponenten verwenden, können Secure Boot unterstützen. Ein benutzerdefinierter oder von MiniOS bereitgestellter unsignierter Kernel wird nicht allein dadurch vertrauenswürdig, dass signierte EFI-Dateien vorhanden sind. DynBlk und der externe AUFS-NG-Treiber sind unsigniert: Secure Boot deaktiviert DynBlk/VMDK-Sitzungen und lässt in der Regel OverlayFS für die Modulerstellung zu."
         ]
       ]
     ],
@@ -273,7 +261,7 @@
       [
         [
           "text",
-          "Die 32-Bit-i386-Abbilder nutzen einen von MiniOS gebauten Kernel, da Debian keine 32-Bit-Kernelpakete mehr veröffentlicht. Dieser Kernel ist identisch mit dem entsprechenden Debian-Kernel, wird aber von MiniOS gebaut und ist nicht Teil der signierten Debian-Bootkette. Daher "
+          "Aktuelle i386-Images verwenden einen von MiniOS gebauten Kernel, da die gewählte Basis keinen geeigneten 32-Bit-Kernel mehr bereitstellt. MiniOS-Kernel sind separate Builds mit MiniOS-Integration, stellen jedoch keine Garantie für byte-identische Debian-Binärdateien dar und sind nicht Teil der signierten Debian-Kette."
         ],
         [
           "span",
@@ -281,13 +269,13 @@
           [
             [
               "text",
-              "wird Secure Boot von i386-MiniOS-Abbildern nicht unterstützt"
+              "Secure Boot wird von diesen i386-Images nicht unterstützt."
             ]
           ]
         ],
         [
           "text",
-          "."
+          " Die Bitness der Firmware ist ein separates Kriterium für die Boot-Kompatibilität."
         ]
       ]
     ],
@@ -308,198 +296,7 @@
       [
         [
           "text",
-          "Der empfohlene Mindestwert für den Arbeitsspeicher hängt von der Edition ab:"
-        ]
-      ]
-    ],
-    [
-      "table",
-      [
-        [
-          "table_row",
-          true,
-          [
-            [
-              "table_cell",
-              [
-                [
-                  "text",
-                  "Edition"
-                ]
-              ]
-            ],
-            [
-              "table_cell",
-              [
-                [
-                  "text",
-                  "Empfohlener Mindestwert an RAM"
-                ]
-              ]
-            ]
-          ]
-        ],
-        [
-          "table_row",
-          false,
-          [
-            [
-              "table_cell",
-              [
-                [
-                  "text",
-                  ""
-                ],
-                [
-                  "span",
-                  "strong",
-                  [
-                    [
-                      "text",
-                      "Flux"
-                    ]
-                  ]
-                ],
-                [
-                  "text",
-                  ""
-                ]
-              ]
-            ],
-            [
-              "table_cell",
-              [
-                [
-                  "text",
-                  "512 MB"
-                ]
-              ]
-            ]
-          ]
-        ],
-        [
-          "table_row",
-          false,
-          [
-            [
-              "table_cell",
-              [
-                [
-                  "text",
-                  ""
-                ],
-                [
-                  "span",
-                  "strong",
-                  [
-                    [
-                      "text",
-                      "Standard"
-                    ]
-                  ]
-                ],
-                [
-                  "text",
-                  ""
-                ]
-              ]
-            ],
-            [
-              "table_cell",
-              [
-                [
-                  "text",
-                  "756 MB"
-                ]
-              ]
-            ]
-          ]
-        ],
-        [
-          "table_row",
-          false,
-          [
-            [
-              "table_cell",
-              [
-                [
-                  "text",
-                  ""
-                ],
-                [
-                  "span",
-                  "strong",
-                  [
-                    [
-                      "text",
-                      "Toolbox"
-                    ]
-                  ]
-                ],
-                [
-                  "text",
-                  ""
-                ]
-              ]
-            ],
-            [
-              "table_cell",
-              [
-                [
-                  "text",
-                  "756 MB"
-                ]
-              ]
-            ]
-          ]
-        ],
-        [
-          "table_row",
-          false,
-          [
-            [
-              "table_cell",
-              [
-                [
-                  "text",
-                  ""
-                ],
-                [
-                  "span",
-                  "strong",
-                  [
-                    [
-                      "text",
-                      "Ultra"
-                    ]
-                  ]
-                ],
-                [
-                  "text",
-                  ""
-                ]
-              ]
-            ],
-            [
-              "table_cell",
-              [
-                [
-                  "text",
-                  "756 MB"
-                ]
-              ]
-            ]
-          ]
-        ]
-      ]
-    ],
-    [
-      "block",
-      "paragraph",
-      [
-        [
-          "text",
-          "Diese Werte gelten für den normalen Betrieb vom Boot-Medium aus. Tatsächliche Anwendungen können mehr Speicher benötigen."
+          "Die Anforderungen an den Arbeitsspeicher hängen von der jeweiligen Version, dem Desktop, den Anwendungen und dem Sitzungstyp ab. Flux benötigt in der Regel weniger Speicher als die vollständigen XFCE-Editionen; ein Browser, ein Office-Paket, eine virtuelle Maschine oder ein großes Persistenz-Image können jedoch deutlich mehr Speicher als nur der Desktop allein benötigen. Orientieren Sie sich an den angegebenen Anforderungen der jeweiligen Version und testen Sie die geplante Nutzung, anstatt eine veraltete, editionsweite RAM-Angabe als ausreichend für jedes aktuelle Abbild zu betrachten."
         ]
       ]
     ],
@@ -517,13 +314,13 @@
           [
             [
               "text",
-              "Run from RAM"
+              "Aus dem RAM ausführen"
             ]
           ]
         ],
         [
           "text",
-          " benötigt zusätzlichen Speicher, da die MiniOS-Daten zusammen mit dem laufenden System und den Anwendungen in den RAM kopiert werden. Größere Abbilder benötigen in diesem Modus daher deutlich mehr Speicher."
+          " benötigt zusätzlichen Arbeitsspeicher, da MiniOS-Daten zusammen mit dem laufenden System und den Anwendungen in RAM kopiert werden. Größere Abbilder erfordern in diesem Modus daher wesentlich mehr Arbeitsspeicher."
         ]
       ]
     ],
@@ -542,13 +339,13 @@
           [
             [
               "text",
-              "Boot-Modi"
+              "Startmodi"
             ]
           ]
         ],
         [
           "text",
-          ", bevor Sie "
+          " bevor Sie "
         ],
         [
           "span",
@@ -556,13 +353,13 @@
           [
             [
               "text",
-              "Run from RAM"
+              "Aus dem RAM ausführen"
             ]
           ]
         ],
         [
           "text",
-          " auf einem speicherbeschränkten Rechner verwenden."
+          " auf einem speicherbegrenzten Computer verwenden."
         ]
       ]
     ],
@@ -583,7 +380,7 @@
       [
         [
           "text",
-          "Aktuelle amd64-MiniOS-Abbilder verwenden den Debian-Grafikstack mit Xorg und Mesa."
+          "Aktuelle amd64 MiniOS Images verwenden den Debian-Grafik-Stack mit Xorg und Mesa."
         ],
         [
           "text",
@@ -591,7 +388,7 @@
         ],
         [
           "text",
-          "Der Kernel enthält Intel "
+          "Je nach ausgewähltem Kernel decken dessen Module Intel "
         ],
         [
           "span",
@@ -633,7 +430,7 @@
         ],
         [
           "text",
-          " und "
+          " sowie "
         ],
         [
           "span",
@@ -647,7 +444,7 @@
         ],
         [
           "text",
-          " sowie den Open-Source-NVIDIA-Treiber "
+          " und quelloffene NVIDIA "
         ],
         [
           "span",
@@ -661,7 +458,7 @@
         ],
         [
           "text",
-          "."
+          " Hardware ab."
         ]
       ]
     ],
@@ -685,7 +482,7 @@
         ],
         [
           "text",
-          "-Treiber zusammen mit Intel-, AMD/ATI-, Radeon-, Nouveau-, VESA- und Framebuffer-Treibern. Mesa stellt den üblichen 3D-Beschleunigungsstack für Intel, AMD und unterstützte Open-Source-Treiber bereit."
+          " Treiber sowie Intel-, AMD/ATI-, Radeon-, Nouveau-, VESA- und Framebuffer-Treiber. Mesa stellt den üblichen 3D-Beschleunigungs-Stack für Intel, AMD und unterstützte Open-Source-Treiber bereit."
         ]
       ]
     ],
@@ -695,7 +492,7 @@
       [
         [
           "text",
-          "Debian-basierte MiniOS-Abbilder installieren die Debian-Firmware-Sammlungen zusammen mit herstellerspezifischen Firmware-Paketen. Das aktuelle Trixie Standard-Abbild enthält "
+          "Debian-basierte MiniOS Images fordern Debian-Firmware-Sammlungen zusammen mit herstellerspezifischen Paketen an, einschließlich "
         ],
         [
           "span",
@@ -703,27 +500,13 @@
           [
             [
               "text",
-              "firmware-amd-graphics"
+              "firmware-intel-graphics"
             ]
           ]
         ],
         [
           "text",
-          " und "
-        ],
-        [
-          "span",
-          "code",
-          [
-            [
-              "text",
-              "firmware-misc-nonfree"
-            ]
-          ]
-        ],
-        [
-          "text",
-          "; Ubuntu-basierte Abbilder verwenden stattdessen "
+          " unter Trixie und Excalibur. Die tatsächlich installierte Firmware hängt von der Verfügbarkeit im Repository und dem fertigen Image ab. Ubuntu-basierte Images verwenden stattdessen "
         ],
         [
           "span",
@@ -747,7 +530,7 @@
       [
         [
           "text",
-          "Die gepflegten MiniOS-Paketlisten enthalten den proprietären NVIDIA-Kernel-Treiber nicht. NVIDIA-Hardware verwendet daher standardmäßig den enthaltenen "
+          "Die gepflegten MiniOS Paketlisten enthalten keinen proprietären NVIDIA-Kernel-Treiber. NVIDIA-Hardware nutzt daher standardmäßig den enthaltenen "
         ],
         [
           "span",
@@ -761,7 +544,7 @@
         ],
         [
           "text",
-          "-Treiber. Hardware oder Funktionen, die explizit den proprietären NVIDIA-Treiber benötigen, müssen diesen separat hinzufügen."
+          " Treiber. Hardware oder Funktionen, die explizit den proprietären NVIDIA-Treiber benötigen, müssen diesen separat hinzufügen."
         ]
       ]
     ],
@@ -771,18 +554,150 @@
       [
         [
           "text",
-          "Virtuelle Grafik wird ebenfalls durch Kernel- und Xorg-Treiber für gängige VMware-, QXL-, Bochs- und Hyper-V-Geräte abgedeckt."
+          "Virtuelle Grafik wird ebenfalls durch Kernel- und Xorg-Treiber für gängige VMware-, QXL-, Bochs- und Hyper-V-Geräte unterstützt."
+        ]
+      ]
+    ],
+    [
+      "heading",
+      3,
+      "xfce-skalierung-und-fensterverwaltung",
+      [
+        [
+          "text",
+          "XFCE-Skalierung und Fensterverwaltung"
+        ]
+      ]
+    ],
+    [
+      "block",
+      "paragraph",
+      [
+        [
+          "text",
+          "Die XFCE-Images von Debian 13 und Devuan Excalibur verwenden MiniOS-angepasste Einstellungen und Desktop-Pakete, die MiniOS-Taskleiste und die Plugins „Desktop anzeigen“, sowie "
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              "xfwm4-gl"
+            ]
+          ]
+        ],
+        [
+          "text",
+          " anstelle von "
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              "xfwm4"
+            ]
+          ]
+        ],
+        [
+          "text",
+          ". Die Anzeigeeinstellungen bieten automatische Oberflächenskalierung oder manuelle Auswahl zwischen 100–200 % in 25-%-Schritten, mit zeitgesteuerter Vorschau und Rücknahme. Text, Bedienelemente, Fensterdekorationen und thematische Mauszeiger folgen der Oberflächenskalierung; die Pixelskala der Ausgabe und die Monitorauflösung bleiben separate Einstellungen. Gespeicherte manuelle Werte überschreiben die automatische Auswahl."
+        ]
+      ]
+    ],
+    [
+      "block",
+      "paragraph",
+      [
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              "xfwm4-gl"
+            ]
+          ]
+        ],
+        [
+          "text",
+          " verwendet standardmäßig OpenGL mit XRender als Fallback. Mit den Fensterverwaltungseinstellungen lassen sich Unschärfe, Animationen, Umgehung der Vollbild-Komposition und das Erscheinungsbild von Alt+Tab konfigurieren. Alt+Tab und Taskleisten-Thumbnails können andere Fenster für Peek abdunkeln oder ausblenden, ohne das Vorschaufenster zu aktivieren; zwischengespeicherte Bilder minimierter Fenster werden genutzt, wenn verfügbar. Überblendung/Skalierung und Peek funktionieren mit beiden Renderern, während Unschärfe und Magic Lamp OpenGL erfordern. Andere Editionen behalten ihre jeweiligen XFCE-Komponenten der Distribution bei."
+        ]
+      ]
+    ],
+    [
+      "heading",
+      3,
+      "optionale-matebook-e-pakete",
+      [
+        [
+          "text",
+          "Optionale MateBook E-Pakete"
+        ]
+      ]
+    ],
+    [
+      "block",
+      "paragraph",
+      [
+        [
+          "text",
+          "Die Unterstützung für das Huawei MateBook E 2023 ist über separat installierbare Linux 6.12-Pakete verfügbar; diese sind nicht standardmäßig im Release-Image enthalten."
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              "matebook-e-dsi-dkms"
+            ]
+          ]
+        ],
+        [
+          "text",
+          " bietet ein experimentelles Backport für das interne Display: Verbleibende farbige Streifen und nicht validierte Suspend-/Resume-Funktionen sind weiterhin Einschränkungen. Die Kameraintegration verwendet "
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              "matebook-e-cameras-dkms"
+            ]
+          ]
+        ],
+        [
+          "text",
+          " und das amd64/systemd-"
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              "matebook-e-cameras"
+            ]
+          ]
+        ],
+        [
+          "text",
+          " Userspace-Paket. Die Kamerapakete installieren den experimentellen Pen-Treiber nicht."
         ]
       ]
     ],
     [
       "heading",
       2,
-      "netzwerktechnik",
+      "netzwerkhardware",
       [
         [
           "text",
-          "Netzwerktechnik"
+          "Netzwerkhardware"
         ]
       ]
     ],
@@ -792,7 +707,7 @@
       [
         [
           "text",
-          "Aktuelle amd64-MiniOS-Abbilder verwenden den Debian-Kernel mit seinem üblichen Satz an Netzwerktreibern. Der in aktuellen Trixie-Abbildern verwendete 6.12-Kernel enthält Treiber für gängige Intel-, Realtek-, Broadcom-, Atheros-, MediaTek-, Ralink-, Marvell- und weitere Ethernet- und WLAN-Hardware."
+          "Die aktuellen amd64 MiniOS Abbilder verwenden den Debian-Kernel mit dem üblichen Satz an Netzwerktreibern. Der in den aktuellen Trixie-Abbildern eingesetzte Kernel 6.12 enthält Treiber für gängige Ethernet- und WLAN-Hardware von Intel, Realtek, Broadcom, Atheros, MediaTek, Ralink, Marvell und weiteren Herstellern."
         ]
       ]
     ],
@@ -802,7 +717,7 @@
       [
         [
           "text",
-          "Zu den gängigen Ethernet-Treibern zählen Intel "
+          "Zu den verbreiteten Ethernet-Treibern gehören Intel "
         ],
         [
           "span",
@@ -886,7 +801,7 @@
         ],
         [
           "text",
-          " und "
+          ", und "
         ],
         [
           "span",
@@ -970,7 +885,7 @@
         ],
         [
           "text",
-          " und "
+          ", und "
         ],
         [
           "span",
@@ -1120,7 +1035,7 @@
         ],
         [
           "text",
-          " und "
+          ", und "
         ],
         [
           "span",
@@ -1162,7 +1077,7 @@
         ],
         [
           "text",
-          " und "
+          ", und "
         ],
         [
           "span",
@@ -1246,7 +1161,7 @@
         ],
         [
           "text",
-          " und "
+          ", und "
         ],
         [
           "span",
@@ -1260,7 +1175,7 @@
         ],
         [
           "text",
-          "; sowie mehrere ältere Marvell-, Intersil-, ZyDAS- und weitere Treiber."
+          "; sowie verschiedene ältere Treiber für Marvell, Intersil, ZyDAS und andere."
         ]
       ]
     ],
@@ -1270,7 +1185,7 @@
       [
         [
           "text",
-          "MiniOS ergänzt zudem DKMS-Module für Hardware, die vom Standard-Kernel nicht ausreichend unterstützt wird. Das aktuelle amd64-Modulset enthält zusätzliche Realtek-USB-WLAN-Treiber für RTL8188EU, RTL8814AU, RTL8811/RTL8821AU und verwandte RTL88xxAU-Adapter sowie den Broadcom STA "
+          "MiniOS ergänzt DKMS-Module für Hardware, die vom Standard-Kernel nicht ausreichend unterstützt wird. Das aktuelle amd64-Modulpaket enthält zusätzliche Realtek USB-WLAN-Treiber für RTL8188EU, RTL8814AU, RTL8811/RTL8821AU und verwandte RTL88xxAU-Adapter sowie den Broadcom STA "
         ],
         [
           "span",
@@ -1294,7 +1209,7 @@
       [
         [
           "text",
-          "Das Firmware-Set umfasst Debian-Firmwarepakete für Intel, Atheros, Realtek, MediaTek, Broadcom, Marvell/Libertas, Cavium und weitere gängige Netzwerktechnik."
+          "Das Firmware-Paket enthält Debian-Firmware für Intel, Atheros, Realtek, MediaTek, Broadcom, Marvell/Libertas, Cavium und weitere gängige Netzwerktechnik."
         ],
         [
           "text",
@@ -1312,7 +1227,7 @@
       [
         [
           "text",
-          "Für den normalen Netzwerkbetrieb nach dem Booten verwendet MiniOS NetworkManager. Wird ein Adapter überhaupt nicht erkannt, kann eine Änderung der NetworkManager-Einstellungen keinen fehlenden Kernel-Treiber oder Firmware ersetzen. Siehe "
+          "Für die normale Netzwerknutzung nach dem Start verwendet MiniOS NetworkManager. Wird ein Adapter gar nicht erkannt, kann das Anpassen der NetworkManager-Einstellungen fehlende Kernel-Treiber oder Firmware nicht ersetzen. Siehe "
         ],
         [
           "link",
@@ -1327,7 +1242,7 @@
         ],
         [
           "text",
-          " für den normalen Netzbetrieb."
+          " für die übliche Netzwerknutzung."
         ]
       ]
     ],
@@ -1348,7 +1263,7 @@
       [
         [
           "text",
-          "Für einen Live-MiniOS-Boot ist der Speichercontroller in zweierlei Hinsicht entscheidend: Die Firmware muss den Bootloader starten können und das MiniOS-initramfs muss anschließend das Gerät erkennen, das den "
+          "Bei einem Live-MiniOS-Boot ist der Speichercontroller in zweifacher Hinsicht entscheidend: Die Firmware muss in der Lage sein, den Bootloader zu starten, und das MiniOS-initramfs muss anschließend das Gerät erkennen, das das"
         ],
         [
           "span",
@@ -1362,7 +1277,7 @@
         ],
         [
           "text",
-          "-Datenbaum enthält."
+          " Datenverzeichnis enthält."
         ]
       ]
     ],
@@ -1372,7 +1287,7 @@
       [
         [
           "text",
-          "MiniOS enthält absichtlich nur ausgewählte Speichertreiber im initramfs."
+          "MiniOS enthält im initramfs bewusst nur ausgewählte Speicher-Treiber."
         ],
         [
           "text",
@@ -1380,7 +1295,7 @@
         ],
         [
           "text",
-          "Die aktuellen Builder fügen immer IDE/PATA/SATA, NVMe, SD/MMC, USB-Massenspeicher/UAS und Hyper-V-Speicherunterstützung hinzu. Standard, Toolbox und Ultra ergänzen außerdem VirtIO-Block/SCSI und VMware PVSCSI im initramfs; Flux nicht."
+          "Die aktuellen Builder beinhalten immer Unterstützung für IDE/PATA/SATA, NVMe, SD/MMC, USB-Massenspeicher/UAS und Hyper-V-Speicher. Standard, Toolbox und Ultra fügen dem initramfs zusätzlich VirtIO-Block/SCSI sowie VMware PVSCSI hinzu; Flux nicht."
         ]
       ]
     ],
@@ -1390,7 +1305,7 @@
       [
         [
           "text",
-          "Der vollständige Kernel-Modulbaum enthält zusätzliche Speichertreiber, die während der frühen MiniOS-Quellenerkennung nicht verfügbar sind. Wenn das Boot-Menü erscheint, aber MiniOS seine Module nicht findet, siehe "
+          "Der vollständige Kernel-Modulbaum enthält weitere Speicher-Treiber, die während der frühen MiniOS-Quellenerkennung nicht verfügbar sind. Falls das Boot-Menü erscheint, aber MiniOS seine Module nicht findet, siehe"
         ],
         [
           "link",
@@ -1426,7 +1341,7 @@
       [
         [
           "text",
-          "MiniOS unterstützt die gängige virtuelle Hardware von VirtualBox, VMware, QEMU/KVM und Hyper-V. Für Boot-Medien und Installationszielplatten empfiehlt sich ein "
+          "MiniOS unterstützt die gängige virtuelle Hardware, wie sie von VirtualBox, VMware, QEMU/KVM und Hyper-V verwendet wird. Für Boot-Medien und Installationszielplatten empfiehlt es sich, einen "
         ],
         [
           "span",
@@ -1440,7 +1355,7 @@
         ],
         [
           "text",
-          ", sofern der Hypervisor dies anbietet. Diese Controller sorgen für das vorhersehbarste Verhalten beim frühen Booten und während der Installation."
+          " zu verwenden, sofern der Hypervisor dies anbietet. Diese Controller sorgen während des Systemstarts und der Installation für das vorhersehbarste Verhalten."
         ]
       ]
     ],
@@ -1450,7 +1365,7 @@
       [
         [
           "text",
-          "Der aktuelle Debian-6.12-Kernel enthält bereits die wichtigsten Gast-Hardwaretreiber:"
+          "Der aktuelle Debian 6.12-Kernel enthält bereits die wichtigsten Treiber für virtuelle Gast-Hardware:"
         ]
       ]
     ],
@@ -1643,7 +1558,7 @@
               [
                 [
                   "text",
-                  "VirtIO-Block, Netzwerk, Grafik, Eingabe, Balloon, SCSI, Sound und verwandte Treiber"
+                  "VirtIO-Block-, Netzwerk-, Grafik-, Eingabe-, Balloon-, SCSI-, Sound- und zugehörige Treiber"
                 ]
               ]
             ]
@@ -1761,7 +1676,7 @@
                 ],
                 [
                   "text",
-                  " sowie Hyper-V-Eingabeunterstützung"
+                  ", sowie Hyper-V-Eingabeunterstützung"
                 ]
               ]
             ]
@@ -1775,7 +1690,7 @@
       [
         [
           "text",
-          "Diese Kernel-Treiber reichen für den grundlegenden Gastbetrieb aus. Zusätzliche Gastdienste sorgen für Host-Integration wie automatische Display-Anpassung, sauberes Herunterfahren, Dateisystemfreigabe und Kommunikation zwischen Host und Gast."
+          "Diese Kernel-Treiber reichen für den grundlegenden Betrieb als Gast aus. Zusätzliche Gastdienste ermöglichen eine bessere Integration mit dem Host, wie automatische Anzeigeanpassung, sauberes Herunterfahren, Dateisystemfreigabe und Kommunikation zwischen Host und Gast."
         ]
       ]
     ],
@@ -1841,7 +1756,7 @@
         ],
         [
           "text",
-          " für Hyper-V. In unterstützten Suiten, einschließlich aktueller Trixie-Abbilder, sind außerdem "
+          " für Hyper-V. In unterstützten Suiten, einschließlich aktueller Trixie-Images, sind außerdem "
         ],
         [
           "span",
@@ -1869,7 +1784,7 @@
         ],
         [
           "text",
-          " enthalten. Flux und Standard enthalten diese Gastdienst-Pakete standardmäßig nicht."
+          " enthalten. Flux und Standard beinhalten diese Gastdienst-Pakete standardmäßig nicht."
         ]
       ]
     ],
@@ -1916,11 +1831,11 @@
     [
       "heading",
       2,
-      "einen-computer-vor-dem-produktiven-einsatz-testen",
+      "testen-sie-einen-computer-bevor-sie-sich-darauf-verlassen",
       [
         [
           "text",
-          "Einen Computer vor dem produktiven Einsatz testen"
+          "Testen Sie einen Computer, bevor Sie sich darauf verlassen"
         ]
       ]
     ],
@@ -1957,7 +1872,7 @@
               [
                 [
                   "text",
-                  "Nutzen Sie den Standardmodus "
+                  "Verwenden Sie den Standard-"
                 ],
                 [
                   "span",
@@ -1965,13 +1880,13 @@
                   [
                     [
                       "text",
-                      "Start MiniOS"
+                      "MiniOS starten"
                     ]
                   ]
                 ],
                 [
                   "text",
-                  " für normale Tests oder "
+                  "-Modus für normale Tests oder "
                 ],
                 [
                   "span",
@@ -1979,7 +1894,7 @@
                   [
                     [
                       "text",
-                      "Start ohne Speichern"
+                      "Ohne Speichern starten"
                     ]
                   ]
                 ],
@@ -2001,7 +1916,7 @@
               [
                 [
                   "text",
-                  "Prüfen Sie Grafik, Tastatur und Zeigegeräte, Sound, kabelgebundene und drahtlose Netzwerke, die benötigten Speichergeräte sowie Standby/Wiederaufnahme, falls Sie diese Funktion nutzen möchten."
+                  "Überprüfen Sie Grafik, Tastatur und Zeigegeräte, Sound, kabelgebundene und drahtlose Netzwerke, die benötigten Speichermedien sowie Suspend/Resume, falls Sie diese Funktion nutzen möchten."
                 ]
               ]
             ]
@@ -2017,7 +1932,7 @@
               [
                 [
                   "text",
-                  "Wenn Sie Persistenz verwenden wollen, nehmen Sie eine kleine Teständerung vor, starten Sie neu und bestätigen Sie, dass die erwartete Sitzung aktiviert wurde und die Änderung erhalten blieb."
+                  "Wenn Sie Persistenz verwenden möchten, nehmen Sie eine kleine Teständerung vor, starten Sie neu und stellen Sie sicher, dass die erwartete Sitzung aktiviert wurde und die Änderung erhalten geblieben ist."
                 ]
               ]
             ]
@@ -2033,7 +1948,7 @@
               [
                 [
                   "text",
-                  "Erst danach sollten Sie sich für wichtige Arbeiten auf das Gerät verlassen oder destruktive Festplattenoperationen durchführen."
+                  "Verlassen Sie sich erst dann für wichtige Aufgaben auf das Gerät oder führen Sie zerstörerische Festplattenoperationen durch."
                 ]
               ]
             ]
@@ -2047,7 +1962,7 @@
       [
         [
           "text",
-          "Falls etwas fehlschlägt, klären Sie zunächst, ob das Problem vor dem Boot-Menü, während der MiniOS-Quellenerkennung oder nach dem Start des Betriebssystems auftritt."
+          "Falls etwas fehlschlägt, prüfen Sie zunächst, ob das Problem vor dem Boot-Menü, während der MiniOS-Quellenerkennung oder nach dem Start des Betriebssystems auftritt."
         ],
         [
           "text",
@@ -2055,12 +1970,12 @@
         ],
         [
           "text",
-          "Diese Unterscheidung zeigt meist, ob Sie Firmware, Initramfs oder die normale Linux-Hardwareunterstützung prüfen sollten."
+          "Diese Unterscheidung zeigt meist, ob Sie Firmware, initramfs oder die reguläre Linux-Hardwareunterstützung untersuchen sollten."
         ]
       ]
     ]
   ],
-  "plain_text": "Hardware-Kompatibilität\nMiniOS ist dafür konzipiert, auf verschiedenen x86-Computern zu laufen, statt an eine bestimmte Maschine gebunden zu sein. Der zuverlässigste Kompatibilitätstest besteht daher darin, das tatsächliche MiniOS-Abbild auf der Zielhardware zu starten und die Geräte zu prüfen, die Sie verwenden möchten.\nDie Hardware-Unterstützung hängt vom gewählten Abbild ab: Architektur, Basis-Distribution, Kernel, Firmware, Treiber, Desktop und Edition spielen alle eine Rolle. Ein neueres oder anderes MiniOS-Abbild kann Hardware unterstützen, die von einer älteren Version nicht abgedeckt wird.\nArchitektur\nMiniOS unterstützt sowohl 64-Bit- als auch 32-Bit-x86-Systeme:\nAbbild-Architektur | Verwendung\namd64 | 64-Bit-x86-Computer\ni386 | Unterstützte 32-Bit-x86-Computer\nVerwenden Sie die Architektur, die im Abbildnamen und in der Release-Beschreibung angegeben ist. Die Verfügbarkeit von 32-Bit-Abbildern hängt von der MiniOS-Version und der Basis-Distribution ab.\nFirmware und Boot\nMiniOS PC-Abbilder können sowohl über Legacy-BIOS als auch UEFI booten, sofern die erforderlichen Boot-Dateien im gewählten Abbild enthalten sind. Firmware-Implementierungen unterscheiden sich stark, daher kann dasselbe USB-Gerät im Boot-Menü auf verschiedenen Rechnern unterschiedlich erscheinen.\nAktuelle 64-Bit-MiniOS-Abbilder verwenden den Debian-Kernel und Debian-EFI-Komponenten.\nDaher wird Secure Boot auf amd64-Systemen unterstützt.\nDie 32-Bit-i386-Abbilder nutzen einen von MiniOS gebauten Kernel, da Debian keine 32-Bit-Kernelpakete mehr veröffentlicht. Dieser Kernel ist identisch mit dem entsprechenden Debian-Kernel, wird aber von MiniOS gebaut und ist nicht Teil der signierten Debian-Bootkette. Daher wird Secure Boot von i386-MiniOS-Abbildern nicht unterstützt.\nArbeitsspeicher\nDer empfohlene Mindestwert für den Arbeitsspeicher hängt von der Edition ab:\nEdition | Empfohlener Mindestwert an RAM\nFlux | 512 MB\nStandard | 756 MB\nToolbox | 756 MB\nUltra | 756 MB\nDiese Werte gelten für den normalen Betrieb vom Boot-Medium aus. Tatsächliche Anwendungen können mehr Speicher benötigen.\nRun from RAM benötigt zusätzlichen Speicher, da die MiniOS-Daten zusammen mit dem laufenden System und den Anwendungen in den RAM kopiert werden. Größere Abbilder benötigen in diesem Modus daher deutlich mehr Speicher.\nSiehe Boot-Modi, bevor Sie Run from RAM auf einem speicherbeschränkten Rechner verwenden.\nGrafik\nAktuelle amd64-MiniOS-Abbilder verwenden den Debian-Grafikstack mit Xorg und Mesa.\nDer Kernel enthält Intel i915 und xe, AMD amdgpu und radeon sowie den Open-Source-NVIDIA-Treiber nouveau.\nXorg enthält seinen generischen modesetting-Treiber zusammen mit Intel-, AMD/ATI-, Radeon-, Nouveau-, VESA- und Framebuffer-Treibern. Mesa stellt den üblichen 3D-Beschleunigungsstack für Intel, AMD und unterstützte Open-Source-Treiber bereit.\nDebian-basierte MiniOS-Abbilder installieren die Debian-Firmware-Sammlungen zusammen mit herstellerspezifischen Firmware-Paketen. Das aktuelle Trixie Standard-Abbild enthält firmware-amd-graphics und firmware-misc-nonfree; Ubuntu-basierte Abbilder verwenden stattdessen linux-firmware.\nDie gepflegten MiniOS-Paketlisten enthalten den proprietären NVIDIA-Kernel-Treiber nicht. NVIDIA-Hardware verwendet daher standardmäßig den enthaltenen nouveau-Treiber. Hardware oder Funktionen, die explizit den proprietären NVIDIA-Treiber benötigen, müssen diesen separat hinzufügen.\nVirtuelle Grafik wird ebenfalls durch Kernel- und Xorg-Treiber für gängige VMware-, QXL-, Bochs- und Hyper-V-Geräte abgedeckt.\nNetzwerktechnik\nAktuelle amd64-MiniOS-Abbilder verwenden den Debian-Kernel mit seinem üblichen Satz an Netzwerktreibern. Der in aktuellen Trixie-Abbildern verwendete 6.12-Kernel enthält Treiber für gängige Intel-, Realtek-, Broadcom-, Atheros-, MediaTek-, Ralink-, Marvell- und weitere Ethernet- und WLAN-Hardware.\nZu den gängigen Ethernet-Treibern zählen Intel e1000, e1000e, igb, igc, i40e, ice und ixgbe; Realtek 8139 und r8169; Broadcom tg3, bnx2, bnx2x und bnxt; Atheros atl* und alx; Marvell sky2; sowie gängige USB-Ethernet-Treiber wie ASIX, r8152, CDC Ethernet/NCM und RNDIS.\nDie WLAN-Unterstützung umfasst Intel iwlwifi; Atheros ath5k, ath9k, ath10k, ath11k und ath12k; Broadcom brcmfmac, brcmsmac und b43; MediaTek mt76; Ralink rt2x00; Realtek rtl8xxxu, rtlwifi, rtw88 und rtw89; sowie mehrere ältere Marvell-, Intersil-, ZyDAS- und weitere Treiber.\nMiniOS ergänzt zudem DKMS-Module für Hardware, die vom Standard-Kernel nicht ausreichend unterstützt wird. Das aktuelle amd64-Modulset enthält zusätzliche Realtek-USB-WLAN-Treiber für RTL8188EU, RTL8814AU, RTL8811/RTL8821AU und verwandte RTL88xxAU-Adapter sowie den Broadcom STA wl-Treiber.\nDas Firmware-Set umfasst Debian-Firmwarepakete für Intel, Atheros, Realtek, MediaTek, Broadcom, Marvell/Libertas, Cavium und weitere gängige Netzwerktechnik.\nDie genaue Verfügbarkeit hängt weiterhin von der MiniOS-Version, der Architektur und dem gewählten Kernel ab.\nFür den normalen Netzwerkbetrieb nach dem Booten verwendet MiniOS NetworkManager. Wird ein Adapter überhaupt nicht erkannt, kann eine Änderung der NetworkManager-Einstellungen keinen fehlenden Kernel-Treiber oder Firmware ersetzen. Siehe Netzwerkkonfiguration für den normalen Netzbetrieb.\nSpeicher\nFür einen Live-MiniOS-Boot ist der Speichercontroller in zweierlei Hinsicht entscheidend: Die Firmware muss den Bootloader starten können und das MiniOS-initramfs muss anschließend das Gerät erkennen, das den minios/-Datenbaum enthält.\nMiniOS enthält absichtlich nur ausgewählte Speichertreiber im initramfs.\nDie aktuellen Builder fügen immer IDE/PATA/SATA, NVMe, SD/MMC, USB-Massenspeicher/UAS und Hyper-V-Speicherunterstützung hinzu. Standard, Toolbox und Ultra ergänzen außerdem VirtIO-Block/SCSI und VMware PVSCSI im initramfs; Flux nicht.\nDer vollständige Kernel-Modulbaum enthält zusätzliche Speichertreiber, die während der frühen MiniOS-Quellenerkennung nicht verfügbar sind. Wenn das Boot-Menü erscheint, aber MiniOS seine Module nicht findet, siehe Initrd-Systemerkennung.\nVirtuelle Maschinen\nMiniOS unterstützt die gängige virtuelle Hardware von VirtualBox, VMware, QEMU/KVM und Hyper-V. Für Boot-Medien und Installationszielplatten empfiehlt sich ein IDE- oder SATA-Controller, sofern der Hypervisor dies anbietet. Diese Controller sorgen für das vorhersehbarste Verhalten beim frühen Booten und während der Installation.\nDer aktuelle Debian-6.12-Kernel enthält bereits die wichtigsten Gast-Hardwaretreiber:\nHypervisor | Im Kernel enthaltene Treiber\nVirtualBox | vboxguest, vboxsf, vboxvideo\nVMware | vmwgfx, vmxnet3\nQEMU/KVM | VirtIO-Block, Netzwerk, Grafik, Eingabe, Balloon, SCSI, Sound und verwandte Treiber\nHyper-V | hv_vmbus, hv_storvsc, hv_netvsc, hv_balloon, hv_utils, hyperv_drm sowie Hyper-V-Eingabeunterstützung\nDiese Kernel-Treiber reichen für den grundlegenden Gastbetrieb aus. Zusätzliche Gastdienste sorgen für Host-Integration wie automatische Display-Anpassung, sauberes Herunterfahren, Dateisystemfreigabe und Kommunikation zwischen Host und Gast.\nToolbox und Ultra enthalten open-vm-tools und open-vm-tools-desktop für VMware, qemu-guest-agent für QEMU/KVM und hyperv-daemons für Hyper-V. In unterstützten Suiten, einschließlich aktueller Trixie-Abbilder, sind außerdem virtualbox-guest-utils und virtualbox-guest-x11 enthalten. Flux und Standard enthalten diese Gastdienst-Pakete standardmäßig nicht.\nSiehe Virtualisierung und Pakete und Editionen für editionsspezifische Software.\nEinen Computer vor dem produktiven Einsatz testen\nStarten Sie genau das MiniOS-Abbild, das Sie verwenden möchten.\nNutzen Sie den Standardmodus Start MiniOS für normale Tests oder Start ohne Speichern, wenn Sie ausdrücklich keine persistente Sitzung öffnen oder erstellen möchten.\nPrüfen Sie Grafik, Tastatur und Zeigegeräte, Sound, kabelgebundene und drahtlose Netzwerke, die benötigten Speichergeräte sowie Standby/Wiederaufnahme, falls Sie diese Funktion nutzen möchten.\nWenn Sie Persistenz verwenden wollen, nehmen Sie eine kleine Teständerung vor, starten Sie neu und bestätigen Sie, dass die erwartete Sitzung aktiviert wurde und die Änderung erhalten blieb.\nErst danach sollten Sie sich für wichtige Arbeiten auf das Gerät verlassen oder destruktive Festplattenoperationen durchführen.\nFalls etwas fehlschlägt, klären Sie zunächst, ob das Problem vor dem Boot-Menü, während der MiniOS-Quellenerkennung oder nach dem Start des Betriebssystems auftritt.\nDiese Unterscheidung zeigt meist, ob Sie Firmware, Initramfs oder die normale Linux-Hardwareunterstützung prüfen sollten.",
+  "plain_text": "Hardware-Kompatibilität\nMiniOS ist dafür konzipiert, auf verschiedenen x86-Computern zu laufen, statt an eine bestimmte Maschine gebunden zu sein. Der zuverlässigste Kompatibilitätstest besteht daher darin, das tatsächliche MiniOS-Abbild auf der Zielhardware zu starten und die Geräte zu prüfen, die Sie verwenden möchten.\nDie Hardware-Unterstützung hängt vom gewählten Abbild ab: Architektur, Basis-Distribution, Kernel, Firmware, Treiber, Desktop und Edition spielen alle eine Rolle. Ein neueres oder anderes MiniOS-Abbild kann Hardware unterstützen, die von einer älteren Version nicht abgedeckt wird.\nArchitektur\nMiniOS unterstützt sowohl 64-Bit- als auch 32-Bit-x86-Systeme:\nAbbild-Architektur | Verwendung\namd64 | 64-Bit-x86-Computer\ni386 | Unterstützte 32-Bit-x86-Computer\nVerwenden Sie die Architektur, die im Abbildnamen und in der Release-Beschreibung angegeben ist. Die Verfügbarkeit von 32-Bit-Abbildern hängt von der MiniOS-Version und der Basis-Distribution ab.\nFirmware und Boot\nMiniOS PC-Images können sowohl über das Legacy-BIOS als auch über UEFI booten, sofern die erforderlichen Boot-Dateien im ausgewählten Image vorhanden sind. Firmware-Implementierungen unterscheiden sich jedoch stark, daher kann dasselbe USB-Gerät im Boot-Menü verschiedener Computer unterschiedlich angezeigt werden.\nSecure Boot hängt von der vollständigen Kernel- und EFI-Kette des Images ab, nicht nur von dessen Architektur. Debian/Ubuntu amd64-Images, die den passenden signierten Distributions-Kernel und die entsprechenden EFI-Komponenten verwenden, können Secure Boot unterstützen. Ein benutzerdefinierter oder von MiniOS bereitgestellter unsignierter Kernel wird nicht allein dadurch vertrauenswürdig, dass signierte EFI-Dateien vorhanden sind. DynBlk und der externe AUFS-NG-Treiber sind unsigniert: Secure Boot deaktiviert DynBlk/VMDK-Sitzungen und lässt in der Regel OverlayFS für die Modulerstellung zu.\nAktuelle i386-Images verwenden einen von MiniOS gebauten Kernel, da die gewählte Basis keinen geeigneten 32-Bit-Kernel mehr bereitstellt. MiniOS-Kernel sind separate Builds mit MiniOS-Integration, stellen jedoch keine Garantie für byte-identische Debian-Binärdateien dar und sind nicht Teil der signierten Debian-Kette.Secure Boot wird von diesen i386-Images nicht unterstützt. Die Bitness der Firmware ist ein separates Kriterium für die Boot-Kompatibilität.\nArbeitsspeicher\nDie Anforderungen an den Arbeitsspeicher hängen von der jeweiligen Version, dem Desktop, den Anwendungen und dem Sitzungstyp ab. Flux benötigt in der Regel weniger Speicher als die vollständigen XFCE-Editionen; ein Browser, ein Office-Paket, eine virtuelle Maschine oder ein großes Persistenz-Image können jedoch deutlich mehr Speicher als nur der Desktop allein benötigen. Orientieren Sie sich an den angegebenen Anforderungen der jeweiligen Version und testen Sie die geplante Nutzung, anstatt eine veraltete, editionsweite RAM-Angabe als ausreichend für jedes aktuelle Abbild zu betrachten.\nAus dem RAM ausführen benötigt zusätzlichen Arbeitsspeicher, da MiniOS-Daten zusammen mit dem laufenden System und den Anwendungen in RAM kopiert werden. Größere Abbilder erfordern in diesem Modus daher wesentlich mehr Arbeitsspeicher.\nSiehe Startmodi bevor Sie Aus dem RAM ausführen auf einem speicherbegrenzten Computer verwenden.\nGrafik\nAktuelle amd64 MiniOS Images verwenden den Debian-Grafik-Stack mit Xorg und Mesa.\nJe nach ausgewähltem Kernel decken dessen Module Intel i915 und xe, AMD amdgpu sowie radeon und quelloffene NVIDIA nouveau Hardware ab.\nXorg enthält seinen generischen modesetting Treiber sowie Intel-, AMD/ATI-, Radeon-, Nouveau-, VESA- und Framebuffer-Treiber. Mesa stellt den üblichen 3D-Beschleunigungs-Stack für Intel, AMD und unterstützte Open-Source-Treiber bereit.\nDebian-basierte MiniOS Images fordern Debian-Firmware-Sammlungen zusammen mit herstellerspezifischen Paketen an, einschließlich firmware-intel-graphics unter Trixie und Excalibur. Die tatsächlich installierte Firmware hängt von der Verfügbarkeit im Repository und dem fertigen Image ab. Ubuntu-basierte Images verwenden stattdessen linux-firmware.\nDie gepflegten MiniOS Paketlisten enthalten keinen proprietären NVIDIA-Kernel-Treiber. NVIDIA-Hardware nutzt daher standardmäßig den enthaltenen nouveau Treiber. Hardware oder Funktionen, die explizit den proprietären NVIDIA-Treiber benötigen, müssen diesen separat hinzufügen.\nVirtuelle Grafik wird ebenfalls durch Kernel- und Xorg-Treiber für gängige VMware-, QXL-, Bochs- und Hyper-V-Geräte unterstützt.\nXFCE-Skalierung und Fensterverwaltung\nDie XFCE-Images von Debian 13 und Devuan Excalibur verwenden MiniOS-angepasste Einstellungen und Desktop-Pakete, die MiniOS-Taskleiste und die Plugins „Desktop anzeigen“, sowie xfwm4-gl anstelle von xfwm4. Die Anzeigeeinstellungen bieten automatische Oberflächenskalierung oder manuelle Auswahl zwischen 100–200 % in 25-%-Schritten, mit zeitgesteuerter Vorschau und Rücknahme. Text, Bedienelemente, Fensterdekorationen und thematische Mauszeiger folgen der Oberflächenskalierung; die Pixelskala der Ausgabe und die Monitorauflösung bleiben separate Einstellungen. Gespeicherte manuelle Werte überschreiben die automatische Auswahl.\nxfwm4-gl verwendet standardmäßig OpenGL mit XRender als Fallback. Mit den Fensterverwaltungseinstellungen lassen sich Unschärfe, Animationen, Umgehung der Vollbild-Komposition und das Erscheinungsbild von Alt+Tab konfigurieren. Alt+Tab und Taskleisten-Thumbnails können andere Fenster für Peek abdunkeln oder ausblenden, ohne das Vorschaufenster zu aktivieren; zwischengespeicherte Bilder minimierter Fenster werden genutzt, wenn verfügbar. Überblendung/Skalierung und Peek funktionieren mit beiden Renderern, während Unschärfe und Magic Lamp OpenGL erfordern. Andere Editionen behalten ihre jeweiligen XFCE-Komponenten der Distribution bei.\nOptionale MateBook E-Pakete\nDie Unterstützung für das Huawei MateBook E 2023 ist über separat installierbare Linux 6.12-Pakete verfügbar; diese sind nicht standardmäßig im Release-Image enthalten.matebook-e-dsi-dkms bietet ein experimentelles Backport für das interne Display: Verbleibende farbige Streifen und nicht validierte Suspend-/Resume-Funktionen sind weiterhin Einschränkungen. Die Kameraintegration verwendet matebook-e-cameras-dkms und das amd64/systemd-matebook-e-cameras Userspace-Paket. Die Kamerapakete installieren den experimentellen Pen-Treiber nicht.\nNetzwerkhardware\nDie aktuellen amd64 MiniOS Abbilder verwenden den Debian-Kernel mit dem üblichen Satz an Netzwerktreibern. Der in den aktuellen Trixie-Abbildern eingesetzte Kernel 6.12 enthält Treiber für gängige Ethernet- und WLAN-Hardware von Intel, Realtek, Broadcom, Atheros, MediaTek, Ralink, Marvell und weiteren Herstellern.\nZu den verbreiteten Ethernet-Treibern gehören Intel e1000, e1000e, igb, igc, i40e, ice, und ixgbe; Realtek 8139 und r8169; Broadcom tg3, bnx2, bnx2x, und bnxt; Atheros atl* und alx; Marvell sky2; sowie gängige USB-Ethernet-Treiber wie ASIX, r8152, CDC Ethernet/NCM und RNDIS.\nDie WLAN-Unterstützung umfasst Intel iwlwifi; Atheros ath5k, ath9k, ath10k, ath11k, und ath12k; Broadcom brcmfmac, brcmsmac, und b43; MediaTek mt76; Ralink rt2x00; Realtek rtl8xxxu, rtlwifi, rtw88, und rtw89; sowie verschiedene ältere Treiber für Marvell, Intersil, ZyDAS und andere.\nMiniOS ergänzt DKMS-Module für Hardware, die vom Standard-Kernel nicht ausreichend unterstützt wird. Das aktuelle amd64-Modulpaket enthält zusätzliche Realtek USB-WLAN-Treiber für RTL8188EU, RTL8814AU, RTL8811/RTL8821AU und verwandte RTL88xxAU-Adapter sowie den Broadcom STA wl-Treiber.\nDas Firmware-Paket enthält Debian-Firmware für Intel, Atheros, Realtek, MediaTek, Broadcom, Marvell/Libertas, Cavium und weitere gängige Netzwerktechnik.\nDie genaue Verfügbarkeit hängt weiterhin von der MiniOS-Version, der Architektur und dem gewählten Kernel ab.\nFür die normale Netzwerknutzung nach dem Start verwendet MiniOS NetworkManager. Wird ein Adapter gar nicht erkannt, kann das Anpassen der NetworkManager-Einstellungen fehlende Kernel-Treiber oder Firmware nicht ersetzen. Siehe Netzwerkkonfiguration für die übliche Netzwerknutzung.\nSpeicher\nBei einem Live-MiniOS-Boot ist der Speichercontroller in zweifacher Hinsicht entscheidend: Die Firmware muss in der Lage sein, den Bootloader zu starten, und das MiniOS-initramfs muss anschließend das Gerät erkennen, das dasminios/ Datenverzeichnis enthält.\nMiniOS enthält im initramfs bewusst nur ausgewählte Speicher-Treiber.\nDie aktuellen Builder beinhalten immer Unterstützung für IDE/PATA/SATA, NVMe, SD/MMC, USB-Massenspeicher/UAS und Hyper-V-Speicher. Standard, Toolbox und Ultra fügen dem initramfs zusätzlich VirtIO-Block/SCSI sowie VMware PVSCSI hinzu; Flux nicht.\nDer vollständige Kernel-Modulbaum enthält weitere Speicher-Treiber, die während der frühen MiniOS-Quellenerkennung nicht verfügbar sind. Falls das Boot-Menü erscheint, aber MiniOS seine Module nicht findet, sieheInitrd-Systemerkennung.\nVirtuelle Maschinen\nMiniOS unterstützt die gängige virtuelle Hardware, wie sie von VirtualBox, VMware, QEMU/KVM und Hyper-V verwendet wird. Für Boot-Medien und Installationszielplatten empfiehlt es sich, einen IDE- oder SATA-Controller zu verwenden, sofern der Hypervisor dies anbietet. Diese Controller sorgen während des Systemstarts und der Installation für das vorhersehbarste Verhalten.\nDer aktuelle Debian 6.12-Kernel enthält bereits die wichtigsten Treiber für virtuelle Gast-Hardware:\nHypervisor | Im Kernel enthaltene Treiber\nVirtualBox | vboxguest, vboxsf, vboxvideo\nVMware | vmwgfx, vmxnet3\nQEMU/KVM | VirtIO-Block-, Netzwerk-, Grafik-, Eingabe-, Balloon-, SCSI-, Sound- und zugehörige Treiber\nHyper-V | hv_vmbus, hv_storvsc, hv_netvsc, hv_balloon, hv_utils, hyperv_drm, sowie Hyper-V-Eingabeunterstützung\nDiese Kernel-Treiber reichen für den grundlegenden Betrieb als Gast aus. Zusätzliche Gastdienste ermöglichen eine bessere Integration mit dem Host, wie automatische Anzeigeanpassung, sauberes Herunterfahren, Dateisystemfreigabe und Kommunikation zwischen Host und Gast.\nToolbox und Ultra enthalten open-vm-tools und open-vm-tools-desktop für VMware, qemu-guest-agent für QEMU/KVM und hyperv-daemons für Hyper-V. In unterstützten Suiten, einschließlich aktueller Trixie-Images, sind außerdem virtualbox-guest-utils und virtualbox-guest-x11 enthalten. Flux und Standard beinhalten diese Gastdienst-Pakete standardmäßig nicht.\nSiehe Virtualisierung und Pakete und Editionen für editionsspezifische Software.\nTesten Sie einen Computer, bevor Sie sich darauf verlassen\nStarten Sie genau das MiniOS-Abbild, das Sie verwenden möchten.\nVerwenden Sie den Standard-MiniOS starten-Modus für normale Tests oder Ohne Speichern starten, wenn Sie ausdrücklich keine persistente Sitzung öffnen oder erstellen möchten.\nÜberprüfen Sie Grafik, Tastatur und Zeigegeräte, Sound, kabelgebundene und drahtlose Netzwerke, die benötigten Speichermedien sowie Suspend/Resume, falls Sie diese Funktion nutzen möchten.\nWenn Sie Persistenz verwenden möchten, nehmen Sie eine kleine Teständerung vor, starten Sie neu und stellen Sie sicher, dass die erwartete Sitzung aktiviert wurde und die Änderung erhalten geblieben ist.\nVerlassen Sie sich erst dann für wichtige Aufgaben auf das Gerät oder führen Sie zerstörerische Festplattenoperationen durch.\nFalls etwas fehlschlägt, prüfen Sie zunächst, ob das Problem vor dem Boot-Menü, während der MiniOS-Quellenerkennung oder nach dem Start des Betriebssystems auftritt.\nDiese Unterscheidung zeigt meist, ob Sie Firmware, initramfs oder die reguläre Linux-Hardwareunterstützung untersuchen sollten.",
   "product_kind": "minios-markup-document",
   "schema_version": 1
 }
