@@ -172,7 +172,7 @@
       [
         [
           "text",
-          "Bangun di Debian atau Ubuntu dengan ruang kosong yang cukup, minimal "
+          "Bangun di Debian atau Ubuntu dengan ruang kosong yang cukup, setidaknya "
         ],
         [
           "span",
@@ -208,7 +208,7 @@
         ],
         [
           "text",
-          "Target desktop pada umumnya memerlukan setidaknya 20 GiB. Operasi build memerlukan akses root untuk debootstrap, chroot, mount, perangkat loop, dan pembuatan image; menampilkan bantuan tidak memerlukannya."
+          "Target desktop pada umumnya memerlukan setidaknya 20 GiB. Proses build memerlukan akses root untuk debootstrap, chroot, mount, perangkat loop, dan pembuatan image; menampilkan bantuan tidak memerlukannya."
         ]
       ]
     ],
@@ -218,7 +218,7 @@
       [
         [
           "text",
-          "Daftar paket host resmi ada di "
+          "Daftar paket host yang menjadi acuan adalah "
         ],
         [
           "span",
@@ -232,7 +232,7 @@
         ],
         [
           "text",
-          ". Untuk checkout saat ini, paket dapat diinstal dengan:"
+          ". Untuk checkout saat ini, daftar tersebut dapat diinstal dengan:"
         ]
       ]
     ],
@@ -507,7 +507,7 @@
       [
         [
           "text",
-          "Dalam checkout sumber, "
+          "Di checkout sumber, "
         ],
         [
           "span",
@@ -521,7 +521,7 @@
         ],
         [
           "text",
-          " memeriksa daftar ini sebelum build, kecuali jika "
+          " memeriksa daftar ini sebelum melakukan build, kecuali "
         ],
         [
           "span",
@@ -535,7 +535,7 @@
         ],
         [
           "text",
-          ". Di host biasa, program ini melaporkan paket yang hilang lalu berhenti; instalasi otomatis hanya digunakan pada jalur build container."
+          ". Di host biasa, proses ini melaporkan paket yang belum tersedia lalu berhenti; instalasi otomatis hanya digunakan dalam alur build container."
         ]
       ]
     ],
@@ -559,7 +559,84 @@
         ],
         [
           "text",
-          " dari suite generik repositori APT MiniOS. Tahap "
+          " dari suite generic repositori APT MiniOS. Unduh "
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              ".deb"
+            ]
+          ]
+        ],
+        [
+          "text",
+          " untuk arsitektur host Anda dari "
+        ],
+        [
+          "link",
+          "https://github.com/minios-linux/deb/tree/master/debian/pool/main/m/minios-live-config",
+          null,
+          [
+            [
+              "text",
+              "direktori paket MiniOS di GitHub"
+            ]
+          ]
+        ],
+        [
+          "text",
+          "."
+        ]
+      ]
+    ],
+    [
+      "block",
+      "paragraph",
+      [
+        [
+          "text",
+          "Modul MiniOS hanya menyimpan perubahan pada "
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              "dpkg"
+            ]
+          ]
+        ],
+        [
+          "text",
+          "basis data status paket, bukan salinan lengkapnya di setiap modul. Sebelum menginstal paket untuk modul baru, builder menggunakan "
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              "minios-dpkg-state"
+            ]
+          ]
+        ],
+        [
+          "text",
+          " untuk merekonstruksi basis data dari sistem dasar dan modul-modul yang menjadi landasannya. Dengan demikian, APT dapat mengetahui paket yang sudah terinstal saat menyelesaikan dependensi. Saat modul baru dikemas, helper hanya menyimpan perubahan pada modul tersebut."
+        ]
+      ]
+    ],
+    [
+      "block",
+      "paragraph",
+      [
+        [
+          "text",
+          "Tahap "
         ],
         [
           "span",
@@ -601,7 +678,21 @@
         ],
         [
           "text",
-          " memeriksa indeks repositori untuk arsitektur host sebelum melanjutkan. Paket yang diinstal harus memenuhi persyaratan minimum builder dan versi yang dipublikasikan untuk arsitektur tersebut. Builder tidak menginstal atau memperbarui paket ini secara otomatis; jika pemeriksaan gagal, ikuti petunjuk paket yang ditampilkan."
+          " memeriksa indeks repositori untuk arsitektur host sebelum melanjutkan. Paket yang terinstal harus memenuhi persyaratan minimum builder dan versi yang dipublikasikan untuk arsitektur tersebut. Builder tidak menginstal atau memperbarui paket ini secara otomatis. Jika pemeriksaan gagal, ikuti petunjuk instalasi yang ditampilkan, termasuk URL langsung "
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              ".deb"
+            ]
+          ]
+        ],
+        [
+          "text",
+          " jika tersedia."
         ]
       ]
     ],
@@ -663,7 +754,7 @@
         ],
         [
           "text",
-          "; jika tidak, setel opsi ke "
+          "; jika tidak, atur opsi ke "
         ],
         [
           "span",
@@ -677,7 +768,7 @@
         ],
         [
           "text",
-          " sebelum build."
+          " sebelum melakukan build."
         ]
       ]
     ],
@@ -706,7 +797,7 @@
             ],
             [
               "text",
-              " dan mengambil kunci arsip MiniOS melalui HTTP yang tidak diautentikasi. Jangan gunakan image yang dihasilkan sebagai artefak rilis tepercaya sebelum jalur sumber ini menerapkan verifikasi kunci dan bootstrap yang terautentikasi."
+              " dan mengunduh kunci arsip MiniOS melalui HTTP tanpa autentikasi. Jangan gunakan image yang dihasilkan sebagai artefak rilis tepercaya sebelum jalur sumber ini menerapkan autentikasi kunci dan verifikasi bootstrap."
             ]
           ]
         ]
@@ -6484,7 +6575,7 @@
       ]
     ]
   ],
-  "plain_text": "Membangun MiniOS\nMiniOS dirakit dari image inti SquashFS, modul ekstensi yang diurutkan, file kernel dan boot, serta konfigurasi yang dihasilkan. Halaman ini menjelaskan antarmuka build pada source tree saat ini dan dependensi antarhasilnya.\nJalankan ./minios-cmd --help, ./minios-live --help, dan periksa build.conf yang dipilih sebelum membangun. File-file tersebut adalah acuan untuk versi yang sedang di-checkout.\nPersyaratan\nBangun di Debian atau Ubuntu dengan ruang kosong yang cukup, minimal BUILD_DIR dan /tmp.\nTarget desktop pada umumnya memerlukan setidaknya 20 GiB. Operasi build memerlukan akses root untuk debootstrap, chroot, mount, perangkat loop, dan pembuatan image; menampilkan bantuan tidak memerlukannya.\nDaftar paket host resmi ada di linux-live/prerequisites.list. Untuk checkout saat ini, paket dapat diinstal dengan:\nsudo apt-get update\nsudo apt-get install \\\n  sudo binutils debootstrap squashfs-tools xorriso mtools rsync \\\n  grub-common gpg curl jq openssl sbsigntool\nDalam checkout sumber, minios-live memeriksa daftar ini sebelum build, kecuali jika SKIP_SETUP_HOST=true. Di host biasa, program ini melaporkan paket yang hilang lalu berhenti; instalasi otomatis hanya digunakan pada jalur build container.\nDi host build, instal minios-dpkg-state dari suite generik repositori APT MiniOS. Tahap build-live, build-modules dan build-boot memeriksa indeks repositori untuk arsitektur host sebelum melanjutkan. Paket yang diinstal harus memenuhi persyaratan minimum builder dan versi yang dipublikasikan untuk arsitektur tersebut. Builder tidak menginstal atau memperbarui paket ini secara otomatis; jika pemeriksaan gagal, ikuti petunjuk paket yang ditampilkan.\nKonfigurasi default memeriksa konektivitas Internet. Pemeriksaan ini dapat dinonaktifkan dengan CHECK_INTERNET_CONNECTION=false dan dilewati jika menggunakan repositori cache APT yang telah disiapkan. Namun, semua paket dan file boot yang diperlukan tetap harus tersedia dari repositori atau cache yang dikonfigurasi.\nJika USE_APT_CACHER=true, layanan apt-cacher-ng yang dapat dijangkau harus sudah dikonfigurasi di APT_CACHER_ADDRESS; jika tidak, setel opsi ke false sebelum build.\nKepercayaan bootstrap\nJalur bootstrap saat ini memanggil debootstrap dengan --no-check-gpg dan mengambil kunci arsip MiniOS melalui HTTP yang tidak diautentikasi. Jangan gunakan image yang dihasilkan sebagai artefak rilis tepercaya sebelum jalur sumber ini menerapkan verifikasi kunci dan bootstrap yang terautentikasi.\nBuild cepat\nKloning repositori, lalu jalankan frontend dari direktori root-nya:\ngit clone https://github.com/minios-linux/minios-live.git\ncd minios-live\nsudo ./minios-cmd -d trixie -a amd64 -de xfce -pv standard\nEmpat opsi target wajib diisi jika tidak ada file konfigurasi yang dipilih:\nOpsi | Pengaturan\n-d, --distribution | Suite distribusi target\n-a, --architecture | Arsitektur target\n-de, --desktop-environment | Lingkungan modul\n-pv, --package-variant | minimum, standard, toolbox, atau ultra\nNilai distribusi, arsitektur, desktop, kompresi, dan varian yang saat ini didukung tercantum di linux-live/build.conf. Jangan menyimpulkan dukungan hanya berdasarkan contoh perintah lama.\nAntarmuka build\nminios-cmd\nminios-cmd menyalin template konfigurasi ke direktori kerja target, menulis pengaturan frontend ke salinan tersebut, dan memulai minios-live - pipeline lengkap. Opsi umum meliputi:\nOpsi | Efek\n-b, --build-dir | Pilih root output build\n-c, --compression-type | Pilih kompresi SquashFS\n-kp, --kernel-provider | Pilih distribution atau minios\n-kf, --kernel-flavour | Pilih varian kernel distribusi\n-mk, --minios-kernel | Pilih penyedia kernel MiniOS\n-mks, --minios-kernel-series | Pilih auto, 6.1, atau 6.12 dan tentukan penyedia MiniOS\n-kpm, --kernel-payload-mode | Pilih runtime atau full\n-dkms, --kernel-build-dkms | Build driver opsional untuk kernel yang dipilih\n-l, --locale | Atur lokal sistem\n-ml, --multilingual | Buat beberapa lokal\n-kl, --keep-locales | Pertahankan lokal yang tersedia\n-tz, --timezone | Atur zona waktu sistem live\n-ib, --initramfs-builder | Pilih livekit atau dracut\n-mln, --menu-language | Pilih bahasa menu boot\nContoh:\nsudo ./minios-cmd -d bookworm -a amd64 -de xfce -pv toolbox \\\n  -c zstd -mks 6.1 -kpm runtime -dkms\nBuat konfigurasi tanpa memulai build:\nsudo ./minios-cmd --config-only \\\n  -d trixie -a amd64 -de xfce -pv standard\nTanpa tujuan lain, ini akan menulis ke build/build.conf. Frontend tetap memerlukan akses root dalam mode ini.\n--config-file FILE memilih konfigurasi untuk disalin. Implementasi saat ini kemudian menulis nilai baris perintah yang telah diurai dan nilai default frontend yang tidak kosong ke salinan kerja, meskipun redaksi di --help lebih singkat. Untuk konfigurasi yang dikelola secara manual dan harus persis, jalankan minios-live secara langsung dan periksa file yang aktif, alih-alih mengandalkan penggabungan frontend.\nJangan gabungkan --config-only dengan --config-file yang mengarah ke konfigurasi yang sudah ada: mode config-only menyalin template default ke jalur tersebut.\nGunakan -b DIR --config-only untuk memilih tujuan terpisah bagi hasil yang dibuat.\nminios-live\nminios-live adalah backend yang telah disiapkan. Di checkout source, secara default backend membaca linux-live/build.conf; salinan yang diinstal membaca /etc/minios-live/build.conf. Pilih file dan root output lain melalui variabel lingkungan:\nsudo env \\\n  BUILD_CONF=/absolute/path/build-trixie.conf \\\n  BUILD_DIR=/absolute/path/minios-build \\\n  ./minios-live -\nGunakan jalur BUILD_CONF absolut di seluruh sudo. File konfigurasi dijalankan sebagai Bash, jadi hanya gunakan file tepercaya. Backend tidak menyediakan flag untuk mengganti variabel konfigurasi satu per satu.\nTahapan build\nPipeline berjalan dengan urutan berikut:\nbuild-bootstrap membuat root target minimal dengan debootstrap.\nbuild-chroot menginstal dan mengonfigurasi sistem inti.\nbuild-live membuat modul 00-core SquashFS.\nbuild-modules membangun modul lingkungan yang dipilih sesuai urutannya.\nbuild-boot menghasilkan initramfs, kernel, EFI, dan file bootloader.\nbuild-config menghasilkan MiniOS dan konfigurasi boot.\nbuild-iso menerbitkan ISO yang dapat di-boot dan checksum.\nremove-sources menghapus direktori kerja yang dipilih jika dikonfigurasi demikian.\nNama dengan tanda hubung yang ditampilkan di atas dan bentuk dengan garis bawah sama-sama diterima.\n# Complete pipeline\nsudo ./minios-live -\n\n# One stage only\nsudo ./minios-live build-iso\n\n# Inclusive range\nsudo ./minios-live build-chroot - build-live\n\n# First stage through build-live\nsudo ./minios-live - build-live\n\n# build-modules through remove-sources\nsudo ./minios-live build-modules -\nPerintah parsial tidak membuat ulang input yang dihilangkan. build-iso hanya mengemas pohon image yang telah disiapkan, dan build-modules tidak dapat membuat ulang 00-core. Setelah mengubah tahap sebelumnya, jalankan ulang build hingga tahap terakhir yang bergantung padanya.\nPipeline lengkap dimulai dengan build-bootstrap, yang menghapus core/ dan image/ yang sudah ada di target terpilih. Simpan konten yang tidak dapat dibuat ulang sebelum memulai; pohon target yang dihasilkan adalah output build, bukan penyimpanan source permanen.\nJika REMOVE_SOURCES=true, tahap remove-sources terakhir akan menghapus dan membuat ulang seluruh direktori kerja build/<distribution>-<variant>-<architecture>/, bukan hanya arsip source yang diunduh. ISO yang diterbitkan, cache bersama, dan log di luar direktori tersebut akan tetap ada.\nKonfigurasi\nlinux-live/build.conf mengontrol identitas target, kernel, lokal, bootloader, pengguna live, layanan, cache, snapshot, pembersihan, dan publikasi. Grup penting meliputi:\nDISTRIBUTION, DISTRIBUTION_ARCH, DESKTOP_ENVIRONMENT, dan PACKAGE_VARIANT memilih target dan rangkaian modul.\nCOMP_TYPE mengontrol kompresi SquashFS.\nLIVE_MODULE_MODE memilih merged (default saat ini untuk setiap varian) atau simple integrasi live-config; pilihan ini tidak lagi ditentukan hanya berdasarkan ukuran edisi.\nKERNEL_* dan MINIOS_KERNEL_SERIES mengontrol pengambilan kernel dan payload.\nINITRAMFS_BUILDER, INITRAMFS_CRYPT, BOOTLOADER, MENU_LANG, dan SERIAL_CONSOLE mengontrol artefak boot.\nUSE_ROOTFS, USE_APT_CACHE, USE_SHARED_APT_CACHE, USE_APT_CACHE_REPO, dan USE_APT_CACHER mengontrol input yang dapat digunakan kembali.\nVERBOSITY_LEVEL menerima 0, 1, atau 2.\nREMOVE_OLD_ISO, REMOVE_SOURCES, dan BUILD_TEST_ISO mengontrol publikasi dan pembersihan.\nJangan mengedit build/<target>/build.conf yang dihasilkan sebagai pengganti pemeliharaan konfigurasi source yang dipilih.\nPemilihan kernel\nProvider distribution menyelesaikan pemilihan kernel Debian atau Ubuntu, serta header yang sesuai jika DKMS diaktifkan, dalam status APT bertanda tangan yang terisolasi.\nKERNEL_AUTO_SELECT=true mengambil suite sumber dan arsitekturnya dari target ruang pengguna. Setel ke false untuk menggunakan kolom distribusi, arsitektur, versi, snapshot, dan kebijakan pembaruan manual di build.conf.\nUntuk build Debian Trixie atau Devuan Excalibur pada x86 32-bit (i386), pemilihan otomatis menggunakan provider kernel MiniOS. Ini berlaku meskipun konfigurasi menetapkan KERNEL_PROVIDER=distribution sebagai provider. Trixie tidak lagi menyediakan kernel distribusi i386.\nProvider minios menginstal linux-image-SERIES-mos-ARCH, memverifikasi dukungan AUFS, dan menggunakan header MiniOS yang sesuai untuk DKMS. Provider ini memerlukan KERNEL_FLAVOUR=none serta arsitektur paket ruang pengguna dan kernel yang cocok.\nDalam kode saat ini, MINIOS_KERNEL_SERIES=auto mengarah ke 6.12; gunakan 6.1 secara eksplisit jika seri tersebut diperlukan.\nKERNEL_PAYLOAD_MODE=runtime mempertahankan pohon modul kernel, konfigurasi kernel, System.map, metadata deployment, dan integrasi runtime di bawah modprobe.d, modules-load.d dan udev/rules.d. Provider ini menghapus status paket khusus build, header, sumber DKMS, alat compiler, dan paket initramfs. Firmware tetap dikelola oleh 02-firmware. full mempertahankan payload diagnostik yang lebih lengkap.\nSistem modul\nSumber modul berada di linux-live/scripts/. Lingkungan di bawah linux-live/environments/<desktop>/ berisi symlink berurutan ke sumber yang digunakan. Nama lokal lingkungan menentukan urutan build dan dapat mengubah nomor sumber bersama, misalnya:\nlinux-live/environments/xfce/06-firefox -> ../../scripts/10-firefox\n00-core dibuat oleh build-live dan bukan link lingkungan biasa.\nModul 01 dan seterusnya bersifat kumulatif: setiap modul dibangun di atas modul yang lebih rendah dan berlaku. skip_conditions.conf dapat tidak menyertakan entri untuk target tertentu, jadi periksa lingkungan yang dipilih alih-alih menganggap ada satu rangkaian yang berlaku untuk semua.\nGunakan linux-live/scripts/10-example/ sebagai template penulisan saat ini. Modul dapat berisi:\nNN-module-name/\n├── packages.list\n├── install\n├── build\n├── postinstall\n├── skip_conditions.conf\n├── patches/\n├── rootcopy-install/\n└── rootcopy-postinstall/\nHanya file yang diperlukan modul yang wajib disertakan. build, postinstall, kondisi skip, patch, dan pohon rootcopy bersifat opsional. build dan patches/ tidak tersedia untuk 00-core.\nKepemilikan host pada pohon rootcopy tidak dipertahankan; file yang disalin biasanya akan menjadi root:root. File manifes .minios-ownership di dalam pohon rootcopy menggunakan:\nowner:group relative/path\nPath harus tetap berada di dalam pohon. Host menerapkan manifes segera dan mencari nama menggunakan database akun host. Gunakan nilai UID:GID numerik untuk akun yang hanya ada di target, atau atur kepemilikan dari install atau postinstall di dalam chroot. Memindahkan manifes ke rootcopy-postinstall/ tidak mengubah pencarian nama.\nKarena pemeriksaan containment saat ini tidak mengkanonisasi path target, jangan gunakan komponen .. atau komponen symlink dalam path manifes. Periksa pohon rootcopy sebelum build dengan hak istimewa; path yang dibuat khusus dapat membuat chown di sisi host keluar dari pohon yang disalin.\nUntuk paket, skrip instalasi modul biasa menggunakan file yang disalin ke chroot oleh build-modules:\n#!/bin/bash\nset -e\nset -o pipefail\nset -u\n\n. /minioslib || exit 1\nconsole_colors\n. /minios_build.conf || exit 1\n\nSCRIPT_DIR=\"$(dirname \"$(readlink -f \"$0\")\")\"\n/condinapt \\\n  -l \"${SCRIPT_DIR}/packages.list\" \\\n  -c \"${SCRIPT_DIR}/minios_build.conf\" \\\n  -m \"${SCRIPT_DIR}/condinapt.map\"\nLihat CondinAPT untuk sintaks daftar paket dan peta filter MiniOS saat ini.\nMenambahkan modul\nSalin template, lalu tautkan ke setiap lingkungan yang dituju dengan posisi lokal lingkungan yang diinginkan:\ncp -a linux-live/scripts/10-example linux-live/scripts/10-my-module\nln -s ../../scripts/10-my-module \\\n  linux-live/environments/xfce/07-my-module\nSesuaikan packages.list, skrip, metadata, dan konten rootcopy sebelum build.\nValidasi setiap desktop, varian, distribusi, dan arsitektur yang diklaim.\nMembangun ulang dengan aman\nArtefak modul yang sudah ada akan dilewati. Jika modul kumulatif yang lebih rendah berubah, hapus artefaknya dan seluruh rangkaian modul yang lebih tinggi sebelum menjalankan build-modules; jika modul yang lebih tinggi dipertahankan, konten yang dibangun berdasarkan lapisan lama juga akan tetap ada. Identifikasi artefak berdasarkan urutan lingkungan yang dipilih dan nama modul karena kondisi skip dapat membuat nomor tidak berurutan.\nLapisan kernel merupakan pengecualian. Untuk membangun ulang hanya 01-kernel, hapus artefaknya untuk target yang dipilih, lalu bangun ulang dari modul hingga publikasi:\nrm build/trixie-standard-amd64/image/minios/01-kernel-*.sb\nsudo ./minios-live build-modules -\nPastikan path target sebelum menghapus. Jangan gunakan cara pintas ini untuk 00-core atau menganggapnya aman untuk modul 02 dan seterusnya.\nUntuk modul biasa seperti 03-gui-base, hapus artefaknya dan semua artefak modul berikutnya yang berlaku, lalu jalankan rentang build-modules - yang sama. Untuk perubahan khusus initramfs, EFI, atau boot, biarkan modul SquashFS tetap ada dan jalankan:\nsudo ./minios-live build-boot -\nLakukan build lengkap setelah mengubah 00-core, penyiapan bootstrap/chroot, identitas target, kebijakan repositori, atau input lain yang tidak dapat dibatasi pada tahap berikutnya.\nOutput dan log\nDengan konfigurasi default BUILD_DIR, jalur pentingnya adalah:\nbuild/rootfs/<distribution>-<architecture>-rootfs.tar.gz\nbuild/aptcache/<distribution>/\nbuild/<distribution>-<variant>-<architecture>/core/\nbuild/<distribution>-<variant>-<architecture>/image/\nbuild/<distribution>-<variant>-<architecture>/image/minios/\nbuild/<distribution>-<variant>-<architecture>/overlays/\nbuild/cache/kernel/\nbuild/iso/*.iso dan build/iso/*.iso.sha256\nbuild/log/build-*.log\nNama ISO bergantung pada setelan build, mode rilis, dan stempel waktu. Gunakan jalur yang ditampilkan oleh build yang berhasil, alih-alih menebak nama dasar lengkapnya.\nRahasia dan artefak debug\nJangan simpan token Ubuntu Pro di version control, dokumentasi, riwayat shell, atau log bersama. Sebaiknya gunakan konfigurasi privat di luar repositori:\ninstall -m 600 linux-live/build.conf /private/path/build-trixie.conf\nsudo env BUILD_CONF=/private/path/build-trixie.conf ./minios-live -\nAtur USE_UBUNTU_PRO=true dan UBUNTU_PRO_TOKEN=... hanya di file tersebut. Proses build menghapus status Pro dari image, tetapi file di host tetap berisi rahasia.\nJika Pro diminta untuk suite Ubuntu yang didukung, builder memastikan bahwa esm-infra dan esm-apps diaktifkan dan APT telah memuat kedua indeks keamanan. Jika aktivasi gagal atau pemutakhiran indeks tidak lengkap, build akan dihentikan, bukan diam-diam hanya menggunakan arsip publik.\nDEBUG_SSH_KEYS=true menghasilkan materi kunci privat untuk keperluan debug. Anggap image yang dihasilkan hanya untuk sementara dan jangan pernah memublikasikannya tanpa memastikan bahwa kunci tersebut tidak ada.\nMengubah kembali opsi ke false tidak menghapus kunci yang sudah dibuat di build/<target>/image/minios/debug_ssh_key, file authorized_keys.* lain di sekitarnya, atau build/<target>/debug_ssh_key. Gunakan target yang bersih atau hapus file tersebut secara eksplisit, lalu periksa struktur ISO sebelum dipublikasikan.\nPemecahan masalah\nKegagalan bootstrap biasanya disebabkan oleh repositori yang tidak dapat dijangkau, dukungan debootstrap, arsitektur, snapshot, atau prasyarat host yang belum terpenuhi.\nKegagalan core dan modul biasanya disebabkan oleh ketersediaan paket, filter CondinAPT, skrip maintainer, konten rootcopy, atau modul dasar yang sudah usang.\nKegagalan boot biasanya disebabkan oleh kernel yang dipilih, pembuat initramfs, pengambilan EFI, pembuatan GRUB/SYSLINUX, atau input boot yang belum tersedia.\nKegagalan ISO biasanya disebabkan oleh struktur direktori image yang sudah disiapkan, xorriso, ruang output, atau setelan pembersihan.\nSetelah build dengan hak istimewa terhenti, periksa mount di bawah direktori kerja target sebelum mencoba lagi. Baca build/log/build-*.log yang sesuai; jangan perbaiki overlay yang dihasilkan atau file .sb di tempat.\nDokumentasi terkait\nMengelola modul\nMenyusun image kustom\nCondinAPT",
+  "plain_text": "Membangun MiniOS\nMiniOS dirakit dari image inti SquashFS, modul ekstensi yang diurutkan, file kernel dan boot, serta konfigurasi yang dihasilkan. Halaman ini menjelaskan antarmuka build pada source tree saat ini dan dependensi antarhasilnya.\nJalankan ./minios-cmd --help, ./minios-live --help, dan periksa build.conf yang dipilih sebelum membangun. File-file tersebut adalah acuan untuk versi yang sedang di-checkout.\nPersyaratan\nBangun di Debian atau Ubuntu dengan ruang kosong yang cukup, setidaknya BUILD_DIR dan /tmp.\nTarget desktop pada umumnya memerlukan setidaknya 20 GiB. Proses build memerlukan akses root untuk debootstrap, chroot, mount, perangkat loop, dan pembuatan image; menampilkan bantuan tidak memerlukannya.\nDaftar paket host yang menjadi acuan adalah linux-live/prerequisites.list. Untuk checkout saat ini, daftar tersebut dapat diinstal dengan:\nsudo apt-get update\nsudo apt-get install \\\n  sudo binutils debootstrap squashfs-tools xorriso mtools rsync \\\n  grub-common gpg curl jq openssl sbsigntool\nDi checkout sumber, minios-live memeriksa daftar ini sebelum melakukan build, kecuali SKIP_SETUP_HOST=true. Di host biasa, proses ini melaporkan paket yang belum tersedia lalu berhenti; instalasi otomatis hanya digunakan dalam alur build container.\nDi host build, instal minios-dpkg-state dari suite generic repositori APT MiniOS. Unduh .deb untuk arsitektur host Anda dari direktori paket MiniOS di GitHub.\nModul MiniOS hanya menyimpan perubahan pada dpkgbasis data status paket, bukan salinan lengkapnya di setiap modul. Sebelum menginstal paket untuk modul baru, builder menggunakan minios-dpkg-state untuk merekonstruksi basis data dari sistem dasar dan modul-modul yang menjadi landasannya. Dengan demikian, APT dapat mengetahui paket yang sudah terinstal saat menyelesaikan dependensi. Saat modul baru dikemas, helper hanya menyimpan perubahan pada modul tersebut.\nTahap build-live, build-modules dan build-boot memeriksa indeks repositori untuk arsitektur host sebelum melanjutkan. Paket yang terinstal harus memenuhi persyaratan minimum builder dan versi yang dipublikasikan untuk arsitektur tersebut. Builder tidak menginstal atau memperbarui paket ini secara otomatis. Jika pemeriksaan gagal, ikuti petunjuk instalasi yang ditampilkan, termasuk URL langsung .deb jika tersedia.\nKonfigurasi default memeriksa konektivitas Internet. Pemeriksaan ini dapat dinonaktifkan dengan CHECK_INTERNET_CONNECTION=false dan dilewati jika menggunakan repositori cache APT yang telah disiapkan. Namun, semua paket dan file boot yang diperlukan tetap harus tersedia dari repositori atau cache yang dikonfigurasi.\nJika USE_APT_CACHER=true, layanan apt-cacher-ng yang dapat dijangkau harus sudah dikonfigurasi di APT_CACHER_ADDRESS; jika tidak, atur opsi ke false sebelum melakukan build.\nKepercayaan bootstrap\nJalur bootstrap saat ini memanggil debootstrap dengan --no-check-gpg dan mengunduh kunci arsip MiniOS melalui HTTP tanpa autentikasi. Jangan gunakan image yang dihasilkan sebagai artefak rilis tepercaya sebelum jalur sumber ini menerapkan autentikasi kunci dan verifikasi bootstrap.\nBuild cepat\nKloning repositori, lalu jalankan frontend dari direktori root-nya:\ngit clone https://github.com/minios-linux/minios-live.git\ncd minios-live\nsudo ./minios-cmd -d trixie -a amd64 -de xfce -pv standard\nEmpat opsi target wajib diisi jika tidak ada file konfigurasi yang dipilih:\nOpsi | Pengaturan\n-d, --distribution | Suite distribusi target\n-a, --architecture | Arsitektur target\n-de, --desktop-environment | Lingkungan modul\n-pv, --package-variant | minimum, standard, toolbox, atau ultra\nNilai distribusi, arsitektur, desktop, kompresi, dan varian yang saat ini didukung tercantum di linux-live/build.conf. Jangan menyimpulkan dukungan hanya berdasarkan contoh perintah lama.\nAntarmuka build\nminios-cmd\nminios-cmd menyalin template konfigurasi ke direktori kerja target, menulis pengaturan frontend ke salinan tersebut, dan memulai minios-live - pipeline lengkap. Opsi umum meliputi:\nOpsi | Efek\n-b, --build-dir | Pilih root output build\n-c, --compression-type | Pilih kompresi SquashFS\n-kp, --kernel-provider | Pilih distribution atau minios\n-kf, --kernel-flavour | Pilih varian kernel distribusi\n-mk, --minios-kernel | Pilih penyedia kernel MiniOS\n-mks, --minios-kernel-series | Pilih auto, 6.1, atau 6.12 dan tentukan penyedia MiniOS\n-kpm, --kernel-payload-mode | Pilih runtime atau full\n-dkms, --kernel-build-dkms | Build driver opsional untuk kernel yang dipilih\n-l, --locale | Atur lokal sistem\n-ml, --multilingual | Buat beberapa lokal\n-kl, --keep-locales | Pertahankan lokal yang tersedia\n-tz, --timezone | Atur zona waktu sistem live\n-ib, --initramfs-builder | Pilih livekit atau dracut\n-mln, --menu-language | Pilih bahasa menu boot\nContoh:\nsudo ./minios-cmd -d bookworm -a amd64 -de xfce -pv toolbox \\\n  -c zstd -mks 6.1 -kpm runtime -dkms\nBuat konfigurasi tanpa memulai build:\nsudo ./minios-cmd --config-only \\\n  -d trixie -a amd64 -de xfce -pv standard\nTanpa tujuan lain, ini akan menulis ke build/build.conf. Frontend tetap memerlukan akses root dalam mode ini.\n--config-file FILE memilih konfigurasi untuk disalin. Implementasi saat ini kemudian menulis nilai baris perintah yang telah diurai dan nilai default frontend yang tidak kosong ke salinan kerja, meskipun redaksi di --help lebih singkat. Untuk konfigurasi yang dikelola secara manual dan harus persis, jalankan minios-live secara langsung dan periksa file yang aktif, alih-alih mengandalkan penggabungan frontend.\nJangan gabungkan --config-only dengan --config-file yang mengarah ke konfigurasi yang sudah ada: mode config-only menyalin template default ke jalur tersebut.\nGunakan -b DIR --config-only untuk memilih tujuan terpisah bagi hasil yang dibuat.\nminios-live\nminios-live adalah backend yang telah disiapkan. Di checkout source, secara default backend membaca linux-live/build.conf; salinan yang diinstal membaca /etc/minios-live/build.conf. Pilih file dan root output lain melalui variabel lingkungan:\nsudo env \\\n  BUILD_CONF=/absolute/path/build-trixie.conf \\\n  BUILD_DIR=/absolute/path/minios-build \\\n  ./minios-live -\nGunakan jalur BUILD_CONF absolut di seluruh sudo. File konfigurasi dijalankan sebagai Bash, jadi hanya gunakan file tepercaya. Backend tidak menyediakan flag untuk mengganti variabel konfigurasi satu per satu.\nTahapan build\nPipeline berjalan dengan urutan berikut:\nbuild-bootstrap membuat root target minimal dengan debootstrap.\nbuild-chroot menginstal dan mengonfigurasi sistem inti.\nbuild-live membuat modul 00-core SquashFS.\nbuild-modules membangun modul lingkungan yang dipilih sesuai urutannya.\nbuild-boot menghasilkan initramfs, kernel, EFI, dan file bootloader.\nbuild-config menghasilkan MiniOS dan konfigurasi boot.\nbuild-iso menerbitkan ISO yang dapat di-boot dan checksum.\nremove-sources menghapus direktori kerja yang dipilih jika dikonfigurasi demikian.\nNama dengan tanda hubung yang ditampilkan di atas dan bentuk dengan garis bawah sama-sama diterima.\n# Complete pipeline\nsudo ./minios-live -\n\n# One stage only\nsudo ./minios-live build-iso\n\n# Inclusive range\nsudo ./minios-live build-chroot - build-live\n\n# First stage through build-live\nsudo ./minios-live - build-live\n\n# build-modules through remove-sources\nsudo ./minios-live build-modules -\nPerintah parsial tidak membuat ulang input yang dihilangkan. build-iso hanya mengemas pohon image yang telah disiapkan, dan build-modules tidak dapat membuat ulang 00-core. Setelah mengubah tahap sebelumnya, jalankan ulang build hingga tahap terakhir yang bergantung padanya.\nPipeline lengkap dimulai dengan build-bootstrap, yang menghapus core/ dan image/ yang sudah ada di target terpilih. Simpan konten yang tidak dapat dibuat ulang sebelum memulai; pohon target yang dihasilkan adalah output build, bukan penyimpanan source permanen.\nJika REMOVE_SOURCES=true, tahap remove-sources terakhir akan menghapus dan membuat ulang seluruh direktori kerja build/<distribution>-<variant>-<architecture>/, bukan hanya arsip source yang diunduh. ISO yang diterbitkan, cache bersama, dan log di luar direktori tersebut akan tetap ada.\nKonfigurasi\nlinux-live/build.conf mengontrol identitas target, kernel, lokal, bootloader, pengguna live, layanan, cache, snapshot, pembersihan, dan publikasi. Grup penting meliputi:\nDISTRIBUTION, DISTRIBUTION_ARCH, DESKTOP_ENVIRONMENT, dan PACKAGE_VARIANT memilih target dan rangkaian modul.\nCOMP_TYPE mengontrol kompresi SquashFS.\nLIVE_MODULE_MODE memilih merged (default saat ini untuk setiap varian) atau simple integrasi live-config; pilihan ini tidak lagi ditentukan hanya berdasarkan ukuran edisi.\nKERNEL_* dan MINIOS_KERNEL_SERIES mengontrol pengambilan kernel dan payload.\nINITRAMFS_BUILDER, INITRAMFS_CRYPT, BOOTLOADER, MENU_LANG, dan SERIAL_CONSOLE mengontrol artefak boot.\nUSE_ROOTFS, USE_APT_CACHE, USE_SHARED_APT_CACHE, USE_APT_CACHE_REPO, dan USE_APT_CACHER mengontrol input yang dapat digunakan kembali.\nVERBOSITY_LEVEL menerima 0, 1, atau 2.\nREMOVE_OLD_ISO, REMOVE_SOURCES, dan BUILD_TEST_ISO mengontrol publikasi dan pembersihan.\nJangan mengedit build/<target>/build.conf yang dihasilkan sebagai pengganti pemeliharaan konfigurasi source yang dipilih.\nPemilihan kernel\nProvider distribution menyelesaikan pemilihan kernel Debian atau Ubuntu, serta header yang sesuai jika DKMS diaktifkan, dalam status APT bertanda tangan yang terisolasi.\nKERNEL_AUTO_SELECT=true mengambil suite sumber dan arsitekturnya dari target ruang pengguna. Setel ke false untuk menggunakan kolom distribusi, arsitektur, versi, snapshot, dan kebijakan pembaruan manual di build.conf.\nUntuk build Debian Trixie atau Devuan Excalibur pada x86 32-bit (i386), pemilihan otomatis menggunakan provider kernel MiniOS. Ini berlaku meskipun konfigurasi menetapkan KERNEL_PROVIDER=distribution sebagai provider. Trixie tidak lagi menyediakan kernel distribusi i386.\nProvider minios menginstal linux-image-SERIES-mos-ARCH, memverifikasi dukungan AUFS, dan menggunakan header MiniOS yang sesuai untuk DKMS. Provider ini memerlukan KERNEL_FLAVOUR=none serta arsitektur paket ruang pengguna dan kernel yang cocok.\nDalam kode saat ini, MINIOS_KERNEL_SERIES=auto mengarah ke 6.12; gunakan 6.1 secara eksplisit jika seri tersebut diperlukan.\nKERNEL_PAYLOAD_MODE=runtime mempertahankan pohon modul kernel, konfigurasi kernel, System.map, metadata deployment, dan integrasi runtime di bawah modprobe.d, modules-load.d dan udev/rules.d. Provider ini menghapus status paket khusus build, header, sumber DKMS, alat compiler, dan paket initramfs. Firmware tetap dikelola oleh 02-firmware. full mempertahankan payload diagnostik yang lebih lengkap.\nSistem modul\nSumber modul berada di linux-live/scripts/. Lingkungan di bawah linux-live/environments/<desktop>/ berisi symlink berurutan ke sumber yang digunakan. Nama lokal lingkungan menentukan urutan build dan dapat mengubah nomor sumber bersama, misalnya:\nlinux-live/environments/xfce/06-firefox -> ../../scripts/10-firefox\n00-core dibuat oleh build-live dan bukan link lingkungan biasa.\nModul 01 dan seterusnya bersifat kumulatif: setiap modul dibangun di atas modul yang lebih rendah dan berlaku. skip_conditions.conf dapat tidak menyertakan entri untuk target tertentu, jadi periksa lingkungan yang dipilih alih-alih menganggap ada satu rangkaian yang berlaku untuk semua.\nGunakan linux-live/scripts/10-example/ sebagai template penulisan saat ini. Modul dapat berisi:\nNN-module-name/\n├── packages.list\n├── install\n├── build\n├── postinstall\n├── skip_conditions.conf\n├── patches/\n├── rootcopy-install/\n└── rootcopy-postinstall/\nHanya file yang diperlukan modul yang wajib disertakan. build, postinstall, kondisi skip, patch, dan pohon rootcopy bersifat opsional. build dan patches/ tidak tersedia untuk 00-core.\nKepemilikan host pada pohon rootcopy tidak dipertahankan; file yang disalin biasanya akan menjadi root:root. File manifes .minios-ownership di dalam pohon rootcopy menggunakan:\nowner:group relative/path\nPath harus tetap berada di dalam pohon. Host menerapkan manifes segera dan mencari nama menggunakan database akun host. Gunakan nilai UID:GID numerik untuk akun yang hanya ada di target, atau atur kepemilikan dari install atau postinstall di dalam chroot. Memindahkan manifes ke rootcopy-postinstall/ tidak mengubah pencarian nama.\nKarena pemeriksaan containment saat ini tidak mengkanonisasi path target, jangan gunakan komponen .. atau komponen symlink dalam path manifes. Periksa pohon rootcopy sebelum build dengan hak istimewa; path yang dibuat khusus dapat membuat chown di sisi host keluar dari pohon yang disalin.\nUntuk paket, skrip instalasi modul biasa menggunakan file yang disalin ke chroot oleh build-modules:\n#!/bin/bash\nset -e\nset -o pipefail\nset -u\n\n. /minioslib || exit 1\nconsole_colors\n. /minios_build.conf || exit 1\n\nSCRIPT_DIR=\"$(dirname \"$(readlink -f \"$0\")\")\"\n/condinapt \\\n  -l \"${SCRIPT_DIR}/packages.list\" \\\n  -c \"${SCRIPT_DIR}/minios_build.conf\" \\\n  -m \"${SCRIPT_DIR}/condinapt.map\"\nLihat CondinAPT untuk sintaks daftar paket dan peta filter MiniOS saat ini.\nMenambahkan modul\nSalin template, lalu tautkan ke setiap lingkungan yang dituju dengan posisi lokal lingkungan yang diinginkan:\ncp -a linux-live/scripts/10-example linux-live/scripts/10-my-module\nln -s ../../scripts/10-my-module \\\n  linux-live/environments/xfce/07-my-module\nSesuaikan packages.list, skrip, metadata, dan konten rootcopy sebelum build.\nValidasi setiap desktop, varian, distribusi, dan arsitektur yang diklaim.\nMembangun ulang dengan aman\nArtefak modul yang sudah ada akan dilewati. Jika modul kumulatif yang lebih rendah berubah, hapus artefaknya dan seluruh rangkaian modul yang lebih tinggi sebelum menjalankan build-modules; jika modul yang lebih tinggi dipertahankan, konten yang dibangun berdasarkan lapisan lama juga akan tetap ada. Identifikasi artefak berdasarkan urutan lingkungan yang dipilih dan nama modul karena kondisi skip dapat membuat nomor tidak berurutan.\nLapisan kernel merupakan pengecualian. Untuk membangun ulang hanya 01-kernel, hapus artefaknya untuk target yang dipilih, lalu bangun ulang dari modul hingga publikasi:\nrm build/trixie-standard-amd64/image/minios/01-kernel-*.sb\nsudo ./minios-live build-modules -\nPastikan path target sebelum menghapus. Jangan gunakan cara pintas ini untuk 00-core atau menganggapnya aman untuk modul 02 dan seterusnya.\nUntuk modul biasa seperti 03-gui-base, hapus artefaknya dan semua artefak modul berikutnya yang berlaku, lalu jalankan rentang build-modules - yang sama. Untuk perubahan khusus initramfs, EFI, atau boot, biarkan modul SquashFS tetap ada dan jalankan:\nsudo ./minios-live build-boot -\nLakukan build lengkap setelah mengubah 00-core, penyiapan bootstrap/chroot, identitas target, kebijakan repositori, atau input lain yang tidak dapat dibatasi pada tahap berikutnya.\nOutput dan log\nDengan konfigurasi default BUILD_DIR, jalur pentingnya adalah:\nbuild/rootfs/<distribution>-<architecture>-rootfs.tar.gz\nbuild/aptcache/<distribution>/\nbuild/<distribution>-<variant>-<architecture>/core/\nbuild/<distribution>-<variant>-<architecture>/image/\nbuild/<distribution>-<variant>-<architecture>/image/minios/\nbuild/<distribution>-<variant>-<architecture>/overlays/\nbuild/cache/kernel/\nbuild/iso/*.iso dan build/iso/*.iso.sha256\nbuild/log/build-*.log\nNama ISO bergantung pada setelan build, mode rilis, dan stempel waktu. Gunakan jalur yang ditampilkan oleh build yang berhasil, alih-alih menebak nama dasar lengkapnya.\nRahasia dan artefak debug\nJangan simpan token Ubuntu Pro di version control, dokumentasi, riwayat shell, atau log bersama. Sebaiknya gunakan konfigurasi privat di luar repositori:\ninstall -m 600 linux-live/build.conf /private/path/build-trixie.conf\nsudo env BUILD_CONF=/private/path/build-trixie.conf ./minios-live -\nAtur USE_UBUNTU_PRO=true dan UBUNTU_PRO_TOKEN=... hanya di file tersebut. Proses build menghapus status Pro dari image, tetapi file di host tetap berisi rahasia.\nJika Pro diminta untuk suite Ubuntu yang didukung, builder memastikan bahwa esm-infra dan esm-apps diaktifkan dan APT telah memuat kedua indeks keamanan. Jika aktivasi gagal atau pemutakhiran indeks tidak lengkap, build akan dihentikan, bukan diam-diam hanya menggunakan arsip publik.\nDEBUG_SSH_KEYS=true menghasilkan materi kunci privat untuk keperluan debug. Anggap image yang dihasilkan hanya untuk sementara dan jangan pernah memublikasikannya tanpa memastikan bahwa kunci tersebut tidak ada.\nMengubah kembali opsi ke false tidak menghapus kunci yang sudah dibuat di build/<target>/image/minios/debug_ssh_key, file authorized_keys.* lain di sekitarnya, atau build/<target>/debug_ssh_key. Gunakan target yang bersih atau hapus file tersebut secara eksplisit, lalu periksa struktur ISO sebelum dipublikasikan.\nPemecahan masalah\nKegagalan bootstrap biasanya disebabkan oleh repositori yang tidak dapat dijangkau, dukungan debootstrap, arsitektur, snapshot, atau prasyarat host yang belum terpenuhi.\nKegagalan core dan modul biasanya disebabkan oleh ketersediaan paket, filter CondinAPT, skrip maintainer, konten rootcopy, atau modul dasar yang sudah usang.\nKegagalan boot biasanya disebabkan oleh kernel yang dipilih, pembuat initramfs, pengambilan EFI, pembuatan GRUB/SYSLINUX, atau input boot yang belum tersedia.\nKegagalan ISO biasanya disebabkan oleh struktur direktori image yang sudah disiapkan, xorriso, ruang output, atau setelan pembersihan.\nSetelah build dengan hak istimewa terhenti, periksa mount di bawah direktori kerja target sebelum mencoba lagi. Baca build/log/build-*.log yang sesuai; jangan perbaiki overlay yang dihasilkan atau file .sb di tempat.\nDokumentasi terkait\nMengelola modul\nMenyusun image kustom\nCondinAPT",
   "product_kind": "minios-markup-document",
   "schema_version": 1
 }
