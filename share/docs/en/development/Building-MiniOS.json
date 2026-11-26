@@ -238,7 +238,7 @@
     ],
     [
       "code_block",
-      "sudo apt-get update\nsudo apt-get install \\\n  sudo binutils debootstrap squashfs-tools xorriso mtools rsync \\\n  grub-common gpg curl openssl sbsigntool",
+      "sudo apt-get update\nsudo apt-get install \\\n  sudo binutils debootstrap squashfs-tools xorriso mtools rsync \\\n  grub-common gpg curl jq openssl sbsigntool",
       "bash",
       [
         [
@@ -471,6 +471,18 @@
         ],
         [
           "syntax",
+          "jq",
+          "#032F62",
+          "#9ECBFF"
+        ],
+        [
+          "syntax",
+          " ",
+          "#24292E",
+          "#E1E4E8"
+        ],
+        [
+          "syntax",
           "openssl",
           "#032F62",
           "#9ECBFF"
@@ -524,6 +536,72 @@
         [
           "text",
           ". On a normal host it reports missing packages and stops; automatic installation is used only by the container build path."
+        ]
+      ]
+    ],
+    [
+      "block",
+      "paragraph",
+      [
+        [
+          "text",
+          "On the build host, install "
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              "minios-dpkg-state"
+            ]
+          ]
+        ],
+        [
+          "text",
+          " from the generic suite of the MiniOS APT repository. The "
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              "build-live"
+            ]
+          ]
+        ],
+        [
+          "text",
+          ", "
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              "build-modules"
+            ]
+          ]
+        ],
+        [
+          "text",
+          ", and "
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              "build-boot"
+            ]
+          ]
+        ],
+        [
+          "text",
+          " stages check the repository index for the host architecture before proceeding. The installed package must meet both the builder's minimum and the version published for that architecture. The builder does not install or upgrade it automatically; follow the package instructions it prints if the check fails."
         ]
       ]
     ],
@@ -4032,6 +4110,30 @@
       [
         [
           "text",
+          "For 32-bit x86 (i386) builds of Debian Trixie or Devuan Excalibur, automatic selection uses the MiniOS kernel provider. This applies even when the configuration specifies "
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              "KERNEL_PROVIDER=distribution"
+            ]
+          ]
+        ],
+        [
+          "text",
+          " as the provider. Trixie no longer ships an i386 distribution kernel."
+        ]
+      ]
+    ],
+    [
+      "block",
+      "paragraph",
+      [
+        [
+          "text",
           "The "
         ],
         [
@@ -6051,6 +6153,44 @@
       "paragraph",
       [
         [
+          "text",
+          "When Pro is requested for a supported Ubuntu suite, the builder verifies that both "
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              "esm-infra"
+            ]
+          ]
+        ],
+        [
+          "text",
+          " and "
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              "esm-apps"
+            ]
+          ]
+        ],
+        [
+          "text",
+          " are enabled and that APT has loaded both security indexes. A failed activation or incomplete index refresh stops the build rather than silently using only the public archives."
+        ]
+      ]
+    ],
+    [
+      "block",
+      "paragraph",
+      [
+        [
           "span",
           "code",
           [
@@ -6344,7 +6484,7 @@
       ]
     ]
   ],
-  "plain_text": "Building MiniOS\nMiniOS is assembled from a core SquashFS image, ordered extension modules, kernel and boot files, and generated configuration. This page describes the current source-tree build interfaces and the dependencies between their outputs.\nRun ./minios-cmd --help, ./minios-live --help, and inspect the selected build.conf before building. Those files are authoritative for the checked-out version.\nRequirements\nBuild on Debian or Ubuntu with enough free space below BUILD_DIR and /tmp.\nA typical desktop target needs at least 20 GiB. Build operations require root for debootstrap, chroots, mounts, loop devices, and image creation; displaying help does not.\nThe authoritative host package list is linux-live/prerequisites.list. For the current checkout it can be installed with:\nsudo apt-get update\nsudo apt-get install \\\n  sudo binutils debootstrap squashfs-tools xorriso mtools rsync \\\n  grub-common gpg curl openssl sbsigntool\nIn a source checkout, minios-live checks this list before building unless SKIP_SETUP_HOST=true. On a normal host it reports missing packages and stops; automatic installation is used only by the container build path.\nThe default configuration checks Internet connectivity. The check can be disabled with CHECK_INTERNET_CONNECTION=false and is skipped for a prepared APT cache repository, but all required package and boot-file inputs must still be available from configured repositories or caches.\nIf USE_APT_CACHER=true, a reachable apt-cacher-ng service must already be configured at APT_CACHER_ADDRESS; otherwise set the option to false before building.\nBootstrap trust\nThe current bootstrap path calls debootstrap with --no-check-gpg and fetches the MiniOS archive key over unauthenticated HTTP. Do not use the resulting image as a trusted release artifact until these source paths enforce authenticated key and bootstrap verification.\nQuick build\nClone the repository and run the frontend from its root:\ngit clone https://github.com/minios-linux/minios-live.git\ncd minios-live\nsudo ./minios-cmd -d trixie -a amd64 -de xfce -pv standard\nThe four target options are required when no configuration file is selected:\nOption | Setting\n-d, --distribution | Target distribution suite\n-a, --architecture | Target architecture\n-de, --desktop-environment | Module environment\n-pv, --package-variant | minimum, standard, toolbox, or ultra\nThe currently supported distribution, architecture, desktop, compression, and variant values are listed in linux-live/build.conf. Do not infer support from an old command example.\nBuild interfaces\nminios-cmd\nminios-cmd copies the configuration template into the target work directory, writes frontend settings into that copy, and starts the complete minios-live - pipeline. Common options include:\nOption | Effect\n-b, --build-dir | Select the build-output root\n-c, --compression-type | Select SquashFS compression\n-kp, --kernel-provider | Select distribution or minios\n-kf, --kernel-flavour | Select a distribution-kernel flavour\n-mk, --minios-kernel | Select the MiniOS kernel provider\n-mks, --minios-kernel-series | Select auto, 6.1, or 6.12 and imply the MiniOS provider\n-kpm, --kernel-payload-mode | Select runtime or full\n-dkms, --kernel-build-dkms | Build optional drivers for the selected kernel\n-l, --locale | Set the system locale\n-ml, --multilingual | Generate multiple locales\n-kl, --keep-locales | Retain available locales\n-tz, --timezone | Set the live-system timezone\n-ib, --initramfs-builder | Select livekit or dracut\n-mln, --menu-language | Select the boot-menu language\nFor example:\nsudo ./minios-cmd -d bookworm -a amd64 -de xfce -pv toolbox \\\n  -c zstd -mks 6.1 -kpm runtime -dkms\nGenerate a configuration without starting the build:\nsudo ./minios-cmd --config-only \\\n  -d trixie -a amd64 -de xfce -pv standard\nWithout another destination, this writes build/build.conf. The frontend still requires root in this mode.\n--config-file FILE selects a configuration to copy. The current implementation then writes parsed command-line values and non-empty frontend defaults into the working copy, despite the shorter wording in --help. For an exact, manually maintained configuration, invoke minios-live directly and inspect the active file rather than relying on frontend merging.\nDo not combine --config-only with --config-file pointing to an existing configuration: config-only mode copies the default template over that path.\nUse -b DIR --config-only to choose a separate generated destination.\nminios-live\nminios-live is the staged backend. In a source checkout it reads linux-live/build.conf by default; an installed copy reads /etc/minios-live/build.conf. Select a different file and output root through environment variables:\nsudo env \\\n  BUILD_CONF=/absolute/path/build-trixie.conf \\\n  BUILD_DIR=/absolute/path/minios-build \\\n  ./minios-live -\nUse an absolute BUILD_CONF path across sudo. Configuration files are sourced as Bash, so use only trusted files. The backend has no flags for overriding individual configuration variables.\nBuild stages\nThe pipeline runs in this order:\nbuild-bootstrap creates the minimal target root with debootstrap.\nbuild-chroot installs and configures the core system.\nbuild-live creates the 00-core SquashFS module.\nbuild-modules builds the selected environment's ordered modules.\nbuild-boot generates initramfs, kernel, EFI, and bootloader files.\nbuild-config generates MiniOS and boot configuration.\nbuild-iso publishes the bootable ISO and checksum.\nremove-sources deletes the selected work directory when configured.\nHyphenated names shown above and underscore forms are both accepted.\n# Complete pipeline\nsudo ./minios-live -\n\n# One stage only\nsudo ./minios-live build-iso\n\n# Inclusive range\nsudo ./minios-live build-chroot - build-live\n\n# First stage through build-live\nsudo ./minios-live - build-live\n\n# build-modules through remove-sources\nsudo ./minios-live build-modules -\nA partial command does not recreate omitted inputs. build-iso only packages the prepared image tree, and build-modules cannot recreate 00-core. Rebuild through the last dependent stage after changing an earlier producer.\nA complete pipeline starts with build-bootstrap, which removes the selected target's existing core/ and image/ directories. Preserve any non-regenerable content before starting; generated target trees are build outputs, not durable source storage.\nIf REMOVE_SOURCES=true, the final remove-sources stage deletes and recreates the complete build/<distribution>-<variant>-<architecture>/ work directory, not only downloaded source archives. Published ISOs, shared caches, and logs outside that directory remain.\nConfiguration\nlinux-live/build.conf controls the target identity, kernel, locale, bootloader, live user, services, caches, snapshots, cleanup, and publication. Important groups include:\nDISTRIBUTION, DISTRIBUTION_ARCH, DESKTOP_ENVIRONMENT, and PACKAGE_VARIANT select the target and module chain.\nCOMP_TYPE controls SquashFS compression.\nLIVE_MODULE_MODE selects merged (the current default for every variant) or simple live-config integration; it is no longer inferred solely from edition size.\nKERNEL_* and MINIOS_KERNEL_SERIES control kernel acquisition and payload.\nINITRAMFS_BUILDER, INITRAMFS_CRYPT, BOOTLOADER, MENU_LANG, and SERIAL_CONSOLE control boot artifacts.\nUSE_ROOTFS, USE_APT_CACHE, USE_SHARED_APT_CACHE, USE_APT_CACHE_REPO, and USE_APT_CACHER control reusable inputs.\nVERBOSITY_LEVEL accepts 0, 1, or 2.\nREMOVE_OLD_ISO, REMOVE_SOURCES, and BUILD_TEST_ISO control publication and cleanup.\nDo not edit a generated build/<target>/build.conf as a substitute for maintaining the selected source configuration.\nKernel selection\nThe distribution provider resolves the selected Debian or Ubuntu kernel and, when DKMS is enabled, matching headers in an isolated signed APT state.\nKERNEL_AUTO_SELECT=true derives its source suite and architecture from the userspace target. Set it to false to use the manual distribution, architecture, version, snapshot, and update-policy fields in build.conf.\nThe minios provider installs linux-image-SERIES-mos-ARCH, verifies AUFS support, and uses the matching MiniOS headers for DKMS. It requires KERNEL_FLAVOUR=none and matching userspace and kernel package architectures.\nIn the current code, MINIOS_KERNEL_SERIES=auto resolves to 6.12; use 6.1 explicitly when that series is required.\nKERNEL_PAYLOAD_MODE=runtime retains the kernel module tree, kernel config, System.map, deployment metadata, and runtime integration under modprobe.d, modules-load.d, and udev/rules.d. It removes build-only package state, headers, DKMS sources, compiler tools, and initramfs packages. Firmware remains owned by 02-firmware. full retains a broader diagnostic payload.\nModule system\nModule sources live under linux-live/scripts/. An environment under linux-live/environments/<desktop>/ contains ordered symlinks to the sources it uses. The environment-local name controls build order and can renumber a shared source, for example:\nlinux-live/environments/xfce/06-firefox -> ../../scripts/10-firefox\n00-core is produced by build-live and is not an ordinary environment link.\nModules 01 and above are cumulative: each is built over the applicable lower modules. skip_conditions.conf can omit entries for a target, so inspect the selected environment rather than assuming one universal chain.\nUse linux-live/scripts/10-example/ as the current authoring template. A module can contain:\nNN-module-name/\n├── packages.list\n├── install\n├── build\n├── postinstall\n├── skip_conditions.conf\n├── patches/\n├── rootcopy-install/\n└── rootcopy-postinstall/\nOnly the files needed by the module are required. build, postinstall, skip conditions, patches, and rootcopy trees are optional. build and patches/ are not available to 00-core.\nHost ownership in rootcopy trees is not preserved; copied files normally become root:root. A .minios-ownership manifest inside a rootcopy tree uses:\nowner:group relative/path\nPaths must stay inside the tree. The host applies the manifest immediately and resolves names using the host account database. Use numeric UID:GID values for target-only accounts, or set ownership from install or postinstall inside the chroot. Moving the manifest to rootcopy-postinstall/ does not change name resolution.\nBecause the current containment check does not canonicalize the target path, never use .. components or symlink components in manifest paths. Inspect rootcopy trees before a privileged build; a crafted path can make host-side chown escape the copied tree.\nFor packages, ordinary module install scripts use the files copied into the chroot by build-modules:\n#!/bin/bash\nset -e\nset -o pipefail\nset -u\n\n. /minioslib || exit 1\nconsole_colors\n. /minios_build.conf || exit 1\n\nSCRIPT_DIR=\"$(dirname \"$(readlink -f \"$0\")\")\"\n/condinapt \\\n  -l \"${SCRIPT_DIR}/packages.list\" \\\n  -c \"${SCRIPT_DIR}/minios_build.conf\" \\\n  -m \"${SCRIPT_DIR}/condinapt.map\"\nSee CondinAPT for package-list syntax and the current MiniOS filter map.\nAdding a module\nCopy the template, then link it into every intended environment with the desired environment-local position:\ncp -a linux-live/scripts/10-example linux-live/scripts/10-my-module\nln -s ../../scripts/10-my-module \\\n  linux-live/environments/xfce/07-my-module\nAdapt packages.list, scripts, metadata, and rootcopy content before building.\nValidate every claimed desktop, variant, distribution, and architecture.\nRebuilding safely\nExisting module artifacts are skipped. When a lower cumulative module changes, remove its artifact and the complete higher module tail before running build-modules; retaining higher modules would preserve content built against the old lower layer. Identify artifacts by the selected environment order and module name because skip conditions can close numbering gaps.\nThe kernel layer is a special case. To rebuild only 01-kernel, remove its artifact for the selected target and rebuild from modules through publication:\nrm build/trixie-standard-amd64/image/minios/01-kernel-*.sb\nsudo ./minios-live build-modules -\nConfirm the target path before removal. Do not apply this shortcut to 00-core or assume it is safe for modules 02 and above.\nFor an ordinary module such as 03-gui-base, remove its artifact and all later applicable module artifacts, then run the same build-modules - range. For initramfs-, EFI-, or boot-only changes, leave SquashFS modules in place and run:\nsudo ./minios-live build-boot -\nUse a complete build after changes to 00-core, bootstrap/chroot setup, target identity, repository policy, or another input that cannot be isolated to a later stage.\nOutputs and logs\nWith the default BUILD_DIR, important paths are:\nbuild/rootfs/<distribution>-<architecture>-rootfs.tar.gz\nbuild/aptcache/<distribution>/\nbuild/<distribution>-<variant>-<architecture>/core/\nbuild/<distribution>-<variant>-<architecture>/image/\nbuild/<distribution>-<variant>-<architecture>/image/minios/\nbuild/<distribution>-<variant>-<architecture>/overlays/\nbuild/cache/kernel/\nbuild/iso/*.iso and build/iso/*.iso.sha256\nbuild/log/build-*.log\nISO names depend on build settings, release mode, and timestamps. Use the path printed by the successful build instead of predicting the full basename.\nSecrets and debug artifacts\nDo not place an Ubuntu Pro token in version control, documentation, shell history, or shared logs. Prefer a private configuration outside the repository:\ninstall -m 600 linux-live/build.conf /private/path/build-trixie.conf\nsudo env BUILD_CONF=/private/path/build-trixie.conf ./minios-live -\nSet USE_UBUNTU_PRO=true and UBUNTU_PRO_TOKEN=... only in that file. The build removes Pro state from the image, but the host-side file still contains the secret.\nDEBUG_SSH_KEYS=true generates private key material for debugging. Treat the resulting image as disposable and never publish it without verifying that the key is absent.\nChanging the option back to false does not remove keys already generated in build/<target>/image/minios/debug_ssh_key, adjacent authorized_keys.* files, or build/<target>/debug_ssh_key. Use a clean target or remove those files explicitly, then inspect the ISO tree before publication.\nTroubleshooting\nBootstrap failures usually involve repository reachability, debootstrap support, architecture, snapshots, or missing host prerequisites.\nCore and module failures usually involve package availability, CondinAPT filters, maintainer scripts, rootcopy content, or a stale lower module.\nBoot failures usually involve the selected kernel, initramfs builder, EFI acquisition, GRUB/SYSLINUX generation, or missing boot inputs.\nISO failures usually involve the prepared image tree, xorriso, output space, or cleanup settings.\nAfter an interrupted privileged build, inspect mounts below the target work directory before retrying. Read the corresponding build/log/build-*.log; do not repair generated overlays or .sb files in place.\nRelated documentation\nManaging modules\nComposing custom images\nCondinAPT",
+  "plain_text": "Building MiniOS\nMiniOS is assembled from a core SquashFS image, ordered extension modules, kernel and boot files, and generated configuration. This page describes the current source-tree build interfaces and the dependencies between their outputs.\nRun ./minios-cmd --help, ./minios-live --help, and inspect the selected build.conf before building. Those files are authoritative for the checked-out version.\nRequirements\nBuild on Debian or Ubuntu with enough free space below BUILD_DIR and /tmp.\nA typical desktop target needs at least 20 GiB. Build operations require root for debootstrap, chroots, mounts, loop devices, and image creation; displaying help does not.\nThe authoritative host package list is linux-live/prerequisites.list. For the current checkout it can be installed with:\nsudo apt-get update\nsudo apt-get install \\\n  sudo binutils debootstrap squashfs-tools xorriso mtools rsync \\\n  grub-common gpg curl jq openssl sbsigntool\nIn a source checkout, minios-live checks this list before building unless SKIP_SETUP_HOST=true. On a normal host it reports missing packages and stops; automatic installation is used only by the container build path.\nOn the build host, install minios-dpkg-state from the generic suite of the MiniOS APT repository. The build-live, build-modules, and build-boot stages check the repository index for the host architecture before proceeding. The installed package must meet both the builder's minimum and the version published for that architecture. The builder does not install or upgrade it automatically; follow the package instructions it prints if the check fails.\nThe default configuration checks Internet connectivity. The check can be disabled with CHECK_INTERNET_CONNECTION=false and is skipped for a prepared APT cache repository, but all required package and boot-file inputs must still be available from configured repositories or caches.\nIf USE_APT_CACHER=true, a reachable apt-cacher-ng service must already be configured at APT_CACHER_ADDRESS; otherwise set the option to false before building.\nBootstrap trust\nThe current bootstrap path calls debootstrap with --no-check-gpg and fetches the MiniOS archive key over unauthenticated HTTP. Do not use the resulting image as a trusted release artifact until these source paths enforce authenticated key and bootstrap verification.\nQuick build\nClone the repository and run the frontend from its root:\ngit clone https://github.com/minios-linux/minios-live.git\ncd minios-live\nsudo ./minios-cmd -d trixie -a amd64 -de xfce -pv standard\nThe four target options are required when no configuration file is selected:\nOption | Setting\n-d, --distribution | Target distribution suite\n-a, --architecture | Target architecture\n-de, --desktop-environment | Module environment\n-pv, --package-variant | minimum, standard, toolbox, or ultra\nThe currently supported distribution, architecture, desktop, compression, and variant values are listed in linux-live/build.conf. Do not infer support from an old command example.\nBuild interfaces\nminios-cmd\nminios-cmd copies the configuration template into the target work directory, writes frontend settings into that copy, and starts the complete minios-live - pipeline. Common options include:\nOption | Effect\n-b, --build-dir | Select the build-output root\n-c, --compression-type | Select SquashFS compression\n-kp, --kernel-provider | Select distribution or minios\n-kf, --kernel-flavour | Select a distribution-kernel flavour\n-mk, --minios-kernel | Select the MiniOS kernel provider\n-mks, --minios-kernel-series | Select auto, 6.1, or 6.12 and imply the MiniOS provider\n-kpm, --kernel-payload-mode | Select runtime or full\n-dkms, --kernel-build-dkms | Build optional drivers for the selected kernel\n-l, --locale | Set the system locale\n-ml, --multilingual | Generate multiple locales\n-kl, --keep-locales | Retain available locales\n-tz, --timezone | Set the live-system timezone\n-ib, --initramfs-builder | Select livekit or dracut\n-mln, --menu-language | Select the boot-menu language\nFor example:\nsudo ./minios-cmd -d bookworm -a amd64 -de xfce -pv toolbox \\\n  -c zstd -mks 6.1 -kpm runtime -dkms\nGenerate a configuration without starting the build:\nsudo ./minios-cmd --config-only \\\n  -d trixie -a amd64 -de xfce -pv standard\nWithout another destination, this writes build/build.conf. The frontend still requires root in this mode.\n--config-file FILE selects a configuration to copy. The current implementation then writes parsed command-line values and non-empty frontend defaults into the working copy, despite the shorter wording in --help. For an exact, manually maintained configuration, invoke minios-live directly and inspect the active file rather than relying on frontend merging.\nDo not combine --config-only with --config-file pointing to an existing configuration: config-only mode copies the default template over that path.\nUse -b DIR --config-only to choose a separate generated destination.\nminios-live\nminios-live is the staged backend. In a source checkout it reads linux-live/build.conf by default; an installed copy reads /etc/minios-live/build.conf. Select a different file and output root through environment variables:\nsudo env \\\n  BUILD_CONF=/absolute/path/build-trixie.conf \\\n  BUILD_DIR=/absolute/path/minios-build \\\n  ./minios-live -\nUse an absolute BUILD_CONF path across sudo. Configuration files are sourced as Bash, so use only trusted files. The backend has no flags for overriding individual configuration variables.\nBuild stages\nThe pipeline runs in this order:\nbuild-bootstrap creates the minimal target root with debootstrap.\nbuild-chroot installs and configures the core system.\nbuild-live creates the 00-core SquashFS module.\nbuild-modules builds the selected environment's ordered modules.\nbuild-boot generates initramfs, kernel, EFI, and bootloader files.\nbuild-config generates MiniOS and boot configuration.\nbuild-iso publishes the bootable ISO and checksum.\nremove-sources deletes the selected work directory when configured.\nHyphenated names shown above and underscore forms are both accepted.\n# Complete pipeline\nsudo ./minios-live -\n\n# One stage only\nsudo ./minios-live build-iso\n\n# Inclusive range\nsudo ./minios-live build-chroot - build-live\n\n# First stage through build-live\nsudo ./minios-live - build-live\n\n# build-modules through remove-sources\nsudo ./minios-live build-modules -\nA partial command does not recreate omitted inputs. build-iso only packages the prepared image tree, and build-modules cannot recreate 00-core. Rebuild through the last dependent stage after changing an earlier producer.\nA complete pipeline starts with build-bootstrap, which removes the selected target's existing core/ and image/ directories. Preserve any non-regenerable content before starting; generated target trees are build outputs, not durable source storage.\nIf REMOVE_SOURCES=true, the final remove-sources stage deletes and recreates the complete build/<distribution>-<variant>-<architecture>/ work directory, not only downloaded source archives. Published ISOs, shared caches, and logs outside that directory remain.\nConfiguration\nlinux-live/build.conf controls the target identity, kernel, locale, bootloader, live user, services, caches, snapshots, cleanup, and publication. Important groups include:\nDISTRIBUTION, DISTRIBUTION_ARCH, DESKTOP_ENVIRONMENT, and PACKAGE_VARIANT select the target and module chain.\nCOMP_TYPE controls SquashFS compression.\nLIVE_MODULE_MODE selects merged (the current default for every variant) or simple live-config integration; it is no longer inferred solely from edition size.\nKERNEL_* and MINIOS_KERNEL_SERIES control kernel acquisition and payload.\nINITRAMFS_BUILDER, INITRAMFS_CRYPT, BOOTLOADER, MENU_LANG, and SERIAL_CONSOLE control boot artifacts.\nUSE_ROOTFS, USE_APT_CACHE, USE_SHARED_APT_CACHE, USE_APT_CACHE_REPO, and USE_APT_CACHER control reusable inputs.\nVERBOSITY_LEVEL accepts 0, 1, or 2.\nREMOVE_OLD_ISO, REMOVE_SOURCES, and BUILD_TEST_ISO control publication and cleanup.\nDo not edit a generated build/<target>/build.conf as a substitute for maintaining the selected source configuration.\nKernel selection\nThe distribution provider resolves the selected Debian or Ubuntu kernel and, when DKMS is enabled, matching headers in an isolated signed APT state.\nKERNEL_AUTO_SELECT=true derives its source suite and architecture from the userspace target. Set it to false to use the manual distribution, architecture, version, snapshot, and update-policy fields in build.conf.\nFor 32-bit x86 (i386) builds of Debian Trixie or Devuan Excalibur, automatic selection uses the MiniOS kernel provider. This applies even when the configuration specifies KERNEL_PROVIDER=distribution as the provider. Trixie no longer ships an i386 distribution kernel.\nThe minios provider installs linux-image-SERIES-mos-ARCH, verifies AUFS support, and uses the matching MiniOS headers for DKMS. It requires KERNEL_FLAVOUR=none and matching userspace and kernel package architectures.\nIn the current code, MINIOS_KERNEL_SERIES=auto resolves to 6.12; use 6.1 explicitly when that series is required.\nKERNEL_PAYLOAD_MODE=runtime retains the kernel module tree, kernel config, System.map, deployment metadata, and runtime integration under modprobe.d, modules-load.d, and udev/rules.d. It removes build-only package state, headers, DKMS sources, compiler tools, and initramfs packages. Firmware remains owned by 02-firmware. full retains a broader diagnostic payload.\nModule system\nModule sources live under linux-live/scripts/. An environment under linux-live/environments/<desktop>/ contains ordered symlinks to the sources it uses. The environment-local name controls build order and can renumber a shared source, for example:\nlinux-live/environments/xfce/06-firefox -> ../../scripts/10-firefox\n00-core is produced by build-live and is not an ordinary environment link.\nModules 01 and above are cumulative: each is built over the applicable lower modules. skip_conditions.conf can omit entries for a target, so inspect the selected environment rather than assuming one universal chain.\nUse linux-live/scripts/10-example/ as the current authoring template. A module can contain:\nNN-module-name/\n├── packages.list\n├── install\n├── build\n├── postinstall\n├── skip_conditions.conf\n├── patches/\n├── rootcopy-install/\n└── rootcopy-postinstall/\nOnly the files needed by the module are required. build, postinstall, skip conditions, patches, and rootcopy trees are optional. build and patches/ are not available to 00-core.\nHost ownership in rootcopy trees is not preserved; copied files normally become root:root. A .minios-ownership manifest inside a rootcopy tree uses:\nowner:group relative/path\nPaths must stay inside the tree. The host applies the manifest immediately and resolves names using the host account database. Use numeric UID:GID values for target-only accounts, or set ownership from install or postinstall inside the chroot. Moving the manifest to rootcopy-postinstall/ does not change name resolution.\nBecause the current containment check does not canonicalize the target path, never use .. components or symlink components in manifest paths. Inspect rootcopy trees before a privileged build; a crafted path can make host-side chown escape the copied tree.\nFor packages, ordinary module install scripts use the files copied into the chroot by build-modules:\n#!/bin/bash\nset -e\nset -o pipefail\nset -u\n\n. /minioslib || exit 1\nconsole_colors\n. /minios_build.conf || exit 1\n\nSCRIPT_DIR=\"$(dirname \"$(readlink -f \"$0\")\")\"\n/condinapt \\\n  -l \"${SCRIPT_DIR}/packages.list\" \\\n  -c \"${SCRIPT_DIR}/minios_build.conf\" \\\n  -m \"${SCRIPT_DIR}/condinapt.map\"\nSee CondinAPT for package-list syntax and the current MiniOS filter map.\nAdding a module\nCopy the template, then link it into every intended environment with the desired environment-local position:\ncp -a linux-live/scripts/10-example linux-live/scripts/10-my-module\nln -s ../../scripts/10-my-module \\\n  linux-live/environments/xfce/07-my-module\nAdapt packages.list, scripts, metadata, and rootcopy content before building.\nValidate every claimed desktop, variant, distribution, and architecture.\nRebuilding safely\nExisting module artifacts are skipped. When a lower cumulative module changes, remove its artifact and the complete higher module tail before running build-modules; retaining higher modules would preserve content built against the old lower layer. Identify artifacts by the selected environment order and module name because skip conditions can close numbering gaps.\nThe kernel layer is a special case. To rebuild only 01-kernel, remove its artifact for the selected target and rebuild from modules through publication:\nrm build/trixie-standard-amd64/image/minios/01-kernel-*.sb\nsudo ./minios-live build-modules -\nConfirm the target path before removal. Do not apply this shortcut to 00-core or assume it is safe for modules 02 and above.\nFor an ordinary module such as 03-gui-base, remove its artifact and all later applicable module artifacts, then run the same build-modules - range. For initramfs-, EFI-, or boot-only changes, leave SquashFS modules in place and run:\nsudo ./minios-live build-boot -\nUse a complete build after changes to 00-core, bootstrap/chroot setup, target identity, repository policy, or another input that cannot be isolated to a later stage.\nOutputs and logs\nWith the default BUILD_DIR, important paths are:\nbuild/rootfs/<distribution>-<architecture>-rootfs.tar.gz\nbuild/aptcache/<distribution>/\nbuild/<distribution>-<variant>-<architecture>/core/\nbuild/<distribution>-<variant>-<architecture>/image/\nbuild/<distribution>-<variant>-<architecture>/image/minios/\nbuild/<distribution>-<variant>-<architecture>/overlays/\nbuild/cache/kernel/\nbuild/iso/*.iso and build/iso/*.iso.sha256\nbuild/log/build-*.log\nISO names depend on build settings, release mode, and timestamps. Use the path printed by the successful build instead of predicting the full basename.\nSecrets and debug artifacts\nDo not place an Ubuntu Pro token in version control, documentation, shell history, or shared logs. Prefer a private configuration outside the repository:\ninstall -m 600 linux-live/build.conf /private/path/build-trixie.conf\nsudo env BUILD_CONF=/private/path/build-trixie.conf ./minios-live -\nSet USE_UBUNTU_PRO=true and UBUNTU_PRO_TOKEN=... only in that file. The build removes Pro state from the image, but the host-side file still contains the secret.\nWhen Pro is requested for a supported Ubuntu suite, the builder verifies that both esm-infra and esm-apps are enabled and that APT has loaded both security indexes. A failed activation or incomplete index refresh stops the build rather than silently using only the public archives.\nDEBUG_SSH_KEYS=true generates private key material for debugging. Treat the resulting image as disposable and never publish it without verifying that the key is absent.\nChanging the option back to false does not remove keys already generated in build/<target>/image/minios/debug_ssh_key, adjacent authorized_keys.* files, or build/<target>/debug_ssh_key. Use a clean target or remove those files explicitly, then inspect the ISO tree before publication.\nTroubleshooting\nBootstrap failures usually involve repository reachability, debootstrap support, architecture, snapshots, or missing host prerequisites.\nCore and module failures usually involve package availability, CondinAPT filters, maintainer scripts, rootcopy content, or a stale lower module.\nBoot failures usually involve the selected kernel, initramfs builder, EFI acquisition, GRUB/SYSLINUX generation, or missing boot inputs.\nISO failures usually involve the prepared image tree, xorriso, output space, or cleanup settings.\nAfter an interrupted privileged build, inspect mounts below the target work directory before retrying. Read the corresponding build/log/build-*.log; do not repair generated overlays or .sb files in place.\nRelated documentation\nManaging modules\nComposing custom images\nCondinAPT",
   "product_kind": "minios-markup-document",
   "schema_version": 1
 }

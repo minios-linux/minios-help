@@ -56,9 +56,9 @@
       "title": "Sauvegardes et sessions ayant échoué"
     },
     {
-      "anchor": "récupérer-lespace-inutilisé-des-stockages-dynfilefs-dynblk-et-vmdk",
+      "anchor": "récupération-de-lespace-inutilisé-dans-dynfilefs-dynblk-et-le-stockage-vmdk",
       "level": 2,
-      "title": "Récupérer l’espace inutilisé des stockages DynFileFS, DynBlk et VMDK"
+      "title": "Récupération de l’espace inutilisé dans DynFileFS, DynBlk et le stockage VMDK"
     },
     {
       "anchor": "commandes-de-bas-niveau-du-pilote",
@@ -257,7 +257,7 @@
               [
                 [
                   "text",
-                  "Couche LUKS2 MiniOS"
+                  "MiniOS couche LUKS2"
                 ]
               ]
             ]
@@ -287,7 +287,7 @@
               [
                 [
                   "text",
-                  "Modifications stockées directement dans le répertoire de la session"
+                  "Modifications stockées directement dans le répertoire de session"
                 ]
               ]
             ],
@@ -296,7 +296,7 @@
               [
                 [
                   "text",
-                  "Nécessite un système de fichiers inscriptible qui préserve les métadonnées Linux et les opérations recherchées par MiniOS. La capacité dépend de l’espace disponible sur le support ; "
+                  "Nécessite un système de fichiers accessible en écriture qui préserve les métadonnées et les opérations Linux recherchées par MiniOS. La capacité dépend de l’espace libre du support sous-jacent ; "
                 ],
                 [
                   "span",
@@ -349,7 +349,7 @@
               [
                 [
                   "text",
-                  "ext4 extensible "
+                  "Extensible "
                 ],
                 [
                   "span",
@@ -363,7 +363,7 @@
                 ],
                 [
                   "text",
-                  " stocké dans des fichiers de segments au format 400"
+                  " reposant sur des fichiers au format 600, avec ext4 à l’intérieur"
                 ]
               ]
             ],
@@ -372,7 +372,7 @@
               [
                 [
                   "text",
-                  "Fonctionne sur les systèmes de fichiers POSIX inscriptibles, FAT32, NTFS et exFAT. Les données sont allouées de manière dynamique, mais l’index de mappage évolue en fonction de la capacité logique déclarée."
+                  "Fonctionne sur les systèmes de fichiers POSIX, FAT32, NTFS et exFAT accessibles en écriture. Alloue les données à la demande."
                 ]
               ]
             ],
@@ -411,7 +411,7 @@
               [
                 [
                   "text",
-                  "Système de fichiers ext4 à allocation dynamique sur un périphérique bloc du noyau, reposant sur des fichiers "
+                  "Système de fichiers ext4 à allocation dynamique sur un périphérique bloc du noyau reposant sur des fichiers "
                 ],
                 [
                   "span",
@@ -430,7 +430,7 @@
               [
                 [
                   "text",
-                  "Nécessite le CLI DynBlk, le module du noyau et la prise en charge par l’initrd. Par défaut, la taille créée au démarrage peut atteindre 16 Gio ; la limite maximale est indiquée par "
+                  "Nécessite le CLI DynBlk, le module du noyau et la prise en charge par l’initrd. Par défaut, la taille créée au démarrage peut atteindre 16 GiB ; la limite maximale est indiquée par "
                 ],
                 [
                   "span",
@@ -444,7 +444,7 @@
                 ],
                 [
                   "text",
-                  ". Les mappages stockés sur disque utilisent un cache de métadonnées de taille limitée."
+                  ". Les mappages résidant sur disque utilisent un cache de métadonnées de taille limitée."
                 ]
               ]
             ],
@@ -483,7 +483,7 @@
               [
                 [
                   "text",
-                  "Système de fichiers ext4 à allocation dynamique sur un VMDK sparse standard fractionné, exposé par le pilote DynBlk"
+                  "Système de fichiers ext4 à allocation dynamique sur un VMDK standard fractionné et sparse, exposé par le pilote DynBlk"
                 ]
               ]
             ],
@@ -520,7 +520,7 @@
                 ],
                 [
                   "text",
-                  ". Aucune compression. Nécessite "
+                  ". Sans compression. Nécessite "
                 ],
                 [
                   "span",
@@ -534,7 +534,7 @@
                 ],
                 [
                   "text",
-                  " dans le marqueur de capacité de l’initrd en cours d’exécution. Même valeur par défaut manuelle de 16 Gio que pour DynBlk ; interrogez "
+                  " dans le marqueur de capacité de l’initrd en cours d’exécution. Même valeur par défaut manuelle de 16 GiB que pour DynBlk ; interrogez "
                 ],
                 [
                   "span",
@@ -610,7 +610,7 @@
               [
                 [
                   "text",
-                  "Capacité logique fixe, extensible uniquement sur demande. Fonctionne sur les systèmes de fichiers POSIX inscriptibles, FAT32, NTFS et exFAT ; FAT32 est limité à 4000 Mio."
+                  "Capacité logique fixe, avec augmentation explicite uniquement. Fonctionne sur les systèmes de fichiers POSIX, FAT32, NTFS et exFAT accessibles en écriture ; FAT32 est limité à 4000 MiB."
                 ]
               ]
             ],
@@ -663,7 +663,7 @@
                 ],
                 [
                   "text",
-                  " ; la couche supérieure inscriptible à l’exécution est reconstruite dans RAM"
+                  " ; la couche supérieure accessible en écriture à l’exécution est reconstruite dans RAM"
                 ]
               ]
             ],
@@ -682,7 +682,7 @@
                 ],
                 [
                   "text",
-                  " ne s’applique pas. Les instantanés existants peuvent être restaurés depuis un support inscriptible pris en charge ; leur enregistrement exact nécessite un stockage persistant POSIX adapté."
+                  " ne s’applique pas. Les instantanés existants peuvent être restaurés depuis des supports accessibles en écriture pris en charge ; leur enregistrement exact nécessite un stockage persistant POSIX adapté."
                 ]
               ]
             ],
@@ -705,7 +705,7 @@
       [
         [
           "text",
-          "Les formats Raw, DynFileFS, DynBlk et VMDK peuvent intégrer une couche de chiffrement LUKS2 en option. Le stockage reste déterminé par le mode de session ; les métadonnées de session indiquent séparément le chiffrement. DynFileFS et le format Raw créé avec "
+          "Raw, DynFileFS, DynBlk et VMDK peuvent éventuellement intégrer une couche de chiffrement LUKS2. Le backend de stockage reste celui du mode de session, et les métadonnées de session enregistrent séparément le chiffrement. DynFileFS et raw créés avec "
         ],
         [
           "span",
@@ -719,7 +719,7 @@
         ],
         [
           "text",
-          " utilisent par défaut 4000 Mio ; DynBlk et VMDK utilisent par défaut 16 Gio. Les tailles sont allouées en Mio ; les suffixes "
+          " ont une taille par défaut de 4000 MiB ; DynBlk et VMDK ont une taille par défaut de 16 GiB. Les valeurs de taille sont allouées en MiB ; "
         ],
         [
           "span",
@@ -747,7 +747,7 @@
         ],
         [
           "text",
-          " correspondent respectivement à 1000 et 1 000 000 Mio. Sur FAT32, la taille du format Raw est limitée à 4000 Mio, qu’il soit chiffré ou non. Les données de la charge utile DynFileFS augmentent à la demande, mais l’index au format 400 est dimensionné pour toute la capacité logique et nécessite environ 2 Mio de RAM, ainsi qu’environ 2 Mio de stockage de support par Gio. DynBlk conserve les tables de mappage sur disque et utilise un cache de métadonnées de taille limitée dans RAM, de 1 Mio par défaut au lieu d’un pourcentage de RAM. Ses vecteurs d’extensions et de fichiers ainsi que ses répertoires augmentent avec le nombre de parties déclaré, tandis que le remplissage de la charge utile ne nécessite pas de conserver en mémoire une carte complète. Interrogez la limite de capacité installée avec "
+          " convertissent respectivement en 1000 et 1 000 000 MiB. La taille de raw est limitée à 4000 MiB sur FAT32, avec ou sans chiffrement. DynFileFS conserve les pages d’index sur le disque et les met en cache au besoin. DynBlk conserve les tables de mappage sur le disque et utilise un cache de métadonnées de taille limitée dans RAM, dont la valeur par défaut est de 1 MiB plutôt qu’un pourcentage de RAM. Ses vecteurs d’étendues et de fichiers ainsi que ses répertoires augmentent en fonction des parties déclarées, tandis que le remplissage des données ne nécessite pas de carte complète en mémoire. Interrogez la limite de capacité installée avec"
         ],
         [
           "span",
@@ -761,7 +761,7 @@
         ],
         [
           "text",
-          ". Les écritures réelles restent limitées par l’espace disponible sur le système de fichiers sous-jacent et par les ressources accordées par le backend. Les opérations de redimensionnement des conteneurs permettent uniquement d’agrandir une session ; la réduction n’est pas prise en charge."
+          ". Les écritures réelles restent limitées par l’espace libre du système de fichiers sous-jacent et par l’admission des ressources du backend. Les opérations de redimensionnement des conteneurs permettent uniquement d’agrandir une session ; la réduction n’est pas prise en charge."
         ]
       ]
     ],
@@ -771,7 +771,31 @@
       [
         [
           "text",
-          "Le mode natif est le choix le plus simple et le plus rapide sur un système de fichiers compatible."
+          "Lorsque le runtime DynFileFS actuel monte pour la première fois un conteneur existant au format 400 ou 500, il le convertit automatiquement sur place au format 600 si la taille de l’ancienne partition est un nombre pair de MiB. Une partition d’un nombre impair de MiB est rejetée sans modifier la source. Cette opération met à jour le format du conteneur, pas le mode "
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              "dynfilefs"
+            ]
+          ]
+        ],
+        [
+          "text",
+          " de la session. Conservez une sauvegarde hors ligne et mettez à jour l’initrd de démarrage avant la conversion ; les anciens outils ne peuvent pas ouvrir le conteneur converti."
+        ]
+      ]
+    ],
+    [
+      "block",
+      "paragraph",
+      [
+        [
+          "text",
+          "Le mode natif est la solution la plus simple et la plus rapide sur un système de fichiers compatible."
         ],
         [
           "text",
@@ -779,7 +803,7 @@
         ],
         [
           "text",
-          "Utilisez DynFileFS lorsque le système de fichiers de persistance ne peut pas représenter les métadonnées Linux."
+          "Utilisez DynFileFS si le système de fichiers de persistance ne peut pas représenter les métadonnées Linux."
         ],
         [
           "text",
@@ -787,7 +811,7 @@
         ],
         [
           "text",
-          "Utilisez DynBlk si vous avez besoin d’un véritable périphérique bloc du noyau reposant sur des fichiers à allocation dynamique ; le pilote peut connecter simultanément plusieurs volumes DynBlk indépendants, et le Gestionnaire de sessions utilise le chemin du périphérique renvoyé par le pilote au lieu de supposer que "
+          "Utilisez DynBlk si vous souhaitez disposer d’un véritable périphérique bloc du noyau reposant sur des fichiers de sauvegarde à allocation dynamique ; le pilote peut maintenir plusieurs volumes DynBlk indépendants connectés simultanément, et Session Manager utilise le chemin du périphérique renvoyé par le pilote au lieu de supposer que "
         ],
         [
           "span",
@@ -801,7 +825,7 @@
         ],
         [
           "text",
-          " est libre. Les modes DynBlk et VMDK ne sont pas disponibles lorsque Secure Boot UEFI est activé, car MiniOS ne signe pas le module de noyau externe DynBlk. L’installateur et le Gestionnaire de sessions masquent donc ces modes et rejettent les demandes explicites de création avant toute tentative de chargement du module."
+          " est disponible. DynBlk et VMDK ne sont pas disponibles lorsque le démarrage sécurisé UEFI est activé, car MiniOS ne signe pas le module externe du noyau DynBlk. L’installateur et Session Manager masquent donc ces modes et rejettent les demandes de création explicites avant toute tentative de chargement du module."
         ],
         [
           "text",
@@ -809,7 +833,7 @@
         ],
         [
           "text",
-          "Utilisez le format Raw lorsqu’une allocation fixe est requise, ajoutez LUKS2 si la session doit être chiffrée et utilisez SquashFS pour obtenir un instantané compressé exact."
+          "Utilisez le format raw lorsqu’une allocation fixe est requise, ajoutez LUKS2 si la session doit être chiffrée et utilisez SquashFS pour obtenir un instantané compressé exact."
         ]
       ]
     ],
@@ -819,7 +843,7 @@
       [
         [
           "text",
-          "Exécutez les commandes suivantes pour examiner le système de fichiers de persistance réel et les modes disponibles :"
+          "Exécutez les commandes suivantes pour examiner le système de fichiers de persistance réel et les modes qu’il prend en charge :"
         ]
       ]
     ],
@@ -902,7 +926,7 @@
       [
         [
           "text",
-          "Aucune session ne peut être créée sur un support en lecture seule. L’initrd peut lire et activer un instantané SquashFS existant, stocké sur un support FAT, exFAT ou NTFS inscriptible, car il extrait l’instantané dans une couche supérieure ext4 temporaire. La création ou l’enregistrement exact d’un instantané est une autre opération : le stockage persistant doit prendre en charge les métadonnées POSIX requises ainsi qu’une publication privée et durable. L’arborescence de travail utilisée pour la capture exacte utilise RAM fiable lorsque cette fonctionnalité est disponible, avec un espace de travail sur disque comme solution de repli si RAM est insuffisant."
+          "Aucune session ne peut être créée sur un support en lecture seule. L’initrd peut lire et activer un instantané SquashFS existant stocké sur FAT, exFAT ou NTFS en écriture, car il extrait l’instantané dans une couche supérieure ext4 temporaire. La création ou l’enregistrement exact d’un instantané est différent : le stockage de persistance doit prendre en charge les métadonnées POSIX requises ainsi qu’une publication privée et durable. L’arborescence de travail de la capture exacte utilise les attributs RAM de confiance lorsqu’ils sont disponibles, avec une solution de repli utilisant un espace de travail sur disque si RAM est insuffisant."
         ]
       ]
     ],
@@ -923,7 +947,7 @@
       [
         [
           "text",
-          "Tout paramètre de persistance reconnu active la gestion de la persistance. Les menus de démarrage MiniOS proposent généralement les entrées de reprise, de création, de sélection et de démarrage sans persistance. La description de référence des règles de sélection, de compatibilité, de repli et d’activation se trouve dans "
+          "Tout paramètre de persistance reconnu active la gestion de la persistance. Les menus de démarrage MiniOS proposent généralement des entrées pour reprendre une session, en créer une nouvelle, en sélectionner une ou démarrer sans persistance. La description de référence des mécanismes de sélection, de compatibilité, de repli et d’activation se trouve dans "
         ],
         [
           "link",
@@ -993,7 +1017,7 @@
               [
                 [
                   "text",
-                  "Utilise l’ancienne procédure de reprise au mieux. Elle essaie le choix par défaut des métadonnées, mais n’en crée pas de nouveau si aucun choix n’est utilisable."
+                  "Utilise l’ancienne méthode de reprise avec le meilleur effort possible. Elle tente d’utiliser la session par défaut des métadonnées, mais n’en crée pas de nouvelle si aucune session n’est utilisable."
                 ]
               ]
             ]
@@ -1023,7 +1047,7 @@
               [
                 [
                   "text",
-                  "Reprend la session définie par défaut dans les métadonnées et, si elle est absente ou incompatible, autorise l’initrd à créer une nouvelle session compatible en remplacement. Il s’agit du comportement actuel de reprise du menu de démarrage."
+                  "Reprend la session par défaut des métadonnées et, si elle est absente ou incompatible, permet à l’initrd d’en créer une nouvelle compatible. Il s’agit du comportement actuel de reprise du menu de démarrage."
                 ]
               ]
             ]
@@ -1053,7 +1077,7 @@
               [
                 [
                   "text",
-                  "Ouvre le sélecteur interactif de backend de persistance, puis crée une nouvelle session numérotée. Il s’agit du comportement actuel de "
+                  "Ouvre le sélecteur interactif de backend de persistance, puis crée une nouvelle session numérotée. Il s’agit du comportement actuel "
                 ],
                 [
                   "span",
@@ -1201,7 +1225,7 @@
               [
                 [
                   "text",
-                  "Utilise un emplacement de persistance sur un périphérique, notamment les formats "
+                  "Utilise un emplacement de persistance sur un périphérique, y compris les formes "
                 ],
                 [
                   "span",
@@ -1229,7 +1253,7 @@
                 ],
                 [
                   "text",
-                  " pris en charge par l’initrd."
+                  " gérées par l’initrd."
                 ]
               ]
             ]
@@ -1329,7 +1353,7 @@
                 ],
                 [
                   "text",
-                  " ou "
+                  ", ou "
                 ],
                 [
                   "span",
@@ -1373,7 +1397,7 @@
               [
                 [
                   "text",
-                  "Chiffre avec LUKS2 une nouvelle session Raw, DynFileFS, DynBlk ou VMDK. Pour les sessions existantes, le chiffrement est déterminé uniquement à partir des métadonnées."
+                  "Chiffre avec LUKS2 toute nouvelle session Raw, DynFileFS, DynBlk ou VMDK. Le chiffrement des sessions existantes est déterminé uniquement à partir des métadonnées."
                 ]
               ]
             ]
@@ -1417,7 +1441,7 @@
                 ],
                 [
                   "text",
-                  " lorsque DynBlk est protégé par LUKS2."
+                  " lorsque DynBlk est encapsulé dans LUKS2."
                 ]
               ]
             ]
@@ -1447,7 +1471,7 @@
               [
                 [
                   "text",
-                  "Définit une taille de conteneur nouvelle ou supérieure ; les valeurs sans suffixe sont allouées en Mio, et les suffixes "
+                  "Définit la taille d’un nouveau conteneur ou augmente sa taille ; les valeurs simples sont exprimées en Mio et les suffixes "
                 ],
                 [
                   "span",
@@ -1503,7 +1527,7 @@
       [
         [
           "text",
-          "Si aucun mode n’est précisé pour une nouvelle session, le démarrage utilise le mode natif. Sur FAT32, NTFS ou exFAT, ou si les vérifications du système de fichiers natif échouent, le démarrage privilégie DynBlk lorsque son utilitaire est disponible et que Secure Boot l’autorise ; sinon, il utilise DynFileFS. Un échec d’activation ne convertit pas silencieusement une session existante. La taille par défaut d’un nouveau conteneur Raw est de 4000 Mio. Les nouvelles sessions de démarrage DynFileFS, DynBlk et VMDK utilisent jusqu’à 16 Gio sans "
+          "Si aucun mode n’est spécifié pour une nouvelle session, le démarrage utilise le mode natif. Sur FAT32/NTFS/exFAT, ou si les vérifications du système de fichiers natif échouent, le démarrage privilégie DynBlk si son outil auxiliaire est disponible et que Secure Boot l’autorise ; sinon, il utilise DynFileFS. Ce repli ne modifie pas le mode de stockage d’une session existante. La taille par défaut d’un nouveau conteneur brut est de 4000 Mio. Les nouvelles sessions de démarrage DynFileFS, DynBlk et VMDK sans "
         ],
         [
           "span",
@@ -1517,7 +1541,7 @@
         ],
         [
           "text",
-          " ; si l’espace disponible sur le support, après déduction de la réserve de sécurité, est inférieur, la taille automatique est réduite. DynFileFS tient également compte de la surcharge liée à son index et de la limite RAM. L’agrandissement explicite de DynBlk respecte la limite du backend installé, que vous pouvez interroger avec "
+          " utilisent jusqu’à 16 Gio ; si l’espace disponible sur le support est inférieur après déduction de la réserve de sécurité, la taille est automatiquement réduite. Les vérifications de capacité du backend s’appliquent toujours. L’agrandissement explicite de DynBlk respecte la limite du backend installé, obtenue avec "
         ],
         [
           "span",
@@ -1531,7 +1555,7 @@
         ],
         [
           "text",
-          ". Avec Secure Boot, l’initrd ne propose pas DynBlk/VMDK et considère les sessions DynBlk/VMDK explicitement demandées ou reprises comme indisponibles, au lieu de tenter de charger le module non signé."
+          ". Avec Secure Boot, l’initrd ne propose pas DynBlk/VMDK et considère une session DynBlk/VMDK explicitement demandée ou reprise comme indisponible, au lieu de tenter de charger le module non signé."
         ],
         [
           "text",
@@ -1553,7 +1577,7 @@
         ],
         [
           "text",
-          ". La configuration de l’initrd crée uniquement les métadonnées de session de génération zéro et conserve la couche supérieure inscriptible dans RAM. Le système en cours d’exécution crée le premier instantané "
+          ". La configuration de l’initrd crée uniquement les métadonnées de session de génération zéro et conserve la couche supérieure inscriptible dans RAM. Le système en cours d’exécution crée le premier "
         ],
         [
           "span",
@@ -1567,7 +1591,7 @@
         ],
         [
           "text",
-          " à la demande ou à l’arrêt."
+          " instantané à la demande ou à l’arrêt."
         ]
       ]
     ],
@@ -1577,7 +1601,7 @@
       [
         [
           "text",
-          "Lors de la reprise, MiniOS vérifie la version enregistrée, l’édition, le système de fichiers union et le mode. La valeur littérale "
+          "Lors de la reprise, MiniOS vérifie la version, l’édition, le système de fichiers union et le mode enregistrés. La valeur littérale "
         ],
         [
           "span",
@@ -1591,7 +1615,7 @@
         ],
         [
           "text",
-          " permet de créer une nouvelle session au lieu d’utiliser une session par défaut absente ou incompatible. Les valeurs "
+          " peut créer une nouvelle session au lieu d’utiliser une session par défaut absente ou incompatible. La valeur "
         ],
         [
           "span",
@@ -1605,7 +1629,7 @@
         ],
         [
           "text",
-          ", la sélection numérique directe et les autres requêtes de reprise héritées ne créent pas automatiquement cette session de remplacement."
+          ", la sélection directe par numéro et les autres demandes de reprise héritées ne créent pas automatiquement cette session de remplacement."
         ],
         [
           "text",
@@ -1613,7 +1637,7 @@
         ],
         [
           "text",
-          "La sélection interactive affiche un avertissement avant d’autoriser une session incompatible. Si la sélection ou l’activation échoue malgré tout, le démarrage se poursuit normalement avec une couche supérieure RAM et un avertissement de persistance."
+          "La sélection interactive affiche un avertissement avant d’autoriser l’utilisation d’une session incompatible. Si la sélection ou l’activation échoue malgré tout, le démarrage se poursuit normalement avec une couche supérieure RAM et un avertissement de persistance."
         ]
       ]
     ],
@@ -1623,7 +1647,7 @@
       [
         [
           "text",
-          "Le stockage des sessions se présente comme suit :"
+          "Le magasin de sessions a la forme suivante :"
         ]
       ]
     ],
@@ -1649,7 +1673,7 @@
         ],
         [
           "text",
-          " enregistre les identifiants par défaut et actif, ainsi que le mode, la version, l’édition, le système de fichiers union, la taille, l’état et les paramètres propres à chaque session."
+          " enregistre les identifiants par défaut et en cours d’exécution, ainsi que le mode, la version, l’édition, le système de fichiers union, la taille, l’état et les paramètres propres à chaque mode pour chaque session."
         ],
         [
           "text",
@@ -1657,7 +1681,7 @@
         ],
         [
           "text",
-          "Il s’agit de métadonnées persistantes validées par l’implémentation du démarrage, qui ne prouvent pas à elles seules l’état actuel de l’exécution. Ne les modifiez pas et ne déplacez pas les données d’une session numérotée tant qu’une session est montée ; utilisez le Gestionnaire de sessions MiniOS ou "
+          "Il s’agit de métadonnées persistantes enregistrées par l’implémentation de démarrage, qui ne prouvent pas à elles seules l’état actuel de l’exécution. Ne les modifiez pas et ne déplacez pas les données de session numérotées lorsqu’une session est montée ; utilisez le Gestionnaire de sessions MiniOS ou "
         ],
         [
           "span",
@@ -6424,11 +6448,11 @@
     [
       "heading",
       2,
-      "récupérer-lespace-inutilisé-des-stockages-dynfilefs-dynblk-et-vmdk",
+      "récupération-de-lespace-inutilisé-dans-dynfilefs-dynblk-et-le-stockage-vmdk",
       [
         [
           "text",
-          "Récupérer l’espace inutilisé des stockages DynFileFS, DynBlk et VMDK"
+          "Récupération de l’espace inutilisé dans DynFileFS, DynBlk et le stockage VMDK"
         ]
       ]
     ],
@@ -6438,7 +6462,465 @@
       [
         [
           "text",
-          "Dans le Gestionnaire de sessions, faites un clic droit sur une session DynFileFS, DynBlk ou VMDK, puis choisissez "
+          "Lorsque vous supprimez des fichiers dans une session persistante, les segments de l’hôte "
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              "changes.dat"
+            ]
+          ]
+        ],
+        [
+          "text",
+          " ne rétrécissent "
+        ],
+        [
+          "span",
+          "strong",
+          [
+            [
+              "text",
+              "pas"
+            ]
+          ]
+        ],
+        [
+          "text",
+          " nécessairement. Le système de fichiers ext4 interne sait quels blocs sont libres, mais le backend de stockage peut toujours les considérer comme occupés. L’action "
+        ],
+        [
+          "span",
+          "strong",
+          [
+            [
+              "text",
+              "Free Space..."
+            ]
+          ]
+        ],
+        [
+          "text",
+          " vise à récupérer de l’espace sur la clé USB, et non à augmenter la capacité logique de la session."
+        ]
+      ]
+    ],
+    [
+      "block",
+      "paragraph",
+      [
+        [
+          "text",
+          "Pour DynFileFS, ces opérations ont des objectifs distincts :"
+        ]
+      ]
+    ],
+    [
+      "table",
+      [
+        [
+          "table_row",
+          true,
+          [
+            [
+              "table_cell",
+              [
+                [
+                  "text",
+                  "Mécanisme"
+                ]
+              ]
+            ],
+            [
+              "table_cell",
+              [
+                [
+                  "text",
+                  "Pourquoi l’utiliser"
+                ]
+              ]
+            ],
+            [
+              "table_cell",
+              [
+                [
+                  "text",
+                  "Ce qu’il fait réellement"
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          "table_row",
+          false,
+          [
+            [
+              "table_cell",
+              [
+                [
+                  "text",
+                  ""
+                ],
+                [
+                  "span",
+                  "strong",
+                  [
+                    [
+                      "text",
+                      "TRIM / discard"
+                    ]
+                  ]
+                ],
+                [
+                  "text",
+                  ""
+                ]
+              ]
+            ],
+            [
+              "table_cell",
+              [
+                [
+                  "text",
+                  "Vous avez supprimé des fichiers d’une session ext4 non chiffrée et souhaitez que le backend sache quels blocs ne sont plus nécessaires."
+                ]
+              ]
+            ],
+            [
+              "table_cell",
+              [
+                [
+                  "span",
+                  "code",
+                  [
+                    [
+                      "text",
+                      "fstrim"
+                    ]
+                  ]
+                ],
+                [
+                  "text",
+                  " informe DynFileFS des blocs logiques inutilisés. Les blocs entiers de 4 Kio peuvent être désalloués ; les plages partielles sont mises à zéro. Les emplacements physiques peuvent être réutilisés dès qu’ils ne sont plus référencés. Cela ne constitue pas un effacement sécurisé."
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          "table_row",
+          false,
+          [
+            [
+              "table_cell",
+              [
+                [
+                  "text",
+                  ""
+                ],
+                [
+                  "span",
+                  "strong",
+                  [
+                    [
+                      "text",
+                      "Perforation automatique des trous et troncature des fins de fichier"
+                    ]
+                  ]
+                ],
+                [
+                  "text",
+                  ""
+                ]
+              ]
+            ],
+            [
+              "table_cell",
+              [
+                [
+                  "text",
+                  "Vous souhaitez que le système de fichiers hôte récupère de l’espace sans déplacer les données existantes."
+                ]
+              ]
+            ],
+            [
+              "table_cell",
+              [
+                [
+                  "text",
+                  "Après une opération discard réussie, DynFileFS peut libérer les plages physiques inutilisées sur un système de fichiers sous-jacent prenant en charge la perforation des trous (comme ext4) et raccourcir les fins de segments entièrement libres. FAT32/exFAT ne permet généralement pas de libérer ainsi les trous internes."
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          "table_row",
+          false,
+          [
+            [
+              "table_cell",
+              [
+                [
+                  "text",
+                  ""
+                ],
+                [
+                  "span",
+                  "strong",
+                  [
+                    [
+                      "text",
+                      "Récupération"
+                    ]
+                  ]
+                ],
+                [
+                  "text",
+                  " (par défaut : "
+                ],
+                [
+                  "span",
+                  "strong",
+                  [
+                    [
+                      "text",
+                      "Free Space..."
+                    ]
+                  ]
+                ],
+                [
+                  "text",
+                  ")"
+                ]
+              ]
+            ],
+            [
+              "table_cell",
+              [
+                [
+                  "text",
+                  "Vous avez supprimé des fichiers et souhaitez effectuer un nettoyage sans déplacement, notamment récupérer les emplacements inutilisés laissés par des montages précédents."
+                ]
+              ]
+            ],
+            [
+              "table_cell",
+              [
+                [
+                  "text",
+                  "Session Manager exécute FITRIM sur le système de fichiers ext4 interne et lance "
+                ],
+                [
+                  "span",
+                  "code",
+                  [
+                    [
+                      "text",
+                      "dynfilefs --reclaim"
+                    ]
+                  ]
+                ],
+                [
+                  "text",
+                  ". L’espace peut être rendu à l’hôte ou les emplacements physiques peuvent simplement être libérés pour réutilisation dans le conteneur. Cette opération ne "
+                ],
+                [
+                  "span",
+                  "strong",
+                  [
+                    [
+                      "text",
+                      "déplace pas"
+                    ]
+                  ]
+                ],
+                [
+                  "text",
+                  " les blocs actifs."
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          "table_row",
+          false,
+          [
+            [
+              "table_cell",
+              [
+                [
+                  "text",
+                  ""
+                ],
+                [
+                  "span",
+                  "strong",
+                  [
+                    [
+                      "text",
+                      "Compactage"
+                    ]
+                  ]
+                ],
+                [
+                  "text",
+                  " ("
+                ],
+                [
+                  "span",
+                  "code",
+                  [
+                    [
+                      "text",
+                      "--compact"
+                    ]
+                  ]
+                ],
+                [
+                  "text",
+                  ")"
+                ]
+              ]
+            ],
+            [
+              "table_cell",
+              [
+                [
+                  "text",
+                  "Vous utilisez FAT32/exFAT ou avez des fichiers de segments fragmentés dont les emplacements libres se trouvent "
+                ],
+                [
+                  "span",
+                  "emphasis",
+                  [
+                    [
+                      "text",
+                      "avant"
+                    ]
+                  ]
+                ],
+                [
+                  "text",
+                  " des données actives ; le nettoyage sans déplacement ne peut alors pas raccourcir les fichiers."
+                ]
+              ]
+            ],
+            [
+              "table_cell",
+              [
+                [
+                  "text",
+                  "Déplace les blocs actifs vers des emplacements libres portant un numéro inférieur, puis tronque les fins libres lorsque c’est possible. Cette opération peut entraîner de nombreuses écritures supplémentaires et prendre beaucoup plus de temps ; utilisez-la uniquement si l’espace récupéré sur l’hôte en vaut le coût."
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ],
+    [
+      "block",
+      "paragraph",
+      [
+        [
+          "text",
+          ""
+        ],
+        [
+          "span",
+          "strong",
+          [
+            [
+              "text",
+              "Quelle option choisir ?"
+            ]
+          ]
+        ],
+        [
+          "text",
+          " En général, choisissez "
+        ],
+        [
+          "span",
+          "strong",
+          [
+            [
+              "text",
+              "Free Space..."
+            ]
+          ]
+        ],
+        [
+          "text",
+          " sans compactage après avoir supprimé une quantité importante de données. Vérifiez ensuite l’espace réellement disponible sur la clé USB. Activez le "
+        ],
+        [
+          "span",
+          "strong",
+          [
+            [
+              "text",
+              "compactage"
+            ]
+          ]
+        ],
+        [
+          "text",
+          " uniquement si les fichiers sous-jacents restent volumineux malgré l’espace libre dans la session, en particulier avec FAT32/exFAT. Si aucun fichier n’a été supprimé ou si le stockage est déjà rempli, la récupération et le compactage ne libéreront peut-être aucun espace. Ne considérez pas ces opérations comme une maintenance régulière des SSD ni comme un substitut aux sauvegardes."
+        ]
+      ]
+    ],
+    [
+      "block",
+      "paragraph",
+      [
+        [
+          "text",
+          ""
+        ],
+        [
+          "span",
+          "strong",
+          [
+            [
+              "text",
+              "Limites :"
+            ]
+          ]
+        ],
+        [
+          "text",
+          " La suppression d’un fichier ne prouve pas à elle seule que ses blocs ont été désalloués ; le système de fichiers interne doit signaler les blocs inutilisés. Les sessions LUKS chiffrées ne transmettent pas automatiquement les opérations discard à travers la couche de chiffrement. La prise en charge par le système de fichiers sous-jacent et la disposition des blocs actifs déterminent la quantité d’espace réellement récupérable. L’option de démarrage "
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              "perchtoram=trim"
+            ]
+          ]
+        ],
+        [
+          "text",
+          " est sans rapport : elle détermine quelles sessions sont copiées dans RAM, et non le discard du système de fichiers."
+        ]
+      ]
+    ],
+    [
+      "block",
+      "paragraph",
+      [
+        [
+          "text",
+          "Dans Session Manager, faites un clic droit sur une session DynFileFS, DynBlk ou VMDK, puis choisissez "
         ],
         [
           "span",
@@ -6452,7 +6934,7 @@
         ],
         [
           "text",
-          ". La boîte de dialogue fonctionne avec les sessions prises en charge, qu’elles soient en cours d’exécution ou inactives, et réutilise également une session déjà montée via le Gestionnaire de sessions. Pour une session en clair, MiniOS exécute FITRIM sur le système de fichiers ext4 interne réel, puis demande au backend propriétaire de libérer l’espace de stockage qu’il sait inutilisé. Les sessions détachées sont temporairement attachées et ne sont libérées qu’après le démontage propre de leur système de fichiers."
+          ". La boîte de dialogue fonctionne avec une session prise en charge, active ou inactive, et réutilise également toute session déjà montée dans Session Manager. Pour une session en texte clair, MiniOS exécute FITRIM sur le système de fichiers ext4 interne réel, puis demande au backend propriétaire de restituer l’espace de stockage connu comme libre. Les sessions détachées sont temporairement attachées et ne sont libérées qu’après le démontage propre de leur système de fichiers."
         ]
       ]
     ],
@@ -6462,7 +6944,7 @@
       [
         [
           "text",
-          "La récupération d’espace DynFileFS nécessite DynFileFS 4.6.0 ou version ultérieure. Si le paquet a été mis à niveau alors qu’un ancien démon DynFileFS était encore actif, redémarrez sur le backend mis à jour avant de récupérer l’espace de cette session en cours d’exécution."
+          "Les instantanés DynFileFS peuvent conserver les blocs que vous avez supprimés de l’image de travail. La récupération ne supprime jamais les instantanés. Si le paquet a été mis à niveau alors qu’un ancien daemon DynFileFS est toujours actif, redémarrez avec l’initrd mis à jour pour utiliser le runtime actuel pendant cette session de démarrage."
         ]
       ]
     ],
@@ -6639,7 +7121,7 @@
         ],
         [
           "text",
-          "compactage automatique en solution de repli. Les sessions chiffrées ne récupèrent que l’espace déjà"
+          "compactage automatique en solution de repli. Les sessions chiffrées ne récupèrent que l’espace"
         ],
         [
           "text",
@@ -6647,7 +7129,7 @@
         ],
         [
           "text",
-          "connu du backend ; cette opération n’active pas discard via LUKS et ne"
+          "connu comme libre par le backend ; cette opération n’active pas la commande discard via LUKS et ne"
         ],
         [
           "text",
@@ -6655,7 +7137,7 @@
         ],
         [
           "text",
-          "révèle pas son schéma d’allocation. Les erreurs de périphérique et les échecs de trim interrompent l’opération."
+          "révèle pas le schéma d’allocation. Les erreurs de périphérique et les échecs de trim interrompent l’opération."
         ]
       ]
     ],
@@ -7255,7 +7737,7 @@
       ]
     ]
   ],
-  "plain_text": "Sessions et persistance\nLes sessions MiniOS conservent les modifications apportées au système actif après les redémarrages. Chaque session est un répertoire numéroté situé sous minios/changes/ ; les modules MiniOS en lecture seule restent inchangés, et la session sélectionnée fournit la couche inscriptible du système de fichiers union.\nUtilisez le Gestionnaire de sessions MiniOS depuis un système MiniOS en cours d’exécution :\nminios-session-manager\nL’outil équivalent en ligne de commande est minios-session. Toutes les commandes, à l’exception de help, nécessitent des privilèges d’administration ; exécutez les exemples avec sudo.\nCes procédures de gestion des sessions numérotées ne sont pas disponibles avec une image Persistence Plugin Ventoy. Cette image fournit un environnement persistant unique, sélectionné dans Ventoy, sans métadonnées de session MiniOS. Les démarrages ordinaires Ventoy sans plug-in de stockage sélectionné conservent les sessions MiniOS ; voir  Ventoy.\nModes de session\nMode | Stockage | Principales contraintes | Couche LUKS2 MiniOS\nnative | Modifications stockées directement dans le répertoire de la session | Nécessite un système de fichiers inscriptible qui préserve les métadonnées Linux et les opérations recherchées par MiniOS. La capacité dépend de l’espace disponible sur le support ; perchsize ne s’applique pas. | Non\ndynfilefs | ext4 extensible virtual.dat stocké dans des fichiers de segments au format 400 | Fonctionne sur les systèmes de fichiers POSIX inscriptibles, FAT32, NTFS et exFAT. Les données sont allouées de manière dynamique, mais l’index de mappage évolue en fonction de la capacité logique déclarée. | Oui\ndynblk | Système de fichiers ext4 à allocation dynamique sur un périphérique bloc du noyau, reposant sur des fichiers volumeNNN.db | Nécessite le CLI DynBlk, le module du noyau et la prise en charge par l’initrd. Par défaut, la taille créée au démarrage peut atteindre 16 Gio ; la limite maximale est indiquée par dynblk limits. Les mappages stockés sur disque utilisent un cache de métadonnées de taille limitée. | Oui\nvmdk | Système de fichiers ext4 à allocation dynamique sur un VMDK sparse standard fractionné, exposé par le pilote DynBlk | Utilise volume.vmdk et volume-sNNN.vmdk. Aucune compression. Nécessite vmdk-session-v1 dans le marqueur de capacité de l’initrd en cours d’exécution. Même valeur par défaut manuelle de 16 Gio que pour DynBlk ; interrogez dynblk limits --format vmdk pour connaître les limites. | Oui\nraw | Fichier changes.img unique contenant ext4 | Capacité logique fixe, extensible uniquement sur demande. Fonctionne sur les systèmes de fichiers POSIX inscriptibles, FAT32, NTFS et exFAT ; FAT32 est limité à 4000 Mio. | Oui\nsquashfs | Instantané compressé dans changes.sb ; la couche supérieure inscriptible à l’exécution est reconstruite dans RAM | perchsize ne s’applique pas. Les instantanés existants peuvent être restaurés depuis un support inscriptible pris en charge ; leur enregistrement exact nécessite un stockage persistant POSIX adapté. | Non\nLes formats Raw, DynFileFS, DynBlk et VMDK peuvent intégrer une couche de chiffrement LUKS2 en option. Le stockage reste déterminé par le mode de session ; les métadonnées de session indiquent séparément le chiffrement. DynFileFS et le format Raw créé avec minios-session utilisent par défaut 4000 Mio ; DynBlk et VMDK utilisent par défaut 16 Gio. Les tailles sont allouées en Mio ; les suffixes GB et TB correspondent respectivement à 1000 et 1 000 000 Mio. Sur FAT32, la taille du format Raw est limitée à 4000 Mio, qu’il soit chiffré ou non. Les données de la charge utile DynFileFS augmentent à la demande, mais l’index au format 400 est dimensionné pour toute la capacité logique et nécessite environ 2 Mio de RAM, ainsi qu’environ 2 Mio de stockage de support par Gio. DynBlk conserve les tables de mappage sur disque et utilise un cache de métadonnées de taille limitée dans RAM, de 1 Mio par défaut au lieu d’un pourcentage de RAM. Ses vecteurs d’extensions et de fichiers ainsi que ses répertoires augmentent avec le nombre de parties déclaré, tandis que le remplissage de la charge utile ne nécessite pas de conserver en mémoire une carte complète. Interrogez la limite de capacité installée avec dynblk limits --format dynblk. Les écritures réelles restent limitées par l’espace disponible sur le système de fichiers sous-jacent et par les ressources accordées par le backend. Les opérations de redimensionnement des conteneurs permettent uniquement d’agrandir une session ; la réduction n’est pas prise en charge.\nLe mode natif est le choix le plus simple et le plus rapide sur un système de fichiers compatible.\nUtilisez DynFileFS lorsque le système de fichiers de persistance ne peut pas représenter les métadonnées Linux.\nUtilisez DynBlk si vous avez besoin d’un véritable périphérique bloc du noyau reposant sur des fichiers à allocation dynamique ; le pilote peut connecter simultanément plusieurs volumes DynBlk indépendants, et le Gestionnaire de sessions utilise le chemin du périphérique renvoyé par le pilote au lieu de supposer que /dev/dynblk0 est libre. Les modes DynBlk et VMDK ne sont pas disponibles lorsque Secure Boot UEFI est activé, car MiniOS ne signe pas le module de noyau externe DynBlk. L’installateur et le Gestionnaire de sessions masquent donc ces modes et rejettent les demandes explicites de création avant toute tentative de chargement du module.\nUtilisez le format Raw lorsqu’une allocation fixe est requise, ajoutez LUKS2 si la session doit être chiffrée et utilisez SquashFS pour obtenir un instantané compressé exact.\nExécutez les commandes suivantes pour examiner le système de fichiers de persistance réel et les modes disponibles :\nsudo minios-session info\nsudo minios-session status\nAucune session ne peut être créée sur un support en lecture seule. L’initrd peut lire et activer un instantané SquashFS existant, stocké sur un support FAT, exFAT ou NTFS inscriptible, car il extrait l’instantané dans une couche supérieure ext4 temporaire. La création ou l’enregistrement exact d’un instantané est une autre opération : le stockage persistant doit prendre en charge les métadonnées POSIX requises ainsi qu’une publication privée et durable. L’arborescence de travail utilisée pour la capture exacte utilise RAM fiable lorsque cette fonctionnalité est disponible, avec un espace de travail sur disque comme solution de repli si RAM est insuffisant.\nSélection au démarrage\nTout paramètre de persistance reconnu active la gestion de la persistance. Les menus de démarrage MiniOS proposent généralement les entrées de reprise, de création, de sélection et de démarrage sans persistance. La description de référence des règles de sélection, de compatibilité, de repli et d’activation se trouve dans Persistance de l’initrd.\nParamètre | Signification\nperch | Utilise l’ancienne procédure de reprise au mieux. Elle essaie le choix par défaut des métadonnées, mais n’en crée pas de nouveau si aucun choix n’est utilisable.\nperchdir=resume | Reprend la session définie par défaut dans les métadonnées et, si elle est absente ou incompatible, autorise l’initrd à créer une nouvelle session compatible en remplacement. Il s’agit du comportement actuel de reprise du menu de démarrage.\nperchdir=setup | Ouvre le sélecteur interactif de backend de persistance, puis crée une nouvelle session numérotée. Il s’agit du comportement actuel de Démarrer une nouvelle session.\nperchdir=new | Crée directement une nouvelle session numérotée à partir des paramètres de backend, de chiffrement, de compression et de taille demandés ou définis par défaut, sans ouvrir le sélecteur de backend.\nperchdir=ask | Sélectionne une session existante ; si le stockage est vide, lance automatiquement le même processus de configuration que perchdir=setup.\nperchdir=<id> | Sélectionne directement cette session numérotée.\nperchdir=<device/path> | Utilise un emplacement de persistance sur un périphérique, notamment les formats /dev/... et label:... pris en charge par l’initrd.\nperchmode=<mode> | Définit native, dynfilefs, dynblk, vmdk, raw ou squashfs.\nperchencrypt=luks | Chiffre avec LUKS2 une nouvelle session Raw, DynFileFS, DynBlk ou VMDK. Pour les sessions existantes, le chiffrement est déterminé uniquement à partir des métadonnées.\nperchcomp=<codec> | Sélectionne la compression du backend DynBlk pour une nouvelle session DynBlk. La compression est forcée à none lorsque DynBlk est protégé par LUKS2.\nperchsize=<size> | Définit une taille de conteneur nouvelle ou supérieure ; les valeurs sans suffixe sont allouées en Mio, et les suffixes MB, GB et TB sont acceptés.\nSi aucun mode n’est précisé pour une nouvelle session, le démarrage utilise le mode natif. Sur FAT32, NTFS ou exFAT, ou si les vérifications du système de fichiers natif échouent, le démarrage privilégie DynBlk lorsque son utilitaire est disponible et que Secure Boot l’autorise ; sinon, il utilise DynFileFS. Un échec d’activation ne convertit pas silencieusement une session existante. La taille par défaut d’un nouveau conteneur Raw est de 4000 Mio. Les nouvelles sessions de démarrage DynFileFS, DynBlk et VMDK utilisent jusqu’à 16 Gio sans perchsize ; si l’espace disponible sur le support, après déduction de la réserve de sécurité, est inférieur, la taille automatique est réduite. DynFileFS tient également compte de la surcharge liée à son index et de la limite RAM. L’agrandissement explicite de DynBlk respecte la limite du backend installé, que vous pouvez interroger avec dynblk limits --format dynblk. Avec Secure Boot, l’initrd ne propose pas DynBlk/VMDK et considère les sessions DynBlk/VMDK explicitement demandées ou reprises comme indisponibles, au lieu de tenter de charger le module non signé.\nLes sessions SquashFS peuvent être capturées depuis le système en cours d’exécution avec le Gestionnaire de sessions MiniOS ou minios-session create squashfs. La configuration de l’initrd crée uniquement les métadonnées de session de génération zéro et conserve la couche supérieure inscriptible dans RAM. Le système en cours d’exécution crée le premier instantané changes.sb à la demande ou à l’arrêt.\nLors de la reprise, MiniOS vérifie la version enregistrée, l’édition, le système de fichiers union et le mode. La valeur littérale perchdir=resume permet de créer une nouvelle session au lieu d’utiliser une session par défaut absente ou incompatible. Les valeurs perch, la sélection numérique directe et les autres requêtes de reprise héritées ne créent pas automatiquement cette session de remplacement.\nLa sélection interactive affiche un avertissement avant d’autoriser une session incompatible. Si la sélection ou l’activation échoue malgré tout, le démarrage se poursuit normalement avec une couche supérieure RAM et un avertissement de persistance.\nLe stockage des sessions se présente comme suit :\nminios/changes/\n|-- session.conf\n|-- 1/\n|-- 2/\n`-- N/\nsession.conf enregistre les identifiants par défaut et actif, ainsi que le mode, la version, l’édition, le système de fichiers union, la taille, l’état et les paramètres propres à chaque session.\nIl s’agit de métadonnées persistantes validées par l’implémentation du démarrage, qui ne prouvent pas à elles seules l’état actuel de l’exécution. Ne les modifiez pas et ne déplacez pas les données d’une session numérotée tant qu’une session est montée ; utilisez le Gestionnaire de sessions MiniOS ou minios-session.\nSessions actives et en cours d’exécution\nCes termes décrivent des états différents :\nLa session active est celle sélectionnée par défaut au prochain démarrage.\nEn théorie, la session en cours d’exécution est celle dont la couche inscriptible assure effectivement la persistance du démarrage en cours.\nLe champ persistant running= enregistre cette relation prévue. Un plantage, un échec de création du système de fichiers union, la copie du stockage ou une interruption de l’arrêt peuvent rendre cette valeur obsolète, même si le démarrage en cours utilise RAM ou une autre session. Les opérations telles que l’enregistrement SquashFS nécessitent donc l’état protégé du démarrage en cours, associé à son ID de démarrage et fourni par l’initrd, ainsi qu’une couche supérieure montée et vérifiée ; elles ne se fient pas uniquement à running= seul. Voir État actif, en cours d’exécution et du démarrage en cours.\nL’activation d’une session modifie le prochain démarrage, sans changer le système de fichiers union du démarrage en cours :\nsudo minios-session active\nsudo minios-session running\nsudo minios-session activate <id>\nLa session active ne peut pas être supprimée ni convertie sur place. En règle générale, une session en cours d’exécution ne peut être ni supprimée, ni exportée, ni copiée, ni redimensionnée, ni convertie. Le nettoyage protège également les deux identifiants.\n<a id=\"command-reference\"></a>\nRéférence des commandes\nLister les sessions et examiner le magasin :\nsudo minios-session list\nsudo minios-session active\nsudo minios-session running\nsudo minios-session info\nsudo minios-session status\nCréer des sessions :\nsudo minios-session create\nsudo minios-session create native\nsudo minios-session create dynfilefs\nsudo minios-session create dynblk 16GB\nsudo minios-session create vmdk 16GB\nsudo minios-session create raw 4GB\nsudo minios-session create raw 4GB --encryption luks\nsudo minios-session create squashfs --policy shutdown\nsudo minios-session create squashfs --policy manual --autosave 60\ncreate sans mode, le mode natif est sélectionné. La création de SquashFS capture les modifications actives actuelles et n’a pas de taille fixe. Par défaut, sa stratégie d’arrêt est shutdown ; l’enregistrement périodique est désactivé par défaut.\nEnregistrer une session SquashFS en cours d’exécution, ou une session de persistance prise en charge que le démarrage actuel a copiée dans RAM :\nsudo minios-session save <running-session-id>\nsudo minios-session save <running-ram-session-id> --as-new\nPour SquashFS, save reconstruit l’instantané actuel. Pour une session Raw reposant sur RAM, DynFileFS, DynBlk, VMDK ou SquashFS, il réécrit la copie RAM dans le magasin de persistance d’origine. --as-new conserve la session d’origine stockée et publie plutôt l’état RAM sous un nouveau numéro de session. Le support d’origine doit toujours être présent, accessible en écriture et correspondre à l’identité du système de fichiers enregistrée au démarrage.\nConfigurer séparément l’enregistrement automatique de SquashFS :\nsudo minios-session settings <squashfs-id> --shutdown on\nsudo minios-session settings <squashfs-id> --shutdown off --autosave 0\nsudo minios-session settings <squashfs-id> --shutdown on --autosave 60\nLes intervalles périodiques valides sont 30, 60, 120, 240, et 480 minutes ; 0 désactive l’enregistrement périodique. Les paramètres d’arrêt et de périodicité sont indépendants.\nExporter et importer des archives .tar.zst :\nsudo minios-session export <id> /path/to/session.tar.zst\nsudo minios-session import /path/to/session.tar.zst\nsudo minios-session import /path/to/session.tar.zst --auto-convert\nsudo minios-session import /path/to/session.tar.zst --force-mode dynfilefs\nsudo minios-session import /path/to/session.tar.zst --force-mode dynblk\nsudo minios-session import /path/to/session.tar.zst --force-mode raw --force-encryption luks\nSeules les archives .tar.zst sont acceptées. Les chemins et les éléments des archives sont validés, et l’extraction est limitée. --auto-convert choisit un mode compatible avec le système de fichiers actuel. --force-mode <mode> sélectionne explicitement un mode disponible. L’exportation, la copie ou le clonage générique et la conversion ne sont pas pris en charge pour les sessions SquashFS ; utilisez leur procédure d’enregistrement et suivez Sauvegarder MiniOS plutôt que de reconstruire ou de copier manuellement les composants internes d’une session active.\nCopier ou convertir une session :\nsudo minios-session copy <id>\nsudo minios-session copy <id> --to-mode raw --size 4GB\nsudo minios-session copy <id> --to-mode dynblk --size 16GB\nsudo minios-session clone <id>\nsudo minios-session convert <id> dynfilefs --size 4GB\nsudo minios-session convert <id> dynblk --size 16GB --new-session\nsudo minios-session convert <id> raw --to-encryption luks --size 4GB --new-session\ncopy effectue une copie logique du système de fichiers et attribue toujours un nouvel ID de session. Cette opération peut modifier le backend, la capacité ou le chiffrement, et crée de nouvelles identités ext4 et LUKS. clone copie physiquement un backend détaché et préserve son en-tête LUKS, ses keyslots, son UUID LUKS et son UUID ext4. convert remplace la source par défaut ; utilisez --new-session pour conserver la source. La taille ne s’applique qu’à une cible conteneur.\nAgrandir, supprimer ou nettoyer des sessions :\nsudo minios-session resize <id> 8GB\nsudo minios-session delete <id>\nsudo minios-session cleanup\nsudo minios-session cleanup --days 30\nLe redimensionnement prend en charge DynFileFS, DynBlk, VMDK et les sessions Raw, y compris les versions chiffrées, et nécessite une taille supérieure à la taille actuelle. Le redimensionnement de DynBlk agrandit d’abord le périphérique bloc virtuel, puis son système de fichiers ext4 ; il ne préalloue pas la nouvelle capacité virtuelle. Par défaut, le nettoyage cible les sessions datant de plus de 30 jours.\nToutes les commandes acceptent --json, et il est possible de sélectionner un autre magasin de sessions avec --sessions-dir PATH:\nsudo minios-session --json list\nsudo minios-session --sessions-dir /mnt/store/minios/changes list\nRéécriture dans le stockage des sessions adossées à RAM\nLorsque initrd copie une session de persistance prise en charge dans RAM avec perchtoram, la session en cours d’exécution n’écrit plus directement dans son backend d’origine. MiniOS identifie le stockage d’origine par UUID du système de fichiers et numéro de session, plutôt que de dépendre du nom /dev/sdX. Le Gestionnaire de sessions conserve cette session RAM visible même si le périphérique d’origine est temporairement détaché.\nSi le stockage d’origine est présent, inscriptible et inchangé, Enregistrer maintenant réécrit l’état RAM dans la session d’origine. Enregistrer dans le stockage comme nouvelle session laisse la session source enregistrée intacte et publie l’état RAM sous la forme d’une nouvelle session numérotée. Les commandes CLI équivalentes sont minios-session save <id> et minios-session save <id> --as-new. L’enregistrement affiche la progression de la copie et peut être annulé avant la phase de publication ; une fois celle-ci lancée, la publication est effectuée de manière atomique.\nSi le support d’origine est absent, en lecture seule, ne correspond plus à l’identité relevée au démarrage ou si la session d’origine a été modifiée indépendamment, la réécriture est refusée au lieu de cibler un autre périphérique par son nom. Reconnectez le support d’origine et réessayez, ou enregistrez sous une nouvelle session si la session d’origine a divergé. Les sessions de répertoires natives ne sont pas copiées par perchtoram : une requête RAM aboutit à la création d’un nouveau conteneur vide, sans importer les données natives. Utilisez perchtoram=off pour conserver cette session native. Lors de la réinitialisation d’une session native, la copie est désactivée pour ce démarrage afin de préserver les données conservées.\nRéinitialiser une session incompatible\nLe menu Choisir une session enregistrée au démarrage permet de réinitialiser une session incompatible avant son activation. Réinitialiser en conservant les paramètres supprime les logiciels installés par le système tout en conservant les paramètres et les données du système. Réinitialiser en conservant les données réinitialise également la configuration système standard. Les deux options préservent /home et /root, notamment les paramètres personnels et les applications installées dans le répertoire personnel, les comptes, les mots de passe et les clés. Les fichiers installés manuellement ailleurs et non répertoriés peuvent également être conservés ; il ne s’agit pas d’une suppression complète des logiciels.\nLa réinitialisation nécessite suffisamment d’espace libre pour créer une deuxième copie des données conservées. En cas d’échec ou d’interruption du remplacement du répertoire, celui-ci est annulé ou récupéré au prochain montage. La reprise automatique ne réinitialise jamais une session sans avertissement. Pour SquashFS, la réinitialisation ne concerne que la couche RAM restaurée, jusqu’à ce qu’un enregistrement réussi publie le nouvel instantané et ses informations de compatibilité. Sauvegardez les données importantes avant la réinitialisation ; consultez Fonctionnement interne de la persistance.\nComportement d’enregistrement de SquashFS\nUne session SquashFS est décompressée dans RAM pour fournir la couche inscriptible en cours d’exécution. L’enregistrement reconstruit et valide un instantané exact, puis remplace atomiquement changes.sb.\nAucune génération de restauration n’est conservée. L’action Enregistrer maintenant est disponible depuis l’icône de la barre d’état système, le Gestionnaire de sessions MiniOS ou minios-session save quelle que soit la stratégie automatique.\nÀ chaque enregistrement, MiniOS copie une vue stable de l’arborescence modifiée dans un stockage privé RAM lorsque la mémoire le permet. La compression écrit une image dans un répertoire privé de la session numérotée. Ce n’est qu’après vérification du contenu du système de fichiers, de l’empreinte, de l’identité et de la synchronisation durable que le processus d’enregistrement remplace changes.sb. Il n’existe pas de deuxième image compressée complète dans RAM, ni de seconde écriture de cette image sur le périphérique de persistance. Si la mémoire RAM est insuffisante pour l’arborescence, seule cette arborescence de travail est écrite sur disque ; l’image compressée candidate nécessite toujours une seule écriture. Consultez Performances pour connaître les stratégies d’écriture du cache et des journaux.\nLes diagnostics de démarrage d’une session durable SquashFS sont stockés dans ses répertoires boot-logs/minios/ et boot-logs/live/. Ils ne dépendent pas de la réussite de l’instantané d’arrêt et restent disponibles même si les dernières modifications apportées à la couche supérieure RAM n’ont pas pu être enregistrées. Le stockage sous-jacent doit rester inscriptible ; les fichiers journaux ordinaires peuvent toutefois être temporaires si LIVE_LOG_STORAGE=volatile est sélectionné.\nL’enregistrement à l’arrêt est assuré par le déclencheur d’arrêt principal MiniOS et le backend minios-squashfs-save, il ne dépend donc pas de l’ouverture ou de l’installation du Gestionnaire de sessions MiniOS. L’enregistrement périodique est vérifié toutes les 30 minutes par un minuteur systemd ou un processus SysV ; tous deux font appel au même backend d’enregistrement automatique. La reconstruction de l’instantané consomme du processeur et écrit l’instantané complet ; des intervalles d’une heure ou plus sont recommandés.\nLors d’une opération RAM-adossée à SquashFS, un nouvel instantané SquashFS capturé et activé peut prendre en charge la cible d’enregistrement en cours. Après ce transfert, l’ancien instantané actif peut être supprimé sans redémarrer :\nsudo minios-session activate <new-squashfs-id>\nsudo minios-session delete <old-running-squashfs-id> --handoff\nCette exception ne s’applique qu’à un transfert SquashFS valide lors du démarrage actuel. Les autres modes de persistance actifs restent protégés contre la suppression.\nChiffrement\nLUKS2 est une couche de chiffrement facultative appliquée au stockage de session Raw, DynFileFS, DynBlk ou VMDK ; ce n’est pas un mode de session distinct. Elle est disponible uniquement lorsque /run/initramfs/etc/minios-initramfs-crypt contient luks-layer-v1 et que les outils et fonctionnalités du backend sélectionné sont disponibles. La compression du backend DynBlk est désactivée lorsque LUKS2 est sélectionné.\nLa création interactive d’un volume LUKS demande deux fois la phrase de passe. Les opérations qui lisent ou créent des données LUKS peuvent la lire depuis l’entrée standard avec --password-stdin. Les phrases de passe ne sont pas incluses dans les arguments de commande ni dans les métadonnées de session. Au démarrage, l’initrd demande la phrase de passe dans la console. Après trois tentatives refusées, le démarrage s’arrête avec une erreur fatale ; MiniOS ne poursuit pas avec des données en clair, RAM, un autre backend ou une session de remplacement pour la même requête.\nPour une session Raw, DynFileFS, DynBlk ou VMDK chiffrée, inactive et détachée, le Gestionnaire de sessions propose Modifier la phrase de passe.... L’équivalent en ligne de commande est :\nsudo minios-session change-passphrase <id>\nLa commande demande la phrase de passe actuelle, la nouvelle phrase de passe, puis sa confirmation. Avec --password-stdin, saisissez ces trois lignes dans cet ordre. Le keyslot sélectionné est remplacé sans reformater ni rechiffrer tous les fichiers. Les sessions actives, en cours d’exécution ou montées doivent d’abord être détachées ; les keyslots LUKS supplémentaires gérés en dehors du Gestionnaire de sessions ne sont pas modifiés.\nLes exports chiffrés contiennent les fichiers logiques de session déchiffrés, et non le backend chiffré. L’importation, la copie ou la conversion vers LUKS crée un nouveau backend chiffré avec de nouvelles identités.\nMonter une session inactive\nLe Gestionnaire de sessions peut monter en lecture-écriture une session Raw, DynFileFS, DynBlk ou VMDK inactive et à l’arrêt, sans en faire la session de démarrage par défaut. Faites un clic droit sur la session et choisissez Monter la session ; les sessions chiffrées demandent leur phrase de passe LUKS. Plusieurs sessions ayant des ID différents peuvent être montées simultanément. Ouvrir le dossier monté ouvre le système de fichiers connecté, tandis que Ouvrir le dossier de la session ouvre le répertoire numéroté contenant ses fichiers de stockage.\nFermer le Gestionnaire de sessions ne démonte pas une session montée par l’interface graphique. Rouvrez l’application pour la voir, puis choisissez Démonter la session. Si le démontage ne peut pas aboutir, MiniOS laisse le démon de stockage, le périphérique loop ou le périphérique DynBlk connecté, au lieu de déconnecter le stockage sous un système de fichiers encore utilisé.\nLa CLI autonome maintient le montage tant que son entrée standard reste ouverte ou jusqu’à la réception de Ctrl+C :\nsudo minios-session mount <id>\nLa commande refuse de monter la session active ou en cours d’exécution et ne formate jamais un système de fichiers existant en cas d’échec du montage.\nSauvegardes et sessions ayant échoué\nPour les sessions natives, DynFileFS, DynBlk, VMDK et Raw, y compris les sessions chiffrées, utilisez export pour effectuer des sauvegardes logiques plutôt que de copier le répertoire d’une session montée. Conservez l’archive obtenue sur un autre appareil et vérifiez qu’elle peut être importée avant de vous y fier. L’importation crée toujours une nouvelle session numérotée ; activez-la explicitement lorsqu’elle est prête à être utilisée.\nPour SquashFS et les procédures de sauvegarde de périphériques entiers, consultez Sauvegarder MiniOS.\nSi une session échoue après saturation du stockage, interruption d’une écriture ou création répétée de sessions vides, cessez toute modification du stockage concerné. Si possible, exportez d’abord une session lisible qui n’est pas en cours d’exécution, puis suivez les instructions de Dépannage.\nCommencez le diagnostic sans modifier les données de session :\nsudo minios-session list\nsudo minios-session active\nsudo minios-session running\nsudo minios-session status\nsudo minios-session info\nAu démarrage, les systèmes de fichiers des conteneurs sont vérifiés avant leur activation en écriture. En cas d’échec grave de la vérification du système de fichiers, le conteneur est préservé pour permettre sa récupération plutôt que monté en écriture. SquashFS détecte un état précédent incorrect et restaure le dernier instantané enregistré avec succès. Supprimez les sessions uniquement via le Gestionnaire de sessions MiniOS ou minios-session delete ; ne supprimez pas manuellement les répertoires de session.\nRécupérer l’espace inutilisé des stockages DynFileFS, DynBlk et VMDK\nDans le Gestionnaire de sessions, faites un clic droit sur une session DynFileFS, DynBlk ou VMDK, puis choisissez Libérer de l’espace.... La boîte de dialogue fonctionne avec les sessions prises en charge, qu’elles soient en cours d’exécution ou inactives, et réutilise également une session déjà montée via le Gestionnaire de sessions. Pour une session en clair, MiniOS exécute FITRIM sur le système de fichiers ext4 interne réel, puis demande au backend propriétaire de libérer l’espace de stockage qu’il sait inutilisé. Les sessions détachées sont temporairement attachées et ne sont libérées qu’après le démontage propre de leur système de fichiers.\nLa récupération d’espace DynFileFS nécessite DynFileFS 4.6.0 ou version ultérieure. Si le paquet a été mis à niveau alors qu’un ancien démon DynFileFS était encore actif, redémarrez sur le backend mis à jour avant de récupérer l’espace de cette session en cours d’exécution.\nsudo minios-session reclaim 3 --json\n# Explicitly permit live-data relocation (additional flash writes):\nsudo minios-session reclaim 3 --compact --json\nLa case à cocher de compactage est désactivée par défaut, y compris sur exFAT. Il n’existe pas de\ncompactage automatique en solution de repli. Les sessions chiffrées ne récupèrent que l’espace déjà\nconnu du backend ; cette opération n’active pas discard via LUKS et ne\nrévèle pas son schéma d’allocation. Les erreurs de périphérique et les échecs de trim interrompent l’opération.\nCommandes de bas niveau du pilote\nAvec le backend VMDK natif ou fractionné actuel DynBlk, la suppression de grains entiers\npermet de réutiliser leur emplacement. Sur un système de fichiers ext4, les plages libérées\npeuvent aussi être automatiquement libérées par découpage. Sur exFAT, le nettoyage automatique tronque uniquement\nles fins de fichiers entièrement libres. Le nettoyage automatique ne déplace jamais les données encore utilisées.\nUtilisez fstrim sur le système de fichiers interne des modifications monté (et non sur la racine combinée AUFS/OverlayFS\nroot) pour signaler les blocs supprimés, puis dynblk reclaim /dev/dynblkN --execute pour\nun nettoyage sans déplacement. Sélectionnez le périphérique de la session réelle, et non un index supposé.\nPour demander manuellement un compactage sur place intensif en écritures, ajoutez --compact.\nCette opération fonctionne sans convertir l’image ni modifier la taille du système de fichiers virtuel ;\nd’autres lectures/écritures peuvent avoir lieu entre les étapes de récupération d’espace. Ce n’est pas une solution de repli automatique.\nL’option --scan-zeroes lit les grains mappés et n’est pas activée par défaut.\nCes commandes sont également disponibles dans l’interface CLI initrd DynBlk reconstruite. Aucun compactage automatique au\ndémarrage n’est activé. Les sessions chiffrées conservent leur politique de discard\nexistante ; les outils n’activent pas discrètement le passthrough du discard dm-crypt.\nLes pièces jointes en lecture seule ou cache=unsafe ne peuvent pas être récupérées. Les plages découpées signalées\net les longueurs tronquées ne correspondent pas à l’espace libre mesuré du système de fichiers.\nFlux de travail des sessions VMDK\nVMDK est un mode de session distinct, et non un nouveau codec de compression. La création, l’activation,\nle redimensionnement, l’exportation/importation, la copie, le clonage et la conversion utilisent les mêmes commandes du Session Manager\nque les autres modes de conteneur :\nminios-session create vmdk 16384 --activate\nminios-session copy 3 --to-mode vmdk --size 16384\nminios-session import /path/to/session.tar.zst --force-mode vmdk\nLes archives de session contiennent des fichiers logiques et des métadonnées, pas une pièce jointe VMDK externe arbitraire.\nLes sessions VMDK gérées utilisent le descripteur volume.vmdk canonique\net tous ses fichiers volume-sNNN.vmdk associés. Ne renommez pas les parties et ne copiez pas une image en cours d’utilisation\nderrière le pilote. Le passage du format natif DynBlk au VMDK nécessite une copie/conversion explicite ; modifier\nmanuellementsession_mode ne constitue pas une conversion.\nL’installateur propose VMDK uniquement si l’environnement d’exécution le prend en charge et rejette les images source\ndont les initrd copiés ne disposent pas de la capacité vmdk-session-v1. Mettez à jour l’interface CLI,\nle pilote, les outils de session et les scripts de démarrage ensemble avant de créer des sessions VMDK.",
+  "plain_text": "Sessions et persistance\nLes sessions MiniOS conservent les modifications apportées au système actif après les redémarrages. Chaque session est un répertoire numéroté situé sous minios/changes/ ; les modules MiniOS en lecture seule restent inchangés, et la session sélectionnée fournit la couche inscriptible du système de fichiers union.\nUtilisez le Gestionnaire de sessions MiniOS depuis un système MiniOS en cours d’exécution :\nminios-session-manager\nL’outil équivalent en ligne de commande est minios-session. Toutes les commandes, à l’exception de help, nécessitent des privilèges d’administration ; exécutez les exemples avec sudo.\nCes procédures de gestion des sessions numérotées ne sont pas disponibles avec une image Persistence Plugin Ventoy. Cette image fournit un environnement persistant unique, sélectionné dans Ventoy, sans métadonnées de session MiniOS. Les démarrages ordinaires Ventoy sans plug-in de stockage sélectionné conservent les sessions MiniOS ; voir  Ventoy.\nModes de session\nMode | Stockage | Principales contraintes | MiniOS couche LUKS2\nnative | Modifications stockées directement dans le répertoire de session | Nécessite un système de fichiers accessible en écriture qui préserve les métadonnées et les opérations Linux recherchées par MiniOS. La capacité dépend de l’espace libre du support sous-jacent ; perchsize ne s’applique pas. | Non\ndynfilefs | Extensible virtual.dat reposant sur des fichiers au format 600, avec ext4 à l’intérieur | Fonctionne sur les systèmes de fichiers POSIX, FAT32, NTFS et exFAT accessibles en écriture. Alloue les données à la demande. | Oui\ndynblk | Système de fichiers ext4 à allocation dynamique sur un périphérique bloc du noyau reposant sur des fichiers volumeNNN.db | Nécessite le CLI DynBlk, le module du noyau et la prise en charge par l’initrd. Par défaut, la taille créée au démarrage peut atteindre 16 GiB ; la limite maximale est indiquée par dynblk limits. Les mappages résidant sur disque utilisent un cache de métadonnées de taille limitée. | Oui\nvmdk | Système de fichiers ext4 à allocation dynamique sur un VMDK standard fractionné et sparse, exposé par le pilote DynBlk | Utilise volume.vmdk et volume-sNNN.vmdk. Sans compression. Nécessite vmdk-session-v1 dans le marqueur de capacité de l’initrd en cours d’exécution. Même valeur par défaut manuelle de 16 GiB que pour DynBlk ; interrogez dynblk limits --format vmdk pour connaître les limites. | Oui\nraw | Fichier changes.img unique contenant ext4 | Capacité logique fixe, avec augmentation explicite uniquement. Fonctionne sur les systèmes de fichiers POSIX, FAT32, NTFS et exFAT accessibles en écriture ; FAT32 est limité à 4000 MiB. | Oui\nsquashfs | Instantané compressé dans changes.sb ; la couche supérieure accessible en écriture à l’exécution est reconstruite dans RAM | perchsize ne s’applique pas. Les instantanés existants peuvent être restaurés depuis des supports accessibles en écriture pris en charge ; leur enregistrement exact nécessite un stockage persistant POSIX adapté. | Non\nRaw, DynFileFS, DynBlk et VMDK peuvent éventuellement intégrer une couche de chiffrement LUKS2. Le backend de stockage reste celui du mode de session, et les métadonnées de session enregistrent séparément le chiffrement. DynFileFS et raw créés avec minios-session ont une taille par défaut de 4000 MiB ; DynBlk et VMDK ont une taille par défaut de 16 GiB. Les valeurs de taille sont allouées en MiB ; GB et TB convertissent respectivement en 1000 et 1 000 000 MiB. La taille de raw est limitée à 4000 MiB sur FAT32, avec ou sans chiffrement. DynFileFS conserve les pages d’index sur le disque et les met en cache au besoin. DynBlk conserve les tables de mappage sur le disque et utilise un cache de métadonnées de taille limitée dans RAM, dont la valeur par défaut est de 1 MiB plutôt qu’un pourcentage de RAM. Ses vecteurs d’étendues et de fichiers ainsi que ses répertoires augmentent en fonction des parties déclarées, tandis que le remplissage des données ne nécessite pas de carte complète en mémoire. Interrogez la limite de capacité installée avecdynblk limits --format dynblk. Les écritures réelles restent limitées par l’espace libre du système de fichiers sous-jacent et par l’admission des ressources du backend. Les opérations de redimensionnement des conteneurs permettent uniquement d’agrandir une session ; la réduction n’est pas prise en charge.\nLorsque le runtime DynFileFS actuel monte pour la première fois un conteneur existant au format 400 ou 500, il le convertit automatiquement sur place au format 600 si la taille de l’ancienne partition est un nombre pair de MiB. Une partition d’un nombre impair de MiB est rejetée sans modifier la source. Cette opération met à jour le format du conteneur, pas le mode dynfilefs de la session. Conservez une sauvegarde hors ligne et mettez à jour l’initrd de démarrage avant la conversion ; les anciens outils ne peuvent pas ouvrir le conteneur converti.\nLe mode natif est la solution la plus simple et la plus rapide sur un système de fichiers compatible.\nUtilisez DynFileFS si le système de fichiers de persistance ne peut pas représenter les métadonnées Linux.\nUtilisez DynBlk si vous souhaitez disposer d’un véritable périphérique bloc du noyau reposant sur des fichiers de sauvegarde à allocation dynamique ; le pilote peut maintenir plusieurs volumes DynBlk indépendants connectés simultanément, et Session Manager utilise le chemin du périphérique renvoyé par le pilote au lieu de supposer que /dev/dynblk0 est disponible. DynBlk et VMDK ne sont pas disponibles lorsque le démarrage sécurisé UEFI est activé, car MiniOS ne signe pas le module externe du noyau DynBlk. L’installateur et Session Manager masquent donc ces modes et rejettent les demandes de création explicites avant toute tentative de chargement du module.\nUtilisez le format raw lorsqu’une allocation fixe est requise, ajoutez LUKS2 si la session doit être chiffrée et utilisez SquashFS pour obtenir un instantané compressé exact.\nExécutez les commandes suivantes pour examiner le système de fichiers de persistance réel et les modes qu’il prend en charge :\nsudo minios-session info\nsudo minios-session status\nAucune session ne peut être créée sur un support en lecture seule. L’initrd peut lire et activer un instantané SquashFS existant stocké sur FAT, exFAT ou NTFS en écriture, car il extrait l’instantané dans une couche supérieure ext4 temporaire. La création ou l’enregistrement exact d’un instantané est différent : le stockage de persistance doit prendre en charge les métadonnées POSIX requises ainsi qu’une publication privée et durable. L’arborescence de travail de la capture exacte utilise les attributs RAM de confiance lorsqu’ils sont disponibles, avec une solution de repli utilisant un espace de travail sur disque si RAM est insuffisant.\nSélection au démarrage\nTout paramètre de persistance reconnu active la gestion de la persistance. Les menus de démarrage MiniOS proposent généralement des entrées pour reprendre une session, en créer une nouvelle, en sélectionner une ou démarrer sans persistance. La description de référence des mécanismes de sélection, de compatibilité, de repli et d’activation se trouve dans Persistance de l’initrd.\nParamètre | Signification\nperch | Utilise l’ancienne méthode de reprise avec le meilleur effort possible. Elle tente d’utiliser la session par défaut des métadonnées, mais n’en crée pas de nouvelle si aucune session n’est utilisable.\nperchdir=resume | Reprend la session par défaut des métadonnées et, si elle est absente ou incompatible, permet à l’initrd d’en créer une nouvelle compatible. Il s’agit du comportement actuel de reprise du menu de démarrage.\nperchdir=setup | Ouvre le sélecteur interactif de backend de persistance, puis crée une nouvelle session numérotée. Il s’agit du comportement actuel Démarrer une nouvelle session.\nperchdir=new | Crée directement une nouvelle session numérotée à partir des paramètres de backend, de chiffrement, de compression et de taille demandés ou définis par défaut, sans ouvrir le sélecteur de backend.\nperchdir=ask | Sélectionne une session existante ; si le stockage est vide, lance automatiquement le même processus de configuration que perchdir=setup.\nperchdir=<id> | Sélectionne directement cette session numérotée.\nperchdir=<device/path> | Utilise un emplacement de persistance sur un périphérique, y compris les formes /dev/... et label:... gérées par l’initrd.\nperchmode=<mode> | Définit native, dynfilefs, dynblk, vmdk, raw, ou squashfs.\nperchencrypt=luks | Chiffre avec LUKS2 toute nouvelle session Raw, DynFileFS, DynBlk ou VMDK. Le chiffrement des sessions existantes est déterminé uniquement à partir des métadonnées.\nperchcomp=<codec> | Sélectionne la compression du backend DynBlk pour une nouvelle session DynBlk. La compression est forcée à none lorsque DynBlk est encapsulé dans LUKS2.\nperchsize=<size> | Définit la taille d’un nouveau conteneur ou augmente sa taille ; les valeurs simples sont exprimées en Mio et les suffixes MB, GB et TB sont acceptés.\nSi aucun mode n’est spécifié pour une nouvelle session, le démarrage utilise le mode natif. Sur FAT32/NTFS/exFAT, ou si les vérifications du système de fichiers natif échouent, le démarrage privilégie DynBlk si son outil auxiliaire est disponible et que Secure Boot l’autorise ; sinon, il utilise DynFileFS. Ce repli ne modifie pas le mode de stockage d’une session existante. La taille par défaut d’un nouveau conteneur brut est de 4000 Mio. Les nouvelles sessions de démarrage DynFileFS, DynBlk et VMDK sans perchsize utilisent jusqu’à 16 Gio ; si l’espace disponible sur le support est inférieur après déduction de la réserve de sécurité, la taille est automatiquement réduite. Les vérifications de capacité du backend s’appliquent toujours. L’agrandissement explicite de DynBlk respecte la limite du backend installé, obtenue avec dynblk limits --format dynblk. Avec Secure Boot, l’initrd ne propose pas DynBlk/VMDK et considère une session DynBlk/VMDK explicitement demandée ou reprise comme indisponible, au lieu de tenter de charger le module non signé.\nLes sessions SquashFS peuvent être capturées depuis le système en cours d’exécution avec le Gestionnaire de sessions MiniOS ou minios-session create squashfs. La configuration de l’initrd crée uniquement les métadonnées de session de génération zéro et conserve la couche supérieure inscriptible dans RAM. Le système en cours d’exécution crée le premier changes.sb instantané à la demande ou à l’arrêt.\nLors de la reprise, MiniOS vérifie la version, l’édition, le système de fichiers union et le mode enregistrés. La valeur littérale perchdir=resume peut créer une nouvelle session au lieu d’utiliser une session par défaut absente ou incompatible. La valeur perch, la sélection directe par numéro et les autres demandes de reprise héritées ne créent pas automatiquement cette session de remplacement.\nLa sélection interactive affiche un avertissement avant d’autoriser l’utilisation d’une session incompatible. Si la sélection ou l’activation échoue malgré tout, le démarrage se poursuit normalement avec une couche supérieure RAM et un avertissement de persistance.\nLe magasin de sessions a la forme suivante :\nminios/changes/\n|-- session.conf\n|-- 1/\n|-- 2/\n`-- N/\nsession.conf enregistre les identifiants par défaut et en cours d’exécution, ainsi que le mode, la version, l’édition, le système de fichiers union, la taille, l’état et les paramètres propres à chaque mode pour chaque session.\nIl s’agit de métadonnées persistantes enregistrées par l’implémentation de démarrage, qui ne prouvent pas à elles seules l’état actuel de l’exécution. Ne les modifiez pas et ne déplacez pas les données de session numérotées lorsqu’une session est montée ; utilisez le Gestionnaire de sessions MiniOS ou minios-session.\nSessions actives et en cours d’exécution\nCes termes décrivent des états différents :\nLa session active est celle sélectionnée par défaut au prochain démarrage.\nEn théorie, la session en cours d’exécution est celle dont la couche inscriptible assure effectivement la persistance du démarrage en cours.\nLe champ persistant running= enregistre cette relation prévue. Un plantage, un échec de création du système de fichiers union, la copie du stockage ou une interruption de l’arrêt peuvent rendre cette valeur obsolète, même si le démarrage en cours utilise RAM ou une autre session. Les opérations telles que l’enregistrement SquashFS nécessitent donc l’état protégé du démarrage en cours, associé à son ID de démarrage et fourni par l’initrd, ainsi qu’une couche supérieure montée et vérifiée ; elles ne se fient pas uniquement à running= seul. Voir État actif, en cours d’exécution et du démarrage en cours.\nL’activation d’une session modifie le prochain démarrage, sans changer le système de fichiers union du démarrage en cours :\nsudo minios-session active\nsudo minios-session running\nsudo minios-session activate <id>\nLa session active ne peut pas être supprimée ni convertie sur place. En règle générale, une session en cours d’exécution ne peut être ni supprimée, ni exportée, ni copiée, ni redimensionnée, ni convertie. Le nettoyage protège également les deux identifiants.\n<a id=\"command-reference\"></a>\nRéférence des commandes\nLister les sessions et examiner le magasin :\nsudo minios-session list\nsudo minios-session active\nsudo minios-session running\nsudo minios-session info\nsudo minios-session status\nCréer des sessions :\nsudo minios-session create\nsudo minios-session create native\nsudo minios-session create dynfilefs\nsudo minios-session create dynblk 16GB\nsudo minios-session create vmdk 16GB\nsudo minios-session create raw 4GB\nsudo minios-session create raw 4GB --encryption luks\nsudo minios-session create squashfs --policy shutdown\nsudo minios-session create squashfs --policy manual --autosave 60\ncreate sans mode, le mode natif est sélectionné. La création de SquashFS capture les modifications actives actuelles et n’a pas de taille fixe. Par défaut, sa stratégie d’arrêt est shutdown ; l’enregistrement périodique est désactivé par défaut.\nEnregistrer une session SquashFS en cours d’exécution, ou une session de persistance prise en charge que le démarrage actuel a copiée dans RAM :\nsudo minios-session save <running-session-id>\nsudo minios-session save <running-ram-session-id> --as-new\nPour SquashFS, save reconstruit l’instantané actuel. Pour une session Raw reposant sur RAM, DynFileFS, DynBlk, VMDK ou SquashFS, il réécrit la copie RAM dans le magasin de persistance d’origine. --as-new conserve la session d’origine stockée et publie plutôt l’état RAM sous un nouveau numéro de session. Le support d’origine doit toujours être présent, accessible en écriture et correspondre à l’identité du système de fichiers enregistrée au démarrage.\nConfigurer séparément l’enregistrement automatique de SquashFS :\nsudo minios-session settings <squashfs-id> --shutdown on\nsudo minios-session settings <squashfs-id> --shutdown off --autosave 0\nsudo minios-session settings <squashfs-id> --shutdown on --autosave 60\nLes intervalles périodiques valides sont 30, 60, 120, 240, et 480 minutes ; 0 désactive l’enregistrement périodique. Les paramètres d’arrêt et de périodicité sont indépendants.\nExporter et importer des archives .tar.zst :\nsudo minios-session export <id> /path/to/session.tar.zst\nsudo minios-session import /path/to/session.tar.zst\nsudo minios-session import /path/to/session.tar.zst --auto-convert\nsudo minios-session import /path/to/session.tar.zst --force-mode dynfilefs\nsudo minios-session import /path/to/session.tar.zst --force-mode dynblk\nsudo minios-session import /path/to/session.tar.zst --force-mode raw --force-encryption luks\nSeules les archives .tar.zst sont acceptées. Les chemins et les éléments des archives sont validés, et l’extraction est limitée. --auto-convert choisit un mode compatible avec le système de fichiers actuel. --force-mode <mode> sélectionne explicitement un mode disponible. L’exportation, la copie ou le clonage générique et la conversion ne sont pas pris en charge pour les sessions SquashFS ; utilisez leur procédure d’enregistrement et suivez Sauvegarder MiniOS plutôt que de reconstruire ou de copier manuellement les composants internes d’une session active.\nCopier ou convertir une session :\nsudo minios-session copy <id>\nsudo minios-session copy <id> --to-mode raw --size 4GB\nsudo minios-session copy <id> --to-mode dynblk --size 16GB\nsudo minios-session clone <id>\nsudo minios-session convert <id> dynfilefs --size 4GB\nsudo minios-session convert <id> dynblk --size 16GB --new-session\nsudo minios-session convert <id> raw --to-encryption luks --size 4GB --new-session\ncopy effectue une copie logique du système de fichiers et attribue toujours un nouvel ID de session. Cette opération peut modifier le backend, la capacité ou le chiffrement, et crée de nouvelles identités ext4 et LUKS. clone copie physiquement un backend détaché et préserve son en-tête LUKS, ses keyslots, son UUID LUKS et son UUID ext4. convert remplace la source par défaut ; utilisez --new-session pour conserver la source. La taille ne s’applique qu’à une cible conteneur.\nAgrandir, supprimer ou nettoyer des sessions :\nsudo minios-session resize <id> 8GB\nsudo minios-session delete <id>\nsudo minios-session cleanup\nsudo minios-session cleanup --days 30\nLe redimensionnement prend en charge DynFileFS, DynBlk, VMDK et les sessions Raw, y compris les versions chiffrées, et nécessite une taille supérieure à la taille actuelle. Le redimensionnement de DynBlk agrandit d’abord le périphérique bloc virtuel, puis son système de fichiers ext4 ; il ne préalloue pas la nouvelle capacité virtuelle. Par défaut, le nettoyage cible les sessions datant de plus de 30 jours.\nToutes les commandes acceptent --json, et il est possible de sélectionner un autre magasin de sessions avec --sessions-dir PATH:\nsudo minios-session --json list\nsudo minios-session --sessions-dir /mnt/store/minios/changes list\nRéécriture dans le stockage des sessions adossées à RAM\nLorsque initrd copie une session de persistance prise en charge dans RAM avec perchtoram, la session en cours d’exécution n’écrit plus directement dans son backend d’origine. MiniOS identifie le stockage d’origine par UUID du système de fichiers et numéro de session, plutôt que de dépendre du nom /dev/sdX. Le Gestionnaire de sessions conserve cette session RAM visible même si le périphérique d’origine est temporairement détaché.\nSi le stockage d’origine est présent, inscriptible et inchangé, Enregistrer maintenant réécrit l’état RAM dans la session d’origine. Enregistrer dans le stockage comme nouvelle session laisse la session source enregistrée intacte et publie l’état RAM sous la forme d’une nouvelle session numérotée. Les commandes CLI équivalentes sont minios-session save <id> et minios-session save <id> --as-new. L’enregistrement affiche la progression de la copie et peut être annulé avant la phase de publication ; une fois celle-ci lancée, la publication est effectuée de manière atomique.\nSi le support d’origine est absent, en lecture seule, ne correspond plus à l’identité relevée au démarrage ou si la session d’origine a été modifiée indépendamment, la réécriture est refusée au lieu de cibler un autre périphérique par son nom. Reconnectez le support d’origine et réessayez, ou enregistrez sous une nouvelle session si la session d’origine a divergé. Les sessions de répertoires natives ne sont pas copiées par perchtoram : une requête RAM aboutit à la création d’un nouveau conteneur vide, sans importer les données natives. Utilisez perchtoram=off pour conserver cette session native. Lors de la réinitialisation d’une session native, la copie est désactivée pour ce démarrage afin de préserver les données conservées.\nRéinitialiser une session incompatible\nLe menu Choisir une session enregistrée au démarrage permet de réinitialiser une session incompatible avant son activation. Réinitialiser en conservant les paramètres supprime les logiciels installés par le système tout en conservant les paramètres et les données du système. Réinitialiser en conservant les données réinitialise également la configuration système standard. Les deux options préservent /home et /root, notamment les paramètres personnels et les applications installées dans le répertoire personnel, les comptes, les mots de passe et les clés. Les fichiers installés manuellement ailleurs et non répertoriés peuvent également être conservés ; il ne s’agit pas d’une suppression complète des logiciels.\nLa réinitialisation nécessite suffisamment d’espace libre pour créer une deuxième copie des données conservées. En cas d’échec ou d’interruption du remplacement du répertoire, celui-ci est annulé ou récupéré au prochain montage. La reprise automatique ne réinitialise jamais une session sans avertissement. Pour SquashFS, la réinitialisation ne concerne que la couche RAM restaurée, jusqu’à ce qu’un enregistrement réussi publie le nouvel instantané et ses informations de compatibilité. Sauvegardez les données importantes avant la réinitialisation ; consultez Fonctionnement interne de la persistance.\nComportement d’enregistrement de SquashFS\nUne session SquashFS est décompressée dans RAM pour fournir la couche inscriptible en cours d’exécution. L’enregistrement reconstruit et valide un instantané exact, puis remplace atomiquement changes.sb.\nAucune génération de restauration n’est conservée. L’action Enregistrer maintenant est disponible depuis l’icône de la barre d’état système, le Gestionnaire de sessions MiniOS ou minios-session save quelle que soit la stratégie automatique.\nÀ chaque enregistrement, MiniOS copie une vue stable de l’arborescence modifiée dans un stockage privé RAM lorsque la mémoire le permet. La compression écrit une image dans un répertoire privé de la session numérotée. Ce n’est qu’après vérification du contenu du système de fichiers, de l’empreinte, de l’identité et de la synchronisation durable que le processus d’enregistrement remplace changes.sb. Il n’existe pas de deuxième image compressée complète dans RAM, ni de seconde écriture de cette image sur le périphérique de persistance. Si la mémoire RAM est insuffisante pour l’arborescence, seule cette arborescence de travail est écrite sur disque ; l’image compressée candidate nécessite toujours une seule écriture. Consultez Performances pour connaître les stratégies d’écriture du cache et des journaux.\nLes diagnostics de démarrage d’une session durable SquashFS sont stockés dans ses répertoires boot-logs/minios/ et boot-logs/live/. Ils ne dépendent pas de la réussite de l’instantané d’arrêt et restent disponibles même si les dernières modifications apportées à la couche supérieure RAM n’ont pas pu être enregistrées. Le stockage sous-jacent doit rester inscriptible ; les fichiers journaux ordinaires peuvent toutefois être temporaires si LIVE_LOG_STORAGE=volatile est sélectionné.\nL’enregistrement à l’arrêt est assuré par le déclencheur d’arrêt principal MiniOS et le backend minios-squashfs-save, il ne dépend donc pas de l’ouverture ou de l’installation du Gestionnaire de sessions MiniOS. L’enregistrement périodique est vérifié toutes les 30 minutes par un minuteur systemd ou un processus SysV ; tous deux font appel au même backend d’enregistrement automatique. La reconstruction de l’instantané consomme du processeur et écrit l’instantané complet ; des intervalles d’une heure ou plus sont recommandés.\nLors d’une opération RAM-adossée à SquashFS, un nouvel instantané SquashFS capturé et activé peut prendre en charge la cible d’enregistrement en cours. Après ce transfert, l’ancien instantané actif peut être supprimé sans redémarrer :\nsudo minios-session activate <new-squashfs-id>\nsudo minios-session delete <old-running-squashfs-id> --handoff\nCette exception ne s’applique qu’à un transfert SquashFS valide lors du démarrage actuel. Les autres modes de persistance actifs restent protégés contre la suppression.\nChiffrement\nLUKS2 est une couche de chiffrement facultative appliquée au stockage de session Raw, DynFileFS, DynBlk ou VMDK ; ce n’est pas un mode de session distinct. Elle est disponible uniquement lorsque /run/initramfs/etc/minios-initramfs-crypt contient luks-layer-v1 et que les outils et fonctionnalités du backend sélectionné sont disponibles. La compression du backend DynBlk est désactivée lorsque LUKS2 est sélectionné.\nLa création interactive d’un volume LUKS demande deux fois la phrase de passe. Les opérations qui lisent ou créent des données LUKS peuvent la lire depuis l’entrée standard avec --password-stdin. Les phrases de passe ne sont pas incluses dans les arguments de commande ni dans les métadonnées de session. Au démarrage, l’initrd demande la phrase de passe dans la console. Après trois tentatives refusées, le démarrage s’arrête avec une erreur fatale ; MiniOS ne poursuit pas avec des données en clair, RAM, un autre backend ou une session de remplacement pour la même requête.\nPour une session Raw, DynFileFS, DynBlk ou VMDK chiffrée, inactive et détachée, le Gestionnaire de sessions propose Modifier la phrase de passe.... L’équivalent en ligne de commande est :\nsudo minios-session change-passphrase <id>\nLa commande demande la phrase de passe actuelle, la nouvelle phrase de passe, puis sa confirmation. Avec --password-stdin, saisissez ces trois lignes dans cet ordre. Le keyslot sélectionné est remplacé sans reformater ni rechiffrer tous les fichiers. Les sessions actives, en cours d’exécution ou montées doivent d’abord être détachées ; les keyslots LUKS supplémentaires gérés en dehors du Gestionnaire de sessions ne sont pas modifiés.\nLes exports chiffrés contiennent les fichiers logiques de session déchiffrés, et non le backend chiffré. L’importation, la copie ou la conversion vers LUKS crée un nouveau backend chiffré avec de nouvelles identités.\nMonter une session inactive\nLe Gestionnaire de sessions peut monter en lecture-écriture une session Raw, DynFileFS, DynBlk ou VMDK inactive et à l’arrêt, sans en faire la session de démarrage par défaut. Faites un clic droit sur la session et choisissez Monter la session ; les sessions chiffrées demandent leur phrase de passe LUKS. Plusieurs sessions ayant des ID différents peuvent être montées simultanément. Ouvrir le dossier monté ouvre le système de fichiers connecté, tandis que Ouvrir le dossier de la session ouvre le répertoire numéroté contenant ses fichiers de stockage.\nFermer le Gestionnaire de sessions ne démonte pas une session montée par l’interface graphique. Rouvrez l’application pour la voir, puis choisissez Démonter la session. Si le démontage ne peut pas aboutir, MiniOS laisse le démon de stockage, le périphérique loop ou le périphérique DynBlk connecté, au lieu de déconnecter le stockage sous un système de fichiers encore utilisé.\nLa CLI autonome maintient le montage tant que son entrée standard reste ouverte ou jusqu’à la réception de Ctrl+C :\nsudo minios-session mount <id>\nLa commande refuse de monter la session active ou en cours d’exécution et ne formate jamais un système de fichiers existant en cas d’échec du montage.\nSauvegardes et sessions ayant échoué\nPour les sessions natives, DynFileFS, DynBlk, VMDK et Raw, y compris les sessions chiffrées, utilisez export pour effectuer des sauvegardes logiques plutôt que de copier le répertoire d’une session montée. Conservez l’archive obtenue sur un autre appareil et vérifiez qu’elle peut être importée avant de vous y fier. L’importation crée toujours une nouvelle session numérotée ; activez-la explicitement lorsqu’elle est prête à être utilisée.\nPour SquashFS et les procédures de sauvegarde de périphériques entiers, consultez Sauvegarder MiniOS.\nSi une session échoue après saturation du stockage, interruption d’une écriture ou création répétée de sessions vides, cessez toute modification du stockage concerné. Si possible, exportez d’abord une session lisible qui n’est pas en cours d’exécution, puis suivez les instructions de Dépannage.\nCommencez le diagnostic sans modifier les données de session :\nsudo minios-session list\nsudo minios-session active\nsudo minios-session running\nsudo minios-session status\nsudo minios-session info\nAu démarrage, les systèmes de fichiers des conteneurs sont vérifiés avant leur activation en écriture. En cas d’échec grave de la vérification du système de fichiers, le conteneur est préservé pour permettre sa récupération plutôt que monté en écriture. SquashFS détecte un état précédent incorrect et restaure le dernier instantané enregistré avec succès. Supprimez les sessions uniquement via le Gestionnaire de sessions MiniOS ou minios-session delete ; ne supprimez pas manuellement les répertoires de session.\nRécupération de l’espace inutilisé dans DynFileFS, DynBlk et le stockage VMDK\nLorsque vous supprimez des fichiers dans une session persistante, les segments de l’hôte changes.dat ne rétrécissent pas nécessairement. Le système de fichiers ext4 interne sait quels blocs sont libres, mais le backend de stockage peut toujours les considérer comme occupés. L’action Free Space... vise à récupérer de l’espace sur la clé USB, et non à augmenter la capacité logique de la session.\nPour DynFileFS, ces opérations ont des objectifs distincts :\nMécanisme | Pourquoi l’utiliser | Ce qu’il fait réellement\nTRIM / discard | Vous avez supprimé des fichiers d’une session ext4 non chiffrée et souhaitez que le backend sache quels blocs ne sont plus nécessaires. | fstrim informe DynFileFS des blocs logiques inutilisés. Les blocs entiers de 4 Kio peuvent être désalloués ; les plages partielles sont mises à zéro. Les emplacements physiques peuvent être réutilisés dès qu’ils ne sont plus référencés. Cela ne constitue pas un effacement sécurisé.\nPerforation automatique des trous et troncature des fins de fichier | Vous souhaitez que le système de fichiers hôte récupère de l’espace sans déplacer les données existantes. | Après une opération discard réussie, DynFileFS peut libérer les plages physiques inutilisées sur un système de fichiers sous-jacent prenant en charge la perforation des trous (comme ext4) et raccourcir les fins de segments entièrement libres. FAT32/exFAT ne permet généralement pas de libérer ainsi les trous internes.\nRécupération (par défaut : Free Space...) | Vous avez supprimé des fichiers et souhaitez effectuer un nettoyage sans déplacement, notamment récupérer les emplacements inutilisés laissés par des montages précédents. | Session Manager exécute FITRIM sur le système de fichiers ext4 interne et lance dynfilefs --reclaim. L’espace peut être rendu à l’hôte ou les emplacements physiques peuvent simplement être libérés pour réutilisation dans le conteneur. Cette opération ne déplace pas les blocs actifs.\nCompactage (--compact) | Vous utilisez FAT32/exFAT ou avez des fichiers de segments fragmentés dont les emplacements libres se trouvent avant des données actives ; le nettoyage sans déplacement ne peut alors pas raccourcir les fichiers. | Déplace les blocs actifs vers des emplacements libres portant un numéro inférieur, puis tronque les fins libres lorsque c’est possible. Cette opération peut entraîner de nombreuses écritures supplémentaires et prendre beaucoup plus de temps ; utilisez-la uniquement si l’espace récupéré sur l’hôte en vaut le coût.\nQuelle option choisir ? En général, choisissez Free Space... sans compactage après avoir supprimé une quantité importante de données. Vérifiez ensuite l’espace réellement disponible sur la clé USB. Activez le compactage uniquement si les fichiers sous-jacents restent volumineux malgré l’espace libre dans la session, en particulier avec FAT32/exFAT. Si aucun fichier n’a été supprimé ou si le stockage est déjà rempli, la récupération et le compactage ne libéreront peut-être aucun espace. Ne considérez pas ces opérations comme une maintenance régulière des SSD ni comme un substitut aux sauvegardes.\nLimites : La suppression d’un fichier ne prouve pas à elle seule que ses blocs ont été désalloués ; le système de fichiers interne doit signaler les blocs inutilisés. Les sessions LUKS chiffrées ne transmettent pas automatiquement les opérations discard à travers la couche de chiffrement. La prise en charge par le système de fichiers sous-jacent et la disposition des blocs actifs déterminent la quantité d’espace réellement récupérable. L’option de démarrage perchtoram=trim est sans rapport : elle détermine quelles sessions sont copiées dans RAM, et non le discard du système de fichiers.\nDans Session Manager, faites un clic droit sur une session DynFileFS, DynBlk ou VMDK, puis choisissez Libérer de l’espace.... La boîte de dialogue fonctionne avec une session prise en charge, active ou inactive, et réutilise également toute session déjà montée dans Session Manager. Pour une session en texte clair, MiniOS exécute FITRIM sur le système de fichiers ext4 interne réel, puis demande au backend propriétaire de restituer l’espace de stockage connu comme libre. Les sessions détachées sont temporairement attachées et ne sont libérées qu’après le démontage propre de leur système de fichiers.\nLes instantanés DynFileFS peuvent conserver les blocs que vous avez supprimés de l’image de travail. La récupération ne supprime jamais les instantanés. Si le paquet a été mis à niveau alors qu’un ancien daemon DynFileFS est toujours actif, redémarrez avec l’initrd mis à jour pour utiliser le runtime actuel pendant cette session de démarrage.\nsudo minios-session reclaim 3 --json\n# Explicitly permit live-data relocation (additional flash writes):\nsudo minios-session reclaim 3 --compact --json\nLa case à cocher de compactage est désactivée par défaut, y compris sur exFAT. Il n’existe pas de\ncompactage automatique en solution de repli. Les sessions chiffrées ne récupèrent que l’espace\nconnu comme libre par le backend ; cette opération n’active pas la commande discard via LUKS et ne\nrévèle pas le schéma d’allocation. Les erreurs de périphérique et les échecs de trim interrompent l’opération.\nCommandes de bas niveau du pilote\nAvec le backend VMDK natif ou fractionné actuel DynBlk, la suppression de grains entiers\npermet de réutiliser leur emplacement. Sur un système de fichiers ext4, les plages libérées\npeuvent aussi être automatiquement libérées par découpage. Sur exFAT, le nettoyage automatique tronque uniquement\nles fins de fichiers entièrement libres. Le nettoyage automatique ne déplace jamais les données encore utilisées.\nUtilisez fstrim sur le système de fichiers interne des modifications monté (et non sur la racine combinée AUFS/OverlayFS\nroot) pour signaler les blocs supprimés, puis dynblk reclaim /dev/dynblkN --execute pour\nun nettoyage sans déplacement. Sélectionnez le périphérique de la session réelle, et non un index supposé.\nPour demander manuellement un compactage sur place intensif en écritures, ajoutez --compact.\nCette opération fonctionne sans convertir l’image ni modifier la taille du système de fichiers virtuel ;\nd’autres lectures/écritures peuvent avoir lieu entre les étapes de récupération d’espace. Ce n’est pas une solution de repli automatique.\nL’option --scan-zeroes lit les grains mappés et n’est pas activée par défaut.\nCes commandes sont également disponibles dans l’interface CLI initrd DynBlk reconstruite. Aucun compactage automatique au\ndémarrage n’est activé. Les sessions chiffrées conservent leur politique de discard\nexistante ; les outils n’activent pas discrètement le passthrough du discard dm-crypt.\nLes pièces jointes en lecture seule ou cache=unsafe ne peuvent pas être récupérées. Les plages découpées signalées\net les longueurs tronquées ne correspondent pas à l’espace libre mesuré du système de fichiers.\nFlux de travail des sessions VMDK\nVMDK est un mode de session distinct, et non un nouveau codec de compression. La création, l’activation,\nle redimensionnement, l’exportation/importation, la copie, le clonage et la conversion utilisent les mêmes commandes du Session Manager\nque les autres modes de conteneur :\nminios-session create vmdk 16384 --activate\nminios-session copy 3 --to-mode vmdk --size 16384\nminios-session import /path/to/session.tar.zst --force-mode vmdk\nLes archives de session contiennent des fichiers logiques et des métadonnées, pas une pièce jointe VMDK externe arbitraire.\nLes sessions VMDK gérées utilisent le descripteur volume.vmdk canonique\net tous ses fichiers volume-sNNN.vmdk associés. Ne renommez pas les parties et ne copiez pas une image en cours d’utilisation\nderrière le pilote. Le passage du format natif DynBlk au VMDK nécessite une copie/conversion explicite ; modifier\nmanuellementsession_mode ne constitue pas une conversion.\nL’installateur propose VMDK uniquement si l’environnement d’exécution le prend en charge et rejette les images source\ndont les initrd copiés ne disposent pas de la capacité vmdk-session-v1. Mettez à jour l’interface CLI,\nle pilote, les outils de session et les scripts de démarrage ensemble avant de créer des sessions VMDK.",
   "product_kind": "minios-markup-document",
   "schema_version": 1
 }

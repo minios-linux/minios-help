@@ -41,9 +41,9 @@
       "title": "Configuración"
     },
     {
-      "anchor": "selección-de-kernel",
+      "anchor": "selección-del-kernel",
       "level": 3,
-      "title": "Selección de kernel"
+      "title": "Selección del kernel"
     },
     {
       "anchor": "sistema-de-módulos",
@@ -172,7 +172,7 @@
       [
         [
           "text",
-          "Compile en Debian o Ubuntu con suficiente espacio libre bajo "
+          "Compile en Debian o Ubuntu con suficiente espacio libre: "
         ],
         [
           "span",
@@ -208,7 +208,7 @@
         ],
         [
           "text",
-          "Un entorno de escritorio típico requiere al menos 20 GiB. Las operaciones de compilación requieren privilegios de root para debootstrap, chroots, montajes, dispositivos de bucle y creación de imágenes; mostrar la ayuda no los requiere."
+          "Un sistema de escritorio típico necesita al menos 20 GiB. Las operaciones de compilación requieren permisos de root para debootstrap, chroots, montajes, dispositivos loop y creación de imágenes; mostrar la ayuda no los requiere."
         ]
       ]
     ],
@@ -218,7 +218,7 @@
       [
         [
           "text",
-          "La lista de paquetes del host autorizada es "
+          "La lista oficial de paquetes del sistema anfitrión está en "
         ],
         [
           "span",
@@ -232,13 +232,13 @@
         ],
         [
           "text",
-          ". Para el checkout actual se puede instalar con:"
+          ". Para la copia de trabajo actual, se puede instalar con:"
         ]
       ]
     ],
     [
       "code_block",
-      "sudo apt-get update\nsudo apt-get install \\\n  sudo binutils debootstrap squashfs-tools xorriso mtools rsync \\\n  grub-common gpg curl openssl sbsigntool",
+      "sudo apt-get update\nsudo apt-get install \\\n  sudo binutils debootstrap squashfs-tools xorriso mtools rsync \\\n  grub-common gpg curl jq openssl sbsigntool",
       "bash",
       [
         [
@@ -471,6 +471,18 @@
         ],
         [
           "syntax",
+          "jq",
+          "#032F62",
+          "#9ECBFF"
+        ],
+        [
+          "syntax",
+          " ",
+          "#24292E",
+          "#E1E4E8"
+        ],
+        [
+          "syntax",
           "openssl",
           "#032F62",
           "#9ECBFF"
@@ -495,7 +507,7 @@
       [
         [
           "text",
-          "En un checkout de fuentes, "
+          "En una copia del código fuente, "
         ],
         [
           "span",
@@ -509,7 +521,7 @@
         ],
         [
           "text",
-          " verifica esta lista antes de compilar, a menos que "
+          " comprueba esta lista antes de compilar, salvo que "
         ],
         [
           "span",
@@ -523,7 +535,7 @@
         ],
         [
           "text",
-          ". En un host normal informa los paquetes faltantes y se detiene; la instalación automática solo se usa en la ruta de compilación en contenedor."
+          ". En un sistema anfitrión normal, informa de los paquetes que faltan y se detiene; la instalación automática solo se usa en el proceso de compilación del contenedor."
         ]
       ]
     ],
@@ -533,7 +545,73 @@
       [
         [
           "text",
-          "La configuración predeterminada comprueba la conectividad a Internet. Esta comprobación se puede desactivar con "
+          "En el sistema anfitrión de compilación, instala "
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              "minios-dpkg-state"
+            ]
+          ]
+        ],
+        [
+          "text",
+          " desde la suite genérica del repositorio APT de MiniOS. Las etapas "
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              "build-live"
+            ]
+          ]
+        ],
+        [
+          "text",
+          ", "
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              "build-modules"
+            ]
+          ]
+        ],
+        [
+          "text",
+          " y "
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              "build-boot"
+            ]
+          ]
+        ],
+        [
+          "text",
+          " comprueban el índice del repositorio para la arquitectura del sistema anfitrión antes de continuar. El paquete instalado debe cumplir tanto el requisito mínimo del constructor como la versión publicada para esa arquitectura. El constructor no lo instala ni lo actualiza automáticamente; si la comprobación falla, sigue las instrucciones del paquete que muestra."
+        ]
+      ]
+    ],
+    [
+      "block",
+      "paragraph",
+      [
+        [
+          "text",
+          "La configuración predeterminada comprueba la conectividad a Internet. La comprobación se puede desactivar con "
         ],
         [
           "span",
@@ -547,7 +625,7 @@
         ],
         [
           "text",
-          " y se omite si hay un repositorio de caché APT preparado, pero todos los paquetes y archivos de arranque requeridos deben estar disponibles desde los repositorios o cachés configurados."
+          " y se omite si se ha preparado un repositorio de caché APT, pero todos los paquetes necesarios y los archivos de arranque deben seguir estando disponibles en los repositorios o cachés configurados."
         ]
       ]
     ],
@@ -585,7 +663,7 @@
         ],
         [
           "text",
-          "; de lo contrario, establezca la opción en "
+          "; de lo contrario, establece la opción en "
         ],
         [
           "span",
@@ -606,7 +684,7 @@
     [
       "admonition",
       "danger",
-      "Confianza en el arranque",
+      "Confianza del arranque inicial",
       [
         [
           "block",
@@ -614,7 +692,7 @@
           [
             [
               "text",
-              "La ruta de arranque actual llama a debootstrap con "
+              "La ruta actual de arranque inicial ejecuta debootstrap con "
             ],
             [
               "span",
@@ -628,7 +706,7 @@
             ],
             [
               "text",
-              " y descarga la clave de archivo MiniOS por HTTP sin autenticación. No utilice la imagen resultante como artefacto de lanzamiento confiable hasta que estas rutas de origen exijan verificación autenticada de clave y arranque."
+              " y descarga la clave del archivo MiniOS mediante HTTP sin autenticación. No uses la imagen resultante como artefacto de lanzamiento de confianza hasta que estas rutas del código fuente garanticen la autenticación de la clave y la verificación del arranque inicial."
             ]
           ]
         ]
@@ -3948,11 +4026,11 @@
     [
       "heading",
       3,
-      "selección-de-kernel",
+      "selección-del-kernel",
       [
         [
           "text",
-          "Selección de kernel"
+          "Selección del kernel"
         ]
       ]
     ],
@@ -3976,7 +4054,7 @@
         ],
         [
           "text",
-          " resuelve el kernel Debian o Ubuntu seleccionado y, cuando DKMS está habilitado, los encabezados coincidentes en un estado APT firmado e independiente."
+          " resuelve el kernel de Debian o Ubuntu seleccionado y, si DKMS está habilitado, los encabezados correspondientes en un estado APT firmado y aislado."
         ],
         [
           "text",
@@ -3994,7 +4072,7 @@
         ],
         [
           "text",
-          " deriva su suite de origen y arquitectura del destino de espacio de usuario. Establécelo en "
+          " obtiene la suite de origen y la arquitectura del sistema de destino. Configúralo como "
         ],
         [
           "span",
@@ -4008,7 +4086,7 @@
         ],
         [
           "text",
-          " para usar los campos manuales de distribución, arquitectura, versión, snapshot y política de actualización en "
+          " para usar los campos manuales de distribución, arquitectura, versión, instantánea y política de actualización de "
         ],
         [
           "span",
@@ -4023,6 +4101,30 @@
         [
           "text",
           "."
+        ]
+      ]
+    ],
+    [
+      "block",
+      "paragraph",
+      [
+        [
+          "text",
+          "En las compilaciones de Debian Trixie o Devuan Excalibur para x86 de 32 bits (i386), la selección automática usa el proveedor de kernel MiniOS. Esto se aplica incluso si la configuración especifica "
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              "KERNEL_PROVIDER=distribution"
+            ]
+          ]
+        ],
+        [
+          "text",
+          " como proveedor. Trixie ya no incluye un kernel de distribución para i386."
         ]
       ]
     ],
@@ -4060,7 +4162,7 @@
         ],
         [
           "text",
-          ", verifica el soporte AUFS y utiliza los encabezados MiniOS correspondientes para DKMS. Requiere "
+          ", verifica la compatibilidad con AUFS y usa los encabezados MiniOS correspondientes para DKMS. Requiere "
         ],
         [
           "span",
@@ -4074,7 +4176,7 @@
         ],
         [
           "text",
-          " y arquitecturas coincidentes de espacio de usuario y paquete de kernel."
+          " y que las arquitecturas de los paquetes del sistema de destino y del kernel coincidan."
         ],
         [
           "text",
@@ -4124,7 +4226,7 @@
         ],
         [
           "text",
-          " explícitamente cuando se requiera esa serie."
+          " explícitamente cuando necesites esa serie."
         ]
       ]
     ],
@@ -4158,7 +4260,7 @@
         ],
         [
           "text",
-          ", metadatos de despliegue e integración en tiempo de ejecución bajo "
+          ", los metadatos de implementación y la integración en tiempo de ejecución en "
         ],
         [
           "span",
@@ -4200,7 +4302,7 @@
         ],
         [
           "text",
-          ". Elimina solo el estado de paquetes de compilación, encabezados, fuentes DKMS, herramientas de compilación y paquetes de initramfs. El firmware sigue siendo propiedad de "
+          ". Elimina el estado de los paquetes necesarios solo para la compilación, los encabezados, las fuentes de DKMS, las herramientas de compilación y los paquetes de initramfs. El firmware sigue siendo responsabilidad de "
         ],
         [
           "span",
@@ -4228,7 +4330,7 @@
         ],
         [
           "text",
-          " conserva un payload de diagnóstico más amplio."
+          " conserva una carga de diagnóstico más amplia."
         ]
       ]
     ],
@@ -5883,7 +5985,7 @@
       [
         [
           "text",
-          "No coloques un token de Ubuntu Pro en el control de versiones, documentación, historial de shell ni registros compartidos. Prefiere una configuración privada fuera del repositorio:"
+          "No incluyas un token de Ubuntu Pro en el control de versiones, la documentación, el historial de la shell ni los registros compartidos. Es preferible usar un archivo de configuración privado fuera del repositorio:"
         ]
       ]
     ],
@@ -6014,7 +6116,7 @@
       [
         [
           "text",
-          "Define "
+          "Configura "
         ],
         [
           "span",
@@ -6042,7 +6144,45 @@
         ],
         [
           "text",
-          " solo en ese archivo. La compilación elimina el estado Pro de la imagen, pero el archivo en el host sigue conteniendo el secreto."
+          " solo en ese archivo. La compilación elimina el estado de Pro de la imagen, pero el archivo del host sigue conteniendo el secreto."
+        ]
+      ]
+    ],
+    [
+      "block",
+      "paragraph",
+      [
+        [
+          "text",
+          "Si se solicita Pro para una suite de Ubuntu compatible, el creador comprueba que tanto "
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              "esm-infra"
+            ]
+          ]
+        ],
+        [
+          "text",
+          " como "
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              "esm-apps"
+            ]
+          ]
+        ],
+        [
+          "text",
+          " estén habilitados y que APT haya cargado ambos índices de seguridad. Si falla la activación o la actualización de los índices queda incompleta, la compilación se detiene en lugar de usar silenciosamente solo los archivos públicos."
         ]
       ]
     ],
@@ -6062,7 +6202,7 @@
         ],
         [
           "text",
-          " genera material de clave privada para depuración. Trata la imagen resultante como desechable y nunca la publiques sin verificar que la clave esté ausente."
+          " genera material de clave privada para la depuración. Considera la imagen resultante desechable y no la publiques sin comprobar que la clave no está presente."
         ]
       ]
     ],
@@ -6072,7 +6212,7 @@
       [
         [
           "text",
-          "Cambiar la opción de nuevo a "
+          "Si vuelves a cambiar la opción a "
         ],
         [
           "span",
@@ -6086,7 +6226,7 @@
         ],
         [
           "text",
-          " no elimina las claves ya generadas en "
+          " no se eliminan las claves que ya se hayan generado en "
         ],
         [
           "span",
@@ -6128,7 +6268,7 @@
         ],
         [
           "text",
-          ". Usa un destino limpio o elimina esos archivos explícitamente, luego revisa el árbol ISO antes de publicar."
+          ". Usa un destino limpio o elimina esos archivos explícitamente y, antes de publicar, inspecciona el árbol de la ISO."
         ]
       ]
     ],
@@ -6344,7 +6484,7 @@
       ]
     ]
   ],
-  "plain_text": "Compilando MiniOS\nMiniOS se ensambla a partir de una imagen base de SquashFS, módulos de extensión ordenados, archivos de kernel y arranque, y configuración generada. Esta página describe las interfaces de compilación actuales del árbol de fuentes y las dependencias entre sus salidas.\nEjecute ./minios-cmd --help, ./minios-live --help y revise el build.conf seleccionado antes de compilar. Esos archivos son la referencia autorizada para la versión descargada.\nRequisitos\nCompile en Debian o Ubuntu con suficiente espacio libre bajo BUILD_DIR y /tmp.\nUn entorno de escritorio típico requiere al menos 20 GiB. Las operaciones de compilación requieren privilegios de root para debootstrap, chroots, montajes, dispositivos de bucle y creación de imágenes; mostrar la ayuda no los requiere.\nLa lista de paquetes del host autorizada es linux-live/prerequisites.list. Para el checkout actual se puede instalar con:\nsudo apt-get update\nsudo apt-get install \\\n  sudo binutils debootstrap squashfs-tools xorriso mtools rsync \\\n  grub-common gpg curl openssl sbsigntool\nEn un checkout de fuentes, minios-live verifica esta lista antes de compilar, a menos que SKIP_SETUP_HOST=true. En un host normal informa los paquetes faltantes y se detiene; la instalación automática solo se usa en la ruta de compilación en contenedor.\nLa configuración predeterminada comprueba la conectividad a Internet. Esta comprobación se puede desactivar con CHECK_INTERNET_CONNECTION=false y se omite si hay un repositorio de caché APT preparado, pero todos los paquetes y archivos de arranque requeridos deben estar disponibles desde los repositorios o cachés configurados.\nSi USE_APT_CACHER=true, ya debe estar configurado un servicio apt-cacher-ng accesible en APT_CACHER_ADDRESS; de lo contrario, establezca la opción en false antes de compilar.\nConfianza en el arranque\nLa ruta de arranque actual llama a debootstrap con --no-check-gpg y descarga la clave de archivo MiniOS por HTTP sin autenticación. No utilice la imagen resultante como artefacto de lanzamiento confiable hasta que estas rutas de origen exijan verificación autenticada de clave y arranque.\nCompilación rápida\nClona el repositorio y ejecuta el frontend desde su raíz:\ngit clone https://github.com/minios-linux/minios-live.git\ncd minios-live\nsudo ./minios-cmd -d trixie -a amd64 -de xfce -pv standard\nLas cuatro opciones de destino son obligatorias cuando no se selecciona un archivo de configuración:\nOpción | Valor\n-d, --distribution | Suite de distribución de destino\n-a, --architecture | Arquitectura de destino\n-de, --desktop-environment | Entorno de módulos\n-pv, --package-variant | minimum, standard, toolbox o ultra\nLos valores actualmente soportados para distribución, arquitectura, escritorio, compresión y variante se listan en linux-live/build.conf. No asumas soporte por ejemplos de comandos antiguos.\nInterfaces de compilación\nminios-cmd\nminios-cmd copia la plantilla de configuración al directorio de trabajo de destino, escribe los ajustes del frontend en esa copia e inicia toda la canalización minios-live -. Las opciones comunes incluyen:\nOpción | Efecto\n-b, --build-dir | Seleccionar la raíz de salida de la compilación\n-c, --compression-type | Seleccionar compresión SquashFS\n-kp, --kernel-provider | Seleccionar distribution o minios\n-kf, --kernel-flavour | Seleccionar un sabor de kernel de distribución\n-mk, --minios-kernel | Seleccionar el proveedor de kernel MiniOS\n-mks, --minios-kernel-series | Seleccionar auto, 6.1 o 6.12 e implica el proveedor MiniOS\n-kpm, --kernel-payload-mode | Seleccionar runtime o full\n-dkms, --kernel-build-dkms | Compilar drivers opcionales para el kernel seleccionado\n-l, --locale | Definir el locale del sistema\n-ml, --multilingual | Generar múltiples locales\n-kl, --keep-locales | Conservar los locales disponibles\n-tz, --timezone | Definir la zona horaria del sistema live\n-ib, --initramfs-builder | Seleccionar livekit o dracut\n-mln, --menu-language | Seleccionar el idioma del menú de arranque\nPor ejemplo:\nsudo ./minios-cmd -d bookworm -a amd64 -de xfce -pv toolbox \\\n  -c zstd -mks 6.1 -kpm runtime -dkms\nGenerar una configuración sin iniciar la compilación:\nsudo ./minios-cmd --config-only \\\n  -d trixie -a amd64 -de xfce -pv standard\nSin otro destino, esto escribe build/build.conf. El frontend aún requiere privilegios de root en este modo.\n--config-file FILE selecciona una configuración para copiar. La implementación actual luego escribe los valores analizados de línea de comandos y los valores predeterminados no vacíos del frontend en la copia de trabajo, a pesar de la redacción más breve en --help. Para una configuración exacta y mantenida manualmente, ejecuta minios-live directamente e inspecciona el archivo activo en vez de depender de la fusión del frontend.\nNo combines --config-only con --config-file apuntando a una configuración existente: el modo solo-configuración copia la plantilla predeterminada sobre esa ruta.\nUtiliza -b DIR --config-only para elegir un destino generado aparte.\nminios-live\nminios-live es el backend en etapas. En un checkout de fuentes lee linux-live/build.conf por defecto; una copia instalada lee /etc/minios-live/build.conf. Selecciona un archivo diferente y la raíz de salida mediante variables de entorno:\nsudo env \\\n  BUILD_CONF=/absolute/path/build-trixie.conf \\\n  BUILD_DIR=/absolute/path/minios-build \\\n  ./minios-live -\nUtiliza una ruta absoluta de BUILD_CONF a través de sudo. Los archivos de configuración se interpretan como Bash, así que usa solo archivos de confianza. El backend no tiene flags para sobrescribir variables individuales de configuración.\nEtapas de compilación\nLa canalización se ejecuta en este orden:\nbuild-bootstrap crea la raíz mínima de destino con debootstrap.\nbuild-chroot instala y configura el sistema base.\nbuild-live crea el módulo 00-core SquashFS.\nbuild-modules construye los módulos ordenados del entorno seleccionado.\nbuild-boot genera los archivos de initramfs, kernel, EFI y bootloader.\nbuild-config genera MiniOS y la configuración de arranque.\nbuild-iso publica el ISO booteable y el checksum.\nremove-sources elimina el directorio de trabajo seleccionado cuando está configurado.\nSe aceptan tanto los nombres con guion como las formas con guion bajo mostradas arriba.\n# Complete pipeline\nsudo ./minios-live -\n\n# One stage only\nsudo ./minios-live build-iso\n\n# Inclusive range\nsudo ./minios-live build-chroot - build-live\n\n# First stage through build-live\nsudo ./minios-live - build-live\n\n# build-modules through remove-sources\nsudo ./minios-live build-modules -\nUn comando parcial no recrea las entradas omitidas. build-iso solo empaqueta el árbol de imagen preparado y build-modules no puede recrear 00-core. Reconstruye desde la última etapa dependiente después de cambiar un productor anterior.\nUna canalización completa comienza con build-bootstrap, que elimina los directorios core/ y image/ existentes del destino seleccionado. Conserva cualquier contenido no regenerable antes de comenzar; los árboles de destino generados son salidas de compilación, no almacenamiento fuente duradero.\nSi REMOVE_SOURCES=true, la etapa final remove-sources elimina y recrea todo el directorio de trabajo build/<distribution>-<variant>-<architecture>/, no solo los archivos fuente descargados. Los ISOs publicados, cachés compartidos y logs fuera de ese directorio permanecen.\nConfiguración\nlinux-live/build.conf gestiona la identidad de destino, kernel, configuración regional, gestor de arranque, usuario en vivo, servicios, cachés, instantáneas, limpieza y publicación. Los grupos más importantes incluyen:\nDISTRIBUTION, DISTRIBUTION_ARCH, DESKTOP_ENVIRONMENT, y PACKAGE_VARIANT seleccionan el destino y la cadena de módulos.\nCOMP_TYPE controla la compresión SquashFS.\nLIVE_MODULE_MODE permite elegir merged (la opción predeterminada actual para cada variante) o simple la integración con live-config; ya no se infiere únicamente por el tamaño de la edición.\nKERNEL_* y MINIOS_KERNEL_SERIES gestionan la obtención y el contenido del kernel.\nINITRAMFS_BUILDER, INITRAMFS_CRYPT, BOOTLOADER, MENU_LANG, y SERIAL_CONSOLE gestionan los artefactos de arranque.\nUSE_ROOTFS, USE_APT_CACHE, USE_SHARED_APT_CACHE, USE_APT_CACHE_REPO, y USE_APT_CACHER gestionan entradas reutilizables.\nVERBOSITY_LEVEL acepta 0, 1, o 2.\nREMOVE_OLD_ISO, REMOVE_SOURCES, y BUILD_TEST_ISO gestionan la publicación y la limpieza.\nNo edite un build/<target>/build.conf generado como sustituto de mantener la configuración de origen seleccionada.\nSelección de kernel\nEl proveedor distribution resuelve el kernel Debian o Ubuntu seleccionado y, cuando DKMS está habilitado, los encabezados coincidentes en un estado APT firmado e independiente.\nKERNEL_AUTO_SELECT=true deriva su suite de origen y arquitectura del destino de espacio de usuario. Establécelo en false para usar los campos manuales de distribución, arquitectura, versión, snapshot y política de actualización en build.conf.\nEl proveedor minios instala linux-image-SERIES-mos-ARCH, verifica el soporte AUFS y utiliza los encabezados MiniOS correspondientes para DKMS. Requiere KERNEL_FLAVOUR=none y arquitecturas coincidentes de espacio de usuario y paquete de kernel.\nEn el código actual, MINIOS_KERNEL_SERIES=auto se resuelve como 6.12; usa 6.1 explícitamente cuando se requiera esa serie.\nKERNEL_PAYLOAD_MODE=runtime conserva el árbol de módulos del kernel, la configuración del kernel, System.map, metadatos de despliegue e integración en tiempo de ejecución bajo modprobe.d, modules-load.d y udev/rules.d. Elimina solo el estado de paquetes de compilación, encabezados, fuentes DKMS, herramientas de compilación y paquetes de initramfs. El firmware sigue siendo propiedad de 02-firmware. full conserva un payload de diagnóstico más amplio.\nSistema de módulos\nLas fuentes de los módulos se encuentran en linux-live/scripts/. Un entorno en linux-live/environments/<desktop>/ contiene enlaces simbólicos ordenados a las fuentes que utiliza. El nombre local del entorno determina el orden de compilación y puede renumerar una fuente compartida, por ejemplo:\nlinux-live/environments/xfce/06-firefox -> ../../scripts/10-firefox\n00-core es generado por build-live y no es un enlace de entorno común.\nLos módulos 01 y superiores son acumulativos: cada uno se construye sobre los módulos inferiores correspondientes. skip_conditions.conf puede omitir entradas para un destino, así que revisa el entorno seleccionado en lugar de asumir una cadena universal.\nUtiliza linux-live/scripts/10-example/ como plantilla de autoría actual. Un módulo puede contener:\nNN-module-name/\n├── packages.list\n├── install\n├── build\n├── postinstall\n├── skip_conditions.conf\n├── patches/\n├── rootcopy-install/\n└── rootcopy-postinstall/\nSolo se requieren los archivos necesarios para el módulo. build, postinstall, condiciones de omisión, parches y árboles rootcopy son opcionales. build y patches/ no están disponibles para 00-core.\nLa propiedad del host en los árboles rootcopy no se conserva; los archivos copiados normalmente pasan a ser root:root. Un .minios-ownership manifiesto dentro de un árbol rootcopy utiliza:\nowner:group relative/path\nLas rutas deben permanecer dentro del árbol. El host aplica el manifiesto de inmediato y resuelve los nombres usando la base de datos de cuentas del host. Utiliza valores numéricos de UID:GID para cuentas exclusivas del destino, o asigna la propiedad desde install o postinstall dentro del chroot. Mover el manifiesto a rootcopy-postinstall/ no cambia la resolución de nombres.\nDebido a que la verificación de contención actual no canoniza la ruta de destino, nunca utilices componentes .. o componentes de enlaces simbólicos en las rutas del manifiesto. Revisa los árboles rootcopy antes de una compilación con privilegios; una ruta manipulada puede hacer que chown se escape del árbol copiado.\nPara los paquetes, los scripts de instalación de módulos habituales utilizan los archivos copiados al chroot por build-modules:\n#!/bin/bash\nset -e\nset -o pipefail\nset -u\n\n. /minioslib || exit 1\nconsole_colors\n. /minios_build.conf || exit 1\n\nSCRIPT_DIR=\"$(dirname \"$(readlink -f \"$0\")\")\"\n/condinapt \\\n  -l \"${SCRIPT_DIR}/packages.list\" \\\n  -c \"${SCRIPT_DIR}/minios_build.conf\" \\\n  -m \"${SCRIPT_DIR}/condinapt.map\"\nConsulta CondinAPT para la sintaxis de la lista de paquetes y el filtro actual MiniOS.\nAñadir un módulo\nCopia la plantilla y luego enlázala en cada entorno deseado con la posición local de entorno deseada:\ncp -a linux-live/scripts/10-example linux-live/scripts/10-my-module\nln -s ../../scripts/10-my-module \\\n  linux-live/environments/xfce/07-my-module\nAdapta packages.list, scripts, metadatos y contenido rootcopy antes de compilar.\nValida cada escritorio, variante, distribución y arquitectura declarados.\nReconstrucción segura\nLos artefactos de módulos existentes se omiten. Cuando cambia un módulo acumulativo inferior, elimina su artefacto y toda la cola de módulos superiores antes de ejecutar build-modules; mantener los módulos superiores preservaría contenido construido contra la capa inferior antigua. Identifica los artefactos por el orden del entorno seleccionado y el nombre del módulo porque las condiciones de omisión pueden cerrar huecos en la numeración.\nLa capa del kernel es un caso especial. Para reconstruir solo 01-kernel, elimina su artefacto para el destino seleccionado y recompila desde los módulos hasta la publicación:\nrm build/trixie-standard-amd64/image/minios/01-kernel-*.sb\nsudo ./minios-live build-modules -\nConfirma la ruta de destino antes de eliminar. No apliques este atajo a 00-core ni asumas que es seguro para los módulos 02 y superiores.\nPara un módulo ordinario como 03-gui-base, elimina su artefacto y todos los artefactos de módulos posteriores aplicables, luego ejecuta el mismo rango build-modules -. Para cambios solo en initramfs, EFI o arranque, deja los módulos SquashFS en su lugar y ejecuta:\nsudo ./minios-live build-boot -\nUtiliza una compilación completa después de cambios en 00-core, configuración de bootstrap/chroot, identidad de destino, política de repositorios u otra entrada que no pueda aislarse a una etapa posterior.\nSalidas y registros\nCon el valor predeterminado BUILD_DIR, las rutas importantes son:\nbuild/rootfs/<distribution>-<architecture>-rootfs.tar.gz\nbuild/aptcache/<distribution>/\nbuild/<distribution>-<variant>-<architecture>/core/\nbuild/<distribution>-<variant>-<architecture>/image/\nbuild/<distribution>-<variant>-<architecture>/image/minios/\nbuild/<distribution>-<variant>-<architecture>/overlays/\nbuild/cache/kernel/\nbuild/iso/*.iso y build/iso/*.iso.sha256\nbuild/log/build-*.log\nLos nombres de los ISOs dependen de la configuración de compilación, el modo de lanzamiento y las marcas de tiempo. Utiliza la ruta que imprime la compilación exitosa en vez de predecir el nombre base completo.\nSecretos y artefactos de depuración\nNo coloques un token de Ubuntu Pro en el control de versiones, documentación, historial de shell ni registros compartidos. Prefiere una configuración privada fuera del repositorio:\ninstall -m 600 linux-live/build.conf /private/path/build-trixie.conf\nsudo env BUILD_CONF=/private/path/build-trixie.conf ./minios-live -\nDefine USE_UBUNTU_PRO=true y UBUNTU_PRO_TOKEN=... solo en ese archivo. La compilación elimina el estado Pro de la imagen, pero el archivo en el host sigue conteniendo el secreto.\nDEBUG_SSH_KEYS=true genera material de clave privada para depuración. Trata la imagen resultante como desechable y nunca la publiques sin verificar que la clave esté ausente.\nCambiar la opción de nuevo a false no elimina las claves ya generadas en build/<target>/image/minios/debug_ssh_key, los archivos authorized_keys.* adyacentes ni build/<target>/debug_ssh_key. Usa un destino limpio o elimina esos archivos explícitamente, luego revisa el árbol ISO antes de publicar.\nResolución de problemas\nLos fallos de bootstrap suelen deberse a problemas de acceso a repositorios, soporte de debootstrap, arquitectura, snapshots o requisitos previos faltantes en el host.\nLos fallos en el núcleo y módulos suelen estar relacionados con la disponibilidad de paquetes, filtros CondinAPT, scripts de mantenimiento, contenido rootcopy o un módulo inferior obsoleto.\nLos fallos de arranque suelen involucrar el kernel seleccionado, el generador de initramfs, adquisición de EFI, generación de GRUB/SYSLINUX o entradas de arranque faltantes.\nLos fallos de ISO suelen deberse al árbol de imagen preparado, xorriso, espacio de salida o configuración de limpieza.\nTras una compilación interrumpida con privilegios, inspecciona los montajes bajo el directorio de trabajo de destino antes de reintentar. Lee el correspondiente build/log/build-*.log; no repares overlays generados ni archivos .sb en el lugar.\nDocumentación relacionada\nGestión de módulos\nComposición de imágenes personalizadas\nCondinAPT",
+  "plain_text": "Compilando MiniOS\nMiniOS se ensambla a partir de una imagen base de SquashFS, módulos de extensión ordenados, archivos de kernel y arranque, y configuración generada. Esta página describe las interfaces de compilación actuales del árbol de fuentes y las dependencias entre sus salidas.\nEjecute ./minios-cmd --help, ./minios-live --help y revise el build.conf seleccionado antes de compilar. Esos archivos son la referencia autorizada para la versión descargada.\nRequisitos\nCompile en Debian o Ubuntu con suficiente espacio libre: BUILD_DIR y /tmp.\nUn sistema de escritorio típico necesita al menos 20 GiB. Las operaciones de compilación requieren permisos de root para debootstrap, chroots, montajes, dispositivos loop y creación de imágenes; mostrar la ayuda no los requiere.\nLa lista oficial de paquetes del sistema anfitrión está en linux-live/prerequisites.list. Para la copia de trabajo actual, se puede instalar con:\nsudo apt-get update\nsudo apt-get install \\\n  sudo binutils debootstrap squashfs-tools xorriso mtools rsync \\\n  grub-common gpg curl jq openssl sbsigntool\nEn una copia del código fuente, minios-live comprueba esta lista antes de compilar, salvo que SKIP_SETUP_HOST=true. En un sistema anfitrión normal, informa de los paquetes que faltan y se detiene; la instalación automática solo se usa en el proceso de compilación del contenedor.\nEn el sistema anfitrión de compilación, instala minios-dpkg-state desde la suite genérica del repositorio APT de MiniOS. Las etapas build-live, build-modules y build-boot comprueban el índice del repositorio para la arquitectura del sistema anfitrión antes de continuar. El paquete instalado debe cumplir tanto el requisito mínimo del constructor como la versión publicada para esa arquitectura. El constructor no lo instala ni lo actualiza automáticamente; si la comprobación falla, sigue las instrucciones del paquete que muestra.\nLa configuración predeterminada comprueba la conectividad a Internet. La comprobación se puede desactivar con CHECK_INTERNET_CONNECTION=false y se omite si se ha preparado un repositorio de caché APT, pero todos los paquetes necesarios y los archivos de arranque deben seguir estando disponibles en los repositorios o cachés configurados.\nSi USE_APT_CACHER=true, ya debe estar configurado un servicio apt-cacher-ng accesible en APT_CACHER_ADDRESS; de lo contrario, establece la opción en false antes de compilar.\nConfianza del arranque inicial\nLa ruta actual de arranque inicial ejecuta debootstrap con --no-check-gpg y descarga la clave del archivo MiniOS mediante HTTP sin autenticación. No uses la imagen resultante como artefacto de lanzamiento de confianza hasta que estas rutas del código fuente garanticen la autenticación de la clave y la verificación del arranque inicial.\nCompilación rápida\nClona el repositorio y ejecuta el frontend desde su raíz:\ngit clone https://github.com/minios-linux/minios-live.git\ncd minios-live\nsudo ./minios-cmd -d trixie -a amd64 -de xfce -pv standard\nLas cuatro opciones de destino son obligatorias cuando no se selecciona un archivo de configuración:\nOpción | Valor\n-d, --distribution | Suite de distribución de destino\n-a, --architecture | Arquitectura de destino\n-de, --desktop-environment | Entorno de módulos\n-pv, --package-variant | minimum, standard, toolbox o ultra\nLos valores actualmente soportados para distribución, arquitectura, escritorio, compresión y variante se listan en linux-live/build.conf. No asumas soporte por ejemplos de comandos antiguos.\nInterfaces de compilación\nminios-cmd\nminios-cmd copia la plantilla de configuración al directorio de trabajo de destino, escribe los ajustes del frontend en esa copia e inicia toda la canalización minios-live -. Las opciones comunes incluyen:\nOpción | Efecto\n-b, --build-dir | Seleccionar la raíz de salida de la compilación\n-c, --compression-type | Seleccionar compresión SquashFS\n-kp, --kernel-provider | Seleccionar distribution o minios\n-kf, --kernel-flavour | Seleccionar un sabor de kernel de distribución\n-mk, --minios-kernel | Seleccionar el proveedor de kernel MiniOS\n-mks, --minios-kernel-series | Seleccionar auto, 6.1 o 6.12 e implica el proveedor MiniOS\n-kpm, --kernel-payload-mode | Seleccionar runtime o full\n-dkms, --kernel-build-dkms | Compilar drivers opcionales para el kernel seleccionado\n-l, --locale | Definir el locale del sistema\n-ml, --multilingual | Generar múltiples locales\n-kl, --keep-locales | Conservar los locales disponibles\n-tz, --timezone | Definir la zona horaria del sistema live\n-ib, --initramfs-builder | Seleccionar livekit o dracut\n-mln, --menu-language | Seleccionar el idioma del menú de arranque\nPor ejemplo:\nsudo ./minios-cmd -d bookworm -a amd64 -de xfce -pv toolbox \\\n  -c zstd -mks 6.1 -kpm runtime -dkms\nGenerar una configuración sin iniciar la compilación:\nsudo ./minios-cmd --config-only \\\n  -d trixie -a amd64 -de xfce -pv standard\nSin otro destino, esto escribe build/build.conf. El frontend aún requiere privilegios de root en este modo.\n--config-file FILE selecciona una configuración para copiar. La implementación actual luego escribe los valores analizados de línea de comandos y los valores predeterminados no vacíos del frontend en la copia de trabajo, a pesar de la redacción más breve en --help. Para una configuración exacta y mantenida manualmente, ejecuta minios-live directamente e inspecciona el archivo activo en vez de depender de la fusión del frontend.\nNo combines --config-only con --config-file apuntando a una configuración existente: el modo solo-configuración copia la plantilla predeterminada sobre esa ruta.\nUtiliza -b DIR --config-only para elegir un destino generado aparte.\nminios-live\nminios-live es el backend en etapas. En un checkout de fuentes lee linux-live/build.conf por defecto; una copia instalada lee /etc/minios-live/build.conf. Selecciona un archivo diferente y la raíz de salida mediante variables de entorno:\nsudo env \\\n  BUILD_CONF=/absolute/path/build-trixie.conf \\\n  BUILD_DIR=/absolute/path/minios-build \\\n  ./minios-live -\nUtiliza una ruta absoluta de BUILD_CONF a través de sudo. Los archivos de configuración se interpretan como Bash, así que usa solo archivos de confianza. El backend no tiene flags para sobrescribir variables individuales de configuración.\nEtapas de compilación\nLa canalización se ejecuta en este orden:\nbuild-bootstrap crea la raíz mínima de destino con debootstrap.\nbuild-chroot instala y configura el sistema base.\nbuild-live crea el módulo 00-core SquashFS.\nbuild-modules construye los módulos ordenados del entorno seleccionado.\nbuild-boot genera los archivos de initramfs, kernel, EFI y bootloader.\nbuild-config genera MiniOS y la configuración de arranque.\nbuild-iso publica el ISO booteable y el checksum.\nremove-sources elimina el directorio de trabajo seleccionado cuando está configurado.\nSe aceptan tanto los nombres con guion como las formas con guion bajo mostradas arriba.\n# Complete pipeline\nsudo ./minios-live -\n\n# One stage only\nsudo ./minios-live build-iso\n\n# Inclusive range\nsudo ./minios-live build-chroot - build-live\n\n# First stage through build-live\nsudo ./minios-live - build-live\n\n# build-modules through remove-sources\nsudo ./minios-live build-modules -\nUn comando parcial no recrea las entradas omitidas. build-iso solo empaqueta el árbol de imagen preparado y build-modules no puede recrear 00-core. Reconstruye desde la última etapa dependiente después de cambiar un productor anterior.\nUna canalización completa comienza con build-bootstrap, que elimina los directorios core/ y image/ existentes del destino seleccionado. Conserva cualquier contenido no regenerable antes de comenzar; los árboles de destino generados son salidas de compilación, no almacenamiento fuente duradero.\nSi REMOVE_SOURCES=true, la etapa final remove-sources elimina y recrea todo el directorio de trabajo build/<distribution>-<variant>-<architecture>/, no solo los archivos fuente descargados. Los ISOs publicados, cachés compartidos y logs fuera de ese directorio permanecen.\nConfiguración\nlinux-live/build.conf gestiona la identidad de destino, kernel, configuración regional, gestor de arranque, usuario en vivo, servicios, cachés, instantáneas, limpieza y publicación. Los grupos más importantes incluyen:\nDISTRIBUTION, DISTRIBUTION_ARCH, DESKTOP_ENVIRONMENT, y PACKAGE_VARIANT seleccionan el destino y la cadena de módulos.\nCOMP_TYPE controla la compresión SquashFS.\nLIVE_MODULE_MODE permite elegir merged (la opción predeterminada actual para cada variante) o simple la integración con live-config; ya no se infiere únicamente por el tamaño de la edición.\nKERNEL_* y MINIOS_KERNEL_SERIES gestionan la obtención y el contenido del kernel.\nINITRAMFS_BUILDER, INITRAMFS_CRYPT, BOOTLOADER, MENU_LANG, y SERIAL_CONSOLE gestionan los artefactos de arranque.\nUSE_ROOTFS, USE_APT_CACHE, USE_SHARED_APT_CACHE, USE_APT_CACHE_REPO, y USE_APT_CACHER gestionan entradas reutilizables.\nVERBOSITY_LEVEL acepta 0, 1, o 2.\nREMOVE_OLD_ISO, REMOVE_SOURCES, y BUILD_TEST_ISO gestionan la publicación y la limpieza.\nNo edite un build/<target>/build.conf generado como sustituto de mantener la configuración de origen seleccionada.\nSelección del kernel\nEl proveedor distribution resuelve el kernel de Debian o Ubuntu seleccionado y, si DKMS está habilitado, los encabezados correspondientes en un estado APT firmado y aislado.\nKERNEL_AUTO_SELECT=true obtiene la suite de origen y la arquitectura del sistema de destino. Configúralo como false para usar los campos manuales de distribución, arquitectura, versión, instantánea y política de actualización de build.conf.\nEn las compilaciones de Debian Trixie o Devuan Excalibur para x86 de 32 bits (i386), la selección automática usa el proveedor de kernel MiniOS. Esto se aplica incluso si la configuración especifica KERNEL_PROVIDER=distribution como proveedor. Trixie ya no incluye un kernel de distribución para i386.\nEl proveedor minios instala linux-image-SERIES-mos-ARCH, verifica la compatibilidad con AUFS y usa los encabezados MiniOS correspondientes para DKMS. Requiere KERNEL_FLAVOUR=none y que las arquitecturas de los paquetes del sistema de destino y del kernel coincidan.\nEn el código actual, MINIOS_KERNEL_SERIES=auto se resuelve como 6.12; usa 6.1 explícitamente cuando necesites esa serie.\nKERNEL_PAYLOAD_MODE=runtime conserva el árbol de módulos del kernel, la configuración del kernel, System.map, los metadatos de implementación y la integración en tiempo de ejecución en modprobe.d, modules-load.d y udev/rules.d. Elimina el estado de los paquetes necesarios solo para la compilación, los encabezados, las fuentes de DKMS, las herramientas de compilación y los paquetes de initramfs. El firmware sigue siendo responsabilidad de 02-firmware. full conserva una carga de diagnóstico más amplia.\nSistema de módulos\nLas fuentes de los módulos se encuentran en linux-live/scripts/. Un entorno en linux-live/environments/<desktop>/ contiene enlaces simbólicos ordenados a las fuentes que utiliza. El nombre local del entorno determina el orden de compilación y puede renumerar una fuente compartida, por ejemplo:\nlinux-live/environments/xfce/06-firefox -> ../../scripts/10-firefox\n00-core es generado por build-live y no es un enlace de entorno común.\nLos módulos 01 y superiores son acumulativos: cada uno se construye sobre los módulos inferiores correspondientes. skip_conditions.conf puede omitir entradas para un destino, así que revisa el entorno seleccionado en lugar de asumir una cadena universal.\nUtiliza linux-live/scripts/10-example/ como plantilla de autoría actual. Un módulo puede contener:\nNN-module-name/\n├── packages.list\n├── install\n├── build\n├── postinstall\n├── skip_conditions.conf\n├── patches/\n├── rootcopy-install/\n└── rootcopy-postinstall/\nSolo se requieren los archivos necesarios para el módulo. build, postinstall, condiciones de omisión, parches y árboles rootcopy son opcionales. build y patches/ no están disponibles para 00-core.\nLa propiedad del host en los árboles rootcopy no se conserva; los archivos copiados normalmente pasan a ser root:root. Un .minios-ownership manifiesto dentro de un árbol rootcopy utiliza:\nowner:group relative/path\nLas rutas deben permanecer dentro del árbol. El host aplica el manifiesto de inmediato y resuelve los nombres usando la base de datos de cuentas del host. Utiliza valores numéricos de UID:GID para cuentas exclusivas del destino, o asigna la propiedad desde install o postinstall dentro del chroot. Mover el manifiesto a rootcopy-postinstall/ no cambia la resolución de nombres.\nDebido a que la verificación de contención actual no canoniza la ruta de destino, nunca utilices componentes .. o componentes de enlaces simbólicos en las rutas del manifiesto. Revisa los árboles rootcopy antes de una compilación con privilegios; una ruta manipulada puede hacer que chown se escape del árbol copiado.\nPara los paquetes, los scripts de instalación de módulos habituales utilizan los archivos copiados al chroot por build-modules:\n#!/bin/bash\nset -e\nset -o pipefail\nset -u\n\n. /minioslib || exit 1\nconsole_colors\n. /minios_build.conf || exit 1\n\nSCRIPT_DIR=\"$(dirname \"$(readlink -f \"$0\")\")\"\n/condinapt \\\n  -l \"${SCRIPT_DIR}/packages.list\" \\\n  -c \"${SCRIPT_DIR}/minios_build.conf\" \\\n  -m \"${SCRIPT_DIR}/condinapt.map\"\nConsulta CondinAPT para la sintaxis de la lista de paquetes y el filtro actual MiniOS.\nAñadir un módulo\nCopia la plantilla y luego enlázala en cada entorno deseado con la posición local de entorno deseada:\ncp -a linux-live/scripts/10-example linux-live/scripts/10-my-module\nln -s ../../scripts/10-my-module \\\n  linux-live/environments/xfce/07-my-module\nAdapta packages.list, scripts, metadatos y contenido rootcopy antes de compilar.\nValida cada escritorio, variante, distribución y arquitectura declarados.\nReconstrucción segura\nLos artefactos de módulos existentes se omiten. Cuando cambia un módulo acumulativo inferior, elimina su artefacto y toda la cola de módulos superiores antes de ejecutar build-modules; mantener los módulos superiores preservaría contenido construido contra la capa inferior antigua. Identifica los artefactos por el orden del entorno seleccionado y el nombre del módulo porque las condiciones de omisión pueden cerrar huecos en la numeración.\nLa capa del kernel es un caso especial. Para reconstruir solo 01-kernel, elimina su artefacto para el destino seleccionado y recompila desde los módulos hasta la publicación:\nrm build/trixie-standard-amd64/image/minios/01-kernel-*.sb\nsudo ./minios-live build-modules -\nConfirma la ruta de destino antes de eliminar. No apliques este atajo a 00-core ni asumas que es seguro para los módulos 02 y superiores.\nPara un módulo ordinario como 03-gui-base, elimina su artefacto y todos los artefactos de módulos posteriores aplicables, luego ejecuta el mismo rango build-modules -. Para cambios solo en initramfs, EFI o arranque, deja los módulos SquashFS en su lugar y ejecuta:\nsudo ./minios-live build-boot -\nUtiliza una compilación completa después de cambios en 00-core, configuración de bootstrap/chroot, identidad de destino, política de repositorios u otra entrada que no pueda aislarse a una etapa posterior.\nSalidas y registros\nCon el valor predeterminado BUILD_DIR, las rutas importantes son:\nbuild/rootfs/<distribution>-<architecture>-rootfs.tar.gz\nbuild/aptcache/<distribution>/\nbuild/<distribution>-<variant>-<architecture>/core/\nbuild/<distribution>-<variant>-<architecture>/image/\nbuild/<distribution>-<variant>-<architecture>/image/minios/\nbuild/<distribution>-<variant>-<architecture>/overlays/\nbuild/cache/kernel/\nbuild/iso/*.iso y build/iso/*.iso.sha256\nbuild/log/build-*.log\nLos nombres de los ISOs dependen de la configuración de compilación, el modo de lanzamiento y las marcas de tiempo. Utiliza la ruta que imprime la compilación exitosa en vez de predecir el nombre base completo.\nSecretos y artefactos de depuración\nNo incluyas un token de Ubuntu Pro en el control de versiones, la documentación, el historial de la shell ni los registros compartidos. Es preferible usar un archivo de configuración privado fuera del repositorio:\ninstall -m 600 linux-live/build.conf /private/path/build-trixie.conf\nsudo env BUILD_CONF=/private/path/build-trixie.conf ./minios-live -\nConfigura USE_UBUNTU_PRO=true y UBUNTU_PRO_TOKEN=... solo en ese archivo. La compilación elimina el estado de Pro de la imagen, pero el archivo del host sigue conteniendo el secreto.\nSi se solicita Pro para una suite de Ubuntu compatible, el creador comprueba que tanto esm-infra como esm-apps estén habilitados y que APT haya cargado ambos índices de seguridad. Si falla la activación o la actualización de los índices queda incompleta, la compilación se detiene en lugar de usar silenciosamente solo los archivos públicos.\nDEBUG_SSH_KEYS=true genera material de clave privada para la depuración. Considera la imagen resultante desechable y no la publiques sin comprobar que la clave no está presente.\nSi vuelves a cambiar la opción a false no se eliminan las claves que ya se hayan generado en build/<target>/image/minios/debug_ssh_key, los archivos authorized_keys.* adyacentes ni build/<target>/debug_ssh_key. Usa un destino limpio o elimina esos archivos explícitamente y, antes de publicar, inspecciona el árbol de la ISO.\nResolución de problemas\nLos fallos de bootstrap suelen deberse a problemas de acceso a repositorios, soporte de debootstrap, arquitectura, snapshots o requisitos previos faltantes en el host.\nLos fallos en el núcleo y módulos suelen estar relacionados con la disponibilidad de paquetes, filtros CondinAPT, scripts de mantenimiento, contenido rootcopy o un módulo inferior obsoleto.\nLos fallos de arranque suelen involucrar el kernel seleccionado, el generador de initramfs, adquisición de EFI, generación de GRUB/SYSLINUX o entradas de arranque faltantes.\nLos fallos de ISO suelen deberse al árbol de imagen preparado, xorriso, espacio de salida o configuración de limpieza.\nTras una compilación interrumpida con privilegios, inspecciona los montajes bajo el directorio de trabajo de destino antes de reintentar. Lee el correspondiente build/log/build-*.log; no repares overlays generados ni archivos .sb en el lugar.\nDocumentación relacionada\nGestión de módulos\nComposición de imágenes personalizadas\nCondinAPT",
   "product_kind": "minios-markup-document",
   "schema_version": 1
 }

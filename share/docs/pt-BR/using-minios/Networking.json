@@ -26,6 +26,11 @@
       "title": "A rede no início da inicialização é diferente"
     },
     {
+      "anchor": "endereço-alternativo-para-serviços-minios",
+      "level": 2,
+      "title": "Endereço alternativo para serviços MiniOS"
+    },
+    {
       "anchor": "solução-de-problemas",
       "level": 2,
       "title": "Solução de problemas"
@@ -767,6 +772,164 @@
     [
       "heading",
       2,
+      "endereço-alternativo-para-serviços-minios",
+      [
+        [
+          "text",
+          "Endereço alternativo para serviços MiniOS"
+        ]
+      ]
+    ],
+    [
+      "block",
+      "paragraph",
+      [
+        [
+          "text",
+          "Em imagens com o dispatcher do MiniOS NetworkManager, as alterações de conexão podem acionar verificações do site MiniOS, do repositório de pacotes, da Store e dos downloads de versões do GitHub. Se não for possível acessar um recurso usando o DNS normal, o dispatcher poderá adicionar temporariamente um endereço alternativo verificado ao seu próprio bloco no "
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              "/etc/hosts"
+            ]
+          ]
+        ],
+        [
+          "text",
+          " arquivo. Ele mantém a validação do certificado HTTPS ativada, não altera entradas manuais e remove suas substituições quando a próxima verificação constata que o acesso normal voltou a funcionar."
+        ]
+      ]
+    ],
+    [
+      "block",
+      "paragraph",
+      [
+        [
+          "text",
+          "Uma avaliação bem-sucedida baixa cerca de 4 MiB de dados de teste; novas tentativas podem usar mais. As verificações usam conexões diretas e não alteram os perfis do NetworkManager. Elas não podem corrigir uma interrupção do serviço nem garantir o download de um ISO completo."
+        ]
+      ]
+    ],
+    [
+      "block",
+      "paragraph",
+      [
+        [
+          "text",
+          "Para desativar as verificações, defina "
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              "enabled"
+            ]
+          ]
+        ],
+        [
+          "text",
+          " como "
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              "false"
+            ]
+          ]
+        ],
+        [
+          "text",
+          " em "
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              "/etc/minios/network-fallback.json"
+            ]
+          ]
+        ],
+        [
+          "text",
+          ", depois remova as substituições existentes:"
+        ]
+      ]
+    ],
+    [
+      "code_block",
+      "sudo /etc/NetworkManager/dispatcher.d/90-minios-network --clear",
+      "bash",
+      [
+        [
+          "syntax",
+          "sudo",
+          "#6F42C1",
+          "#B392F0"
+        ],
+        [
+          "syntax",
+          " ",
+          "#24292E",
+          "#E1E4E8"
+        ],
+        [
+          "syntax",
+          "/etc/NetworkManager/dispatcher.d/90-minios-network",
+          "#032F62",
+          "#9ECBFF"
+        ],
+        [
+          "syntax",
+          " ",
+          "#24292E",
+          "#E1E4E8"
+        ],
+        [
+          "syntax",
+          "--clear",
+          "#005CC5",
+          "#79B8FF"
+        ]
+      ]
+    ],
+    [
+      "block",
+      "paragraph",
+      [
+        [
+          "text",
+          "Em sistemas com systemd, consulte os diagnósticos do dispatcher com "
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              "journalctl -t minios-network-fallback"
+            ]
+          ]
+        ],
+        [
+          "text",
+          "."
+        ]
+      ]
+    ],
+    [
+      "heading",
+      2,
       "solução-de-problemas",
       [
         [
@@ -1060,7 +1223,7 @@
       ]
     ]
   ],
-  "plain_text": "Rede\nMiniOS usa o NetworkManager para conexões com e sem fio. MiniOS não substitui seu modelo de conexão por um sistema separado de configuração de rede.\nPara o uso cotidiano, abra o ícone de rede no painel da área de trabalho. As ferramentas padrão do NetworkManager também estão disponíveis:\nnmtui\nnmcli\nUse essas ferramentas para se conectar ao Wi-Fi, trocar de rede, configurar DHCP ou endereços estáticos, DNS, conexões VPN e outras tarefas comuns de rede em tempo de execução. Para conhecer todos os recursos, consulte a documentação e as páginas de manual do NetworkManager.\nEm uma sessão persistente MiniOS, os perfis de conexão do NetworkManager são salvos como parte da sessão. Em Iniciar sem salvar, as alterações são perdidas ao desligar.\nPré-configuração de rede\nAs configurações de rede específicas de MiniOS são, principalmente, pré-configurações. Elas são úteis quando uma imagem, um instalador ou uma implantação autônoma precisa iniciar com uma configuração de rede cabeada conhecida antes de o usuário abrir o NetworkManager.\nO componente de rede do MiniOS live-config oferece suporte à pré-configuração de IPv4 cabeado. Ele não pré-configura o Wi-Fi.\nUm exemplo de configuração estática em config.conf é:\nLIVE_NETWORK_METHOD=\"static\"\nLIVE_NETWORK_INTERFACE=\"enp1s0\"\nLIVE_NETWORK_ADDRESS=\"192.0.2.10\"\nLIVE_NETWORK_PREFIX=\"24\"\nLIVE_NETWORK_GATEWAY=\"192.0.2.1\"\nLIVE_NETWORK_DNS=\"1.1.1.1,9.9.9.9\"\nLIVE_NETWORK_BACKEND=\"auto\"\nLIVE_NETWORK_METHOD aceita dhcp, static ou off. As opções não definidas e dhcp mantêm a configuração de rede existente na imagem, em vez de substituir o comportamento normal do NetworkManager. static grava uma configuração IPv4 estática cabeada; off prepara a interface cabeada selecionada para não se conectar automaticamente. Com LIVE_NETWORK_BACKEND=\"auto\", MiniOS dá preferência ao NetworkManager e usa o ifupdown como alternativa quando necessário. Se nenhuma interface for especificada, a pré-configuração só será aplicada quando for possível identificar exatamente uma interface cabeada elegível.\nConsulte Arquivo de configuração para saber onde essas configurações são armazenadas e live-config para consultar a referência completa de variáveis e componentes.\nQuando a pré-configuração é aplicada\nO componente de rede executa uma etapa única de configuração live-config. Depois que ela é executada com sucesso em uma sessão persistente, as alterações comuns de rede devem ser feitas pelo NetworkManager, em vez de editar repetidamente a pré-configuração.\nSe você precisar aplicar intencionalmente uma pré-configuração de rede MiniOS alterada à mesma sessão persistente, remova o marcador de conclusão e reinicie:\nsudo rm -f /var/lib/live/config/network\nFaça isso somente se quiser que live-config gere novamente a política de rede cabeada. Não é necessário fazer isso para alterar conexões Wi-Fi ou Ethernet comuns.\nPré-configuração do instalador\nA etapa de rede do Instalador do MiniOS também realiza a pré-configuração do sistema de destino. Ela oferece suporte a DHCP cabeado ou a configurações IPv4 estáticas. O Wi-Fi fica a cargo do NetworkManager após a inicialização do sistema instalado.\nA rede no início da inicialização é diferente\nO NetworkManager configura o sistema MiniOS em execução. A rede usada pelo initramfs para obter o próprio MiniOS é um mecanismo separado.\nO parâmetro de inicialização ip= boot, os downloads via PXE e from=http://... não criam perfis do NetworkManager e não devem ser usados para configurar a rede normal da área de trabalho. Consulte Inicialização pela rede.\nSolução de problemas\nPara problemas comuns de conexão, comece pelo próprio NetworkManager:\nnmcli device status\nnmcli connection show --active\nUse o editor de conexões da área de trabalho, nmtui, ou os logs e a documentação padrão do NetworkManager para problemas comuns de Wi-Fi, DHCP, DNS, VPN ou Ethernet.\nOs diagnósticos específicos de MiniOS são relevantes quando o problema envolve pré-configuração da rede ou inicialização pela rede. O log live-config do /var/log/live/config.log; os problemas de inicialização precoce pela rede são abordados no guia de Inicialização pela rede.\nDocumentação relacionada\nArquivo de configuração\nlive-config\nInicialização pela rede\nGerenciamento de sessões",
+  "plain_text": "Rede\nMiniOS usa o NetworkManager para conexões com e sem fio. MiniOS não substitui seu modelo de conexão por um sistema separado de configuração de rede.\nPara o uso cotidiano, abra o ícone de rede no painel da área de trabalho. As ferramentas padrão do NetworkManager também estão disponíveis:\nnmtui\nnmcli\nUse essas ferramentas para se conectar ao Wi-Fi, trocar de rede, configurar DHCP ou endereços estáticos, DNS, conexões VPN e outras tarefas comuns de rede em tempo de execução. Para conhecer todos os recursos, consulte a documentação e as páginas de manual do NetworkManager.\nEm uma sessão persistente MiniOS, os perfis de conexão do NetworkManager são salvos como parte da sessão. Em Iniciar sem salvar, as alterações são perdidas ao desligar.\nPré-configuração de rede\nAs configurações de rede específicas de MiniOS são, principalmente, pré-configurações. Elas são úteis quando uma imagem, um instalador ou uma implantação autônoma precisa iniciar com uma configuração de rede cabeada conhecida antes de o usuário abrir o NetworkManager.\nO componente de rede do MiniOS live-config oferece suporte à pré-configuração de IPv4 cabeado. Ele não pré-configura o Wi-Fi.\nUm exemplo de configuração estática em config.conf é:\nLIVE_NETWORK_METHOD=\"static\"\nLIVE_NETWORK_INTERFACE=\"enp1s0\"\nLIVE_NETWORK_ADDRESS=\"192.0.2.10\"\nLIVE_NETWORK_PREFIX=\"24\"\nLIVE_NETWORK_GATEWAY=\"192.0.2.1\"\nLIVE_NETWORK_DNS=\"1.1.1.1,9.9.9.9\"\nLIVE_NETWORK_BACKEND=\"auto\"\nLIVE_NETWORK_METHOD aceita dhcp, static ou off. As opções não definidas e dhcp mantêm a configuração de rede existente na imagem, em vez de substituir o comportamento normal do NetworkManager. static grava uma configuração IPv4 estática cabeada; off prepara a interface cabeada selecionada para não se conectar automaticamente. Com LIVE_NETWORK_BACKEND=\"auto\", MiniOS dá preferência ao NetworkManager e usa o ifupdown como alternativa quando necessário. Se nenhuma interface for especificada, a pré-configuração só será aplicada quando for possível identificar exatamente uma interface cabeada elegível.\nConsulte Arquivo de configuração para saber onde essas configurações são armazenadas e live-config para consultar a referência completa de variáveis e componentes.\nQuando a pré-configuração é aplicada\nO componente de rede executa uma etapa única de configuração live-config. Depois que ela é executada com sucesso em uma sessão persistente, as alterações comuns de rede devem ser feitas pelo NetworkManager, em vez de editar repetidamente a pré-configuração.\nSe você precisar aplicar intencionalmente uma pré-configuração de rede MiniOS alterada à mesma sessão persistente, remova o marcador de conclusão e reinicie:\nsudo rm -f /var/lib/live/config/network\nFaça isso somente se quiser que live-config gere novamente a política de rede cabeada. Não é necessário fazer isso para alterar conexões Wi-Fi ou Ethernet comuns.\nPré-configuração do instalador\nA etapa de rede do Instalador do MiniOS também realiza a pré-configuração do sistema de destino. Ela oferece suporte a DHCP cabeado ou a configurações IPv4 estáticas. O Wi-Fi fica a cargo do NetworkManager após a inicialização do sistema instalado.\nA rede no início da inicialização é diferente\nO NetworkManager configura o sistema MiniOS em execução. A rede usada pelo initramfs para obter o próprio MiniOS é um mecanismo separado.\nO parâmetro de inicialização ip= boot, os downloads via PXE e from=http://... não criam perfis do NetworkManager e não devem ser usados para configurar a rede normal da área de trabalho. Consulte Inicialização pela rede.\nEndereço alternativo para serviços MiniOS\nEm imagens com o dispatcher do MiniOS NetworkManager, as alterações de conexão podem acionar verificações do site MiniOS, do repositório de pacotes, da Store e dos downloads de versões do GitHub. Se não for possível acessar um recurso usando o DNS normal, o dispatcher poderá adicionar temporariamente um endereço alternativo verificado ao seu próprio bloco no /etc/hosts arquivo. Ele mantém a validação do certificado HTTPS ativada, não altera entradas manuais e remove suas substituições quando a próxima verificação constata que o acesso normal voltou a funcionar.\nUma avaliação bem-sucedida baixa cerca de 4 MiB de dados de teste; novas tentativas podem usar mais. As verificações usam conexões diretas e não alteram os perfis do NetworkManager. Elas não podem corrigir uma interrupção do serviço nem garantir o download de um ISO completo.\nPara desativar as verificações, defina enabled como false em /etc/minios/network-fallback.json, depois remova as substituições existentes:\nsudo /etc/NetworkManager/dispatcher.d/90-minios-network --clear\nEm sistemas com systemd, consulte os diagnósticos do dispatcher com journalctl -t minios-network-fallback.\nSolução de problemas\nPara problemas comuns de conexão, comece pelo próprio NetworkManager:\nnmcli device status\nnmcli connection show --active\nUse o editor de conexões da área de trabalho, nmtui, ou os logs e a documentação padrão do NetworkManager para problemas comuns de Wi-Fi, DHCP, DNS, VPN ou Ethernet.\nOs diagnósticos específicos de MiniOS são relevantes quando o problema envolve pré-configuração da rede ou inicialização pela rede. O log live-config do /var/log/live/config.log; os problemas de inicialização precoce pela rede são abordados no guia de Inicialização pela rede.\nDocumentação relacionada\nArquivo de configuração\nlive-config\nInicialização pela rede\nGerenciamento de sessões",
   "product_kind": "minios-markup-document",
   "schema_version": 1
 }
