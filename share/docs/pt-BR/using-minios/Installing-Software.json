@@ -642,7 +642,7 @@
         ],
         [
           "text",
-          " em um ambiente isolado para criação de módulos. Ele grava os arquivos "
+          " em um ambiente de compilação isolado. Em um dispositivo de inicialização com permissão de gravação, o Store coloca o resultado "
         ],
         [
           "span",
@@ -656,60 +656,63 @@
         ],
         [
           "text",
-          " resultantes no primeiro local gravável abaixo:"
-        ]
-      ]
-    ],
-    [
-      "list",
-      {
-        "ordered": true,
-        "start": 1
-      },
-      [
+          " em "
+        ],
         [
-          "item",
-          null,
+          "span",
+          "code",
           [
             [
-              "block",
-              "paragraph",
-              [
-                [
-                  "span",
-                  "code",
-                  [
-                    [
-                      "text",
-                      "/run/initramfs/memory/data/minios/modules"
-                    ]
-                  ]
-                ]
-              ]
+              "text",
+              "modules/"
             ]
           ]
         ],
         [
-          "item",
-          null,
+          "text",
+          " na árvore ativa indicada por "
+        ],
+        [
+          "span",
+          "code",
           [
             [
-              "block",
-              "paragraph",
-              [
-                [
-                  "span",
-                  "code",
-                  [
-                    [
-                      "text",
-                      "/var/lib/minios-store/modules"
-                    ]
-                  ]
-                ]
-              ]
+              "text",
+              "minios-data-path"
             ]
           ]
+        ],
+        [
+          "text",
+          ". Esse diretório pode ser diferente do "
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              "minios/"
+            ]
+          ]
+        ],
+        [
+          "text",
+          " habitual quando você inicia o sistema com "
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              "from="
+            ]
+          ]
+        ],
+        [
+          "text",
+          "."
         ]
       ]
     ],
@@ -719,7 +722,7 @@
       [
         [
           "text",
-          "O primeiro caminho é o diretório de módulos da árvore de dados MiniOS efetiva. Em uma inicialização normal com permissão de gravação, ele fica no armazenamento; porém, após a cópia do sistema "
+          "Se o Store não conseguir verificar se o dispositivo de inicialização permite gravação, por exemplo, após copiar o sistema para RAM ou ao iniciar por uma ISO somente leitura, ele usará "
         ],
         [
           "span",
@@ -727,27 +730,27 @@
           [
             [
               "text",
-              "toram"
+              "/var/lib/minios-store/modules"
             ]
           ]
         ],
         [
           "text",
-          ", ele pode estar em um dispositivo RAM; o Store verifica se é possível gravar, não se os dados são persistentes. Um módulo criado não é ativado na sessão atual. Ele será carregado em uma inicialização posterior somente se for copiado para um armazenamento persistente "
+          ". Use "
         ],
         [
           "span",
-          "code",
+          "strong",
           [
             [
               "text",
-              "minios/modules/"
+              "Abrir pasta"
             ]
           ]
         ],
         [
           "text",
-          " e permitido pelos filtros de inicialização. Use a opção "
+          " para encontrar o resultado. Os arquivos dessa pasta pertencem à sessão em execução: em uma sessão temporária, eles desaparecem ao desligar. Para manter um módulo para a próxima inicialização, use "
         ],
         [
           "span",
@@ -761,7 +764,7 @@
         ],
         [
           "text",
-          " ou "
+          " do Module Manager em uma mídia com permissão de gravação ou copie o arquivo para o diretório "
         ],
         [
           "span",
@@ -769,51 +772,13 @@
           [
             [
               "text",
-              "sudo sb next-boot add /path/to/module.sb"
+              "modules/"
             ]
           ]
         ],
         [
           "text",
-          " quando houver armazenamento persistente adequado."
-        ]
-      ]
-    ],
-    [
-      "block",
-      "paragraph",
-      [
-        [
-          "text",
-          "O segundo caminho é uma alternativa usada quando não é possível gravar no diretório normal de módulos. Um módulo nesse diretório alternativo não será incluído automaticamente na próxima inicialização do sistema ativo. Use "
-        ],
-        [
-          "span",
-          "code",
-          [
-            [
-              "text",
-              "Open folder"
-            ]
-          ]
-        ],
-        [
-          "text",
-          " e, em seguida, copie o módulo concluído para o diretório "
-        ],
-        [
-          "span",
-          "code",
-          [
-            [
-              "text",
-              "minios/modules"
-            ]
-          ]
-        ],
-        [
-          "text",
-          " na mídia de inicialização gravável MiniOS antes de reiniciar."
+          " da árvore ativa desejada antes de desligar. Criar um módulo não o ativa na sessão atual."
         ]
       ]
     ],
@@ -2047,7 +2012,7 @@
       ]
     ]
   ],
-  "plain_text": "Instalação de software\nLoja de aplicativos MiniOS oferece um catálogo de receitas de aplicativos em store.minios.dev. No ambiente live MiniOS, essas receitas podem ser instaladas diretamente no sistema em execução ou usadas para criar um ou mais SquashFS (.sb) módulos.\nEsta página descreve o fluxo de trabalho de software live do MiniOS. Uma instalação nativa mantém o ambiente gráfico selecionado e os aplicativos comuns, mas remove o software específico do MiniOS destinado à operação live. Em vez disso, use o fluxo normal de gerenciamento de pacotes Debian nesse sistema instalado.\nNavegar pelo catálogo não exige um servidor local. Para instalar, é necessário: a interface web se conecta ao daemon local da Loja de aplicativos MiniOS ou abre o gerenciador minios-store:// do URI instalado.\nAntes de instalar\nAbra os detalhes de um aplicativo e confira as informações a seguir antes de adicioná-lo ao carrinho:\nOs nomes dos pacotes e o método de instalação.\nO script de instalação, quando exibido.\nA página inicial do aplicativo e as informações do desenvolvedor.\nCapturas de tela e imagens do aplicativo, quando disponíveis. Esses metadados são apenas para apresentação e não comprovam que uma receita é confiável.\nSe a receita baixa um pacote Debian separado.\nQualquer licença de software adicional indicada pela receita. Receitas que exigem aceitação não podem ser instaladas até que você aceite explicitamente a licença.\nAs receitas podem instalar pacotes APT, baixar pacotes Debian ou executar scripts de shell. As operações de instalação são executadas com privilégios de root. Trate a receita e todos os downloads ou repositórios que ela utiliza como código privilegiado.\nInstalar um aplicativo\nAbra a Loja de aplicativos MiniOS pelo menu de aplicativos. O iniciador verifica https://store.minios.dev e abre a página no navegador padrão.\nPesquise ou navegue por categoria, abra os detalhes do aplicativo e confira os pacotes ou o script.\nAdicione um ou mais aplicativos ao carrinho.\nEm uma sessão live de MiniOS, selecione Module ou System.\nNo modo de módulos, escolha o nível de compilação, se necessário. Padrão da receita mantém o nível configurado em cada receita; Automático usa todos os módulos carregados no momento como base de compilação e gera um nome de módulo sem número; um nível numérico entre 01 e 09 usa apenas os módulos carregados até esse nível. Prefira Padrão da receita, a menos que você precise evitar dependências de camadas opcionais superiores.\nPara vários aplicativos no modo de módulos, selecione um módulo combinado ou módulos separados. Também é possível dar um nome personalizado ao módulo combinado.\nAceite as licenças de receitas que exigem aceitação explícita.\nSelecione Install e acompanhe o progresso e a saída dos comandos. A página usa o daemon local quando o status dele é Connected; caso contrário, tenta usar o gerenciador URI e pode exibir uma solicitação de autenticação do PolicyKit.\nSó é possível executar um lote de instalação pelo daemon por vez. Fechar a caixa de diálogo de progresso não necessariamente interrompe uma instalação pelo daemon; reabra o indicador de instalação para acompanhá-la ou cancele-a explicitamente.\nModos de módulos e do sistema\nModo de módulo\nO modo de módulo executa apt2sb ou script2sb em um ambiente isolado para criação de módulos. Ele grava os arquivos .sb resultantes no primeiro local gravável abaixo:\n/run/initramfs/memory/data/minios/modules\n/var/lib/minios-store/modules\nO primeiro caminho é o diretório de módulos da árvore de dados MiniOS efetiva. Em uma inicialização normal com permissão de gravação, ele fica no armazenamento; porém, após a cópia do sistema toram, ele pode estar em um dispositivo RAM; o Store verifica se é possível gravar, não se os dados são persistentes. Um módulo criado não é ativado na sessão atual. Ele será carregado em uma inicialização posterior somente se for copiado para um armazenamento persistente minios/modules/ e permitido pelos filtros de inicialização. Use a opção Adicionar à próxima inicialização ou sudo sb next-boot add /path/to/module.sb quando houver armazenamento persistente adequado.\nO segundo caminho é uma alternativa usada quando não é possível gravar no diretório normal de módulos. Um módulo nesse diretório alternativo não será incluído automaticamente na próxima inicialização do sistema ativo. Use Open folder e, em seguida, copie o módulo concluído para o diretório minios/modules na mídia de inicialização gravável MiniOS antes de reiniciar.\nUm módulo combinado contém todas as receitas selecionadas. Com o empacotamento separado, uma falha pode afetar uma receita, enquanto os módulos concluídos anteriormente no lote permanecem no diretório de destino.\nModo de sistema\nO modo de sistema usa o APT ou um script de receita diretamente no sistema de arquivos raiz em execução. As alterações entram em vigor no sistema ativo atual, em vez de gerar um módulo. A persistência dessas alterações após uma reinicialização depende da configuração de persistência da sessão.\nO modo de sistema não é transacional. Uma operação com falha ou cancelada pode deixar pacotes, o estado dos repositórios ou arquivos alterados por comandos anteriores.\nServiço local e limite de confiança\nO serviço minios-store é executado como root porque a criação de módulos e a instalação direta de pacotes exigem operações de mount, overlay, chroot, APT e dpkg. Por padrão, ele escuta apenas em ws://127.0.0.1:8765. A interface web hospedada envia os dados completos da receita, incluindo scripts e URLs de download, para esse serviço local.\nO daemon valida a estrutura da solicitação e o método de instalação compatível, mas não autentica nem assina o payload da receita de forma independente. Uma página que consiga acessar o endpoint WebSocket local pode solicitar operações de instalação com privilégios. Portanto:\nMantenha o daemon vinculado a 127.0.0.1. Não exponha a porta 8765 à rede local ou à internet.\nNão configure MINIOS_STORE_HOST para usar um endereço que não seja de loopback, a menos que haja um limite de segurança adicional devidamente revisado.\nAcesse a Loja de aplicativos MiniOS somente pelo site oficial com HTTPS e confira as receitas antes da instalação.\nPare ou desative o serviço quando a instalação pelo navegador não for necessária.\nGerencie o serviço systemd com:\nsudo systemctl status minios-store\nsudo systemctl start minios-store\nsudo systemctl stop minios-store\nsudo systemctl enable minios-store\nsudo systemctl disable minios-store\nO handler de URI é uma alternativa independente. Ele inicia o instalador GTK por meio do PolicyKit e não exige o daemon WebSocket. Os links atuais da Store incluem o payload completo e codificado da receita para que receitas APT, de scripts e de arquivos DEB baixados possam usar o mesmo caminho alternativo; as aceitações explícitas de licença são transmitidas separadamente e validadas novamente pelo instalador local. O formato antigo recipes=id:level:compression continua disponível como alternativa de compatibilidade e é interpretado como uma receita APT. O instalador é iniciado após a autorização; portanto, confira a solicitação do navegador antes de aceitar o pedido de autenticação.\nCancelamento\nSelecione Cancel na caixa de diálogo de progresso da web ou Cancel installation no instalador GTK. O cancelamento marca o lote como cancelado e encerra o processo filho que está sendo monitorado. As receitas restantes não são iniciadas.\nCancelar não reverte as alterações. Os pacotes ou módulos concluídos anteriormente permanecem, e um comando interrompido durante o APT, dpkg, a execução de um script, um download ou a criação de um módulo pode deixar o estado parcial ou um arquivo de saída incompleto. Após o cancelamento:\nLeia o log final da instalação.\nVerifique se há arquivos inesperados ou vazios no diretório de módulos de destino.\nNo modo de sistema, execute sudo dpkg --audit e repare a configuração dos pacotes, se necessário.\nRemova somente os artefatos que você identificou como pertencentes à operação cancelada.\nSolução de problemas\nA Loja de aplicativos MiniOS está offline\nVerifique o acesso à rede a https://store.minios.dev. Um status Offline também significa que o navegador não está conectado ao daemon WebSocket local; a instalação ainda pode prosseguir pelo manipulador de URI se minios-store-gui estiver instalado.\nO navegador não consegue se conectar ao daemon\nVerifique o serviço e os logs:\nsudo systemctl status minios-store\nsudo journalctl -u minios-store\nO endpoint padrão é ws://127.0.0.1:8765. Um conflito de portas, serviço parado, ausência de python3-websockets ou restrições do navegador podem impedir a conexão. Reiniciar o navegador não corrige um daemon parado.\nFalha na autenticação ou nenhuma solicitação aparece\nO instalador por URI requer o PolicyKit, pkexec e um agente de autenticação ativo no ambiente desktop. Inicie o instalador em uma sessão gráfica ativa e verifique se minios-store-gui está instalado. Não contorne a solicitação expondo o daemon root à rede.\nFalha ao criar o módulo\nExpanda o log de instalação e verifique o erro do último comando, não apenas o resumo. Entre as causas comuns estão pacotes indisponíveis, falhas no repositório ou no DNS, espaço livre insuficiente, uma ferramenta de compactação incompatível e um diretório de módulos somente leitura. O daemon informa quando mudou para /var/lib/minios-store/modules.\nO aplicativo não está presente após a instalação\nNo modo de módulo, reinicie o sistema após confirmar que o arquivo .sb está no diretório minios/modules da mídia de inicialização. Um arquivo deixado no diretório alternativo não é carregado automaticamente. No modo de sistema em uma sessão live, verifique se a sessão é persistente caso o aplicativo tenha desaparecido após a reinicialização.\nUma instalação do sistema cancelada deixou o dpkg em estado incompleto\nVerifique o estado dos pacotes antes de tentar novamente:\nsudo dpkg --audit\nsudo dpkg --configure -a\nsudo apt-get -f install\nRevise as alterações propostas pelo APT antes de confirmar qualquer operação de reparo adicional.\nDocumentação relacionada\nCriar módulos\nReconstruir ISO",
+  "plain_text": "Instalação de software\nLoja de aplicativos MiniOS oferece um catálogo de receitas de aplicativos em store.minios.dev. No ambiente live MiniOS, essas receitas podem ser instaladas diretamente no sistema em execução ou usadas para criar um ou mais SquashFS (.sb) módulos.\nEsta página descreve o fluxo de trabalho de software live do MiniOS. Uma instalação nativa mantém o ambiente gráfico selecionado e os aplicativos comuns, mas remove o software específico do MiniOS destinado à operação live. Em vez disso, use o fluxo normal de gerenciamento de pacotes Debian nesse sistema instalado.\nNavegar pelo catálogo não exige um servidor local. Para instalar, é necessário: a interface web se conecta ao daemon local da Loja de aplicativos MiniOS ou abre o gerenciador minios-store:// do URI instalado.\nAntes de instalar\nAbra os detalhes de um aplicativo e confira as informações a seguir antes de adicioná-lo ao carrinho:\nOs nomes dos pacotes e o método de instalação.\nO script de instalação, quando exibido.\nA página inicial do aplicativo e as informações do desenvolvedor.\nCapturas de tela e imagens do aplicativo, quando disponíveis. Esses metadados são apenas para apresentação e não comprovam que uma receita é confiável.\nSe a receita baixa um pacote Debian separado.\nQualquer licença de software adicional indicada pela receita. Receitas que exigem aceitação não podem ser instaladas até que você aceite explicitamente a licença.\nAs receitas podem instalar pacotes APT, baixar pacotes Debian ou executar scripts de shell. As operações de instalação são executadas com privilégios de root. Trate a receita e todos os downloads ou repositórios que ela utiliza como código privilegiado.\nInstalar um aplicativo\nAbra a Loja de aplicativos MiniOS pelo menu de aplicativos. O iniciador verifica https://store.minios.dev e abre a página no navegador padrão.\nPesquise ou navegue por categoria, abra os detalhes do aplicativo e confira os pacotes ou o script.\nAdicione um ou mais aplicativos ao carrinho.\nEm uma sessão live de MiniOS, selecione Module ou System.\nNo modo de módulos, escolha o nível de compilação, se necessário. Padrão da receita mantém o nível configurado em cada receita; Automático usa todos os módulos carregados no momento como base de compilação e gera um nome de módulo sem número; um nível numérico entre 01 e 09 usa apenas os módulos carregados até esse nível. Prefira Padrão da receita, a menos que você precise evitar dependências de camadas opcionais superiores.\nPara vários aplicativos no modo de módulos, selecione um módulo combinado ou módulos separados. Também é possível dar um nome personalizado ao módulo combinado.\nAceite as licenças de receitas que exigem aceitação explícita.\nSelecione Install e acompanhe o progresso e a saída dos comandos. A página usa o daemon local quando o status dele é Connected; caso contrário, tenta usar o gerenciador URI e pode exibir uma solicitação de autenticação do PolicyKit.\nSó é possível executar um lote de instalação pelo daemon por vez. Fechar a caixa de diálogo de progresso não necessariamente interrompe uma instalação pelo daemon; reabra o indicador de instalação para acompanhá-la ou cancele-a explicitamente.\nModos de módulos e do sistema\nModo de módulo\nO modo de módulo executa apt2sb ou script2sb em um ambiente de compilação isolado. Em um dispositivo de inicialização com permissão de gravação, o Store coloca o resultado .sb em modules/ na árvore ativa indicada por minios-data-path. Esse diretório pode ser diferente do minios/ habitual quando você inicia o sistema com from=.\nSe o Store não conseguir verificar se o dispositivo de inicialização permite gravação, por exemplo, após copiar o sistema para RAM ou ao iniciar por uma ISO somente leitura, ele usará /var/lib/minios-store/modules. Use Abrir pasta para encontrar o resultado. Os arquivos dessa pasta pertencem à sessão em execução: em uma sessão temporária, eles desaparecem ao desligar. Para manter um módulo para a próxima inicialização, use Adicionar à próxima inicialização do Module Manager em uma mídia com permissão de gravação ou copie o arquivo para o diretório modules/ da árvore ativa desejada antes de desligar. Criar um módulo não o ativa na sessão atual.\nUm módulo combinado contém todas as receitas selecionadas. Com o empacotamento separado, uma falha pode afetar uma receita, enquanto os módulos concluídos anteriormente no lote permanecem no diretório de destino.\nModo de sistema\nO modo de sistema usa o APT ou um script de receita diretamente no sistema de arquivos raiz em execução. As alterações entram em vigor no sistema ativo atual, em vez de gerar um módulo. A persistência dessas alterações após uma reinicialização depende da configuração de persistência da sessão.\nO modo de sistema não é transacional. Uma operação com falha ou cancelada pode deixar pacotes, o estado dos repositórios ou arquivos alterados por comandos anteriores.\nServiço local e limite de confiança\nO serviço minios-store é executado como root porque a criação de módulos e a instalação direta de pacotes exigem operações de mount, overlay, chroot, APT e dpkg. Por padrão, ele escuta apenas em ws://127.0.0.1:8765. A interface web hospedada envia os dados completos da receita, incluindo scripts e URLs de download, para esse serviço local.\nO daemon valida a estrutura da solicitação e o método de instalação compatível, mas não autentica nem assina o payload da receita de forma independente. Uma página que consiga acessar o endpoint WebSocket local pode solicitar operações de instalação com privilégios. Portanto:\nMantenha o daemon vinculado a 127.0.0.1. Não exponha a porta 8765 à rede local ou à internet.\nNão configure MINIOS_STORE_HOST para usar um endereço que não seja de loopback, a menos que haja um limite de segurança adicional devidamente revisado.\nAcesse a Loja de aplicativos MiniOS somente pelo site oficial com HTTPS e confira as receitas antes da instalação.\nPare ou desative o serviço quando a instalação pelo navegador não for necessária.\nGerencie o serviço systemd com:\nsudo systemctl status minios-store\nsudo systemctl start minios-store\nsudo systemctl stop minios-store\nsudo systemctl enable minios-store\nsudo systemctl disable minios-store\nO handler de URI é uma alternativa independente. Ele inicia o instalador GTK por meio do PolicyKit e não exige o daemon WebSocket. Os links atuais da Store incluem o payload completo e codificado da receita para que receitas APT, de scripts e de arquivos DEB baixados possam usar o mesmo caminho alternativo; as aceitações explícitas de licença são transmitidas separadamente e validadas novamente pelo instalador local. O formato antigo recipes=id:level:compression continua disponível como alternativa de compatibilidade e é interpretado como uma receita APT. O instalador é iniciado após a autorização; portanto, confira a solicitação do navegador antes de aceitar o pedido de autenticação.\nCancelamento\nSelecione Cancel na caixa de diálogo de progresso da web ou Cancel installation no instalador GTK. O cancelamento marca o lote como cancelado e encerra o processo filho que está sendo monitorado. As receitas restantes não são iniciadas.\nCancelar não reverte as alterações. Os pacotes ou módulos concluídos anteriormente permanecem, e um comando interrompido durante o APT, dpkg, a execução de um script, um download ou a criação de um módulo pode deixar o estado parcial ou um arquivo de saída incompleto. Após o cancelamento:\nLeia o log final da instalação.\nVerifique se há arquivos inesperados ou vazios no diretório de módulos de destino.\nNo modo de sistema, execute sudo dpkg --audit e repare a configuração dos pacotes, se necessário.\nRemova somente os artefatos que você identificou como pertencentes à operação cancelada.\nSolução de problemas\nA Loja de aplicativos MiniOS está offline\nVerifique o acesso à rede a https://store.minios.dev. Um status Offline também significa que o navegador não está conectado ao daemon WebSocket local; a instalação ainda pode prosseguir pelo manipulador de URI se minios-store-gui estiver instalado.\nO navegador não consegue se conectar ao daemon\nVerifique o serviço e os logs:\nsudo systemctl status minios-store\nsudo journalctl -u minios-store\nO endpoint padrão é ws://127.0.0.1:8765. Um conflito de portas, serviço parado, ausência de python3-websockets ou restrições do navegador podem impedir a conexão. Reiniciar o navegador não corrige um daemon parado.\nFalha na autenticação ou nenhuma solicitação aparece\nO instalador por URI requer o PolicyKit, pkexec e um agente de autenticação ativo no ambiente desktop. Inicie o instalador em uma sessão gráfica ativa e verifique se minios-store-gui está instalado. Não contorne a solicitação expondo o daemon root à rede.\nFalha ao criar o módulo\nExpanda o log de instalação e verifique o erro do último comando, não apenas o resumo. Entre as causas comuns estão pacotes indisponíveis, falhas no repositório ou no DNS, espaço livre insuficiente, uma ferramenta de compactação incompatível e um diretório de módulos somente leitura. O daemon informa quando mudou para /var/lib/minios-store/modules.\nO aplicativo não está presente após a instalação\nNo modo de módulo, reinicie o sistema após confirmar que o arquivo .sb está no diretório minios/modules da mídia de inicialização. Um arquivo deixado no diretório alternativo não é carregado automaticamente. No modo de sistema em uma sessão live, verifique se a sessão é persistente caso o aplicativo tenha desaparecido após a reinicialização.\nUma instalação do sistema cancelada deixou o dpkg em estado incompleto\nVerifique o estado dos pacotes antes de tentar novamente:\nsudo dpkg --audit\nsudo dpkg --configure -a\nsudo apt-get -f install\nRevise as alterações propostas pelo APT antes de confirmar qualquer operação de reparo adicional.\nDocumentação relacionada\nCriar módulos\nReconstruir ISO",
   "product_kind": "minios-markup-document",
   "schema_version": 1
 }

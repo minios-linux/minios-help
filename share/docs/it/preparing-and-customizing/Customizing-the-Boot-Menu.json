@@ -56,9 +56,9 @@
       "title": "Sull'unità USB MiniOS"
     },
     {
-      "anchor": "nel-sistema-in-esecuzione",
+      "anchor": "sistema-in-esecuzione",
       "level": 3,
-      "title": "Nel sistema in esecuzione"
+      "title": "Sistema in esecuzione"
     },
     {
       "anchor": "modifica-dei-file-di-configurazione",
@@ -1414,11 +1414,11 @@
     [
       "heading",
       3,
-      "nel-sistema-in-esecuzione",
+      "sistema-in-esecuzione",
       [
         [
           "text",
-          "Nel sistema in esecuzione"
+          "Sistema in esecuzione"
         ]
       ]
     ],
@@ -1487,13 +1487,41 @@
                   [
                     [
                       "text",
-                      "Directory dei dati di MiniOS:"
+                      "Directory dati attiva MiniOS:"
                     ]
                   ]
                 ],
                 [
                   "text",
-                  " "
+                  " esegui "
+                ],
+                [
+                  "span",
+                  "code",
+                  [
+                    [
+                      "text",
+                      "minios-data-path"
+                    ]
+                  ]
+                ],
+                [
+                  "text",
+                  ". Un "
+                ],
+                [
+                  "span",
+                  "code",
+                  [
+                    [
+                      "text",
+                      "from="
+                    ]
+                  ]
+                ],
+                [
+                  "text",
+                  " personalizzato o un avvio RAM possono selezionare un albero diverso da "
                 ],
                 [
                   "span",
@@ -1504,6 +1532,10 @@
                       "/run/initramfs/memory/data/minios/"
                     ]
                   ]
+                ],
+                [
+                  "text",
+                  ". Per mantenere una modifica al menu anche dopo il riavvio, modifica la configurazione sul supporto di avvio scrivibile, non sulla sua copia RAM."
                 ]
               ]
             ]
@@ -1763,7 +1795,7 @@
       ]
     ]
   ],
-  "plain_text": "Personalizzare il menu di avvio\nI menu di avvio MiniOS offrono comode voci per le modalità di avvio live più comuni. Questa guida spiega come selezionare e modificare queste voci.\nPanoramica\nLe immagini MiniOS possono usare GRUB o Syslinux a seconda del firmware, della struttura dell’immagine e della build. I menu, i tasti di modifica, la gestione delle lingue e le voci disponibili potrebbero non essere identici. Il bootloader passa infine una riga di comando del kernel allo stesso initrd; consulta Modalità di avvio per informazioni sul comportamento risultante in termini di sorgente, persistenza, copia RAM e dipendenza dal supporto.\nOpzioni del menu di avvio\nL'immagine fornita presenta in genere queste opzioni, sebbene i titoli, la disponibilità, l'ordine e la selezione predefinita possano variare in base all'immagine:\nOpzione del menu | Selettore tipico dell'initrd | Scopo\nAvviare MiniOS | perchdir=resume | Provare la sessione compatibile predefinita e consentire la creazione di una sostituzione alle condizioni documentate.\nAvviare una nuova sessione | perchdir=setup | Aprire la scelta del backend di persistenza, quindi creare una sessione numerata aggiuntiva senza modificare quelle esistenti.\nScegliere una sessione salvata | perchdir=ask | Selezionare interattivamente una sessione salvata esistente; se lo spazio di archiviazione è vuoto, MiniOS avvia la stessa procedura di configurazione, così da poter creare la prima sessione.\nAvviare senza salvare | nessun selettore di persistenza | Usare un livello scrivibile temporaneo in RAM.\nEseguire dalla RAM | toram | Copiare i dati di sistema di MiniOS in RAM; con la persistenza, l'opzione predefinita perchtoram=trim copia separatamente la sessione supportata selezionata.\nQuesti sono selettori, non garanzie che lo spazio di archiviazione sia scrivibile, che una sessione sia compatibile, che RAM sia sufficiente o che il supporto sorgente sia stato scollegato. Per informazioni sul comportamento e sulle combinazioni, consulta Modalità di avvio; per i casi limite dei selettori, consulta Persistenza dell'initrd; per i compromessi in termini di prestazioni e I/O, consulta Ottimizzazione delle prestazioni per RAM e i compromessi relativi all'I/O.\nCome usare il menu di avvio\nNavigare nel menu\nUsa i tasti freccia per spostarti tra le opzioni\nPremi Invio per selezionare un'opzione\nPremi Esc per tornare al menu precedente (in GRUB)\nLa selezione automatica e la durata del timeout dipendono dalla configurazione del menu attivo; alcuni menu potrebbero attendere a tempo indeterminato\nGuida e selezione della lingua\nGli attuali menu multilingue di GRUB e i menu nativi di SYSLINUX si avviano mostrando le modalità di avvio, non una schermata di selezione della lingua. F1 apre la guida all'avvio e F2 apre la selezione della lingua. Scegliendo una lingua si torna al menu delle modalità tradotto. I supporti con una sola lingua includono la guida, ma non offrono la navigazione tra lingue non disponibili.\nIl menu multilingue iniziale mantiene attive le impostazioni locali configurate per il sistema. Solo la selezione esplicita di una lingua aggiunge impostazioni locali che sostituiscono config.conf per quell'avvio. Ciò non garantisce che tutti i messaggi di avvio o delle applicazioni siano tradotti. Vedi File di configurazione e live-config.\nPersonalizzare le opzioni di avvio\nModificare temporaneamente i parametri di avvio\nPuoi modificare le opzioni di avvio per una singola sessione:\nIn GRUB:\nSeleziona la voce di menu da modificare\nPremi 'e' per modificarla\nVai alla riga che inizia con linux\nAggiungi o modifica i parametri alla fine della riga\nPremi Ctrl+X o F10 per avviare con le modifiche\nIn SYSLINUX:\nSeleziona la voce di menu desiderata\nPremi Tab prima di premere Invio\nAggiungi i parametri alla riga di comando visualizzata\nPremi Invio per avviare\nModifiche comuni ai parametri di avvio\ndebug - Mostra messaggi di avvio dettagliati (utili per la risoluzione dei problemi)\ntoram=trim - Copia il set di moduli filtrato e i dati necessari limitati in RAM\nperchsize=2000 - Richiede 2000 MiB per un container supportato nuovo o in espansione; non determina le dimensioni delle sessioni native o SquashFS\nlocales=ru_RU.UTF-8 - Richiede una lingua/locale specifica\nPer l'elenco completo dei parametri di avvio disponibili, consulta Parametri di avvio.\nPosizioni dei file di configurazione\nSull'unità USB MiniOS\nConfigurazione di GRUB: /minios/boot/grub/grub.cfg\nMenu delle modalità e delle lingue di GRUB: /minios/boot/grub/main.cfg e /minios/boot/grub/languages.cfg; le build localizzate possono selezionare altri file generati\nConfigurazione di SYSLINUX: /minios/boot/syslinux/syslinux.cfg\nGrafica di avvio: esamina l'impostazione SYSLINUX attiva MENU BACKGROUND o il tema di GRUB; i percorsi dipendono dal bootloader selezionato\nFile delle lingue: /minios/boot/grub/locale/\nNel sistema in esecuzione\nParametri di avvio correnti: /proc/cmdline\nDirectory dei dati di MiniOS: /run/initramfs/memory/data/minios/\nModifica dei file di configurazione\nAttenzione: Modifica i file di configurazione dell’avvio solo se sai cosa stai facendo. Modifiche errate possono impedire l’avvio dall’unità USB.\nPer modificare la configurazione di GRUB:\nMonta l’unità USB MiniOS\nVai a /minios/boot/grub/\nModifica grub.cfg con un editor di testo\nSalva ed espelli in sicurezza l’unità USB\nModifiche comuni:\nModifica la direttiva di timeout usata dal menu GRUB o Syslinux attivo\nModifica set default=0 per cambiare l’opzione predefinita del menu\nAggiungi voci personalizzate al menu",
+  "plain_text": "Personalizzare il menu di avvio\nI menu di avvio MiniOS offrono comode voci per le modalità di avvio live più comuni. Questa guida spiega come selezionare e modificare queste voci.\nPanoramica\nLe immagini MiniOS possono usare GRUB o Syslinux a seconda del firmware, della struttura dell’immagine e della build. I menu, i tasti di modifica, la gestione delle lingue e le voci disponibili potrebbero non essere identici. Il bootloader passa infine una riga di comando del kernel allo stesso initrd; consulta Modalità di avvio per informazioni sul comportamento risultante in termini di sorgente, persistenza, copia RAM e dipendenza dal supporto.\nOpzioni del menu di avvio\nL'immagine fornita presenta in genere queste opzioni, sebbene i titoli, la disponibilità, l'ordine e la selezione predefinita possano variare in base all'immagine:\nOpzione del menu | Selettore tipico dell'initrd | Scopo\nAvviare MiniOS | perchdir=resume | Provare la sessione compatibile predefinita e consentire la creazione di una sostituzione alle condizioni documentate.\nAvviare una nuova sessione | perchdir=setup | Aprire la scelta del backend di persistenza, quindi creare una sessione numerata aggiuntiva senza modificare quelle esistenti.\nScegliere una sessione salvata | perchdir=ask | Selezionare interattivamente una sessione salvata esistente; se lo spazio di archiviazione è vuoto, MiniOS avvia la stessa procedura di configurazione, così da poter creare la prima sessione.\nAvviare senza salvare | nessun selettore di persistenza | Usare un livello scrivibile temporaneo in RAM.\nEseguire dalla RAM | toram | Copiare i dati di sistema di MiniOS in RAM; con la persistenza, l'opzione predefinita perchtoram=trim copia separatamente la sessione supportata selezionata.\nQuesti sono selettori, non garanzie che lo spazio di archiviazione sia scrivibile, che una sessione sia compatibile, che RAM sia sufficiente o che il supporto sorgente sia stato scollegato. Per informazioni sul comportamento e sulle combinazioni, consulta Modalità di avvio; per i casi limite dei selettori, consulta Persistenza dell'initrd; per i compromessi in termini di prestazioni e I/O, consulta Ottimizzazione delle prestazioni per RAM e i compromessi relativi all'I/O.\nCome usare il menu di avvio\nNavigare nel menu\nUsa i tasti freccia per spostarti tra le opzioni\nPremi Invio per selezionare un'opzione\nPremi Esc per tornare al menu precedente (in GRUB)\nLa selezione automatica e la durata del timeout dipendono dalla configurazione del menu attivo; alcuni menu potrebbero attendere a tempo indeterminato\nGuida e selezione della lingua\nGli attuali menu multilingue di GRUB e i menu nativi di SYSLINUX si avviano mostrando le modalità di avvio, non una schermata di selezione della lingua. F1 apre la guida all'avvio e F2 apre la selezione della lingua. Scegliendo una lingua si torna al menu delle modalità tradotto. I supporti con una sola lingua includono la guida, ma non offrono la navigazione tra lingue non disponibili.\nIl menu multilingue iniziale mantiene attive le impostazioni locali configurate per il sistema. Solo la selezione esplicita di una lingua aggiunge impostazioni locali che sostituiscono config.conf per quell'avvio. Ciò non garantisce che tutti i messaggi di avvio o delle applicazioni siano tradotti. Vedi File di configurazione e live-config.\nPersonalizzare le opzioni di avvio\nModificare temporaneamente i parametri di avvio\nPuoi modificare le opzioni di avvio per una singola sessione:\nIn GRUB:\nSeleziona la voce di menu da modificare\nPremi 'e' per modificarla\nVai alla riga che inizia con linux\nAggiungi o modifica i parametri alla fine della riga\nPremi Ctrl+X o F10 per avviare con le modifiche\nIn SYSLINUX:\nSeleziona la voce di menu desiderata\nPremi Tab prima di premere Invio\nAggiungi i parametri alla riga di comando visualizzata\nPremi Invio per avviare\nModifiche comuni ai parametri di avvio\ndebug - Mostra messaggi di avvio dettagliati (utili per la risoluzione dei problemi)\ntoram=trim - Copia il set di moduli filtrato e i dati necessari limitati in RAM\nperchsize=2000 - Richiede 2000 MiB per un container supportato nuovo o in espansione; non determina le dimensioni delle sessioni native o SquashFS\nlocales=ru_RU.UTF-8 - Richiede una lingua/locale specifica\nPer l'elenco completo dei parametri di avvio disponibili, consulta Parametri di avvio.\nPosizioni dei file di configurazione\nSull'unità USB MiniOS\nConfigurazione di GRUB: /minios/boot/grub/grub.cfg\nMenu delle modalità e delle lingue di GRUB: /minios/boot/grub/main.cfg e /minios/boot/grub/languages.cfg; le build localizzate possono selezionare altri file generati\nConfigurazione di SYSLINUX: /minios/boot/syslinux/syslinux.cfg\nGrafica di avvio: esamina l'impostazione SYSLINUX attiva MENU BACKGROUND o il tema di GRUB; i percorsi dipendono dal bootloader selezionato\nFile delle lingue: /minios/boot/grub/locale/\nSistema in esecuzione\nParametri di avvio correnti: /proc/cmdline\nDirectory dati attiva MiniOS: esegui minios-data-path. Un from= personalizzato o un avvio RAM possono selezionare un albero diverso da /run/initramfs/memory/data/minios/. Per mantenere una modifica al menu anche dopo il riavvio, modifica la configurazione sul supporto di avvio scrivibile, non sulla sua copia RAM.\nModifica dei file di configurazione\nAttenzione: Modifica i file di configurazione dell’avvio solo se sai cosa stai facendo. Modifiche errate possono impedire l’avvio dall’unità USB.\nPer modificare la configurazione di GRUB:\nMonta l’unità USB MiniOS\nVai a /minios/boot/grub/\nModifica grub.cfg con un editor di testo\nSalva ed espelli in sicurezza l’unità USB\nModifiche comuni:\nModifica la direttiva di timeout usata dal menu GRUB o Syslinux attivo\nModifica set default=0 per cambiare l’opzione predefinita del menu\nAggiungi voci personalizzate al menu",
   "product_kind": "minios-markup-document",
   "schema_version": 1
 }

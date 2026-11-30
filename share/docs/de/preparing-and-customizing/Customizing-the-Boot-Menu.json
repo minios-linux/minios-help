@@ -1447,7 +1447,7 @@
                   [
                     [
                       "text",
-                      "Aktuelle Boot-Parameter:"
+                      "Aktuelle Bootparameter:"
                     ]
                   ]
                 ],
@@ -1487,13 +1487,41 @@
                   [
                     [
                       "text",
-                      "MiniOS Datenverzeichnis:"
+                      "Aktives MiniOS-Datenverzeichnis:"
                     ]
                   ]
                 ],
                 [
                   "text",
-                  " "
+                  " ausführen "
+                ],
+                [
+                  "span",
+                  "code",
+                  [
+                    [
+                      "text",
+                      "minios-data-path"
+                    ]
+                  ]
+                ],
+                [
+                  "text",
+                  ". Ein benutzerdefinierter "
+                ],
+                [
+                  "span",
+                  "code",
+                  [
+                    [
+                      "text",
+                      "from="
+                    ]
+                  ]
+                ],
+                [
+                  "text",
+                  " oder ein RAM-Bootvorgang kann einen anderen Verzeichnisbaum auswählen als "
                 ],
                 [
                   "span",
@@ -1504,6 +1532,10 @@
                       "/run/initramfs/memory/data/minios/"
                     ]
                   ]
+                ],
+                [
+                  "text",
+                  ". Damit eine Menüänderung einen Neustart übersteht, bearbeiten Sie die Konfiguration auf dem beschreibbaren Bootmedium, nicht dessen RAM-Kopie."
                 ]
               ]
             ]
@@ -1763,7 +1795,7 @@
       ]
     ]
   ],
-  "plain_text": "Anpassen des Boot-Menüs\nMiniOS Boot-Menüs bieten praktische Einträge für gängige Live-Boot-Modi. In dieser Anleitung erfahren Sie, wie Sie diese Einträge auswählen und bearbeiten können.\nÜberblick\nMiniOS Images können je nach Firmware, Image-Layout und Build entweder GRUB oder Syslinux verwenden. Die Menüstruktur, Bearbeitungstasten, Sprachunterstützung und verfügbaren Einträge unterscheiden sich möglicherweise. Der Bootloader übergibt letztlich eine Kernel-Befehlszeile an das gleiche initrd; siehe Boot-Modi für die resultierende Quelle, Persistenz, RAM-Kopie und das Verhalten bei Medienabhängigkeit.\nBoot-Menü-Optionen\nDas bereitgestellte Image bietet in der Regel folgende Auswahlmöglichkeiten, wobei Titel, Verfügbarkeit, Reihenfolge und Standardauswahl je nach Image variieren können:\nMenüauswahl | Typischer initrd-Selektor | Zweck\nMiniOS starten | perchdir=resume | Starten Sie die standardmäßig kompatible Sitzung und erlauben Sie unter den dokumentierten Bedingungen das Erstellen einer neuen Sitzung.\nNeue Sitzung beginnen | perchdir=setup | Öffnet die Auswahl für das Persistenz-Backend und erstellt eine zusätzliche nummerierte Sitzung, während bestehende Sitzungen erhalten bleiben.\nGespeicherte Sitzung auswählen | perchdir=ask | Wählen Sie interaktiv eine vorhandene gespeicherte Sitzung aus; bei leerem Speicher startet MiniOS denselben Einrichtungsprozess, sodass die erste Sitzung erstellt werden kann.\nOhne Speichern starten | kein Persistenz-Selektor | Verwenden Sie eine temporäre beschreibbare Schicht in RAM.\nAus dem RAM ausführen | toram | Kopieren Sie MiniOS Systemdaten nach RAM; mit Persistenz kopiert der Standard perchtoram=trim die ausgewählte unterstützte Sitzung separat.\nDies sind Selektoren und keine Garantie dafür, dass der Speicher beschreibbar ist, eine Sitzung kompatibel ist, RAM ausreicht oder das Quellmedium entfernt wurde. Siehe Boot-Modi für Verhalten und Kombinationen, Initrd-Persistenz für Sonderfälle der Selektoren und Performance-Optimierung für RAM und I/O-Abwägungen.\nVerwendung des Boot-Menüs\nNavigation im Menü\nVerwenden Sie die Pfeiltasten , um zwischen den Optionen zu wechseln\nDrücken Sie Enter , um eine Option auszuwählen\nDrücken Sie Esc , um zum vorherigen Menü zurückzukehren (in GRUB)\nDie automatische Auswahl und die Timeout-Dauer hängen von der aktiven Menü-Konfiguration ab; manche Menüs warten unbegrenzt\nHilfe und Sprachauswahl\nAktuelle mehrsprachige GRUB- und native SYSLINUX-Menüs beginnen mit den Startoptionen und nicht mit einer Sprachauswahl.F1 öffnet die Start-Hilfe und F2 öffnet die Sprachauswahl. Nach Auswahl einer Sprache kehren Sie zum übersetzten Startmenü zurück. Medien mit nur einer Sprache bieten weiterhin Hilfe, aber keine Navigation zu nicht verfügbaren Sprachen.\nDas anfängliche mehrsprachige Menü übernimmt die konfigurierte System-Lokalisierung. Erst eine explizite Sprachauswahl setzt Locale-Einstellungen, die config.conf für diesen Start überschreiben. Es ist jedoch nicht garantiert, dass jede Start- oder Anwendungsnachricht übersetzt wird. Siehe Konfigurationsdatei und live-config.\nBoot-Optionen anpassen\nBoot-Parameter temporär bearbeiten\nSie können Boot-Optionen für eine einzelne Sitzung ändern:\nIn GRUB:\nWählen Sie die Menüoption aus, die Sie bearbeiten möchten\nDrücken Sie 'e' zum Bearbeiten\nGehen Sie zur Zeile, die mit linux\nFügen Sie am Ende der Zeile Parameter hinzu oder ändern Sie diese\nDrücken Sie Strg+X oder F10 , um mit Ihren Änderungen zu booten\nIn SYSLINUX:\nWählen Sie die gewünschte Menüoption aus\nDrücken Sie Tab , bevor Sie Enter drücken\nFügen Sie Parameter zur angezeigten Befehlszeile hinzu\nDrücken Sie Enter , um zu booten\nHäufige Änderungen von Boot-Parametern\ndebug - Ausführliche Boot-Meldungen anzeigen (nützlich zur Fehlerbehebung)\ntoram=trim - Das gefilterte Modulpaket und die erforderlichen Daten nach RAM kopieren\nperchsize=2000 - 2000 MiB für einen neuen oder wachsenden unterstützten Container anfordern; dies gilt nicht für native oder SquashFS-Sitzungen\nlocales=ru_RU.UTF-8 - Eine bestimmte Sprache/Region anfordern\nEine vollständige Liste aller verfügbaren Boot-Parameter finden Sie unter Boot-Parameter.\nSpeicherorte der Konfigurationsdateien\nAuf Ihrem MiniOS USB-Laufwerk\nGRUB-Konfiguration: /minios/boot/grub/grub.cfg\nGRUB-Modus- und Sprachmenüs: /minios/boot/grub/main.cfg und /minios/boot/grub/languages.cfg; in lokalisierten Builds können andere generierte Dateien ausgewählt werden\nSYSLINUX-Konfiguration: /minios/boot/syslinux/syslinux.cfg\nBoot-Grafik: prüfen Sie die aktive SYSLINUX MENU BACKGROUND oder GRUB-Theme-Einstellung; die Pfade hängen vom gewählten Bootloader ab\nSprachdateien: /minios/boot/grub/locale/\nIm laufenden System\nAktuelle Boot-Parameter: /proc/cmdline\nMiniOS Datenverzeichnis: /run/initramfs/memory/data/minios/\nKonfigurationsdateien bearbeiten\nWarnung: Bearbeiten Sie Boot-Konfigurationsdateien nur, wenn Sie wissen, was Sie tun. Falsche Änderungen können dazu führen, dass Ihr USB-Stick nicht mehr bootet.\nSo bearbeiten Sie die GRUB-Konfiguration:\nMounten Sie Ihren MiniOS USB-Stick\nNavigieren Sie zu /minios/boot/grub/\nBearbeiten Sie grub.cfg mit einem Texteditor\nSpeichern Sie und werfen Sie den USB-Stick sicher aus\nHäufige Änderungen:\nTimeout-Direktive im aktiven GRUB- oder Syslinux-Menü anpassen\nÄndern Sie set default=0 , um die Standardmenüoption zu ändern\nEigene Menüeinträge hinzufügen",
+  "plain_text": "Anpassen des Boot-Menüs\nMiniOS Boot-Menüs bieten praktische Einträge für gängige Live-Boot-Modi. In dieser Anleitung erfahren Sie, wie Sie diese Einträge auswählen und bearbeiten können.\nÜberblick\nMiniOS Images können je nach Firmware, Image-Layout und Build entweder GRUB oder Syslinux verwenden. Die Menüstruktur, Bearbeitungstasten, Sprachunterstützung und verfügbaren Einträge unterscheiden sich möglicherweise. Der Bootloader übergibt letztlich eine Kernel-Befehlszeile an das gleiche initrd; siehe Boot-Modi für die resultierende Quelle, Persistenz, RAM-Kopie und das Verhalten bei Medienabhängigkeit.\nBoot-Menü-Optionen\nDas bereitgestellte Image bietet in der Regel folgende Auswahlmöglichkeiten, wobei Titel, Verfügbarkeit, Reihenfolge und Standardauswahl je nach Image variieren können:\nMenüauswahl | Typischer initrd-Selektor | Zweck\nMiniOS starten | perchdir=resume | Starten Sie die standardmäßig kompatible Sitzung und erlauben Sie unter den dokumentierten Bedingungen das Erstellen einer neuen Sitzung.\nNeue Sitzung beginnen | perchdir=setup | Öffnet die Auswahl für das Persistenz-Backend und erstellt eine zusätzliche nummerierte Sitzung, während bestehende Sitzungen erhalten bleiben.\nGespeicherte Sitzung auswählen | perchdir=ask | Wählen Sie interaktiv eine vorhandene gespeicherte Sitzung aus; bei leerem Speicher startet MiniOS denselben Einrichtungsprozess, sodass die erste Sitzung erstellt werden kann.\nOhne Speichern starten | kein Persistenz-Selektor | Verwenden Sie eine temporäre beschreibbare Schicht in RAM.\nAus dem RAM ausführen | toram | Kopieren Sie MiniOS Systemdaten nach RAM; mit Persistenz kopiert der Standard perchtoram=trim die ausgewählte unterstützte Sitzung separat.\nDies sind Selektoren und keine Garantie dafür, dass der Speicher beschreibbar ist, eine Sitzung kompatibel ist, RAM ausreicht oder das Quellmedium entfernt wurde. Siehe Boot-Modi für Verhalten und Kombinationen, Initrd-Persistenz für Sonderfälle der Selektoren und Performance-Optimierung für RAM und I/O-Abwägungen.\nVerwendung des Boot-Menüs\nNavigation im Menü\nVerwenden Sie die Pfeiltasten , um zwischen den Optionen zu wechseln\nDrücken Sie Enter , um eine Option auszuwählen\nDrücken Sie Esc , um zum vorherigen Menü zurückzukehren (in GRUB)\nDie automatische Auswahl und die Timeout-Dauer hängen von der aktiven Menü-Konfiguration ab; manche Menüs warten unbegrenzt\nHilfe und Sprachauswahl\nAktuelle mehrsprachige GRUB- und native SYSLINUX-Menüs beginnen mit den Startoptionen und nicht mit einer Sprachauswahl.F1 öffnet die Start-Hilfe und F2 öffnet die Sprachauswahl. Nach Auswahl einer Sprache kehren Sie zum übersetzten Startmenü zurück. Medien mit nur einer Sprache bieten weiterhin Hilfe, aber keine Navigation zu nicht verfügbaren Sprachen.\nDas anfängliche mehrsprachige Menü übernimmt die konfigurierte System-Lokalisierung. Erst eine explizite Sprachauswahl setzt Locale-Einstellungen, die config.conf für diesen Start überschreiben. Es ist jedoch nicht garantiert, dass jede Start- oder Anwendungsnachricht übersetzt wird. Siehe Konfigurationsdatei und live-config.\nBoot-Optionen anpassen\nBoot-Parameter temporär bearbeiten\nSie können Boot-Optionen für eine einzelne Sitzung ändern:\nIn GRUB:\nWählen Sie die Menüoption aus, die Sie bearbeiten möchten\nDrücken Sie 'e' zum Bearbeiten\nGehen Sie zur Zeile, die mit linux\nFügen Sie am Ende der Zeile Parameter hinzu oder ändern Sie diese\nDrücken Sie Strg+X oder F10 , um mit Ihren Änderungen zu booten\nIn SYSLINUX:\nWählen Sie die gewünschte Menüoption aus\nDrücken Sie Tab , bevor Sie Enter drücken\nFügen Sie Parameter zur angezeigten Befehlszeile hinzu\nDrücken Sie Enter , um zu booten\nHäufige Änderungen von Boot-Parametern\ndebug - Ausführliche Boot-Meldungen anzeigen (nützlich zur Fehlerbehebung)\ntoram=trim - Das gefilterte Modulpaket und die erforderlichen Daten nach RAM kopieren\nperchsize=2000 - 2000 MiB für einen neuen oder wachsenden unterstützten Container anfordern; dies gilt nicht für native oder SquashFS-Sitzungen\nlocales=ru_RU.UTF-8 - Eine bestimmte Sprache/Region anfordern\nEine vollständige Liste aller verfügbaren Boot-Parameter finden Sie unter Boot-Parameter.\nSpeicherorte der Konfigurationsdateien\nAuf Ihrem MiniOS USB-Laufwerk\nGRUB-Konfiguration: /minios/boot/grub/grub.cfg\nGRUB-Modus- und Sprachmenüs: /minios/boot/grub/main.cfg und /minios/boot/grub/languages.cfg; in lokalisierten Builds können andere generierte Dateien ausgewählt werden\nSYSLINUX-Konfiguration: /minios/boot/syslinux/syslinux.cfg\nBoot-Grafik: prüfen Sie die aktive SYSLINUX MENU BACKGROUND oder GRUB-Theme-Einstellung; die Pfade hängen vom gewählten Bootloader ab\nSprachdateien: /minios/boot/grub/locale/\nIm laufenden System\nAktuelle Bootparameter: /proc/cmdline\nAktives MiniOS-Datenverzeichnis: ausführen minios-data-path. Ein benutzerdefinierter from= oder ein RAM-Bootvorgang kann einen anderen Verzeichnisbaum auswählen als /run/initramfs/memory/data/minios/. Damit eine Menüänderung einen Neustart übersteht, bearbeiten Sie die Konfiguration auf dem beschreibbaren Bootmedium, nicht dessen RAM-Kopie.\nKonfigurationsdateien bearbeiten\nWarnung: Bearbeiten Sie Boot-Konfigurationsdateien nur, wenn Sie wissen, was Sie tun. Falsche Änderungen können dazu führen, dass Ihr USB-Stick nicht mehr bootet.\nSo bearbeiten Sie die GRUB-Konfiguration:\nMounten Sie Ihren MiniOS USB-Stick\nNavigieren Sie zu /minios/boot/grub/\nBearbeiten Sie grub.cfg mit einem Texteditor\nSpeichern Sie und werfen Sie den USB-Stick sicher aus\nHäufige Änderungen:\nTimeout-Direktive im aktiven GRUB- oder Syslinux-Menü anpassen\nÄndern Sie set default=0 , um die Standardmenüoption zu ändern\nEigene Menüeinträge hinzufügen",
   "product_kind": "minios-markup-document",
   "schema_version": 1
 }

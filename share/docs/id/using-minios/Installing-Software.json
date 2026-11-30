@@ -21,9 +21,9 @@
       "title": "Mode modul dan sistem"
     },
     {
-      "anchor": "mode-modul",
+      "anchor": "modeul-modul",
       "level": 3,
-      "title": "Mode Modul"
+      "title": "Modeul Modul"
     },
     {
       "anchor": "mode-sistem",
@@ -600,11 +600,11 @@
     [
       "heading",
       3,
-      "mode-modul",
+      "modeul-modul",
       [
         [
           "text",
-          "Mode Modul"
+          "Modeul Modul"
         ]
       ]
     ],
@@ -614,7 +614,7 @@
       [
         [
           "text",
-          "Mode Modul menjalankan "
+          "Modeul Modul menjalankan "
         ],
         [
           "span",
@@ -642,7 +642,7 @@
         ],
         [
           "text",
-          " dalam lingkungan pembuatan modul yang terisolasi. File "
+          " di lingkungan build terisolasi. Pada perangkat boot yang dapat ditulisi, Store menyimpan hasil "
         ],
         [
           "span",
@@ -656,60 +656,63 @@
         ],
         [
           "text",
-          " yang dihasilkan ditulis ke lokasi pertama yang dapat ditulisi di bawah ini:"
-        ]
-      ]
-    ],
-    [
-      "list",
-      {
-        "ordered": true,
-        "start": 1
-      },
-      [
+          " di "
+        ],
         [
-          "item",
-          null,
+          "span",
+          "code",
           [
             [
-              "block",
-              "paragraph",
-              [
-                [
-                  "span",
-                  "code",
-                  [
-                    [
-                      "text",
-                      "/run/initramfs/memory/data/minios/modules"
-                    ]
-                  ]
-                ]
-              ]
+              "text",
+              "modules/"
             ]
           ]
         ],
         [
-          "item",
-          null,
+          "text",
+          " di bawah live tree yang dilaporkan oleh "
+        ],
+        [
+          "span",
+          "code",
           [
             [
-              "block",
-              "paragraph",
-              [
-                [
-                  "span",
-                  "code",
-                  [
-                    [
-                      "text",
-                      "/var/lib/minios-store/modules"
-                    ]
-                  ]
-                ]
-              ]
+              "text",
+              "minios-data-path"
             ]
           ]
+        ],
+        [
+          "text",
+          ". Direktori ini mungkin berbeda dari "
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              "minios/"
+            ]
+          ]
+        ],
+        [
+          "text",
+          " biasa saat Anda melakukan boot dengan "
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              "from="
+            ]
+          ]
+        ],
+        [
+          "text",
+          "."
         ]
       ]
     ],
@@ -719,7 +722,7 @@
       [
         [
           "text",
-          "Path pertama adalah direktori modul pada pohon data MiniOS yang aktif. Dalam proses boot normal yang dapat ditulisi, lokasinya ada di penyimpanan, tetapi setelah sistem "
+          "Jika Store tidak dapat memverifikasi perangkat boot yang dapat ditulisi, misalnya setelah menyalin sistem ke RAM atau saat melakukan boot dari ISO hanya-baca, Store akan menggunakan "
         ],
         [
           "span",
@@ -727,27 +730,27 @@
           [
             [
               "text",
-              "toram"
+              "/var/lib/minios-store/modules"
             ]
           ]
         ],
         [
           "text",
-          " disalin, lokasinya bisa menggunakan RAM sebagai backing; Store memeriksa apakah lokasi dapat ditulisi, bukan apakah datanya tahan lama. Modul yang dibuat tidak diaktifkan pada sesi saat ini. Modul akan dimuat saat boot berikutnya hanya jika disalin ke penyimpanan permanen "
+          ". Gunakan "
         ],
         [
           "span",
-          "code",
+          "strong",
           [
             [
               "text",
-              "minios/modules/"
+              "Buka folder"
             ]
           ]
         ],
         [
           "text",
-          " dan diizinkan oleh filter boot. Gunakan opsi "
+          " untuk menemukan hasilnya. File di sana merupakan bagian dari sesi yang sedang berjalan: dalam sesi sementara, file akan hilang saat sistem dimatikan. Untuk menyimpan modul agar tersedia pada boot berikutnya, gunakan "
         ],
         [
           "span",
@@ -761,7 +764,7 @@
         ],
         [
           "text",
-          " atau "
+          " di media yang dapat ditulisi, atau salin file ke direktori "
         ],
         [
           "span",
@@ -769,13 +772,13 @@
           [
             [
               "text",
-              "sudo sb next-boot add /path/to/module.sb"
+              "modules/"
             ]
           ]
         ],
         [
           "text",
-          " jika tersedia penyimpanan permanen yang sesuai."
+          " pada live tree yang dituju sebelum mematikan sistem. Membuat modul tidak akan mengaktifkannya dalam sesi saat ini."
         ]
       ]
     ],
@@ -785,45 +788,7 @@
       [
         [
           "text",
-          "Path kedua adalah lokasi cadangan yang digunakan saat direktori modul biasa tidak dapat ditulisi. Modul di direktori cadangan tidak otomatis disertakan pada boot aktif berikutnya. Gunakan "
-        ],
-        [
-          "span",
-          "code",
-          [
-            [
-              "text",
-              "Open folder"
-            ]
-          ]
-        ],
-        [
-          "text",
-          ", lalu salin modul yang sudah selesai ke direktori "
-        ],
-        [
-          "span",
-          "code",
-          [
-            [
-              "text",
-              "minios/modules"
-            ]
-          ]
-        ],
-        [
-          "text",
-          " pada media boot MiniOS yang dapat ditulisi sebelum melakukan boot ulang."
-        ]
-      ]
-    ],
-    [
-      "block",
-      "paragraph",
-      [
-        [
-          "text",
-          "Modul gabungan berisi semua resep yang dipilih. Dengan pengemasan terpisah, kegagalan dapat memengaruhi satu resep, sementara modul yang selesai lebih dulu dalam batch tetap berada di direktori tujuan."
+          "Modul gabungan berisi semua resep yang dipilih. Jika dikemas secara terpisah, kegagalan dapat memengaruhi satu resep, sementara modul yang telah selesai dibuat sebelumnya dalam batch tetap berada di direktori tujuan."
         ]
       ]
     ],
@@ -2047,7 +2012,7 @@
       ]
     ]
   ],
-  "plain_text": "Menginstal perangkat lunak\nToko Aplikasi MiniOS menyediakan katalog resep aplikasi di store.minios.dev. Di lingkungan live MiniOS, resep tersebut dapat langsung diinstal ke sistem yang sedang berjalan atau digunakan untuk membuat satu atau beberapa modul SquashFS (.sb)\nHalaman ini menjelaskan alur kerja perangkat lunak live MiniOS. Instalasi native mempertahankan desktop dan aplikasi biasa yang dipilih, tetapi menghapus perangkat lunak khusus MiniOS yang ditujukan untuk operasi live. Sebagai gantinya, gunakan alur pengelolaan paket Debian biasa pada sistem yang telah diinstal tersebut.\nMenjelajahi katalog tidak memerlukan server lokal. Namun, untuk menginstal diperlukan server: antarmuka web akan terhubung ke daemon Toko Aplikasi MiniOS lokal atau membuka minios-store:// handler URI yang terinstal.\nSebelum menginstal\nBuka detail aplikasi dan periksa informasi berikut sebelum menambahkannya ke keranjang:\nNama paket dan metode instalasi.\nSkrip instalasi, jika ditampilkan.\nBeranda aplikasi dan informasi pengembang.\nScreenshot dan artwork aplikasi, jika tersedia. Ini adalah metadata tampilan, bukan bukti bahwa resep tepercaya.\nApakah resep mengunduh paket Debian terpisah.\nLisensi perangkat lunak tambahan yang ditampilkan oleh resep. Resep yang memerlukan persetujuan tidak dapat diinstal sampai Anda menyetujui lisensi tersebut secara eksplisit.\nResep dapat menginstal paket APT, mengunduh paket Debian, atau menjalankan skrip shell. Operasi instalasi berjalan dengan hak akses root. Perlakukan resep serta setiap unduhan atau repositori yang digunakannya sebagai kode dengan hak istimewa.\nMenginstal aplikasi\nBuka Toko Aplikasi MiniOS dari menu aplikasi. Peluncur akan memeriksa https://store.minios.dev dan membukanya di browser default.\nCari atau telusuri berdasarkan kategori, buka detail aplikasi, lalu periksa paket atau skripnya.\nTambahkan satu atau beberapa aplikasi ke keranjang.\nDalam sesi live MiniOS, pilih Module atau System.\nDalam mode modul, pilih tingkat build jika diperlukan. Default resep mempertahankan tingkat yang dikonfigurasi untuk setiap resep; Otomatis menggunakan semua modul yang sedang dimuat sebagai basis build dan menghasilkan nama modul tanpa nomor; tingkat numerik dari 01 hingga 09 hanya menggunakan modul yang dimuat sampai tingkat tersebut. Sebaiknya gunakan Default resep, kecuali jika Anda memang perlu menghindari dependensi pada lapisan opsional yang lebih tinggi.\nUntuk beberapa aplikasi dalam mode modul, pilih satu modul gabungan atau modul terpisah. Anda juga dapat memberi nama khusus pada modul gabungan.\nSetujui lisensi resep yang secara eksplisit memerlukan persetujuan.\nPilih Install lalu ikuti progres dan output perintah. Halaman ini menggunakan daemon lokal jika statusnya Connected; jika tidak, halaman akan mencoba handler URI dan mungkin menampilkan permintaan autentikasi PolicyKit.\nHanya satu batch instalasi daemon yang dapat berjalan pada satu waktu. Menutup dialog progres belum tentu menghentikan instalasi daemon; buka kembali indikator instalasi untuk melihatnya atau membatalkannya secara eksplisit.\nMode modul dan sistem\nMode Modul\nMode Modul menjalankan apt2sb atau script2sb dalam lingkungan pembuatan modul yang terisolasi. File .sb yang dihasilkan ditulis ke lokasi pertama yang dapat ditulisi di bawah ini:\n/run/initramfs/memory/data/minios/modules\n/var/lib/minios-store/modules\nPath pertama adalah direktori modul pada pohon data MiniOS yang aktif. Dalam proses boot normal yang dapat ditulisi, lokasinya ada di penyimpanan, tetapi setelah sistem toram disalin, lokasinya bisa menggunakan RAM sebagai backing; Store memeriksa apakah lokasi dapat ditulisi, bukan apakah datanya tahan lama. Modul yang dibuat tidak diaktifkan pada sesi saat ini. Modul akan dimuat saat boot berikutnya hanya jika disalin ke penyimpanan permanen minios/modules/ dan diizinkan oleh filter boot. Gunakan opsi Tambahkan ke Boot Berikutnya atau sudo sb next-boot add /path/to/module.sb jika tersedia penyimpanan permanen yang sesuai.\nPath kedua adalah lokasi cadangan yang digunakan saat direktori modul biasa tidak dapat ditulisi. Modul di direktori cadangan tidak otomatis disertakan pada boot aktif berikutnya. Gunakan Open folder, lalu salin modul yang sudah selesai ke direktori minios/modules pada media boot MiniOS yang dapat ditulisi sebelum melakukan boot ulang.\nModul gabungan berisi semua resep yang dipilih. Dengan pengemasan terpisah, kegagalan dapat memengaruhi satu resep, sementara modul yang selesai lebih dulu dalam batch tetap berada di direktori tujuan.\nMode Sistem\nMode Sistem menggunakan APT atau skrip resep secara langsung pada root filesystem yang sedang berjalan. Perubahan langsung berlaku pada sistem aktif saat ini, bukan menghasilkan modul. Apakah perubahan tersebut tetap ada setelah boot ulang bergantung pada konfigurasi persistensi sesi.\nMode Sistem tidak bersifat transaksional. Operasi yang gagal atau dibatalkan dapat meninggalkan perubahan pada paket, status repositori, atau file akibat perintah yang dijalankan sebelumnya.\nLayanan lokal dan batas kepercayaan\nLayanan minios-store berjalan sebagai root karena pembuatan modul dan instalasi paket langsung memerlukan operasi mount, overlay, chroot, APT, dan dpkg. Secara default, layanan ini hanya mendengarkan di ws://127.0.0.1:8765. Antarmuka web yang di-host mengirimkan data resep lengkap, termasuk skrip dan URL unduhan, ke layanan lokal ini.\nDaemon memvalidasi struktur permintaan dan metode instalasi yang didukung, tetapi tidak mengautentikasi atau menandatangani payload resep secara mandiri. Halaman yang dapat mengakses endpoint WebSocket lokal bisa meminta operasi instalasi dengan hak istimewa. Karena itu:\nPastikan daemon hanya terikat ke 127.0.0.1. Jangan buka port 8765 ke LAN atau internet.\nJangan atur MINIOS_STORE_HOST ke alamat non-loopback kecuali ada batas keamanan tambahan yang telah ditinjau.\nAkses Toko Aplikasi MiniOS hanya melalui situs web HTTPS resminya, dan periksa resep sebelum instalasi.\nHentikan atau nonaktifkan layanan jika instalasi melalui browser tidak diperlukan.\nKelola layanan systemd dengan:\nsudo systemctl status minios-store\nsudo systemctl start minios-store\nsudo systemctl stop minios-store\nsudo systemctl enable minios-store\nsudo systemctl disable minios-store\nHandler URI menggunakan jalur terpisah. Handler ini menjalankan installer GTK melalui PolicyKit dan tidak memerlukan daemon WebSocket. Tautan Store saat ini menyertakan payload resep berkode lengkap sehingga resep APT, skrip, dan DEB yang diunduh dapat menggunakan jalur alternatif yang sama; persetujuan lisensi eksplisit disertakan secara terpisah dan divalidasi ulang oleh installer lokal. Format lama recipes=id:level:compression tetap tersedia sebagai jalur alternatif untuk kompatibilitas dan ditafsirkan sebagai resep APT. Installer berjalan setelah otorisasi, jadi periksa permintaan browser sebelum menyetujui permintaan autentikasi.\nPembatalan\nPilih Cancel pada dialog progres web atau Cancel installation pada installer GTK. Pembatalan menandai batch sebagai dibatalkan dan menghentikan proses anak yang sedang dilacak. Resep yang tersisa tidak akan dijalankan.\nPembatalan bukanlah rollback. Paket atau modul yang selesai lebih dulu akan tetap ada, dan perintah yang dihentikan saat APT, dpkg, skrip, unduhan, atau pembuatan modul berjalan mungkin meninggalkan status parsial atau file output yang tidak lengkap. Setelah membatalkan:\nBaca log instalasi akhir.\nPeriksa direktori modul tujuan untuk mencari file yang tidak terduga atau berukuran nol.\nUntuk mode sistem, jalankan sudo dpkg --audit dan perbaiki konfigurasi paket jika perlu.\nHapus hanya artefak yang telah Anda pastikan berasal dari operasi yang dibatalkan.\nPemecahan Masalah\nToko Aplikasi MiniOS sedang offline\nPeriksa akses jaringan ke https://store.minios.dev. Status Offline juga berarti browser tidak terhubung ke daemon WebSocket lokal; instalasi mungkin tetap dapat dilanjutkan melalui URI handler jika minios-store-gui terpasang.\nBrowser tidak dapat terhubung ke daemon\nPeriksa layanan dan log-nya:\nsudo systemctl status minios-store\nsudo journalctl -u minios-store\nEndpoint yang biasanya digunakan adalah ws://127.0.0.1:8765. Konflik port, layanan yang berhenti, python3-websockets yang tidak tersedia, atau pembatasan browser dapat menghalangi koneksi. Memulai ulang browser tidak akan memperbaiki daemon yang berhenti.\nAutentikasi gagal atau tidak ada prompt yang muncul\nPenginstal URI memerlukan PolicyKit, pkexec, dan agen autentikasi desktop yang aktif. Jalankan penginstal dari sesi grafis yang aktif dan pastikan minios-store-gui terpasang. Jangan mengakali prompt dengan mengekspos daemon root ke jaringan.\nPembuatan modul gagal\nPerluas log instalasi dan periksa error perintah terakhir, bukan hanya ringkasannya. Penyebab umum meliputi paket yang tidak tersedia, masalah repositori atau DNS, ruang kosong yang tidak mencukupi, alat kompresi yang tidak didukung, dan direktori modul yang bersifat hanya-baca. Daemon akan memberi tahu jika telah beralih ke /var/lib/minios-store/modules.\nAplikasi tidak ada setelah instalasi\nUntuk mode modul, lakukan boot ulang setelah memastikan bahwa file .sb berada di direktori minios/modules pada media boot. File yang tersimpan di direktori fallback tidak akan dimuat secara otomatis. Untuk mode sistem pada sesi live, pastikan sesi tersebut persisten jika aplikasi hilang setelah boot ulang.\nInstalasi sistem yang dibatalkan menyebabkan dpkg tidak selesai\nPeriksa status paket sebelum mencoba lagi:\nsudo dpkg --audit\nsudo dpkg --configure -a\nsudo apt-get -f install\nTinjau perubahan APT yang diusulkan sebelum mengonfirmasi operasi perbaikan tambahan.\nDokumentasi terkait\nMembuat modul\nMembangun ulang ISO",
+  "plain_text": "Menginstal perangkat lunak\nToko Aplikasi MiniOS menyediakan katalog resep aplikasi di store.minios.dev. Di lingkungan live MiniOS, resep tersebut dapat langsung diinstal ke sistem yang sedang berjalan atau digunakan untuk membuat satu atau beberapa modul SquashFS (.sb)\nHalaman ini menjelaskan alur kerja perangkat lunak live MiniOS. Instalasi native mempertahankan desktop dan aplikasi biasa yang dipilih, tetapi menghapus perangkat lunak khusus MiniOS yang ditujukan untuk operasi live. Sebagai gantinya, gunakan alur pengelolaan paket Debian biasa pada sistem yang telah diinstal tersebut.\nMenjelajahi katalog tidak memerlukan server lokal. Namun, untuk menginstal diperlukan server: antarmuka web akan terhubung ke daemon Toko Aplikasi MiniOS lokal atau membuka minios-store:// handler URI yang terinstal.\nSebelum menginstal\nBuka detail aplikasi dan periksa informasi berikut sebelum menambahkannya ke keranjang:\nNama paket dan metode instalasi.\nSkrip instalasi, jika ditampilkan.\nBeranda aplikasi dan informasi pengembang.\nScreenshot dan artwork aplikasi, jika tersedia. Ini adalah metadata tampilan, bukan bukti bahwa resep tepercaya.\nApakah resep mengunduh paket Debian terpisah.\nLisensi perangkat lunak tambahan yang ditampilkan oleh resep. Resep yang memerlukan persetujuan tidak dapat diinstal sampai Anda menyetujui lisensi tersebut secara eksplisit.\nResep dapat menginstal paket APT, mengunduh paket Debian, atau menjalankan skrip shell. Operasi instalasi berjalan dengan hak akses root. Perlakukan resep serta setiap unduhan atau repositori yang digunakannya sebagai kode dengan hak istimewa.\nMenginstal aplikasi\nBuka Toko Aplikasi MiniOS dari menu aplikasi. Peluncur akan memeriksa https://store.minios.dev dan membukanya di browser default.\nCari atau telusuri berdasarkan kategori, buka detail aplikasi, lalu periksa paket atau skripnya.\nTambahkan satu atau beberapa aplikasi ke keranjang.\nDalam sesi live MiniOS, pilih Module atau System.\nDalam mode modul, pilih tingkat build jika diperlukan. Default resep mempertahankan tingkat yang dikonfigurasi untuk setiap resep; Otomatis menggunakan semua modul yang sedang dimuat sebagai basis build dan menghasilkan nama modul tanpa nomor; tingkat numerik dari 01 hingga 09 hanya menggunakan modul yang dimuat sampai tingkat tersebut. Sebaiknya gunakan Default resep, kecuali jika Anda memang perlu menghindari dependensi pada lapisan opsional yang lebih tinggi.\nUntuk beberapa aplikasi dalam mode modul, pilih satu modul gabungan atau modul terpisah. Anda juga dapat memberi nama khusus pada modul gabungan.\nSetujui lisensi resep yang secara eksplisit memerlukan persetujuan.\nPilih Install lalu ikuti progres dan output perintah. Halaman ini menggunakan daemon lokal jika statusnya Connected; jika tidak, halaman akan mencoba handler URI dan mungkin menampilkan permintaan autentikasi PolicyKit.\nHanya satu batch instalasi daemon yang dapat berjalan pada satu waktu. Menutup dialog progres belum tentu menghentikan instalasi daemon; buka kembali indikator instalasi untuk melihatnya atau membatalkannya secara eksplisit.\nMode modul dan sistem\nModeul Modul\nModeul Modul menjalankan apt2sb atau script2sb di lingkungan build terisolasi. Pada perangkat boot yang dapat ditulisi, Store menyimpan hasil .sb di modules/ di bawah live tree yang dilaporkan oleh minios-data-path. Direktori ini mungkin berbeda dari minios/ biasa saat Anda melakukan boot dengan from=.\nJika Store tidak dapat memverifikasi perangkat boot yang dapat ditulisi, misalnya setelah menyalin sistem ke RAM atau saat melakukan boot dari ISO hanya-baca, Store akan menggunakan /var/lib/minios-store/modules. Gunakan Buka folder untuk menemukan hasilnya. File di sana merupakan bagian dari sesi yang sedang berjalan: dalam sesi sementara, file akan hilang saat sistem dimatikan. Untuk menyimpan modul agar tersedia pada boot berikutnya, gunakan Tambahkan ke Boot Berikutnya di media yang dapat ditulisi, atau salin file ke direktori modules/ pada live tree yang dituju sebelum mematikan sistem. Membuat modul tidak akan mengaktifkannya dalam sesi saat ini.\nModul gabungan berisi semua resep yang dipilih. Jika dikemas secara terpisah, kegagalan dapat memengaruhi satu resep, sementara modul yang telah selesai dibuat sebelumnya dalam batch tetap berada di direktori tujuan.\nMode Sistem\nMode Sistem menggunakan APT atau skrip resep secara langsung pada root filesystem yang sedang berjalan. Perubahan langsung berlaku pada sistem aktif saat ini, bukan menghasilkan modul. Apakah perubahan tersebut tetap ada setelah boot ulang bergantung pada konfigurasi persistensi sesi.\nMode Sistem tidak bersifat transaksional. Operasi yang gagal atau dibatalkan dapat meninggalkan perubahan pada paket, status repositori, atau file akibat perintah yang dijalankan sebelumnya.\nLayanan lokal dan batas kepercayaan\nLayanan minios-store berjalan sebagai root karena pembuatan modul dan instalasi paket langsung memerlukan operasi mount, overlay, chroot, APT, dan dpkg. Secara default, layanan ini hanya mendengarkan di ws://127.0.0.1:8765. Antarmuka web yang di-host mengirimkan data resep lengkap, termasuk skrip dan URL unduhan, ke layanan lokal ini.\nDaemon memvalidasi struktur permintaan dan metode instalasi yang didukung, tetapi tidak mengautentikasi atau menandatangani payload resep secara mandiri. Halaman yang dapat mengakses endpoint WebSocket lokal bisa meminta operasi instalasi dengan hak istimewa. Karena itu:\nPastikan daemon hanya terikat ke 127.0.0.1. Jangan buka port 8765 ke LAN atau internet.\nJangan atur MINIOS_STORE_HOST ke alamat non-loopback kecuali ada batas keamanan tambahan yang telah ditinjau.\nAkses Toko Aplikasi MiniOS hanya melalui situs web HTTPS resminya, dan periksa resep sebelum instalasi.\nHentikan atau nonaktifkan layanan jika instalasi melalui browser tidak diperlukan.\nKelola layanan systemd dengan:\nsudo systemctl status minios-store\nsudo systemctl start minios-store\nsudo systemctl stop minios-store\nsudo systemctl enable minios-store\nsudo systemctl disable minios-store\nHandler URI menggunakan jalur terpisah. Handler ini menjalankan installer GTK melalui PolicyKit dan tidak memerlukan daemon WebSocket. Tautan Store saat ini menyertakan payload resep berkode lengkap sehingga resep APT, skrip, dan DEB yang diunduh dapat menggunakan jalur alternatif yang sama; persetujuan lisensi eksplisit disertakan secara terpisah dan divalidasi ulang oleh installer lokal. Format lama recipes=id:level:compression tetap tersedia sebagai jalur alternatif untuk kompatibilitas dan ditafsirkan sebagai resep APT. Installer berjalan setelah otorisasi, jadi periksa permintaan browser sebelum menyetujui permintaan autentikasi.\nPembatalan\nPilih Cancel pada dialog progres web atau Cancel installation pada installer GTK. Pembatalan menandai batch sebagai dibatalkan dan menghentikan proses anak yang sedang dilacak. Resep yang tersisa tidak akan dijalankan.\nPembatalan bukanlah rollback. Paket atau modul yang selesai lebih dulu akan tetap ada, dan perintah yang dihentikan saat APT, dpkg, skrip, unduhan, atau pembuatan modul berjalan mungkin meninggalkan status parsial atau file output yang tidak lengkap. Setelah membatalkan:\nBaca log instalasi akhir.\nPeriksa direktori modul tujuan untuk mencari file yang tidak terduga atau berukuran nol.\nUntuk mode sistem, jalankan sudo dpkg --audit dan perbaiki konfigurasi paket jika perlu.\nHapus hanya artefak yang telah Anda pastikan berasal dari operasi yang dibatalkan.\nPemecahan Masalah\nToko Aplikasi MiniOS sedang offline\nPeriksa akses jaringan ke https://store.minios.dev. Status Offline juga berarti browser tidak terhubung ke daemon WebSocket lokal; instalasi mungkin tetap dapat dilanjutkan melalui URI handler jika minios-store-gui terpasang.\nBrowser tidak dapat terhubung ke daemon\nPeriksa layanan dan log-nya:\nsudo systemctl status minios-store\nsudo journalctl -u minios-store\nEndpoint yang biasanya digunakan adalah ws://127.0.0.1:8765. Konflik port, layanan yang berhenti, python3-websockets yang tidak tersedia, atau pembatasan browser dapat menghalangi koneksi. Memulai ulang browser tidak akan memperbaiki daemon yang berhenti.\nAutentikasi gagal atau tidak ada prompt yang muncul\nPenginstal URI memerlukan PolicyKit, pkexec, dan agen autentikasi desktop yang aktif. Jalankan penginstal dari sesi grafis yang aktif dan pastikan minios-store-gui terpasang. Jangan mengakali prompt dengan mengekspos daemon root ke jaringan.\nPembuatan modul gagal\nPerluas log instalasi dan periksa error perintah terakhir, bukan hanya ringkasannya. Penyebab umum meliputi paket yang tidak tersedia, masalah repositori atau DNS, ruang kosong yang tidak mencukupi, alat kompresi yang tidak didukung, dan direktori modul yang bersifat hanya-baca. Daemon akan memberi tahu jika telah beralih ke /var/lib/minios-store/modules.\nAplikasi tidak ada setelah instalasi\nUntuk mode modul, lakukan boot ulang setelah memastikan bahwa file .sb berada di direktori minios/modules pada media boot. File yang tersimpan di direktori fallback tidak akan dimuat secara otomatis. Untuk mode sistem pada sesi live, pastikan sesi tersebut persisten jika aplikasi hilang setelah boot ulang.\nInstalasi sistem yang dibatalkan menyebabkan dpkg tidak selesai\nPeriksa status paket sebelum mencoba lagi:\nsudo dpkg --audit\nsudo dpkg --configure -a\nsudo apt-get -f install\nTinjau perubahan APT yang diusulkan sebelum mengonfirmasi operasi perbaikan tambahan.\nDokumentasi terkait\nMembuat modul\nMembangun ulang ISO",
   "product_kind": "minios-markup-document",
   "schema_version": 1
 }

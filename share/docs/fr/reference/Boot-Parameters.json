@@ -6,9 +6,9 @@
       "title": "Paramètres de démarrage"
     },
     {
-      "anchor": "utiliser-les-paramètres-de-démarrage",
+      "anchor": "comment-utiliser-les-paramètres-de-démarrage",
       "level": 2,
-      "title": "Utiliser les paramètres de démarrage"
+      "title": "Comment utiliser les paramètres de démarrage"
     },
     {
       "anchor": "syslinux",
@@ -24,6 +24,21 @@
       "anchor": "paramètres-de-démarrage-1",
       "level": 2,
       "title": "Paramètres de démarrage"
+    },
+    {
+      "anchor": "démarrage-en-mode-live-source-et-persistance",
+      "level": 3,
+      "title": "Démarrage en mode live, source et persistance"
+    },
+    {
+      "anchor": "console-appareils-et-services",
+      "level": 3,
+      "title": "Console, appareils et services"
+    },
+    {
+      "anchor": "configuration-active-une-fois-la-racine-assemblée",
+      "level": 3,
+      "title": "Configuration active une fois la racine assemblée"
     },
     {
       "anchor": "considérations-de-sécurité",
@@ -51,11 +66,11 @@
     [
       "heading",
       2,
-      "utiliser-les-paramètres-de-démarrage",
+      "comment-utiliser-les-paramètres-de-démarrage",
       [
         [
           "text",
-          "Utiliser les paramètres de démarrage"
+          "Comment utiliser les paramètres de démarrage"
         ]
       ]
     ],
@@ -65,7 +80,183 @@
       [
         [
           "text",
-          "Les paramètres de démarrage personnalisent le démarrage de MiniOS. Séparez-les par des espaces sur la ligne de commande du noyau."
+          "Modifiez la ligne de commande du noyau dans le menu de démarrage pour modifier un démarrage. Séparez les paramètres par des espaces. Après le démarrage, "
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              "cat /proc/cmdline"
+            ]
+          ]
+        ],
+        [
+          "text",
+          " indique ce que le chargeur d’amorçage a transmis."
+        ]
+      ]
+    ],
+    [
+      "block",
+      "paragraph",
+      [
+        [
+          "text",
+          "La même ligne contrôle plusieurs étapes. L’"
+        ],
+        [
+          "span",
+          "strong",
+          [
+            [
+              "text",
+              "initramfs"
+            ]
+          ]
+        ],
+        [
+          "text",
+          " détecte le système, sélectionne les modules et active la persistance. "
+        ],
+        [
+          "span",
+          "strong",
+          [
+            [
+              "span",
+              "code",
+              [
+                [
+                  "text",
+                  "minios-boot"
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          "text",
+          " applique les règles de stockage précoces une fois la racine live assemblée. "
+        ],
+        [
+          "span",
+          "strong",
+          [
+            [
+              "span",
+              "code",
+              [
+                [
+                  "text",
+                  "live-config"
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          "text",
+          " configure le système en cours d’exécution, notamment les comptes et le réseau filaire. Par exemple, "
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              "ip="
+            ]
+          ]
+        ],
+        [
+          "text",
+          " indique à l’initramfs d’utiliser le réseau pour "
+        ],
+        [
+          "span",
+          "emphasis",
+          [
+            [
+              "text",
+              "charger MiniOS"
+            ]
+          ]
+        ],
+        [
+          "text",
+          "; utilisez "
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              "network-method="
+            ]
+          ]
+        ],
+        [
+          "text",
+          " pour configurer Ethernet "
+        ],
+        [
+          "span",
+          "emphasis",
+          [
+            [
+              "text",
+              "une fois MiniOS chargé"
+            ]
+          ]
+        ],
+        [
+          "text",
+          ". Placer "
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              "from="
+            ]
+          ]
+        ],
+        [
+          "text",
+          " ou "
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              "perchdir="
+            ]
+          ]
+        ],
+        [
+          "text",
+          " dans "
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              "LIVE_CONFIG_CMDLINE"
+            ]
+          ]
+        ],
+        [
+          "text",
+          " intervient trop tard pour modifier la source de démarrage ou la session."
         ]
       ]
     ],
@@ -292,7 +483,7 @@
       [
         [
           "text",
-          "La colonne Application distingue les paramètres généralement acceptés à chaque démarrage des réglages de compte destinés à la configuration initiale. Avec la persistance, les composants live-config ne s’exécutent généralement qu’une seule fois ; voir "
+          "La colonne « Application » distingue les paramètres généralement acceptés à chaque démarrage des paramètres de compte destinés à la configuration initiale. Lorsque la persistance est activée, les composants live-config ne s’exécutent généralement qu’une seule fois ; voir "
         ],
         [
           "link",
@@ -361,7 +552,7 @@
         ],
         [
           "text",
-          ", la sélection de la persistance dans "
+          ", le choix de la persistance dans "
         ],
         [
           "link",
@@ -392,6 +583,17 @@
         [
           "text",
           "."
+        ]
+      ]
+    ],
+    [
+      "heading",
+      3,
+      "démarrage-en-mode-live-source-et-persistance",
+      [
+        [
+          "text",
+          "Démarrage en mode live, source et persistance"
         ]
       ]
     ],
@@ -453,6 +655,74 @@
                   [
                     [
                       "text",
+                      "boot=live"
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            [
+              "table_cell",
+              [
+                [
+                  "text",
+                  "Démarrage en mode live"
+                ]
+              ]
+            ],
+            [
+              "table_cell",
+              [
+                [
+                  "text",
+                  "À conserver dans les entrées de démarrage personnalisées MiniOS. Le module Dracut MiniOS l’utilise pour sélectionner la racine live, et "
+                ],
+                [
+                  "span",
+                  "code",
+                  [
+                    [
+                      "text",
+                      "live-config"
+                    ]
+                  ]
+                ],
+                [
+                  "text",
+                  " l’utilise pour activer la configuration live. Ne demande pas de persistance."
+                ]
+              ]
+            ],
+            [
+              "table_cell",
+              [
+                [
+                  "span",
+                  "code",
+                  [
+                    [
+                      "text",
+                      "boot=live"
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          "table_row",
+          false,
+          [
+            [
+              "table_cell",
+              [
+                [
+                  "span",
+                  "code",
+                  [
+                    [
+                      "text",
                       "from"
                     ]
                   ]
@@ -473,7 +743,7 @@
               [
                 [
                   "text",
-                  "Charge les données MiniOS depuis un répertoire, un chemin de périphérique pris en charge ou une image ISO. Les formes UUID, PARTUUID et de périphérique by-id ne sont pas analysées. Une "
+                  "Charge les données MiniOS depuis un répertoire, un chemin de périphérique pris en charge ou une image ISO. Les formats UUID, PARTUUID et les chemins de périphériques by-id ne sont pas analysés. Seule une "
                 ],
                 [
                   "span",
@@ -644,6 +914,102 @@
                   [
                     [
                       "text",
+                      "bootuuid"
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            [
+              "table_cell",
+              [
+                [
+                  "text",
+                  "Détection locale sans "
+                ],
+                [
+                  "span",
+                  "code",
+                  [
+                    [
+                      "text",
+                      "from="
+                    ]
+                  ]
+                ],
+                [
+                  "text",
+                  " ni réseau"
+                ]
+              ]
+            ],
+            [
+              "table_cell",
+              [
+                [
+                  "text",
+                  "Indique l’UUID du système de fichiers du périphérique de démarrage privilégié. MiniOS le recherche avec "
+                ],
+                [
+                  "span",
+                  "code",
+                  [
+                    [
+                      "text",
+                      "blkid -U"
+                    ]
+                  ]
+                ],
+                [
+                  "text",
+                  ", en essayant d’abord un mappage Ventoy actif, puis le périphérique privilégié, puis les candidats habituels. Ce n’est pas un chemin "
+                ],
+                [
+                  "span",
+                  "code",
+                  [
+                    [
+                      "text",
+                      "from="
+                    ]
+                  ]
+                ],
+                [
+                  "text",
+                  "UUID."
+                ]
+              ]
+            ],
+            [
+              "table_cell",
+              [
+                [
+                  "span",
+                  "code",
+                  [
+                    [
+                      "text",
+                      "bootuuid=1234-ABCD"
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          "table_row",
+          false,
+          [
+            [
+              "table_cell",
+              [
+                [
+                  "span",
+                  "code",
+                  [
+                    [
+                      "text",
                       "load"
                     ]
                   ]
@@ -664,7 +1030,7 @@
               [
                 [
                   "text",
-                  "Conserve les "
+                  "Ne conserve que les "
                 ],
                 [
                   "span",
@@ -678,7 +1044,7 @@
                 ],
                 [
                   "text",
-                  " candidats dont le chemin correspond à une expression régulière étendue non ancrée ; les virgules sont converties en alternatives, et une plage numérique ascendante complète fait l’objet d’une expansion spéciale. Filtre également "
+                  " candidats dont le chemin correspond à une expression régulière étendue non ancrée ; les virgules sont interprétées comme une alternative et une plage numérique croissante complète fait l’objet d’une expansion spéciale. Filtre également "
                 ],
                 [
                   "span",
@@ -692,7 +1058,7 @@
                 ],
                 [
                   "text",
-                  ". Peut exclure des modules essentiels ou du noyau et empêcher le démarrage du système."
+                  ". Peut exclure des modules essentiels ou du noyau et rendre le système impossible à démarrer."
                 ]
               ]
             ],
@@ -788,7 +1154,7 @@
               [
                 [
                   "text",
-                  "Exclut les candidats dont le chemin correspond à une expression régulière étendue non ancrée, y compris dans "
+                  "Exclut les candidats dont le chemin correspond à une expression régulière étendue non ancrée, y compris parmi "
                 ],
                 [
                   "span",
@@ -926,7 +1292,7 @@
                 ],
                 [
                   "text",
-                  ". La coordination avec le noyau utilise toujours les noms littéraux "
+                  ". La coordination avec le noyau utilise toujours des noms "
                 ],
                 [
                   "span",
@@ -940,7 +1306,7 @@
                 ],
                 [
                   "text",
-                  " ; une extension personnalisée ne permet donc pas de coordonner le module "
+                  " littéraux ; une extension personnalisée ne peut donc pas coordonner le module "
                 ],
                 [
                   "span",
@@ -1008,7 +1374,7 @@
               [
                 [
                   "text",
-                  "Active l’affichage des temps de démarrage."
+                  "Active l’affichage de la durée du démarrage."
                 ]
               ]
             ],
@@ -1130,7 +1496,7 @@
               [
                 [
                   "text",
-                  "Adresse statique pour le téléchargement réseau au démarrage. Format : "
+                  "Adresse statique pour le téléchargement réseau précoce. Format : "
                 ],
                 [
                   "span",
@@ -1158,7 +1524,7 @@
                 ],
                 [
                   "text",
-                  "). La présence littérale de "
+                  "). Une "
                 ],
                 [
                   "span",
@@ -1186,7 +1552,7 @@
                 ],
                 [
                   "text",
-                  " et utilise ses champs d’adressage ; sinon, toute valeur non vide de "
+                  " et fournit ses paramètres d’adressage ; sinon, toute valeur non vide de "
                 ],
                 [
                   "span",
@@ -1200,7 +1566,7 @@
                 ],
                 [
                   "text",
-                  " force le téléchargement des données via PXE et ignore les supports locaux. Il ne s’agit pas de la configuration réseau de NetworkManager pour la session. Voir "
+                  " force le téléchargement des données PXE et ignore les supports locaux. Il ne s’agit pas de la configuration NetworkManager de la session. Voir "
                 ],
                 [
                   "link",
@@ -1269,7 +1635,7 @@
               [
                 [
                   "text",
-                  "Taille du cache httpfs en Mio pour le démarrage réseau d’une image ISO HTTP ("
+                  "Taille du cache httpfs en Mio pour le démarrage réseau HTTP ISO ("
                 ],
                 [
                   "span",
@@ -1476,7 +1842,7 @@
                 ],
                 [
                   "text",
-                  " propose les sessions enregistrées et lance automatiquement la configuration si aucune n’existe. Un sélecteur numérique inexistant peut utiliser la valeur par défaut des métadonnées ; il ne réserve ni ne crée ce numéro. Un périphérique/chemin ou un "
+                  " propose les sessions enregistrées et lance automatiquement la configuration si aucune n’existe. Un sélecteur numérique inexistant peut revenir à la valeur par défaut des métadonnées ; il ne réserve ni ne crée ce numéro. Un périphérique/chemin ou un "
                 ],
                 [
                   "span",
@@ -1490,7 +1856,7 @@
                 ],
                 [
                   "text",
-                  " permet de sélectionner un autre emplacement de persistance. Utilisez un suffixe séparé par deux-points pour indiquer un chemin personnalisé. Sans paramètre de persistance, MiniOS démarre normalement sans persistance."
+                  " permet de sélectionner un autre emplacement de persistance. Utilisez un suffixe séparé par deux-points pour indiquer un chemin personnalisé. En l’absence de paramètre de persistance, MiniOS démarre proprement."
                 ]
               ]
             ],
@@ -1740,7 +2106,7 @@
                 ],
                 [
                   "text",
-                  ". Un nombre seul ou une valeur "
+                  ". Une valeur numérique seule ou une valeur "
                 ],
                 [
                   "span",
@@ -1768,7 +2134,7 @@
                 ],
                 [
                   "text",
-                  " est alloué en Mio ; les valeurs "
+                  " est allouée en Mio ; "
                 ],
                 [
                   "span",
@@ -1824,7 +2190,7 @@
                 ],
                 [
                   "text",
-                  " sont converties en 1 000 et 1 000 000 Mio. En l’absence de taille explicite, les sessions DynFileFS, DynBlk et VMDK créées par initrd utilisent jusqu’à 16 Gio, et cette valeur par défaut est réduite si l’espace disponible restant après "
+                  " sont converties en 1 000 et 1 000 000 Mio. Sans taille explicite, les sessions DynFileFS et DynBlk créées par initrd, ainsi que les sessions VMDK, utilisent jusqu’à 16 Gio ; cette valeur par défaut est réduite si l’espace disponible après "
                 ],
                 [
                   "span",
@@ -1838,7 +2204,7 @@
                 ],
                 [
                   "text",
-                  " est insuffisant. Les vérifications de capacité du backend s’appliquent toujours. DynBlk interroge la limite installée du backend à l’aide de "
+                  " est inférieur. Les vérifications de capacité du backend restent applicables. DynBlk interroge la limite du backend installé à l’aide de "
                 ],
                 [
                   "span",
@@ -1852,7 +2218,7 @@
                 ],
                 [
                   "text",
-                  " (ou de "
+                  " (ou "
                 ],
                 [
                   "span",
@@ -1866,7 +2232,7 @@
                 ],
                 [
                   "text",
-                  " pour VMDK) ; il n’existe pas de limite distincte de 512 Gio. DynFileFS et DynBlk allouent l’espace de données à la demande. Les demandes Raw sont plafonnées à 1 000 000 Mio et limitées par l’espace disponible après "
+                  " pour VMDK) ; il n’existe pas de plafond distinct de 512 Gio. DynFileFS et DynBlk allouent les données à la demande. Les demandes Raw sont plafonnées à 1 000 000 Mio et limitées par l’espace disponible après "
                 ],
                 [
                   "span",
@@ -1880,7 +2246,7 @@
                 ],
                 [
                   "text",
-                  " ; Raw est limité à 4 000 Mio sur FAT32, avec ou sans chiffrement. Les nouveaux conteneurs Raw ont une taille par défaut de 4 000 Mio. Le Gestionnaire de sessions MiniOS définit par défaut une taille de 4 000 Mio pour les conteneurs DynFileFS créés manuellement, et de 16 Gio pour DynBlk/VMDK. Voir "
+                  " ; Raw est limité à 4 000 Mio sur FAT32, avec ou sans chiffrement. Les nouveaux conteneurs Raw font 4 000 Mio par défaut. Le Gestionnaire de sessions MiniOS attribue par défaut 4 000 Mio aux conteneurs DynFileFS créés manuellement et 16 Gio aux conteneurs DynBlk/VMDK. Voir "
                 ],
                 [
                   "link",
@@ -1895,7 +2261,7 @@
                 ],
                 [
                   "text",
-                  " pour en savoir plus sur le comportement de la mémoire et du stockage des backends."
+                  " pour en savoir plus sur le comportement de la mémoire et du stockage du backend."
                 ]
               ]
             ],
@@ -1977,7 +2343,7 @@
               [
                 [
                   "text",
-                  "Marge d’allocation et seuil d’avertissement de faible espace, en Mio. Cette valeur est soustraite lors du dimensionnement des nouveaux conteneurs ou de l’agrandissement des conteneurs existants, mais ne constitue pas un quota d’exécution et n’empêche pas les écritures ultérieures de remplir le périphérique. Valeur par défaut : 256 ; maximum : 4096."
+                  "Marge d’allocation et seuil d’avertissement en cas d’espace insuffisant, en Mio. Cette valeur est déduite lors du dimensionnement des conteneurs nouvellement créés ou agrandis, mais ne constitue pas un quota à l’exécution et n’empêche pas les écritures ultérieures de remplir le périphérique. Valeur par défaut : 256 ; maximum : 4 096."
                 ]
               ]
             ],
@@ -2045,7 +2411,7 @@
               [
                 [
                   "text",
-                  "Mode de stockage persistant."
+                  "Mode de stockage de la persistance."
                 ],
                 [
                   "text",
@@ -2063,7 +2429,7 @@
                 ],
                 [
                   "text",
-                  " (par défaut) : répertoire sur un système de fichiers POSIX accessible en écriture."
+                  " (par défaut) : un répertoire sur un système de fichiers POSIX accessible en écriture."
                 ],
                 [
                   "text",
@@ -2081,7 +2447,7 @@
                 ],
                 [
                   "text",
-                  ": conteneur FUSE extensible au format 600, y compris sur FAT32, NTFS ou exFAT."
+                  ": un conteneur FUSE extensible au format 600, y compris sur FAT32, NTFS ou exFAT."
                 ],
                 [
                   "text",
@@ -2099,7 +2465,7 @@
                 ],
                 [
                   "text",
-                  ": périphérique bloc noyau distinct au format 1, reposant sur des fichiers "
+                  ": un périphérique bloc noyau distinct au format 1, reposant sur des fichiers "
                 ],
                 [
                   "span",
@@ -2113,7 +2479,7 @@
                 ],
                 [
                   "text",
-                  " à allocation dynamique ; le numéro réel de "
+                  " à allocation dynamique ; le numéro "
                 ],
                 [
                   "span",
@@ -2145,7 +2511,7 @@
                 ],
                 [
                   "text",
-                  ": fichiers sparse fractionnés standard "
+                  ": des fichiers "
                 ],
                 [
                   "span",
@@ -2173,7 +2539,7 @@
                 ],
                 [
                   "text",
-                  " exposés par le pilote DynBlk ; sans compression. Nécessite la fonctionnalité initrd versionnée"
+                  " sparse fractionnés standard, exposés par le pilote DynBlk ; sans compression. Nécessite la capacité initrd versionnée "
                 ],
                 [
                   "span",
@@ -2187,7 +2553,7 @@
                 ],
                 [
                   "text",
-                  " ."
+                  "."
                 ],
                 [
                   "text",
@@ -2205,7 +2571,7 @@
                 ],
                 [
                   "text",
-                  ": image ext4 de taille fixe."
+                  ": une image ext4 de taille fixe."
                 ],
                 [
                   "text",
@@ -2223,7 +2589,7 @@
                 ],
                 [
                   "text",
-                  ": instantané compressé décompressé dans une couche supérieure reposant sur RAM. La configuration de l’initrd crée uniquement les métadonnées de génération zéro ; le système en cours d’exécution crée le premier instantané à la demande ou à l’arrêt."
+                  ": un instantané compressé décompressé dans une couche supérieure reposant sur RAM. La configuration initrd crée uniquement les métadonnées de la génération zéro ; le système en cours d’exécution crée le premier instantané à la demande ou à l’arrêt."
                 ]
               ]
             ],
@@ -2338,7 +2704,7 @@
               [
                 [
                   "text",
-                  "Création uniquement"
+                  "À la création uniquement"
                 ]
               ]
             ],
@@ -2347,7 +2713,7 @@
               [
                 [
                   "text",
-                  "Couche de chiffrement facultative pour une nouvelle session "
+                  "Couche de chiffrement facultative pour une nouvelle "
                 ],
                 [
                   "span",
@@ -2403,7 +2769,7 @@
                 ],
                 [
                   "text",
-                  " . "
+                  " session. "
                 ],
                 [
                   "span",
@@ -2417,7 +2783,7 @@
                 ],
                 [
                   "text",
-                  " nécessite la fonctionnalité initramfs versionnée"
+                  " nécessite la fonctionnalité initramfs versionnée. "
                 ],
                 [
                   "span",
@@ -2431,7 +2797,7 @@
                 ],
                 [
                   "text",
-                  " . Les sessions existantes déterminent leur chiffrement uniquement à partir de "
+                  "Les sessions existantes tirent leur chiffrement uniquement de "
                 ],
                 [
                   "span",
@@ -2445,7 +2811,7 @@
                 ],
                 [
                   "text",
-                  ", ce paramètre ne les réinterprète donc pas et ne les convertit pas."
+                  ", ce paramètre ne les réinterprète ni ne les convertit."
                 ]
               ]
             ],
@@ -2518,7 +2884,7 @@
               [
                 [
                   "text",
-                  "Création uniquement"
+                  "À la création uniquement"
                 ]
               ]
             ],
@@ -2527,7 +2893,7 @@
               [
                 [
                   "text",
-                  "Sélectionne la compression du backend DynBlk pour une nouvelle session DynBlk : "
+                  "Sélectionne la compression backend DynBlk pour une session DynBlk nouvellement créée : "
                 ],
                 [
                   "span",
@@ -2639,7 +3005,7 @@
                 ],
                 [
                   "text",
-                  ". Le codec noyau sélectionné doit être disponible. Lorsque "
+                  ". Le codec du noyau sélectionné doit être disponible. Lorsque "
                 ],
                 [
                   "span",
@@ -2749,7 +3115,7 @@
               [
                 [
                   "text",
-                  "Active l’ancien mécanisme de reprise de la persistance. Contrairement à "
+                  "Active le chemin de reprise de persistance hérité. Contrairement à "
                 ],
                 [
                   "span",
@@ -2763,7 +3129,7 @@
                 ],
                 [
                   "text",
-                  ", il ne crée pas automatiquement de remplacement compatible lorsqu’aucune session par défaut utilisable n’existe."
+                  ", cette option ne crée pas automatiquement de remplacement compatible lorsqu'aucune session par défaut utilisable n'existe."
                 ]
               ]
             ],
@@ -2817,7 +3183,7 @@
               [
                 [
                   "text",
-                  "Contrôle la copie des MiniOS "
+                  "Contrôle la copie de MiniOS "
                 ],
                 [
                   "span",
@@ -2825,13 +3191,13 @@
                   [
                     [
                       "text",
-                      "données système"
+                      "du système"
                     ]
                   ]
                 ],
                 [
                   "text",
-                  " vers RAM. Le mode Bare "
+                  " vers RAM. Bare "
                 ],
                 [
                   "span",
@@ -2845,7 +3211,7 @@
                 ],
                 [
                   "text",
-                  " est "
+                  " seul signifie "
                 ],
                 [
                   "span",
@@ -2859,7 +3225,7 @@
                 ],
                 [
                   "text",
-                  " ; "
+                  "; "
                 ],
                 [
                   "span",
@@ -2873,7 +3239,7 @@
                 ],
                 [
                   "text",
-                  " copie la configuration requise et l’ensemble de modules sélectionné, sans les données source sans rapport. La copie de la persistance est contrôlée séparément par "
+                  "copie la configuration requise et l'ensemble des modules sélectionnés, sans les données source sans rapport. La copie de la persistance est contrôlée séparément par "
                 ],
                 [
                   "span",
@@ -2887,7 +3253,7 @@
                 ],
                 [
                   "text",
-                  " Lorsqu’une persistance est demandée et que "
+                  ". Lorsque la persistance est demandée et que "
                 ],
                 [
                   "span",
@@ -2901,7 +3267,7 @@
                 ],
                 [
                   "text",
-                  " n’est pas spécifié, tout mode actif "
+                  " n'est pas spécifié, tout mode "
                 ],
                 [
                   "span",
@@ -2929,7 +3295,7 @@
                 ],
                 [
                   "text",
-                  ". Ne retirez le support qu’après avoir confirmé que la source d’origine, les boucles, les mappages et tout espace de stockage de persistance requis ont bien été détachés."
+                  ". Ne retirez le support qu'après avoir confirmé que la source d'origine, les boucles, les mappages et tout stockage de persistance requis ont été correctement détachés."
                 ]
               ]
             ],
@@ -3021,7 +3387,7 @@
                 ],
                 [
                   "text",
-                  " conserve l’espace de stockage d’origine ; "
+                  " conserve le stockage d'origine ; "
                 ],
                 [
                   "span",
@@ -3049,7 +3415,7 @@
                 ],
                 [
                   "text",
-                  " copie tous les conteneurs/clichés pris en charge et les métadonnées correspondantes. Par défaut : "
+                  "copie tous les conteneurs/clichés pris en charge ainsi que les métadonnées correspondantes. Valeur par défaut : "
                 ],
                 [
                   "span",
@@ -3091,7 +3457,7 @@
                 ],
                 [
                   "text",
-                  ". Cette option ne demande pas à elle seule la persistance. Les données natives ne sont pas copiées : une demande native RAM réussie démarre un nouveau conteneur vide, sauf lors d’une réinitialisation, qui désactive la copie. En cas d’échec de la copie, le fonctionnement sur le support de stockage est conservé. Les modifications apportées à RAM doivent être enregistrées dans l’espace de stockage inscriptible d’origine ou dans une nouvelle session. Ignoré si le backend Persistence Plugin Ventoy est sélectionné."
+                  ". Cette option ne demande pas la persistance à elle seule. Les données natives ne sont pas copiées : une demande native RAM réussie démarre un nouveau conteneur vide, sauf lors d'une réinitialisation, qui désactive la copie. En cas d'échec de la copie, l'opération sur le stockage se poursuit. Toute modification de RAM doit être enregistrée dans le stockage inscriptible d'origine ou dans une nouvelle session. Ignoré avec le backend du plugin de persistance Ventoy sélectionné."
                 ]
               ]
             ],
@@ -3135,6 +3501,130 @@
                       "perchtoram=full"
                     ]
                   ]
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          "table_row",
+          false,
+          [
+            [
+              "table_cell",
+              [
+                [
+                  "text",
+                  "Pour une création native sur FAT32/NTFS/exFAT ou en cas d’échec de la sonde POSIX, l’initrd privilégie DynBlk lorsqu’il est disponible et autorisé par Secure Boot ; sinon, il utilise DynFileFS. Ce mécanisme de repli ne modifie pas le mode de stockage d’une session existante. Si un backend Persistence Plugin Ventoy est sélectionné, une demande de persistance utilise cette image ext4 unique au lieu de sessions numérotées ;"
+                ],
+                [
+                  "span",
+                  "code",
+                  [
+                    [
+                      "text",
+                      "perchdir"
+                    ]
+                  ]
+                ],
+                [
+                  "text",
+                  " les choix de session sont ignorés. Voir "
+                ],
+                [
+                  "link",
+                  "/reference/boot-process/Persistence-Internals.md",
+                  null,
+                  [
+                    [
+                      "text",
+                      "Fonctionnement interne de la persistance"
+                    ]
+                  ]
+                ],
+                [
+                  "text",
+                  "."
+                ]
+              ]
+            ],
+            [
+              "table_cell",
+              []
+            ],
+            [
+              "table_cell",
+              []
+            ],
+            [
+              "table_cell",
+              []
+            ]
+          ]
+        ]
+      ]
+    ],
+    [
+      "block",
+      "paragraph",
+      [
+        [
+          "text",
+          "Lors d’un montage normal, l’utilitaire DynFileFS actuel convertit automatiquement le format 400 ou 500 en format 600 sur place si la taille de la partition héritée est un nombre pair de Mio. Une partition de taille impaire en Mio est refusée sans modification. Aucun paramètre de démarrage ne permet de sélectionner les anciens formats ni d’activer la conversion."
+        ]
+      ]
+    ],
+    [
+      "heading",
+      3,
+      "console-appareils-et-services",
+      [
+        [
+          "text",
+          "Console, appareils et services"
+        ]
+      ]
+    ],
+    [
+      "table",
+      [
+        [
+          "table_row",
+          true,
+          [
+            [
+              "table_cell",
+              [
+                [
+                  "text",
+                  "Paramètre"
+                ]
+              ]
+            ],
+            [
+              "table_cell",
+              [
+                [
+                  "text",
+                  "Application"
+                ]
+              ]
+            ],
+            [
+              "table_cell",
+              [
+                [
+                  "text",
+                  "Description"
+                ]
+              ]
+            ],
+            [
+              "table_cell",
+              [
+                [
+                  "text",
+                  "Exemple"
                 ]
               ]
             ]
@@ -3241,6 +3731,130 @@
                     [
                       "text",
                       "automount"
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          "table_row",
+          false,
+          [
+            [
+              "table_cell",
+              [
+                [
+                  "span",
+                  "code",
+                  [
+                    [
+                      "text",
+                      "noautomount"
+                    ]
+                  ]
+                ]
+              ]
+            ],
+            [
+              "table_cell",
+              [
+                [
+                  "text",
+                  "Événements de périphériques après le démarrage"
+                ]
+              ]
+            ],
+            [
+              "table_cell",
+              [
+                [
+                  "text",
+                  "Fait en sorte que "
+                ],
+                [
+                  "span",
+                  "code",
+                  [
+                    [
+                      "text",
+                      "minios-automount"
+                    ]
+                  ]
+                ],
+                [
+                  "text",
+                  " ignore les événements de périphériques, même lorsque "
+                ],
+                [
+                  "span",
+                  "code",
+                  [
+                    [
+                      "text",
+                      "automount"
+                    ]
+                  ]
+                ],
+                [
+                  "text",
+                  " est également présent. Cela ne désactive pas tous les montages : l’initramfs recherche séparément le texte "
+                ],
+                [
+                  "span",
+                  "code",
+                  [
+                    [
+                      "text",
+                      "automount"
+                    ]
+                  ]
+                ],
+                [
+                  "text",
+                  " (également présent dans "
+                ],
+                [
+                  "span",
+                  "code",
+                  [
+                    [
+                      "text",
+                      "noautomount"
+                    ]
+                  ]
+                ],
+                [
+                  "text",
+                  ") lors de la génération de "
+                ],
+                [
+                  "span",
+                  "code",
+                  [
+                    [
+                      "text",
+                      "/etc/fstab"
+                    ]
+                  ]
+                ],
+                [
+                  "text",
+                  "."
+                ]
+              ]
+            ],
+            [
+              "table_cell",
+              [
+                [
+                  "span",
+                  "code",
+                  [
+                    [
+                      "text",
+                      "noautomount"
                     ]
                   ]
                 ]
@@ -3389,7 +4003,7 @@
               [
                 [
                   "text",
-                  "Définit la taille du swap zram en Mio. Si elle n’est pas indiquée, MiniOS la calcule à partir de la RAM totale."
+                  "Définit la taille du swap zram en Mio. Si cette valeur est omise, MiniOS la calcule à partir de la quantité totale de RAM."
                 ]
               ]
             ],
@@ -3527,7 +4141,7 @@
                 ],
                 [
                   "text",
-                  " ; la disponibilité dépend du noyau en cours d’exécution. Si aucune valeur n’est indiquée, la valeur par défaut du noyau est conservée."
+                  " ; la disponibilité dépend du noyau utilisé. Si aucune valeur n’est indiquée, la valeur par défaut du noyau est conservée."
                 ]
               ]
             ],
@@ -3887,6 +4501,113 @@
               ]
             ]
           ]
+        ]
+      ]
+    ],
+    [
+      "heading",
+      3,
+      "configuration-active-une-fois-la-racine-assemblée",
+      [
+        [
+          "text",
+          "Configuration active une fois la racine assemblée"
+        ]
+      ]
+    ],
+    [
+      "block",
+      "paragraph",
+      [
+        [
+          "text",
+          "Ces options sont utilisées par "
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              "live-config"
+            ]
+          ]
+        ],
+        [
+          "text",
+          ". Le tableau utilise des noms abrégés ; la référence "
+        ],
+        [
+          "link",
+          "/reference/configuration/live-config.md",
+          null,
+          [
+            [
+              "text",
+              "à la configuration active"
+            ]
+          ]
+        ],
+        [
+          "text",
+          " indique les noms correspondants, les variables de configuration et les conditions propres à chaque composant. Le fait de repasser une option ne relance pas nécessairement un composant déjà exécuté dans une session persistante."
+        ],
+        [
+          "span",
+          "code",
+          [
+            [
+              "text",
+              "live-config."
+            ]
+          ]
+        ]
+      ]
+    ],
+    [
+      "table",
+      [
+        [
+          "table_row",
+          true,
+          [
+            [
+              "table_cell",
+              [
+                [
+                  "text",
+                  "Paramètre"
+                ]
+              ]
+            ],
+            [
+              "table_cell",
+              [
+                [
+                  "text",
+                  "Application"
+                ]
+              ]
+            ],
+            [
+              "table_cell",
+              [
+                [
+                  "text",
+                  "Description"
+                ]
+              ]
+            ],
+            [
+              "table_cell",
+              [
+                [
+                  "text",
+                  "Exemple"
+                ]
+              ]
+            ]
+          ]
         ],
         [
           "table_row",
@@ -3921,7 +4642,7 @@
               [
                 [
                   "text",
-                  "Exécute uniquement les composants live-config répertoriés, dans l’ordre indiqué."
+                  "Exécute uniquement les composants de configuration active indiqués, dans l’ordre des composants."
                 ]
               ]
             ],
@@ -3975,7 +4696,7 @@
               [
                 [
                   "text",
-                  "Exécute tous les composants live-config, à l’exception de ceux répertoriés."
+                  "Exécute tous les composants de configuration active sauf ceux indiqués."
                 ]
               ]
             ],
@@ -4353,7 +5074,7 @@
               [
                 [
                   "text",
-                  "Définit le mot de passe de l’utilisateur en texte brut."
+                  "Définit le mot de passe utilisateur en texte brut."
                 ]
               ]
             ],
@@ -4407,7 +5128,7 @@
               [
                 [
                   "text",
-                  "Définit le mot de passe de l’utilisateur sous forme de hachage crypt."
+                  "Définit le mot de passe utilisateur sous forme de hachage crypt."
                 ]
               ]
             ],
@@ -4677,7 +5398,7 @@
               [
                 [
                   "text",
-                  "Définit les variantes de clavier, séparées par des virgules et correspondant aux dispositions."
+                  "Définit les variantes de clavier correspondant aux dispositions, séparées par des virgules."
                 ]
               ]
             ],
@@ -4785,7 +5506,7 @@
               [
                 [
                   "text",
-                  "Empêche live-config d’accorder les privilèges sudo et PolicyKit."
+                  "Empêche live-config d'accorder les privilèges sudo et PolicyKit."
                 ]
               ]
             ],
@@ -4839,7 +5560,7 @@
               [
                 [
                   "text",
-                  "Empêche live-config de configurer la connexion automatique en console et en mode graphique ; la configuration persistante existante n’est pas supprimée."
+                  "Empêche live-config de configurer la connexion automatique sur la console et en mode graphique ; la configuration persistante existante n'est pas supprimée."
                 ]
               ]
             ],
@@ -4893,7 +5614,7 @@
               [
                 [
                   "text",
-                  "Empêche uniquement la configuration de la connexion automatique en console ; la configuration persistante existante n’est pas supprimée."
+                  "Empêche uniquement la configuration de la connexion automatique sur la console ; la configuration persistante existante n'est pas supprimée."
                 ]
               ]
             ],
@@ -4947,7 +5668,7 @@
               [
                 [
                   "text",
-                  "Empêche uniquement la configuration de la connexion automatique en mode graphique ; la configuration persistante existante n’est pas supprimée."
+                  "Empêche uniquement la configuration de la connexion automatique en mode graphique ; la configuration persistante existante n'est pas supprimée."
                 ]
               ]
             ],
@@ -5001,7 +5722,7 @@
               [
                 [
                   "text",
-                  "Sélectionne un pilote Xorg au lieu de le détecter automatiquement."
+                  "Sélectionne un pilote Xorg au lieu de procéder à la détection automatique."
                 ]
               ]
             ],
@@ -5055,7 +5776,7 @@
               [
                 [
                   "text",
-                  "Définit la résolution Xorg au lieu de la détecter automatiquement."
+                  "Définit la résolution Xorg au lieu de procéder à la détection automatique."
                 ]
               ]
             ],
@@ -5123,7 +5844,7 @@
                 ],
                 [
                   "text",
-                  ", intègre les modifications de configuration au système live en cours d’exécution."
+                  ", intègre les modifications de configuration au système live en cours d'exécution."
                 ]
               ]
             ],
@@ -5177,7 +5898,7 @@
               [
                 [
                   "text",
-                  "Lie les répertoires utilisateur gérés à un support MiniOS accessible en écriture. Cette option est incompatible avec "
+                  "Lie les répertoires utilisateur gérés à un support MiniOS inscriptible. Cette option est incompatible avec "
                 ],
                 [
                   "span",
@@ -5191,7 +5912,7 @@
                 ],
                 [
                   "text",
-                  " et indisponible avec tout "
+                  " et indisponible avec tout mode "
                 ],
                 [
                   "span",
@@ -5205,7 +5926,7 @@
                 ],
                 [
                   "text",
-                  " mode ou lorsque la session de persistance active est chiffrée avec LUKS. Le chiffrement actif est déterminé à partir de la session en cours, et non de la demande de création "
+                  " ou lorsque la session de persistance active est chiffrée avec LUKS. Le chiffrement actif est déterminé à partir de la session en cours, et non de la demande de création "
                 ],
                 [
                   "span",
@@ -5273,7 +5994,7 @@
               [
                 [
                   "text",
-                  "Monte par liaison les répertoires utilisateur gérés depuis un support MiniOS accessible en écriture. Cette option est soumise aux mêmes restrictions concernant "
+                  "Monte les répertoires utilisateur gérés depuis un support MiniOS inscriptible à l'aide de montages bind. Cette option est soumise aux mêmes restrictions concernant "
                 ],
                 [
                   "span",
@@ -5355,7 +6076,7 @@
               [
                 [
                   "text",
-                  "Définit l’emplacement relatif au support utilisé par "
+                  "Définit l'emplacement relatif au support utilisé par "
                 ],
                 [
                   "span",
@@ -5489,55 +6210,6 @@
       ]
     ],
     [
-      "block",
-      "paragraph",
-      [
-        [
-          "text",
-          "Pour une création native sur FAT32/NTFS/exFAT ou en cas d’échec de la vérification POSIX, l’initrd privilégie DynBlk lorsqu’il est disponible et autorisé par Secure Boot ; sinon, il utilise DynFileFS. Ce mécanisme de repli ne modifie pas le mode de stockage d’une session existante. Avec un moteur de persistance Ventoy sélectionné, une demande de persistance utilise cette image ext4 unique au lieu de sessions numérotées ; les choix de session "
-        ],
-        [
-          "span",
-          "code",
-          [
-            [
-              "text",
-              "perchdir"
-            ]
-          ]
-        ],
-        [
-          "text",
-          " sont ignorés. Voir "
-        ],
-        [
-          "link",
-          "/reference/boot-process/Persistence-Internals.md",
-          null,
-          [
-            [
-              "text",
-              "Fonctionnement interne de la persistance"
-            ]
-          ]
-        ],
-        [
-          "text",
-          "."
-        ]
-      ]
-    ],
-    [
-      "block",
-      "paragraph",
-      [
-        [
-          "text",
-          "Lors d’un montage normal, l’utilitaire DynFileFS actuel convertit automatiquement sur place le format 400 ou 500 au format 600 si la taille de la partitionnement legacy est un nombre pair de Mio. Si elle est impaire, la conversion est refusée sans modification. Aucun paramètre de démarrage ne permet de sélectionner les anciens formats ni d’activer la conversion."
-        ]
-      ]
-    ],
-    [
       "heading",
       2,
       "considérations-de-sécurité",
@@ -5554,7 +6226,7 @@
       [
         [
           "text",
-          "La ligne de commande du noyau est en texte brut et généralement visible dans la configuration du chargeur de démarrage, "
+          "La ligne de commande du noyau est en texte clair et généralement visible dans la configuration du chargeur d’amorçage, "
         ],
         [
           "span",
@@ -5568,7 +6240,7 @@
         ],
         [
           "text",
-          " et les diagnostics. Ne placez pas de secrets réutilisables dans "
+          ", ainsi que dans les diagnostics. N’incluez pas de secrets réutilisables dans "
         ],
         [
           "span",
@@ -5610,7 +6282,7 @@
         ],
         [
           "text",
-          " correspondants, tout en considérant les hachages de mots de passe exposés comme des données sensibles."
+          " correspondants, tout en considérant les hachages de mots de passe exposés comme sensibles."
         ]
       ]
     ],
@@ -5620,7 +6292,7 @@
       [
         [
           "text",
-          "Les hooks s’exécutent avec les privilèges du code de démarrage. Un hook "
+          "Les hooks s’exécutent avec les privilèges du code d’amorçage. Un "
         ],
         [
           "span",
@@ -5634,7 +6306,7 @@
         ],
         [
           "text",
-          " ne chiffre pas le transport et n’authentifie pas le serveur ; toute personne capable de modifier le chemin réseau peut donc le remplacer. Utilisez uniquement des contenus et des mécanismes de distribution fiables ; n’utilisez pas de hook HTTP non authentifié pour un démarrage sensible du point de vue de la sécurité."
+          " hook ne bénéficie ni du chiffrement du transport ni de l’authentification du serveur. Toute personne capable de modifier le chemin réseau peut donc le remplacer. Utilisez uniquement des contenus et des mécanismes de distribution fiables ; n’utilisez pas de hook HTTP non authentifié pour un démarrage sensible du point de vue de la sécurité."
         ]
       ]
     ],
@@ -5644,7 +6316,7 @@
       [
         [
           "text",
-          "Séparez les commandes par des espaces. Consultez les pages de référence "
+          "Voir "
         ],
         [
           "span",
@@ -5652,13 +6324,13 @@
           [
             [
               "text",
-              "man bootparam"
+              "man 7 bootparam"
             ]
           ]
         ],
         [
           "text",
-          " pour découvrir d’autres paramètres du noyau communs à toutes les distributions Linux."
+          " pour connaître les paramètres généraux du noyau Linux."
         ]
       ]
     ],
@@ -5668,7 +6340,7 @@
       [
         [
           "text",
-          "Pour en savoir plus sur les paramètres live-config, consultez "
+          "Pour en savoir plus sur les paramètres de live-config, consultez "
         ],
         [
           "link",
@@ -5693,7 +6365,7 @@
       [
         [
           "text",
-          "Pour charger MiniOS via le réseau (PXE et image ISO HTTP), consultez "
+          "Pour charger MiniOS via le réseau (PXE et ISO HTTP), consultez "
         ],
         [
           "link",
@@ -5702,7 +6374,7 @@
           [
             [
               "text",
-              "Démarrage réseau"
+              "Amorçage réseau"
             ]
           ]
         ],
@@ -6198,7 +6870,7 @@
       ]
     ]
   ],
-  "plain_text": "Paramètres de démarrage\nUtiliser les paramètres de démarrage\nLes paramètres de démarrage personnalisent le démarrage de MiniOS. Séparez-les par des espaces sur la ligne de commande du noyau.\nSyslinux\nAppuyez sur Échap pendant la séquence de démarrage de MiniOS pour accéder au menu de démarrage.\nAppuyez sur Tab pour modifier les options de démarrage.\nSaisissez les paramètres, puis appuyez sur Entrée pour démarrer.\nGRUB\nAppuyez sur E dans le menu GRUB.\nModifiez les paramètres de démarrage à la fin de la ligne de commande.\nAppuyez sur F10 pour démarrer avec les nouveaux paramètres.\nParamètres de démarrage\nLa colonne Application distingue les paramètres généralement acceptés à chaque démarrage des réglages de compte destinés à la configuration initiale. Avec la persistance, les composants live-config ne s’exécutent généralement qu’une seule fois ; voir live-config.\nCe tableau est un aide-mémoire. La priorité des sources et les from= acceptées sont définies dans Découverte du système dans l’initrd, le filtrage des modules dans Chargement des modules dans l’initrd, la sélection de la persistance dans Persistance dans l’initrd, et les combinaisons prises en charge dans Modes de démarrage.\nParamètre | Application | Description | Exemple\nfrom | À chaque démarrage | Charge les données MiniOS depuis un répertoire, un chemin de périphérique pris en charge ou une image ISO. Les formes UUID, PARTUUID et de périphérique by-id ne sont pas analysées. Une http:// seule URL a priorité sur ip= et lance le démarrage réseau via httpfs2. | from=/minios/\nfrom=/Downloads/minios.iso\nfrom=http://domain.com/minios.iso\nfrom=/dev/sr0/minios\nfrom=/dev/disk/by-label/MyFlash/minios\nfrom=askdisk\nfrom=askdisk:customdir\nload | À chaque démarrage | Conserve les .sb candidats dont le chemin correspond à une expression régulière étendue non ancrée ; les virgules sont converties en alternatives, et une plage numérique ascendante complète fait l’objet d’une expansion spéciale. Filtre également toram=trim. Peut exclure des modules essentiels ou du noyau et empêcher le démarrage du système. | load=00-core\nload=core,kernel,firmware\nload=00,01,02\nload=00-03\nnoload | À chaque démarrage | Exclut les candidats dont le chemin correspond à une expression régulière étendue non ancrée, y compris dans toram=trim ; ce filtre est appliqué après load et peut exclure des modules essentiels ou du noyau. | noload=05-xfce-apps\nnoload=xfce-apps,firefox\nnoload=05,06\nnoload=04-06\nbext | À chaque démarrage | Définit l’extension du bundle. Valeur par défaut : sb. La coordination avec le noyau utilise toujours les noms littéraux .sb ; une extension personnalisée ne permet donc pas de coordonner le module 01-kernel. | bext=mymod\ntiming | À chaque démarrage | Active l’affichage des temps de démarrage. | timing\nunion | À chaque démarrage | Sélectionne le système de fichiers union. | union=aufs\nunion=overlayfs\nip | À chaque démarrage | Adresse statique pour le téléchargement réseau au démarrage. Format : <client-ip>:<server-ip>:<gateway-ip>:<netmask>[:<port>] (port HTTP PXE par défaut : 7529). La présence littérale de from=http://... a priorité sur ip= et utilise ses champs d’adressage ; sinon, toute valeur non vide de ip= force le téléchargement des données via PXE et ignore les supports locaux. Il ne s’agit pas de la configuration réseau de NetworkManager pour la session. Voir Démarrage réseau. | ip=192.168.1.10:192.168.1.1:192.168.1.1:255.255.255.0\ncache | À chaque démarrage | Taille du cache httpfs en Mio pour le démarrage réseau d’une image ISO HTTP (from=http://…). Voir Démarrage réseau. | cache=512\nrd.break | À chaque démarrage | Ouvre un shell de débogage à la fin de l’étape initramfs. | rd.break\nperchdir | À chaque démarrage | Sélectionne une session de persistance numérotée ou une action. resume ouvre la session compatible par défaut ; setup permet de choisir interactivement le backend de stockage, puis crée une nouvelle session numérotée ; new crée directement une nouvelle session à partir des paramètres demandés ou par défaut de perchmode, de chiffrement, de compression et de taille ; ask propose les sessions enregistrées et lance automatiquement la configuration si aucune n’existe. Un sélecteur numérique inexistant peut utiliser la valeur par défaut des métadonnées ; il ne réserve ni ne crée ce numéro. Un périphérique/chemin ou un askdisk permet de sélectionner un autre emplacement de persistance. Utilisez un suffixe séparé par deux-points pour indiquer un chemin personnalisé. Sans paramètre de persistance, MiniOS démarre normalement sans persistance. | perchdir=1\nperchdir=resume\nperchdir=setup\nperchdir=new\nperchdir=ask\nperchdir=/dev/sda1/changes\nperchdir=/dev/disk/by-label/MyFlash/changes\nperchdir=askdisk\nperchdir=askdisk:customdir\nperchsize | À chaque démarrage | Taille du conteneur logique pour dynfilefs, dynblk, vmdk et raw ; ne s’applique pas à native ni à squashfs. Un nombre seul ou une valeur M/MB est alloué en Mio ; les valeurs G/GB et T/TB sont converties en 1 000 et 1 000 000 Mio. En l’absence de taille explicite, les sessions DynFileFS, DynBlk et VMDK créées par initrd utilisent jusqu’à 16 Gio, et cette valeur par défaut est réduite si l’espace disponible restant après perchreserve est insuffisant. Les vérifications de capacité du backend s’appliquent toujours. DynBlk interroge la limite installée du backend à l’aide de dynblk limits --format dynblk (ou de --format vmdk pour VMDK) ; il n’existe pas de limite distincte de 512 Gio. DynFileFS et DynBlk allouent l’espace de données à la demande. Les demandes Raw sont plafonnées à 1 000 000 Mio et limitées par l’espace disponible après perchreserve ; Raw est limité à 4 000 Mio sur FAT32, avec ou sans chiffrement. Les nouveaux conteneurs Raw ont une taille par défaut de 4 000 Mio. Le Gestionnaire de sessions MiniOS définit par défaut une taille de 4 000 Mio pour les conteneurs DynFileFS créés manuellement, et de 16 Gio pour DynBlk/VMDK. Voir Persistance initrd pour en savoir plus sur le comportement de la mémoire et du stockage des backends. | perchsize=4000\nperchsize=32GB\nperchsize=512GB\nperchreserve | À chaque démarrage | Marge d’allocation et seuil d’avertissement de faible espace, en Mio. Cette valeur est soustraite lors du dimensionnement des nouveaux conteneurs ou de l’agrandissement des conteneurs existants, mais ne constitue pas un quota d’exécution et n’empêche pas les écritures ultérieures de remplir le périphérique. Valeur par défaut : 256 ; maximum : 4096. | perchreserve=512\nperchreserve=1024\nperchmode | À chaque démarrage | Mode de stockage persistant.\nnative (par défaut) : répertoire sur un système de fichiers POSIX accessible en écriture.\ndynfilefs: conteneur FUSE extensible au format 600, y compris sur FAT32, NTFS ou exFAT.\ndynblk: périphérique bloc noyau distinct au format 1, reposant sur des fichiers volumeNNN.db à allocation dynamique ; le numéro réel de /dev/dynblkN est attribué dynamiquement et plusieurs volumes peuvent coexister.\nvmdk: fichiers sparse fractionnés standard volume.vmdk / volume-sNNN.vmdk exposés par le pilote DynBlk ; sans compression. Nécessite la fonctionnalité initrd versionnéevmdk-session-v1 .\nraw: image ext4 de taille fixe.\nsquashfs: instantané compressé décompressé dans une couche supérieure reposant sur RAM. La configuration de l’initrd crée uniquement les métadonnées de génération zéro ; le système en cours d’exécution crée le premier instantané à la demande ou à l’arrêt. | perchmode=native\nperchmode=dynfilefs\nperchmode=dynblk\nperchmode=vmdk\nperchmode=raw\nperchmode=squashfs\nperchencrypt | Création uniquement | Couche de chiffrement facultative pour une nouvelle session raw, dynfilefs, dynblk, ou vmdk . perchencrypt=luks nécessite la fonctionnalité initramfs versionnéeluks-layer-v1 . Les sessions existantes déterminent leur chiffrement uniquement à partir de session_encryption[N], ce paramètre ne les réinterprète donc pas et ne les convertit pas. | perchmode=raw perchencrypt=luks\nperchmode=dynfilefs perchencrypt=luks\nperchmode=dynblk perchencrypt=luks\nperchcomp | Création uniquement | Sélectionne la compression du backend DynBlk pour une nouvelle session DynBlk : none, lz4, lz4hc, lzo, lzo-rle, zstd, deflate, ou 842. Le codec noyau sélectionné doit être disponible. Lorsque perchencrypt=luks encapsule DynBlk, MiniOS impose la compression DynBlk à none. VMDK ne prend pas en charge la compression : au démarrage, un codec autre quenone est ignoré avec un avertissement. | perchmode=dynblk perchcomp=lz4\nperchmode=dynblk perchcomp=zstd\nperch | À chaque démarrage | Active l’ancien mécanisme de reprise de la persistance. Contrairement à perchdir=resume, il ne crée pas automatiquement de remplacement compatible lorsqu’aucune session par défaut utilisable n’existe. | perch\ntoram | À chaque démarrage | Contrôle la copie des MiniOS données système vers RAM. Le mode Bare toram est full ; trim copie la configuration requise et l’ensemble de modules sélectionné, sans les données source sans rapport. La copie de la persistance est contrôlée séparément par perchtoram Lorsqu’une persistance est demandée et que perchtoram n’est pas spécifié, tout mode actif toram définit par défaut la copie de la persistance sur trim. Ne retirez le support qu’après avoir confirmé que la source d’origine, les boucles, les mappages et tout espace de stockage de persistance requis ont bien été détachés. | toram\ntoram=trim\ntoram=full\nperchtoram | À chaque démarrage avec persistance | off conserve l’espace de stockage d’origine ; trim copie la session sélectionnée Raw, DynFileFS, DynBlk, VMDK ou SquashFS ; full copie tous les conteneurs/clichés pris en charge et les métadonnées correspondantes. Par défaut : trim avec le système toram, sinon off. Cette option ne demande pas à elle seule la persistance. Les données natives ne sont pas copiées : une demande native RAM réussie démarre un nouveau conteneur vide, sauf lors d’une réinitialisation, qui désactive la copie. En cas d’échec de la copie, le fonctionnement sur le support de stockage est conservé. Les modifications apportées à RAM doivent être enregistrées dans l’espace de stockage inscriptible d’origine ou dans une nouvelle session. Ignoré si le backend Persistence Plugin Ventoy est sélectionné. | perchtoram=off\nperchtoram=trim\nperchtoram=full\ntext | À chaque démarrage | Démarre en mode console texte. | text\nautomount | À chaque démarrage | Active le montage automatique des périphériques de stockage. | automount\ndebug | À chaque démarrage | Active des diagnostics de démarrage supplémentaires. | debug\nnozram | À chaque démarrage | Désactive le swap zram. | nozram\nzramsize | À chaque démarrage | Définit la taille du swap zram en Mio. Si elle n’est pas indiquée, MiniOS la calcule à partir de la RAM totale. | zramsize=512\nzramsize=2048\nzramcomp | À chaque démarrage | Sélectionne lzo, lzo-rle, lz4, lz4hc, ou zstd ; la disponibilité dépend du noyau en cours d’exécution. Si aucune valeur n’est indiquée, la valeur par défaut du noyau est conservée. | zramcomp=lzo\nzramcomp=lz4\ndefault-target | À chaque démarrage | Définit la cible systemd par défaut. | default-target=multi-user\ndefault-target=rescue\nenable-services | À chaque démarrage | Active les services systemd spécifiés au démarrage. | enable-services=ssh,docker\nenable-services=ssh\ndisable-services | À chaque démarrage | Désactive les services systemd spécifiés au démarrage. | disable-services=apache2\ndisable-services=nginx\nnovirtres | À chaque démarrage | Désactive les changements automatiques de résolution d’écran dans les machines virtuelles. La résolution par défaut de XFCE est de 1280x800. | novirtres\nvirtres | À chaque démarrage | Définit la résolution d’écran de XFCE dans les machines virtuelles. | virtres=1920x1080\nvirtres=1024x768\ncomponents | À chaque démarrage | Exécute uniquement les composants live-config répertoriés, dans l’ordre indiqué. | components=hostname,user-setup,sudo\nnocomponents | À chaque démarrage | Exécute tous les composants live-config, à l’exception de ceux répertoriés. | nocomponents=anacron,apport\nhostname | À chaque démarrage | Définit le nom d’hôte du système. | hostname=minios\nusername | Configuration initiale | Définit le nom d’utilisateur créé pour la connexion automatique. | username=live\nuser-default-groups | Configuration initiale | Définit les groupes par défaut de l’utilisateur créé. | user-default-groups=audio,cdrom,video\nuser-fullname | Configuration initiale | Définit le nom complet de l’utilisateur créé. | user-fullname=\"MiniOS Live User\"\nroot-password | Configuration initiale | Définit le mot de passe root en texte brut. | root-password=toor\nroot-password-crypted | Configuration initiale | Définit le mot de passe root sous forme de hachage crypt. | root-password-crypted=$y$j9T$...\nuser-password | Configuration initiale | Définit le mot de passe de l’utilisateur en texte brut. | user-password=live\nuser-password-crypted | Configuration initiale | Définit le mot de passe de l’utilisateur sous forme de hachage crypt. | user-password-crypted=$y$j9T$...\nlocales | À chaque démarrage | Définit une ou plusieurs paramètres régionaux du système. | locales=en_US.UTF-8\ntimezone | À chaque démarrage | Définit le fuseau horaire du système. | timezone=Europe/Berlin\nkeyboard-model | À chaque démarrage | Définit le modèle de clavier. | keyboard-model=pc105\nkeyboard-layouts | À chaque démarrage | Définit les dispositions de clavier, séparées par des virgules. | keyboard-layouts=us,de\nkeyboard-variants | À chaque démarrage | Définit les variantes de clavier, séparées par des virgules et correspondant aux dispositions. | keyboard-variants=,dvorak\nkeyboard-options | À chaque démarrage | Définit les options du clavier. | keyboard-options=grp:alt_shift_toggle\nnoroot | Configuration initiale | Empêche live-config d’accorder les privilèges sudo et PolicyKit. | noroot\nnoautologin | À chaque démarrage | Empêche live-config de configurer la connexion automatique en console et en mode graphique ; la configuration persistante existante n’est pas supprimée. | noautologin\nnottyautologin | À chaque démarrage | Empêche uniquement la configuration de la connexion automatique en console ; la configuration persistante existante n’est pas supprimée. | nottyautologin\nnox11autologin | À chaque démarrage | Empêche uniquement la configuration de la connexion automatique en mode graphique ; la configuration persistante existante n’est pas supprimée. | nox11autologin\nxorg-driver | À chaque démarrage | Sélectionne un pilote Xorg au lieu de le détecter automatiquement. | xorg-driver=nouveau\nxorg-resolution | À chaque démarrage | Définit la résolution Xorg au lieu de la détecter automatiquement. | xorg-resolution=1920x1080\nmodule-mode | À chaque démarrage | Avec merged, intègre les modifications de configuration au système live en cours d’exécution. | module-mode=merged\nlink-user-dirs | À chaque démarrage | Lie les répertoires utilisateur gérés à un support MiniOS accessible en écriture. Cette option est incompatible avec bind-user-dirs et indisponible avec tout toram mode ou lorsque la session de persistance active est chiffrée avec LUKS. Le chiffrement actif est déterminé à partir de la session en cours, et non de la demande de création perchencrypt. | link-user-dirs\nbind-user-dirs | À chaque démarrage | Monte par liaison les répertoires utilisateur gérés depuis un support MiniOS accessible en écriture. Cette option est soumise aux mêmes restrictions concernant toram et le chiffrement de la session active que link-user-dirs. | bind-user-dirs\nuser-dirs-path | À chaque démarrage | Définit l’emplacement relatif au support utilisé par link-user-dirs ou bind-user-dirs. Valeur par défaut : /minios/userdata. | user-dirs-path=/minios/userdata\nhooks | À chaque démarrage | Récupère et exécute des hooks depuis le système de fichiers, le support live ou des URL prises en charge par wget. | hooks=filesystem\nhooks=http://example.com/script.sh\nPour une création native sur FAT32/NTFS/exFAT ou en cas d’échec de la vérification POSIX, l’initrd privilégie DynBlk lorsqu’il est disponible et autorisé par Secure Boot ; sinon, il utilise DynFileFS. Ce mécanisme de repli ne modifie pas le mode de stockage d’une session existante. Avec un moteur de persistance Ventoy sélectionné, une demande de persistance utilise cette image ext4 unique au lieu de sessions numérotées ; les choix de session perchdir sont ignorés. Voir Fonctionnement interne de la persistance.\nLors d’un montage normal, l’utilitaire DynFileFS actuel convertit automatiquement sur place le format 400 ou 500 au format 600 si la taille de la partitionnement legacy est un nombre pair de Mio. Si elle est impaire, la conversion est refusée sans modification. Aucun paramètre de démarrage ne permet de sélectionner les anciens formats ni d’activer la conversion.\nConsidérations de sécurité\nLa ligne de commande du noyau est en texte brut et généralement visible dans la configuration du chargeur de démarrage, /proc/cmdline et les diagnostics. Ne placez pas de secrets réutilisables dans root-password= ni dans user-password=. Préférez les paramètres *-crypted correspondants, tout en considérant les hachages de mots de passe exposés comme des données sensibles.\nLes hooks s’exécutent avec les privilèges du code de démarrage. Un hook http:// ne chiffre pas le transport et n’authentifie pas le serveur ; toute personne capable de modifier le chemin réseau peut donc le remplacer. Utilisez uniquement des contenus et des mécanismes de distribution fiables ; n’utilisez pas de hook HTTP non authentifié pour un démarrage sensible du point de vue de la sécurité.\nSéparez les commandes par des espaces. Consultez les pages de référence man bootparam pour découvrir d’autres paramètres du noyau communs à toutes les distributions Linux.\nPour en savoir plus sur les paramètres live-config, consultez live-config.\nPour charger MiniOS via le réseau (PXE et image ISO HTTP), consultez Démarrage réseau.\nParamètres de cache et de journal des sessions persistantes\nParamètre | Application | Description | Exemple\nlog-storage ou live-config.log-storage | À chaque démarrage avec une persistance validée | persistent (par défaut) ou volatile. En mode volatile, journald utilise jusqu’à 32 Mio et le système /var/log de fichiers ordinaire utilise un tmpfs de 32 Mio. Les diagnostics de démarrage sont conservés séparément ; avec une persistance durable, ils restent sur le stockage. Un système de fichiers de journalisation RAM plein ne déborde pas sur la clé USB. | log-storage=volatile\napt-cache ou live-config.apt-cache | À chaque démarrage avec une persistance validée | persistent (par défaut) ou volatile pour /var/cache/apt/archives. Le tmpfs fait 256 Mio si au moins 1 Gio est disponible, ou 512 Mio si au moins 2 Gio sont disponibles. Un swap autre que zRAM le désactive ; les téléchargements volumineux peuvent le saturer. Les listes de dépôts et l’état de dpkg restent dans la couche de session. | apt-cache=volatile\nbrowser-cache ou live-config.browser-cache | À chaque démarrage avec une persistance validée | persistent (par défaut) ou volatile. Si au moins 1 Gio est disponible et qu’il n’y a pas de swap autre que zRAM, les répertoires de cache standard des navigateurs de l’utilisateur live partagent un tmpfs de 512 Mio. Une règle Firefox gérée désactive la mise en cache sur disque en l’absence d’autres fichiers de règles. Les profils et les autres caches restent dans la couche de session. | browser-cache=volatile\nLes trois paramètres de stratégie de stockage sont analysés par minios-boot avant le système d’initialisation normal, et non par le sélecteur de persistance précoce. Ils n’activent pas perch. Ils nécessitent une activation réussie sur un stockage durable ou une session inscriptible RAM avec des informations ram-origin protégées ; ils ne garantissent pas la durabilité des modifications RAM sans enregistrement. Un initrd compatible annonce perch-storage-v1 à l’adresse /run/initramfs/etc/minios-initramfs-storage. Configurator et config.conf proposent les mêmes options ; voir Performances pour connaître les limites, les priorités et les restrictions liées à l’installation du navigateur.",
+  "plain_text": "Paramètres de démarrage\nComment utiliser les paramètres de démarrage\nModifiez la ligne de commande du noyau dans le menu de démarrage pour modifier un démarrage. Séparez les paramètres par des espaces. Après le démarrage, cat /proc/cmdline indique ce que le chargeur d’amorçage a transmis.\nLa même ligne contrôle plusieurs étapes. L’initramfs détecte le système, sélectionne les modules et active la persistance. minios-boot applique les règles de stockage précoces une fois la racine live assemblée. live-config configure le système en cours d’exécution, notamment les comptes et le réseau filaire. Par exemple, ip= indique à l’initramfs d’utiliser le réseau pour charger MiniOS; utilisez network-method= pour configurer Ethernet une fois MiniOS chargé. Placer from= ou perchdir= dans LIVE_CONFIG_CMDLINE intervient trop tard pour modifier la source de démarrage ou la session.\nSyslinux\nAppuyez sur Échap pendant la séquence de démarrage de MiniOS pour accéder au menu de démarrage.\nAppuyez sur Tab pour modifier les options de démarrage.\nSaisissez les paramètres, puis appuyez sur Entrée pour démarrer.\nGRUB\nAppuyez sur E dans le menu GRUB.\nModifiez les paramètres de démarrage à la fin de la ligne de commande.\nAppuyez sur F10 pour démarrer avec les nouveaux paramètres.\nParamètres de démarrage\nLa colonne « Application » distingue les paramètres généralement acceptés à chaque démarrage des paramètres de compte destinés à la configuration initiale. Lorsque la persistance est activée, les composants live-config ne s’exécutent généralement qu’une seule fois ; voir live-config.\nCe tableau est un aide-mémoire. La priorité des sources et les from= acceptées sont définies dans Découverte du système dans l’initrd, le filtrage des modules dans Chargement des modules dans l’initrd, le choix de la persistance dans Persistance dans l’initrd, et les combinaisons prises en charge dans Modes de démarrage.\nDémarrage en mode live, source et persistance\nParamètre | Application | Description | Exemple\nboot=live | Démarrage en mode live | À conserver dans les entrées de démarrage personnalisées MiniOS. Le module Dracut MiniOS l’utilise pour sélectionner la racine live, et live-config l’utilise pour activer la configuration live. Ne demande pas de persistance. | boot=live\nfrom | À chaque démarrage | Charge les données MiniOS depuis un répertoire, un chemin de périphérique pris en charge ou une image ISO. Les formats UUID, PARTUUID et les chemins de périphériques by-id ne sont pas analysés. Seule une http:// seule URL a priorité sur ip= et lance le démarrage réseau via httpfs2. | from=/minios/\nfrom=/Downloads/minios.iso\nfrom=http://domain.com/minios.iso\nfrom=/dev/sr0/minios\nfrom=/dev/disk/by-label/MyFlash/minios\nfrom=askdisk\nfrom=askdisk:customdir\nbootuuid | Détection locale sans from= ni réseau | Indique l’UUID du système de fichiers du périphérique de démarrage privilégié. MiniOS le recherche avec blkid -U, en essayant d’abord un mappage Ventoy actif, puis le périphérique privilégié, puis les candidats habituels. Ce n’est pas un chemin from=UUID. | bootuuid=1234-ABCD\nload | À chaque démarrage | Ne conserve que les .sb candidats dont le chemin correspond à une expression régulière étendue non ancrée ; les virgules sont interprétées comme une alternative et une plage numérique croissante complète fait l’objet d’une expansion spéciale. Filtre également toram=trim. Peut exclure des modules essentiels ou du noyau et rendre le système impossible à démarrer. | load=00-core\nload=core,kernel,firmware\nload=00,01,02\nload=00-03\nnoload | À chaque démarrage | Exclut les candidats dont le chemin correspond à une expression régulière étendue non ancrée, y compris parmi toram=trim ; ce filtre est appliqué après load et peut exclure des modules essentiels ou du noyau. | noload=05-xfce-apps\nnoload=xfce-apps,firefox\nnoload=05,06\nnoload=04-06\nbext | À chaque démarrage | Définit l’extension du bundle. Valeur par défaut : sb. La coordination avec le noyau utilise toujours des noms .sb littéraux ; une extension personnalisée ne peut donc pas coordonner le module 01-kernel. | bext=mymod\ntiming | À chaque démarrage | Active l’affichage de la durée du démarrage. | timing\nunion | À chaque démarrage | Sélectionne le système de fichiers union. | union=aufs\nunion=overlayfs\nip | À chaque démarrage | Adresse statique pour le téléchargement réseau précoce. Format : <client-ip>:<server-ip>:<gateway-ip>:<netmask>[:<port>] (port HTTP PXE par défaut : 7529). Une from=http://... a priorité sur ip= et fournit ses paramètres d’adressage ; sinon, toute valeur non vide de ip= force le téléchargement des données PXE et ignore les supports locaux. Il ne s’agit pas de la configuration NetworkManager de la session. Voir Démarrage réseau. | ip=192.168.1.10:192.168.1.1:192.168.1.1:255.255.255.0\ncache | À chaque démarrage | Taille du cache httpfs en Mio pour le démarrage réseau HTTP ISO (from=http://…). Voir Démarrage réseau. | cache=512\nrd.break | À chaque démarrage | Ouvre un shell de débogage à la fin de l’étape initramfs. | rd.break\nperchdir | À chaque démarrage | Sélectionne une session de persistance numérotée ou une action. resume ouvre la session compatible par défaut ; setup permet de choisir interactivement le backend de stockage, puis crée une nouvelle session numérotée ; new crée directement une nouvelle session à partir des paramètres demandés ou par défaut de perchmode, de chiffrement, de compression et de taille ; ask propose les sessions enregistrées et lance automatiquement la configuration si aucune n’existe. Un sélecteur numérique inexistant peut revenir à la valeur par défaut des métadonnées ; il ne réserve ni ne crée ce numéro. Un périphérique/chemin ou un askdisk permet de sélectionner un autre emplacement de persistance. Utilisez un suffixe séparé par deux-points pour indiquer un chemin personnalisé. En l’absence de paramètre de persistance, MiniOS démarre proprement. | perchdir=1\nperchdir=resume\nperchdir=setup\nperchdir=new\nperchdir=ask\nperchdir=/dev/sda1/changes\nperchdir=/dev/disk/by-label/MyFlash/changes\nperchdir=askdisk\nperchdir=askdisk:customdir\nperchsize | À chaque démarrage | Taille du conteneur logique pour dynfilefs, dynblk, vmdk et raw ; ne s’applique pas à native ni à squashfs. Une valeur numérique seule ou une valeur M/MB est allouée en Mio ; G/GB et T/TB sont converties en 1 000 et 1 000 000 Mio. Sans taille explicite, les sessions DynFileFS et DynBlk créées par initrd, ainsi que les sessions VMDK, utilisent jusqu’à 16 Gio ; cette valeur par défaut est réduite si l’espace disponible après perchreserve est inférieur. Les vérifications de capacité du backend restent applicables. DynBlk interroge la limite du backend installé à l’aide de dynblk limits --format dynblk (ou --format vmdk pour VMDK) ; il n’existe pas de plafond distinct de 512 Gio. DynFileFS et DynBlk allouent les données à la demande. Les demandes Raw sont plafonnées à 1 000 000 Mio et limitées par l’espace disponible après perchreserve ; Raw est limité à 4 000 Mio sur FAT32, avec ou sans chiffrement. Les nouveaux conteneurs Raw font 4 000 Mio par défaut. Le Gestionnaire de sessions MiniOS attribue par défaut 4 000 Mio aux conteneurs DynFileFS créés manuellement et 16 Gio aux conteneurs DynBlk/VMDK. Voir Persistance initrd pour en savoir plus sur le comportement de la mémoire et du stockage du backend. | perchsize=4000\nperchsize=32GB\nperchsize=512GB\nperchreserve | À chaque démarrage | Marge d’allocation et seuil d’avertissement en cas d’espace insuffisant, en Mio. Cette valeur est déduite lors du dimensionnement des conteneurs nouvellement créés ou agrandis, mais ne constitue pas un quota à l’exécution et n’empêche pas les écritures ultérieures de remplir le périphérique. Valeur par défaut : 256 ; maximum : 4 096. | perchreserve=512\nperchreserve=1024\nperchmode | À chaque démarrage | Mode de stockage de la persistance.\nnative (par défaut) : un répertoire sur un système de fichiers POSIX accessible en écriture.\ndynfilefs: un conteneur FUSE extensible au format 600, y compris sur FAT32, NTFS ou exFAT.\ndynblk: un périphérique bloc noyau distinct au format 1, reposant sur des fichiers volumeNNN.db à allocation dynamique ; le numéro /dev/dynblkN est attribué dynamiquement et plusieurs volumes peuvent coexister.\nvmdk: des fichiers volume.vmdk / volume-sNNN.vmdk sparse fractionnés standard, exposés par le pilote DynBlk ; sans compression. Nécessite la capacité initrd versionnée vmdk-session-v1.\nraw: une image ext4 de taille fixe.\nsquashfs: un instantané compressé décompressé dans une couche supérieure reposant sur RAM. La configuration initrd crée uniquement les métadonnées de la génération zéro ; le système en cours d’exécution crée le premier instantané à la demande ou à l’arrêt. | perchmode=native\nperchmode=dynfilefs\nperchmode=dynblk\nperchmode=vmdk\nperchmode=raw\nperchmode=squashfs\nperchencrypt | À la création uniquement | Couche de chiffrement facultative pour une nouvelle raw, dynfilefs, dynblk, ou vmdk session. perchencrypt=luks nécessite la fonctionnalité initramfs versionnée. luks-layer-v1Les sessions existantes tirent leur chiffrement uniquement de session_encryption[N], ce paramètre ne les réinterprète ni ne les convertit. | perchmode=raw perchencrypt=luks\nperchmode=dynfilefs perchencrypt=luks\nperchmode=dynblk perchencrypt=luks\nperchcomp | À la création uniquement | Sélectionne la compression backend DynBlk pour une session DynBlk nouvellement créée : none, lz4, lz4hc, lzo, lzo-rle, zstd, deflate, ou 842. Le codec du noyau sélectionné doit être disponible. Lorsque perchencrypt=luks encapsule DynBlk, MiniOS impose la compression DynBlk à none. VMDK ne prend pas en charge la compression : au démarrage, un codec autre quenone est ignoré avec un avertissement. | perchmode=dynblk perchcomp=lz4\nperchmode=dynblk perchcomp=zstd\nperch | À chaque démarrage | Active le chemin de reprise de persistance hérité. Contrairement à perchdir=resume, cette option ne crée pas automatiquement de remplacement compatible lorsqu'aucune session par défaut utilisable n'existe. | perch\ntoram | À chaque démarrage | Contrôle la copie de MiniOS du système vers RAM. Bare toram seul signifie full; trimcopie la configuration requise et l'ensemble des modules sélectionnés, sans les données source sans rapport. La copie de la persistance est contrôlée séparément par perchtoram. Lorsque la persistance est demandée et que perchtoram n'est pas spécifié, tout mode toram définit par défaut la copie de la persistance sur trim. Ne retirez le support qu'après avoir confirmé que la source d'origine, les boucles, les mappages et tout stockage de persistance requis ont été correctement détachés. | toram\ntoram=trim\ntoram=full\nperchtoram | À chaque démarrage avec persistance | off conserve le stockage d'origine ; trim copie la session sélectionnée Raw, DynFileFS, DynBlk, VMDK ou SquashFS ; fullcopie tous les conteneurs/clichés pris en charge ainsi que les métadonnées correspondantes. Valeur par défaut : trim avec le système toram, sinon off. Cette option ne demande pas la persistance à elle seule. Les données natives ne sont pas copiées : une demande native RAM réussie démarre un nouveau conteneur vide, sauf lors d'une réinitialisation, qui désactive la copie. En cas d'échec de la copie, l'opération sur le stockage se poursuit. Toute modification de RAM doit être enregistrée dans le stockage inscriptible d'origine ou dans une nouvelle session. Ignoré avec le backend du plugin de persistance Ventoy sélectionné. | perchtoram=off\nperchtoram=trim\nperchtoram=full\nPour une création native sur FAT32/NTFS/exFAT ou en cas d’échec de la sonde POSIX, l’initrd privilégie DynBlk lorsqu’il est disponible et autorisé par Secure Boot ; sinon, il utilise DynFileFS. Ce mécanisme de repli ne modifie pas le mode de stockage d’une session existante. Si un backend Persistence Plugin Ventoy est sélectionné, une demande de persistance utilise cette image ext4 unique au lieu de sessions numérotées ;perchdir les choix de session sont ignorés. Voir Fonctionnement interne de la persistance. |  |  |\nLors d’un montage normal, l’utilitaire DynFileFS actuel convertit automatiquement le format 400 ou 500 en format 600 sur place si la taille de la partition héritée est un nombre pair de Mio. Une partition de taille impaire en Mio est refusée sans modification. Aucun paramètre de démarrage ne permet de sélectionner les anciens formats ni d’activer la conversion.\nConsole, appareils et services\nParamètre | Application | Description | Exemple\ntext | À chaque démarrage | Démarre en mode console texte. | text\nautomount | À chaque démarrage | Active le montage automatique des périphériques de stockage. | automount\nnoautomount | Événements de périphériques après le démarrage | Fait en sorte que minios-automount ignore les événements de périphériques, même lorsque automount est également présent. Cela ne désactive pas tous les montages : l’initramfs recherche séparément le texte automount (également présent dans noautomount) lors de la génération de /etc/fstab. | noautomount\ndebug | À chaque démarrage | Active des diagnostics de démarrage supplémentaires. | debug\nnozram | À chaque démarrage | Désactive le swap zram. | nozram\nzramsize | À chaque démarrage | Définit la taille du swap zram en Mio. Si cette valeur est omise, MiniOS la calcule à partir de la quantité totale de RAM. | zramsize=512\nzramsize=2048\nzramcomp | À chaque démarrage | Sélectionne lzo, lzo-rle, lz4, lz4hc, ou zstd ; la disponibilité dépend du noyau utilisé. Si aucune valeur n’est indiquée, la valeur par défaut du noyau est conservée. | zramcomp=lzo\nzramcomp=lz4\ndefault-target | À chaque démarrage | Définit la cible systemd par défaut. | default-target=multi-user\ndefault-target=rescue\nenable-services | À chaque démarrage | Active les services systemd spécifiés au démarrage. | enable-services=ssh,docker\nenable-services=ssh\ndisable-services | À chaque démarrage | Désactive les services systemd spécifiés au démarrage. | disable-services=apache2\ndisable-services=nginx\nnovirtres | À chaque démarrage | Désactive les changements automatiques de résolution d’écran dans les machines virtuelles. La résolution par défaut de XFCE est de 1280x800. | novirtres\nvirtres | À chaque démarrage | Définit la résolution d’écran de XFCE dans les machines virtuelles. | virtres=1920x1080\nvirtres=1024x768\nConfiguration active une fois la racine assemblée\nCes options sont utilisées par live-config. Le tableau utilise des noms abrégés ; la référence à la configuration active indique les noms correspondants, les variables de configuration et les conditions propres à chaque composant. Le fait de repasser une option ne relance pas nécessairement un composant déjà exécuté dans une session persistante.live-config.\nParamètre | Application | Description | Exemple\ncomponents | À chaque démarrage | Exécute uniquement les composants de configuration active indiqués, dans l’ordre des composants. | components=hostname,user-setup,sudo\nnocomponents | À chaque démarrage | Exécute tous les composants de configuration active sauf ceux indiqués. | nocomponents=anacron,apport\nhostname | À chaque démarrage | Définit le nom d’hôte du système. | hostname=minios\nusername | Configuration initiale | Définit le nom d’utilisateur créé pour la connexion automatique. | username=live\nuser-default-groups | Configuration initiale | Définit les groupes par défaut de l’utilisateur créé. | user-default-groups=audio,cdrom,video\nuser-fullname | Configuration initiale | Définit le nom complet de l’utilisateur créé. | user-fullname=\"MiniOS Live User\"\nroot-password | Configuration initiale | Définit le mot de passe root en texte brut. | root-password=toor\nroot-password-crypted | Configuration initiale | Définit le mot de passe root sous forme de hachage crypt. | root-password-crypted=$y$j9T$...\nuser-password | Configuration initiale | Définit le mot de passe utilisateur en texte brut. | user-password=live\nuser-password-crypted | Configuration initiale | Définit le mot de passe utilisateur sous forme de hachage crypt. | user-password-crypted=$y$j9T$...\nlocales | À chaque démarrage | Définit une ou plusieurs paramètres régionaux du système. | locales=en_US.UTF-8\ntimezone | À chaque démarrage | Définit le fuseau horaire du système. | timezone=Europe/Berlin\nkeyboard-model | À chaque démarrage | Définit le modèle de clavier. | keyboard-model=pc105\nkeyboard-layouts | À chaque démarrage | Définit les dispositions de clavier, séparées par des virgules. | keyboard-layouts=us,de\nkeyboard-variants | À chaque démarrage | Définit les variantes de clavier correspondant aux dispositions, séparées par des virgules. | keyboard-variants=,dvorak\nkeyboard-options | À chaque démarrage | Définit les options du clavier. | keyboard-options=grp:alt_shift_toggle\nnoroot | Configuration initiale | Empêche live-config d'accorder les privilèges sudo et PolicyKit. | noroot\nnoautologin | À chaque démarrage | Empêche live-config de configurer la connexion automatique sur la console et en mode graphique ; la configuration persistante existante n'est pas supprimée. | noautologin\nnottyautologin | À chaque démarrage | Empêche uniquement la configuration de la connexion automatique sur la console ; la configuration persistante existante n'est pas supprimée. | nottyautologin\nnox11autologin | À chaque démarrage | Empêche uniquement la configuration de la connexion automatique en mode graphique ; la configuration persistante existante n'est pas supprimée. | nox11autologin\nxorg-driver | À chaque démarrage | Sélectionne un pilote Xorg au lieu de procéder à la détection automatique. | xorg-driver=nouveau\nxorg-resolution | À chaque démarrage | Définit la résolution Xorg au lieu de procéder à la détection automatique. | xorg-resolution=1920x1080\nmodule-mode | À chaque démarrage | Avec merged, intègre les modifications de configuration au système live en cours d'exécution. | module-mode=merged\nlink-user-dirs | À chaque démarrage | Lie les répertoires utilisateur gérés à un support MiniOS inscriptible. Cette option est incompatible avec bind-user-dirs et indisponible avec tout mode toram ou lorsque la session de persistance active est chiffrée avec LUKS. Le chiffrement actif est déterminé à partir de la session en cours, et non de la demande de création perchencrypt. | link-user-dirs\nbind-user-dirs | À chaque démarrage | Monte les répertoires utilisateur gérés depuis un support MiniOS inscriptible à l'aide de montages bind. Cette option est soumise aux mêmes restrictions concernant toram et le chiffrement de la session active que link-user-dirs. | bind-user-dirs\nuser-dirs-path | À chaque démarrage | Définit l'emplacement relatif au support utilisé par link-user-dirs ou bind-user-dirs. Valeur par défaut : /minios/userdata. | user-dirs-path=/minios/userdata\nhooks | À chaque démarrage | Récupère et exécute des hooks depuis le système de fichiers, le support live ou des URL prises en charge par wget. | hooks=filesystem\nhooks=http://example.com/script.sh\nConsidérations de sécurité\nLa ligne de commande du noyau est en texte clair et généralement visible dans la configuration du chargeur d’amorçage, /proc/cmdline, ainsi que dans les diagnostics. N’incluez pas de secrets réutilisables dans root-password= ni dans user-password=. Préférez les paramètres *-crypted correspondants, tout en considérant les hachages de mots de passe exposés comme sensibles.\nLes hooks s’exécutent avec les privilèges du code d’amorçage. Un http:// hook ne bénéficie ni du chiffrement du transport ni de l’authentification du serveur. Toute personne capable de modifier le chemin réseau peut donc le remplacer. Utilisez uniquement des contenus et des mécanismes de distribution fiables ; n’utilisez pas de hook HTTP non authentifié pour un démarrage sensible du point de vue de la sécurité.\nVoir man 7 bootparam pour connaître les paramètres généraux du noyau Linux.\nPour en savoir plus sur les paramètres de live-config, consultez live-config.\nPour charger MiniOS via le réseau (PXE et ISO HTTP), consultez Amorçage réseau.\nParamètres de cache et de journal des sessions persistantes\nParamètre | Application | Description | Exemple\nlog-storage ou live-config.log-storage | À chaque démarrage avec une persistance validée | persistent (par défaut) ou volatile. En mode volatile, journald utilise jusqu’à 32 Mio et le système /var/log de fichiers ordinaire utilise un tmpfs de 32 Mio. Les diagnostics de démarrage sont conservés séparément ; avec une persistance durable, ils restent sur le stockage. Un système de fichiers de journalisation RAM plein ne déborde pas sur la clé USB. | log-storage=volatile\napt-cache ou live-config.apt-cache | À chaque démarrage avec une persistance validée | persistent (par défaut) ou volatile pour /var/cache/apt/archives. Le tmpfs fait 256 Mio si au moins 1 Gio est disponible, ou 512 Mio si au moins 2 Gio sont disponibles. Un swap autre que zRAM le désactive ; les téléchargements volumineux peuvent le saturer. Les listes de dépôts et l’état de dpkg restent dans la couche de session. | apt-cache=volatile\nbrowser-cache ou live-config.browser-cache | À chaque démarrage avec une persistance validée | persistent (par défaut) ou volatile. Si au moins 1 Gio est disponible et qu’il n’y a pas de swap autre que zRAM, les répertoires de cache standard des navigateurs de l’utilisateur live partagent un tmpfs de 512 Mio. Une règle Firefox gérée désactive la mise en cache sur disque en l’absence d’autres fichiers de règles. Les profils et les autres caches restent dans la couche de session. | browser-cache=volatile\nLes trois paramètres de stratégie de stockage sont analysés par minios-boot avant le système d’initialisation normal, et non par le sélecteur de persistance précoce. Ils n’activent pas perch. Ils nécessitent une activation réussie sur un stockage durable ou une session inscriptible RAM avec des informations ram-origin protégées ; ils ne garantissent pas la durabilité des modifications RAM sans enregistrement. Un initrd compatible annonce perch-storage-v1 à l’adresse /run/initramfs/etc/minios-initramfs-storage. Configurator et config.conf proposent les mêmes options ; voir Performances pour connaître les limites, les priorités et les restrictions liées à l’installation du navigateur.",
   "product_kind": "minios-markup-document",
   "schema_version": 1
 }

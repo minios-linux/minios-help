@@ -56,9 +56,9 @@
       "title": "Di Drive USB MiniOS Anda"
     },
     {
-      "anchor": "di-sistem-yang-sedang-berjalan",
+      "anchor": "dalam-sistem-yang-sedang-berjalan",
       "level": 3,
-      "title": "Di Sistem yang Sedang Berjalan"
+      "title": "Dalam Sistem yang Sedang Berjalan"
     },
     {
       "anchor": "mengedit-file-konfigurasi",
@@ -1414,11 +1414,11 @@
     [
       "heading",
       3,
-      "di-sistem-yang-sedang-berjalan",
+      "dalam-sistem-yang-sedang-berjalan",
       [
         [
           "text",
-          "Di Sistem yang Sedang Berjalan"
+          "Dalam Sistem yang Sedang Berjalan"
         ]
       ]
     ],
@@ -1487,13 +1487,41 @@
                   [
                     [
                       "text",
-                      "Direktori data MiniOS:"
+                      "Direktori data MiniOS yang aktif:"
                     ]
                   ]
                 ],
                 [
                   "text",
-                  " "
+                  " jalankan "
+                ],
+                [
+                  "span",
+                  "code",
+                  [
+                    [
+                      "text",
+                      "minios-data-path"
+                    ]
+                  ]
+                ],
+                [
+                  "text",
+                  ". Boot khusus "
+                ],
+                [
+                  "span",
+                  "code",
+                  [
+                    [
+                      "text",
+                      "from="
+                    ]
+                  ]
+                ],
+                [
+                  "text",
+                  " atau boot RAM dapat memilih tree yang berbeda dari "
                 ],
                 [
                   "span",
@@ -1504,6 +1532,10 @@
                       "/run/initramfs/memory/data/minios/"
                     ]
                   ]
+                ],
+                [
+                  "text",
+                  ". Agar perubahan menu tetap berlaku setelah reboot, edit konfigurasi pada media boot yang dapat ditulis, bukan salinan RAM-nya."
                 ]
               ]
             ]
@@ -1763,7 +1795,7 @@
       ]
     ]
   ],
-  "plain_text": "Menyesuaikan menu boot\nMenu boot MiniOS menyediakan pilihan praktis untuk mode boot live yang umum. Panduan ini menjelaskan cara memilih dan mengedit pilihan tersebut.\nRingkasan\nImage MiniOS dapat menggunakan GRUB atau Syslinux, bergantung pada firmware, tata letak image, dan build. Struktur menu, tombol untuk mengedit, penanganan bahasa, dan pilihan yang tersedia mungkin berbeda. Pada akhirnya, bootloader meneruskan baris perintah kernel ke initrd yang sama; lihat Mode boot untuk mengetahui perilaku sumber, persistensi, RAM-copy, dan ketergantungan pada media.\nOpsi Menu Boot\nImage yang disediakan biasanya menampilkan pilihan dengan fungsi berikut, meskipun judul, ketersediaan, urutan, dan pilihan default dapat berbeda antar-image:\nPilihan menu | Pemilih initrd yang umum | Fungsi\nMulai MiniOS | perchdir=resume | Coba sesi kompatibel default dan izinkan pembuatan pengganti dalam kondisi yang dijelaskan.\nMulai sesi baru | perchdir=setup | Buka pemilih backend persistensi, lalu buat sesi bernomor tambahan tanpa mengubah sesi yang sudah ada.\nPilih sesi yang disimpan | perchdir=ask | Pilih sesi tersimpan yang sudah ada secara interaktif; jika penyimpanan kosong, MiniOS akan membuka alur penyiapan yang sama agar sesi pertama dapat dibuat.\nMulai tanpa menyimpan | tanpa pemilih persistensi | Gunakan lapisan sementara yang dapat ditulis di RAM.\nJalankan dari RAM | toram | Salin data sistem MiniOS ke RAM; dengan persistensi, pilihan default perchtoram=trim juga menyalin sesi yang didukung dan dipilih secara terpisah.\nPilihan ini hanya pemilih, bukan jaminan bahwa penyimpanan dapat ditulis, sesi kompatibel, RAM memadai, atau media sumber telah dilepas. Lihat Mode boot untuk perilaku dan kombinasinya, Persistensi initrd untuk kasus khusus pemilih, dan Optimasi performa untuk RAM dan kompromi I/O.\nCara Menggunakan Menu Boot\nMenavigasi Menu\nGunakan tombol panah untuk berpindah antaropsi\nTekan Enter untuk memilih opsi\nTekan Esc untuk kembali ke menu sebelumnya (di GRUB)\nPilihan otomatis dan durasi waktu tunggu bergantung pada konfigurasi menu yang aktif; beberapa menu mungkin menunggu tanpa batas waktu\nBantuan dan pemilihan bahasa\nMenu GRUB multibahasa dan menu SYSLINUX bawaan saat ini dimulai dengan mode boot, bukan layar pemilihan bahasa. F1 membuka bantuan boot dan F2 membuka pemilihan bahasa. Setelah memilih bahasa, Anda akan kembali ke menu mode yang telah diterjemahkan. Media dengan satu bahasa tetap menyediakan bantuan, tetapi tidak menawarkan navigasi bahasa yang tidak tersedia.\nMenu multibahasa awal menggunakan lokal sistem yang telah dikonfigurasi. Hanya pemilihan bahasa secara eksplisit yang menambahkan pengaturan lokal untuk menggantikan config.conf selama boot tersebut. Ini tidak menjamin bahwa semua pesan saat startup atau dari aplikasi akan diterjemahkan. Lihat File konfigurasi dan live-config.\nMenyesuaikan Opsi Boot\nMengedit Parameter Boot untuk Sementara\nAnda dapat mengubah opsi boot untuk satu sesi boot:\nDi GRUB:\nPilih opsi menu yang ingin Anda ubah\nTekan 'e' untuk mengedit\nBuka baris yang diawali dengan linux\nTambahkan atau ubah parameter di akhir baris\nTekan Ctrl+X atau F10 untuk boot dengan perubahan Anda\nDi SYSLINUX:\nPilih opsi menu yang diinginkan\nTekan Tab sebelum menekan Enter\nTambahkan parameter ke baris perintah yang muncul\nTekan Enter untuk boot\nPerubahan Parameter Boot Umum\ndebug - Tampilkan pesan boot terperinci (berguna untuk pemecahan masalah)\ntoram=trim - Salin kumpulan modul yang difilter dan data wajib terbatas ke RAM\nperchsize=2000 - Minta 2000 MiB untuk kontainer yang didukung, baik yang baru maupun yang ukurannya bertambah; pengaturan ini tidak menentukan ukuran sesi native atau SquashFS\nlocales=ru_RU.UTF-8 - Minta bahasa/lokal tertentu\nUntuk daftar lengkap parameter boot yang tersedia, lihat Parameter Boot.\nLokasi File Konfigurasi\nDi Drive USB MiniOS Anda\nKonfigurasi GRUB: /minios/boot/grub/grub.cfg\nMenu mode dan bahasa GRUB: /minios/boot/grub/main.cfg dan /minios/boot/grub/languages.cfg; build yang dilokalkan dapat memilih file lain yang dihasilkan\nKonfigurasi SYSLINUX: /minios/boot/syslinux/syslinux.cfg\nGambar boot: periksa pengaturan tema SYSLINUX yang aktifMENU BACKGROUND atau GRUB; jalurnya bergantung pada bootloader yang dipilih\nFile bahasa: /minios/boot/grub/locale/\nDi Sistem yang Sedang Berjalan\nParameter boot saat ini: /proc/cmdline\nDirektori data MiniOS: /run/initramfs/memory/data/minios/\nMengedit File Konfigurasi\nPeringatan: Hanya edit file konfigurasi boot jika Anda memahami tindakan yang dilakukan. Perubahan yang salah dapat membuat drive USB Anda tidak dapat di-boot.\nUntuk mengedit konfigurasi GRUB:\nPasang drive USB MiniOS Anda\nBuka /minios/boot/grub/\nEdit grub.cfg menggunakan editor teks\nSimpan, lalu keluarkan drive USB dengan aman\nPerubahan umum:\nUbah direktif timeout yang digunakan oleh menu GRUB atau Syslinux yang aktif\nUbah set default=0 untuk mengubah opsi menu default\nTambahkan entri menu kustom",
+  "plain_text": "Menyesuaikan menu boot\nMenu boot MiniOS menyediakan pilihan praktis untuk mode boot live yang umum. Panduan ini menjelaskan cara memilih dan mengedit pilihan tersebut.\nRingkasan\nImage MiniOS dapat menggunakan GRUB atau Syslinux, bergantung pada firmware, tata letak image, dan build. Struktur menu, tombol untuk mengedit, penanganan bahasa, dan pilihan yang tersedia mungkin berbeda. Pada akhirnya, bootloader meneruskan baris perintah kernel ke initrd yang sama; lihat Mode boot untuk mengetahui perilaku sumber, persistensi, RAM-copy, dan ketergantungan pada media.\nOpsi Menu Boot\nImage yang disediakan biasanya menampilkan pilihan dengan fungsi berikut, meskipun judul, ketersediaan, urutan, dan pilihan default dapat berbeda antar-image:\nPilihan menu | Pemilih initrd yang umum | Fungsi\nMulai MiniOS | perchdir=resume | Coba sesi kompatibel default dan izinkan pembuatan pengganti dalam kondisi yang dijelaskan.\nMulai sesi baru | perchdir=setup | Buka pemilih backend persistensi, lalu buat sesi bernomor tambahan tanpa mengubah sesi yang sudah ada.\nPilih sesi yang disimpan | perchdir=ask | Pilih sesi tersimpan yang sudah ada secara interaktif; jika penyimpanan kosong, MiniOS akan membuka alur penyiapan yang sama agar sesi pertama dapat dibuat.\nMulai tanpa menyimpan | tanpa pemilih persistensi | Gunakan lapisan sementara yang dapat ditulis di RAM.\nJalankan dari RAM | toram | Salin data sistem MiniOS ke RAM; dengan persistensi, pilihan default perchtoram=trim juga menyalin sesi yang didukung dan dipilih secara terpisah.\nPilihan ini hanya pemilih, bukan jaminan bahwa penyimpanan dapat ditulis, sesi kompatibel, RAM memadai, atau media sumber telah dilepas. Lihat Mode boot untuk perilaku dan kombinasinya, Persistensi initrd untuk kasus khusus pemilih, dan Optimasi performa untuk RAM dan kompromi I/O.\nCara Menggunakan Menu Boot\nMenavigasi Menu\nGunakan tombol panah untuk berpindah antaropsi\nTekan Enter untuk memilih opsi\nTekan Esc untuk kembali ke menu sebelumnya (di GRUB)\nPilihan otomatis dan durasi waktu tunggu bergantung pada konfigurasi menu yang aktif; beberapa menu mungkin menunggu tanpa batas waktu\nBantuan dan pemilihan bahasa\nMenu GRUB multibahasa dan menu SYSLINUX bawaan saat ini dimulai dengan mode boot, bukan layar pemilihan bahasa. F1 membuka bantuan boot dan F2 membuka pemilihan bahasa. Setelah memilih bahasa, Anda akan kembali ke menu mode yang telah diterjemahkan. Media dengan satu bahasa tetap menyediakan bantuan, tetapi tidak menawarkan navigasi bahasa yang tidak tersedia.\nMenu multibahasa awal menggunakan lokal sistem yang telah dikonfigurasi. Hanya pemilihan bahasa secara eksplisit yang menambahkan pengaturan lokal untuk menggantikan config.conf selama boot tersebut. Ini tidak menjamin bahwa semua pesan saat startup atau dari aplikasi akan diterjemahkan. Lihat File konfigurasi dan live-config.\nMenyesuaikan Opsi Boot\nMengedit Parameter Boot untuk Sementara\nAnda dapat mengubah opsi boot untuk satu sesi boot:\nDi GRUB:\nPilih opsi menu yang ingin Anda ubah\nTekan 'e' untuk mengedit\nBuka baris yang diawali dengan linux\nTambahkan atau ubah parameter di akhir baris\nTekan Ctrl+X atau F10 untuk boot dengan perubahan Anda\nDi SYSLINUX:\nPilih opsi menu yang diinginkan\nTekan Tab sebelum menekan Enter\nTambahkan parameter ke baris perintah yang muncul\nTekan Enter untuk boot\nPerubahan Parameter Boot Umum\ndebug - Tampilkan pesan boot terperinci (berguna untuk pemecahan masalah)\ntoram=trim - Salin kumpulan modul yang difilter dan data wajib terbatas ke RAM\nperchsize=2000 - Minta 2000 MiB untuk kontainer yang didukung, baik yang baru maupun yang ukurannya bertambah; pengaturan ini tidak menentukan ukuran sesi native atau SquashFS\nlocales=ru_RU.UTF-8 - Minta bahasa/lokal tertentu\nUntuk daftar lengkap parameter boot yang tersedia, lihat Parameter Boot.\nLokasi File Konfigurasi\nDi Drive USB MiniOS Anda\nKonfigurasi GRUB: /minios/boot/grub/grub.cfg\nMenu mode dan bahasa GRUB: /minios/boot/grub/main.cfg dan /minios/boot/grub/languages.cfg; build yang dilokalkan dapat memilih file lain yang dihasilkan\nKonfigurasi SYSLINUX: /minios/boot/syslinux/syslinux.cfg\nGambar boot: periksa pengaturan tema SYSLINUX yang aktifMENU BACKGROUND atau GRUB; jalurnya bergantung pada bootloader yang dipilih\nFile bahasa: /minios/boot/grub/locale/\nDalam Sistem yang Sedang Berjalan\nParameter boot saat ini: /proc/cmdline\nDirektori data MiniOS yang aktif: jalankan minios-data-path. Boot khusus from= atau boot RAM dapat memilih tree yang berbeda dari /run/initramfs/memory/data/minios/. Agar perubahan menu tetap berlaku setelah reboot, edit konfigurasi pada media boot yang dapat ditulis, bukan salinan RAM-nya.\nMengedit File Konfigurasi\nPeringatan: Hanya edit file konfigurasi boot jika Anda memahami tindakan yang dilakukan. Perubahan yang salah dapat membuat drive USB Anda tidak dapat di-boot.\nUntuk mengedit konfigurasi GRUB:\nPasang drive USB MiniOS Anda\nBuka /minios/boot/grub/\nEdit grub.cfg menggunakan editor teks\nSimpan, lalu keluarkan drive USB dengan aman\nPerubahan umum:\nUbah direktif timeout yang digunakan oleh menu GRUB atau Syslinux yang aktif\nUbah set default=0 untuk mengubah opsi menu default\nTambahkan entri menu kustom",
   "product_kind": "minios-markup-document",
   "schema_version": 1
 }
